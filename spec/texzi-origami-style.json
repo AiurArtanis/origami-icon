@@ -1,0 +1,37 @@
+{
+  "name": "texzi-origami-glass",
+  "label": "Texzi · 折纸琉璃微双色线性 / Origami Glass Line-Duotone",
+  "derivedFrom": "DESIGN.md (v1.3.1) + v050-themes-tokens.json (soft-ribbon default baseline)",
+  "preamble": "Refined geometric minimal line-duotone UI icons designed for a calm native Windows Markdown and text workbench (Origami Glass aesthetic). Crisp uniform medium slate-ink outline strokes with soft rounded caps and joins, paired with a delicate light soft-lavender pastel fill wash on one small-to-medium subordinate area and a tiny iris-violet focal accent mark where semantically appropriate. Flat front-facing vector-like look, ultra-clean precision-folded geometry, generous negative space, calm studio craft — like SF Symbols meets Phosphor Duotone with an origami paper fold touch.",
+  "palette": [
+    "#2B3042",
+    "#5B50E6",
+    "#DDD8FF",
+    "#E6B09D"
+  ],
+  "paletteRoles": {
+    "definingStroke": "#2B3042",
+    "primaryFocalAccent": "#5B50E6",
+    "subordinateWash": "#DDD8FF",
+    "warmRibbonWhisper": "#E6B09D"
+  },
+  "cutout": "floodfill",
+  "thresh": 30,
+  "grid": 3,
+  "construction": {
+    "grid": "24-unit keyline; live area ~80% (20x20 inside 24x24), ~10% outer padding; optical sizing so circles read equal to squares",
+    "stroke": "uniform 2-unit stroke weight, rounded caps and rounded joins; ink stroke #2B3042 is always the visually heaviest defining element",
+    "corner_radius": "consistent gentle folded radius (2.5-3 units on main containers, 1-1.5 units on inner elements)",
+    "angles": "geometry constrained to horizontal, vertical, and 45-degree origami fold increments",
+    "detail_budget": "one clear core concept per icon, <= 4 visual parts, generous negative space so every icon remains crisp at 16-24 DIP",
+    "fill_rule": "predominantly open outline with a subtle light-lavender pastel tint (#DDD8FF) on one subordinate zone; never heavy dark solid fills",
+    "color_rule": "deep cool slate #2B3042 for all primary strokes (never pure black mass); light lavender #DDD8FF subordinate whisper fill; tiny #5B50E6 iris focal cue on at most one anchor per icon; warm apricot #E6B09D optional micro-whisper",
+    "shared_parts": "consistent rounded container frame (rx=3), consistent origami dog-ear/crease corner, consistent arrowhead geometry and stroke terminals",
+    "perspective": "strictly flat 2D front-facing orthographic",
+    "shadow": "none — zero drop shadow, zero glow, zero bevel, zero background texture",
+    "motif": "Origami paper fold crease + soft-lavender ribbon whisper (subordinate in visual weight to the #2B3042 outline)",
+    "weight_hierarchy": "defining #2B3042 stroke > small #5B50E6 semantic dot/bar > light #DDD8FF wash fill"
+  },
+  "fits": "Texzi native Windows workbench UI (16-24 DIP activity rail, titlebar, rich Markdown toolbar, text toolbox, empty states) and kubai-line batch vectorization reference.",
+  "notes": "Per oil-icon design rules: raster sheet locks brand look, construction and visual weight; final functional 16-24 DIP icons with hover micro-animations are vector-normalized SVGs (and batch-extended via kubai-icons)."
+}

@@ -1,0 +1,127 @@
+{
+  "soft-ribbon": {
+    "name": "柔光缎带",
+    "en": "Soft Ribbon",
+    "dot": "#5B50E6",
+    "light": {
+      "washStart": "#FCF0EF", "washMid": "#EFEFFF", "washEnd": "#EAF8F6",
+      "paper": "#FCFCFE", "paperSubtle": "#F6F7FB", "recessed": "#EEF0F7",
+      "ink1": "#181B25", "ink2": "#52596B", "muted": "#596276",
+      "stroke": "#2B3042", "accent": "#5B50E6", "accentHover": "#4C41D6",
+      "wash": "#D8D1FF", "washStrong": "#C5BBFF",
+      "ribbonStart": "#E6B09D", "ribbonMid": "#8E84EB", "ribbonEnd": "#8EB2EC",
+      "hairline": "rgba(26, 32, 52, 0.08)", "hoverBg": "rgba(30, 36, 58, 0.055)",
+      "activeBg": "rgba(91, 80, 230, 0.11)"
+    },
+    "dark": {
+      "washStart": "#211925", "washMid": "#171936", "washEnd": "#14232A",
+      "paper": "#151923", "paperSubtle": "#1B202D", "recessed": "#212737",
+      "ink1": "#E9EDF6", "ink2": "#A4AEBF", "muted": "#A4AEBF",
+      "stroke": "#E4E9F4", "accent": "#9B92FF", "accentHover": "#AEA6FF",
+      "wash": "#322D54", "washStrong": "#433C70",
+      "ribbonStart": "#F2C2B0", "ribbonMid": "#AAA0FF", "ribbonEnd": "#A6C5FA",
+      "hairline": "rgba(255, 255, 255, 0.075)", "hoverBg": "rgba(255, 255, 255, 0.065)",
+      "activeBg": "rgba(155, 146, 255, 0.16)"
+    }
+  },
+  "indigo-sea": {
+    "name": "靛蓝夜海",
+    "en": "Indigo Sea",
+    "dot": "#2552B8",
+    "light": {
+      "washStart": "#E8F0FC", "washMid": "#E7EEFA", "washEnd": "#E2F4F4",
+      "paper": "#F9FBFE", "paperSubtle": "#EFF4FB", "recessed": "#E5EDF8",
+      "ink1": "#101B30", "ink2": "#42526F", "muted": "#4B5D7A",
+      "stroke": "#1E2D4A", "accent": "#2552B8", "accentHover": "#1C439E",
+      "wash": "#C5DCFC", "washStrong": "#ACCFF9",
+      "ribbonStart": "#384C96", "ribbonMid": "#528AE6", "ribbonEnd": "#339C9B",
+      "hairline": "rgba(16, 35, 72, 0.08)", "hoverBg": "rgba(16, 35, 72, 0.055)",
+      "activeBg": "rgba(37, 82, 184, 0.11)"
+    },
+    "dark": {
+      "washStart": "#131B32", "washMid": "#101A34", "washEnd": "#0E2329",
+      "paper": "#0E1524", "paperSubtle": "#141E33", "recessed": "#1B2842",
+      "ink1": "#E6EFFB", "ink2": "#9AB0CE", "muted": "#9AB0CE",
+      "stroke": "#DFEAF9", "accent": "#74A9FF", "accentHover": "#8FBCFF",
+      "wash": "#1C345E", "washStrong": "#27467B",
+      "ribbonStart": "#6E8AF2", "ribbonMid": "#7BB8FF", "ribbonEnd": "#4CD4CE",
+      "hairline": "rgba(170, 212, 255, 0.08)", "hoverBg": "rgba(170, 212, 255, 0.07)",
+      "activeBg": "rgba(116, 169, 255, 0.16)"
+    }
+  },
+  "autumn-glow": {
+    "name": "秋日暖照",
+    "en": "Autumn Glow",
+    "dot": "#356B52",
+    "light": {
+      "washStart": "#FAF1DF", "washMid": "#F2F2E6", "washEnd": "#E6F2EC",
+      "paper": "#FCFBF7", "paperSubtle": "#F4F2EA", "recessed": "#ECEAE0",
+      "ink1": "#20261F", "ink2": "#525C50", "muted": "#586356",
+      "stroke": "#2C352B", "accent": "#356B52", "accentHover": "#285741",
+      "wash": "#C9E2D2", "washStrong": "#B2D6BF",
+      "ribbonStart": "#E3B368", "ribbonMid": "#94B295", "ribbonEnd": "#6EA893",
+      "hairline": "rgba(36, 48, 36, 0.08)", "hoverBg": "rgba(36, 48, 36, 0.055)",
+      "activeBg": "rgba(53, 107, 82, 0.11)"
+    },
+    "dark": {
+      "washStart": "#221D15", "washMid": "#181E18", "washEnd": "#13211C",
+      "paper": "#151815", "paperSubtle": "#1C201B", "recessed": "#242A23",
+      "ink1": "#ECECE4", "ink2": "#ACB4A6", "muted": "#ACB4A6",
+      "stroke": "#E6E8DF", "accent": "#8CC9AC", "accentHover": "#A3D6BD",
+      "wash": "#26382E", "washStrong": "#324B3D",
+      "ribbonStart": "#F0C886", "ribbonMid": "#ADC8A6", "ribbonEnd": "#88C9B0",
+      "hairline": "rgba(232, 236, 224, 0.08)", "hoverBg": "rgba(232, 236, 224, 0.07)",
+      "activeBg": "rgba(140, 201, 172, 0.16)"
+    }
+  },
+  "burgundy-amber": {
+    "name": "酒红琥珀",
+    "en": "Burgundy Amber",
+    "dot": "#8F1D48",
+    "light": {
+      "washStart": "#FCEFE3", "washMid": "#F9ECF0", "washEnd": "#FBF0E6",
+      "paper": "#FDFBFA", "paperSubtle": "#F8F2F0", "recessed": "#F1E7E4",
+      "ink1": "#26171C", "ink2": "#614950", "muted": "#695058",
+      "stroke": "#3A232B", "accent": "#8F1D48", "accentHover": "#78153B",
+      "wash": "#EFCAD6", "washStrong": "#E4B1C2",
+      "ribbonStart": "#E59624", "ribbonMid": "#8E1F4E", "ribbonEnd": "#D96E24",
+      "hairline": "rgba(68, 24, 38, 0.085)", "hoverBg": "rgba(68, 24, 38, 0.055)",
+      "activeBg": "rgba(143, 29, 72, 0.11)"
+    },
+    "dark": {
+      "washStart": "#261B14", "washMid": "#23131C", "washEnd": "#241813",
+      "paper": "#181216", "paperSubtle": "#21181E", "recessed": "#2B1F27",
+      "ink1": "#F4EAEF", "ink2": "#BCA6B0", "muted": "#BCA6B0",
+      "stroke": "#F0E4EA", "accent": "#EC7D9E", "accentHover": "#F594B1",
+      "wash": "#452132", "washStrong": "#5B2D43",
+      "ribbonStart": "#F8C454", "ribbonMid": "#D95F8E", "ribbonEnd": "#F29C50",
+      "hairline": "rgba(255, 224, 232, 0.085)", "hoverBg": "rgba(255, 224, 232, 0.07)",
+      "activeBg": "rgba(236, 125, 158, 0.16)"
+    }
+  },
+  "mist-white": {
+    "name": "素白微岚",
+    "en": "Mist White",
+    "dot": "#394B61",
+    "light": {
+      "washStart": "#F7F5F2", "washMid": "#EFF3F8", "washEnd": "#EEF2F6",
+      "paper": "#FFFFFF", "paperSubtle": "#F5F6F8", "recessed": "#ECEFF3",
+      "ink1": "#1D222B", "ink2": "#505866", "muted": "#586170",
+      "stroke": "#27303D", "accent": "#394B61", "accentHover": "#2A3A4E",
+      "wash": "#D2DCE8", "washStrong": "#BDCBD9",
+      "ribbonStart": "#D9D5D0", "ribbonMid": "#9EB0C5", "ribbonEnd": "#C4CFD9",
+      "hairline": "rgba(29, 34, 43, 0.07)", "hoverBg": "rgba(29, 34, 43, 0.055)",
+      "activeBg": "rgba(57, 75, 97, 0.11)"
+    },
+    "dark": {
+      "washStart": "#1A1B1F", "washMid": "#151921", "washEnd": "#161A20",
+      "paper": "#14161A", "paperSubtle": "#1B1E24", "recessed": "#23272F",
+      "ink1": "#ECEFF4", "ink2": "#A6AEB9", "muted": "#A6AEB9",
+      "stroke": "#E4E9F1", "accent": "#B8CBE0", "accentHover": "#CADAEA",
+      "wash": "#2A323D", "washStrong": "#384352",
+      "ribbonStart": "#C9CDD6", "ribbonMid": "#8EA4BD", "ribbonEnd": "#B2C2D2",
+      "hairline": "rgba(236, 239, 244, 0.07)", "hoverBg": "rgba(236, 239, 244, 0.07)",
+      "activeBg": "rgba(184, 203, 224, 0.16)"
+    }
+  }
+}

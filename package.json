@@ -1,0 +1,25 @@
+{
+  "name": "origami-icon",
+  "version": "1.0.0",
+  "description": "Origami Glass animated & static icon system for Texzi — 84 precision-folded 24×24 duotone & outline SVGs linked to 5×2 theme tokens",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AiurArtanis/origami-icon.git"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "qa": "node scripts/qa-check.mjs",
+    "render-hero": "node scripts/render-readme-hero.mjs"
+  },
+  "keywords": [
+    "icons",
+    "svg",
+    "animated-icons",
+    "origami-glass",
+    "duotone",
+    "outline",
+    "texzi"
+  ]
+}
