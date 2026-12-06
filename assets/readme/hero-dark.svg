@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" role="img" aria-label="Origami Icon — Texzi 84-icon Origami Glass keyline specimen (dark)">
+  <title>Origami Icon · Texzi 折纸琉璃图标系统 (84 Icons · dark)</title>
+  <defs>
+    <linearGradient id="bg-wash-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16192A" />
+      <stop offset="52%" stop-color="#181E35" />
+      <stop offset="100%" stop-color="#13222E" />
+    </linearGradient>
+    <linearGradient id="ribbon-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F2C2B0" />
+      <stop offset="50%" stop-color="#AAA0FF" />
+      <stop offset="100%" stop-color="#A6C5FA" />
+    </linearGradient>
+    <clipPath id="sheet-clip-dark">
+      <path d="M24 24 H1196 L1256 84 V504 C1256 510.6 1250.6 516 1244 516 H36 C29.4 516 24 510.6 24 504 Z" />
+    </clipPath>
+    <filter id="card-shadow-dark" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="rgba(0,0,0,0.45)" />
+    </filter>
+  </defs>
+  <style>
+    .hero-dark-duo .tx-stroke { fill: none; stroke: #E8EDF8; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+    .hero-dark-duo .tx-stroke-dot { fill: #E8EDF8; stroke: none; }
+    .hero-dark-duo .tx-accent-stroke { fill: none; stroke: #A29AFF; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+    .hero-dark-duo .tx-wash { fill: #383264; stroke: none; }
+    .hero-dark-duo .tx-wash-stroke { fill: none; stroke: #383264; stroke-width: 3.1; stroke-linecap: round; }
+    .hero-dark-duo .tx-accent-fill { fill: #A29AFF; stroke: none; }
+    .hero-dark-duo .tx-paper-fill { fill: #1B2133; stroke: none; }
+    .hero-dark-duo .tx-paper-line { fill: none; stroke: #1B2133; stroke-width: 1.3; stroke-linecap: round; }
+    .hero-dark-duo .tx-folder-sheet-body { fill: #A29AFF; }
+    .hero-dark-duo .tx-folder-sheet-line { stroke: #1B2133; stroke-width: 1.3; stroke-linecap: round; }
+
+    .hero-dark-out .tx-stroke, .hero-dark-out .tx-accent-stroke { fill: none; stroke: #E8EDF8; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+    .hero-dark-out .tx-stroke-dot, .hero-dark-out .tx-accent-fill { fill: #E8EDF8; stroke: none; }
+    .hero-dark-out .tx-wash, .hero-dark-out .tx-wash-stroke, .hero-dark-out .tx-dogear-fill { opacity: 0; }
+  </style>
+
+  <!-- Outer Ambient Origami Glass Backdrop -->
+  <rect x="1" y="1" width="1278" height="538" rx="22" fill="url(#bg-wash-dark)" stroke="#343D5C" stroke-width="2" />
+
+  <!-- Main Folded Vellum Specimen Sheet (45deg Origami Dog-Ear Top-Right) -->
+  <g filter="url(#card-shadow-dark)">
+    <path d="M36 24 H1196 L1256 84 V504 C1256 510.6 1250.6 516 1244 516 H36 C29.4 516 24 510.6 24 504 V36 C24 29.4 29.4 24 36 24 Z"
+          fill="#1B2133" stroke="#333D5C" stroke-width="1.5" />
+    <!-- Top Signature Texzi Ribbon Accent Bar -->
+    <rect x="24" y="24" width="1172" height="5" fill="url(#ribbon-dark)" clip-path="url(#sheet-clip-dark)" />
+    <!-- Folded 45deg Origami Corner Flap -->
+    <path d="M1196 24 V74 C1196 79.5 1200.5 84 1206 84 H1256 Z" fill="#2C3554" stroke="#333D5C" stroke-width="1.5" stroke-linejoin="round" />
+    <path d="M1196 24 L1256 84" stroke="rgba(162,154,255,0.48)" stroke-width="1.2" stroke-dasharray="4 4" />
+  </g>
+
+  <!-- LEFT EDITORIAL COLUMN (x=72..596 — generous 52px gutter before Keyline Loupe) -->
+  <rect x="72" y="68" width="302" height="36" rx="18" fill="#262D4A" />
+  <circle cx="94" cy="86" r="5" fill="#A29AFF" />
+  <text x="110" y="92" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="16" font-weight="700" fill="#CFC9FF">TEXZI DESIGN SYSTEM · V1.0</text>
+
+  <!-- Hero Display Title (84px -> ~54px at GitHub 830px, bold and legible even at 360px!) -->
+  <text x="68" y="202" font-family="'Segoe UI Variable Display', 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="84" font-weight="800" letter-spacing="-2.5" fill="#F2F5FC">origami-icon</text>
+
+  <!-- Subtitle (28px -> ~18px at GitHub 830px) -->
+  <text x="72" y="254" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="28" font-weight="600" fill="#C3CCE0">折纸琉璃 · Texzi 全量动态与静态图标系统</text>
+
+  <!-- Concise Proof Line (safely fits inside x=72..590) -->
+  <text x="72" y="294" font-family="'Segoe UI Variable Text', 'Segoe UI', -apple-system, sans-serif" font-size="20" fill="#95A1BC">24×24 folded keyline · smooth hover motion · zero-bleed mask</text>
+
+  <!-- Hairline Divider -->
+  <line x1="72" y1="330" x2="594" y2="330" stroke="#2E3754" stroke-width="1.5" />
+
+  <!-- Grounded Evidence Telemetry Strip -->
+  <g transform="translate(72, 356)">
+    <text x="0" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#F2F5FC">84</text>
+    <text x="0" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="#95A1BC">全量原型图标</text>
+
+    <text x="144" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#A29AFF">2</text>
+    <text x="144" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="#95A1BC">双色 / 纯线性</text>
+
+    <text x="296" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#F2F5FC">252</text>
+    <text x="296" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="#95A1BC">SVG 资产文件</text>
+
+    <text x="444" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#F2F5FC">5×2</text>
+    <text x="444" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="#95A1BC">主题联动</text>
+  </g>
+
+  <!-- Bottom 5-Palette Swatch Proof Bar -->
+  <g>
+    <circle cx="82" cy="462" r="8.5" fill="#9B92FF" stroke="#1B2133" stroke-width="2" /><circle cx="110" cy="462" r="8.5" fill="#74A9FF" stroke="#1B2133" stroke-width="2" /><circle cx="138" cy="462" r="8.5" fill="#8CC9AC" stroke="#1B2133" stroke-width="2" /><circle cx="166" cy="462" r="8.5" fill="#EC7D9E" stroke="#1B2133" stroke-width="2" /><circle cx="194" cy="462" r="8.5" fill="#B8CBE0" stroke="#1B2133" stroke-width="2" />
+    <text x="232" y="468" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="17" font-weight="600" fill="#95A1BC">STROKE 1.5 / 1.85 / 2.2 · MIT</text>
+  </g>
+
+  <!-- CENTER-RIGHT FOCAL SPECIMEN: 24x24 Architectural Keyline Loupe -->
+  <g>
+    <rect x="648" y="68" width="240" height="240" rx="18" fill="#22293F" stroke="#333D5C" stroke-width="1.5" />
+    <line x1="658" y1="68" x2="658" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="78" x2="888" y2="78" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="668" y1="68" x2="668" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="88" x2="888" y2="88" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="678" y1="68" x2="678" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="98" x2="888" y2="98" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="688" y1="68" x2="688" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="648" y1="108" x2="888" y2="108" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="698" y1="68" x2="698" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="118" x2="888" y2="118" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="708" y1="68" x2="708" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="128" x2="888" y2="128" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="718" y1="68" x2="718" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="138" x2="888" y2="138" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="728" y1="68" x2="728" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="648" y1="148" x2="888" y2="148" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="738" y1="68" x2="738" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="158" x2="888" y2="158" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="748" y1="68" x2="748" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="168" x2="888" y2="168" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="758" y1="68" x2="758" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="178" x2="888" y2="178" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="768" y1="68" x2="768" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="648" y1="188" x2="888" y2="188" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="778" y1="68" x2="778" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="198" x2="888" y2="198" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="788" y1="68" x2="788" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="208" x2="888" y2="208" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="798" y1="68" x2="798" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="218" x2="888" y2="218" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="808" y1="68" x2="808" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="648" y1="228" x2="888" y2="228" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="818" y1="68" x2="818" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="238" x2="888" y2="238" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="828" y1="68" x2="828" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="248" x2="888" y2="248" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="838" y1="68" x2="838" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="258" x2="888" y2="258" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="848" y1="68" x2="848" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="648" y1="268" x2="888" y2="268" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="858" y1="68" x2="858" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="278" x2="888" y2="278" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="868" y1="68" x2="868" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="288" x2="888" y2="288" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="878" y1="68" x2="878" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="298" x2="888" y2="298" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" />
+    <rect x="668" y="88" width="200" height="200" rx="16" fill="none" stroke="rgba(162,154,255,0.48)" stroke-width="1.4" stroke-dasharray="6 4" />
+    <circle cx="768" cy="188" r="100" fill="none" stroke="rgba(162,154,255,0.48)" stroke-width="1.1" stroke-dasharray="4 4" />
+    <line x1="668" y1="288" x2="868" y2="88" stroke="rgba(162,154,255,0.48)" stroke-width="1.1" stroke-dasharray="3 5" />
+
+    <!-- Real Signature Origami Folder Vector Scaled 10x onto the 24x24 Grid -->
+    <svg x="648" y="68" width="240" height="240" viewBox="0 0 24 24" class="hero-dark-duo">
+      <defs>
+        <mask id="tx-folder-mask-hero-big-dark" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
+          <g class="tx-folder-flap">
+            <path d="M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" fill="#000000" stroke="#000000" stroke-width="1.4" stroke-linejoin="round" />
+          </g>
+        </mask>
+      </defs>
+      <rect class="tx-accent-fill tx-folder-tab-mark" x="13.2" y="4.9" width="3.8" height="1.6" rx="0.8" />
+      <path class="tx-stroke tx-folder-back" d="M3 6.8 C3 5.5 4.0 4.5 5.3 4.5 H9.1 C9.7 4.5 10.3 4.8 10.7 5.3 L11.7 6.5 H18.7 C20.0 6.5 21.0 7.5 21.0 8.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
+      <g mask="url(#tx-folder-mask-hero-big-dark)">
+        <g class="tx-folder-sheet">
+          <rect class="tx-folder-sheet-body" x="8.4" y="10.4" width="9.8" height="5.2" rx="1.3" />
+          <line class="tx-folder-sheet-line" x1="10.4" y1="12.6" x2="16.2" y2="12.6" />
+        </g>
+      </g>
+      <g class="tx-folder-flap">
+        <path class="tx-wash" d="M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
+        <path class="tx-paper-fill tx-dogear-fill" d="M3.2 13.0 L7.4 8.8 V11.8 C7.4 12.5 6.8 13.0 6.1 13.0 Z" />
+        <path class="tx-stroke" d="M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
+        <path class="tx-stroke tx-folder-crease" d="M3.2 13.0 H6.1 C6.8 13.0 7.4 12.5 7.4 11.8 V9.0" />
+      </g>
+    </svg>
+
+    <!-- Blueprint Dimension Callout below Keyline -->
+    <rect x="648" y="328" width="240" height="150" rx="14" fill="#22293F" stroke="#333D5C" stroke-width="1.3" />
+    <text x="666" y="360" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#A29AFF">KEYLINE SPECIMEN</text>
+    <text x="666" y="392" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="19" font-weight="700" fill="#F2F5FC">45° 折纸微折角</text>
+    <text x="666" y="424" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" fill="#95A1BC">24×24 grid · 20×20 live</text>
+    <text x="666" y="452" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" fill="#95A1BC">SVG mask · zero-bleed</text>
+  </g>
+
+  <!-- FAR-RIGHT SPLIT-COMPARISON SPECIMEN MATRIX (Duotone Top Row vs Outline Bottom Row) -->
+  <g>
+    <text x="924" y="92" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="16" font-weight="700" fill="#A29AFF">STYLE 01 · DUOTONE 折纸双色</text>
+    <text x="924" y="240" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="16" font-weight="700" fill="#C3CCE0">STYLE 02 · OUTLINE 纯线性</text>
+    
+      <g transform="translate(924, 110)">
+        <rect x="0" y="0" width="88" height="94" rx="12" fill="#1B2133" stroke="#333D5C" stroke-width="1.3" />
+        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" class="hero-dark-duo">
+          <g class="tx-bold-group">
+        <path class="tx-wash tx-bold-wash" d="M7.2 4.6 H10.6 V19.4 H7.2 Z" />
+        <path class="tx-wash tx-bold-bowl-wash" d="M10.6 4.6 H13.0 C15.0 4.6 16.4 5.9 16.4 7.8 C16.4 9.7 15.0 11.1 13.0 11.1 H10.6 Z M10.6 11.1 H13.8 C16.1 11.1 17.7 12.6 17.7 15.25 C17.7 17.9 16.1 19.4 13.8 19.4 H10.6 Z" opacity="0.4" />
+        <path class="tx-stroke tx-bold-glyph" d="M7.2 4.6 H13.0 C15.0 4.6 16.4 5.9 16.4 7.8 C16.4 9.7 15.0 11.1 13.0 11.1 H7.2 V4.6 Z M7.2 11.1 H13.8 C16.1 11.1 17.7 12.6 17.7 15.25 C17.7 17.9 16.1 19.4 13.8 19.4 H7.2 V11.1 Z" />
+        
+      </g>
+        </svg>
+        <text x="44" y="78" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="600" fill="#95A1BC">bold</text>
+      </g>
+
+      <g transform="translate(1022, 110)">
+        <rect x="0" y="0" width="88" height="94" rx="12" fill="#1B2133" stroke="#333D5C" stroke-width="1.3" />
+        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" class="hero-dark-duo">
+          <g class="tx-refresh-spin">
+        <g class="tx-refresh-dip">
+          <path class="tx-wash-stroke tx-refresh-trail1" d="M7.6 5.6 A8.2 8.2 0 0 1 16.4 5.6" />
+          <path class="tx-wash-stroke tx-refresh-trail2" d="M16.4 18.4 A8.2 8.2 0 0 1 7.6 18.4" />
+          <path class="tx-stroke tx-refresh-arc1" d="M5.11 8.79 A7.6 7.6 0 0 1 18.71 8.43" />
+          <path class="tx-stroke tx-refresh-head1" d="M15.88 7.17 L18.71 8.43 L19.25 5.38" />
+          <path class="tx-stroke tx-refresh-arc2" d="M18.89 15.21 A7.6 7.6 0 0 1 5.29 15.57" />
+          <path class="tx-stroke tx-refresh-head2" d="M8.12 16.83 L5.29 15.57 L4.75 18.62" />
+        </g>
+      </g>
+        </svg>
+        <text x="44" y="78" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="600" fill="#95A1BC">refresh</text>
+      </g>
+
+      <g transform="translate(1120, 110)">
+        <rect x="0" y="0" width="88" height="94" rx="12" fill="#1B2133" stroke="#333D5C" stroke-width="1.3" />
+        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" class="hero-dark-duo">
+          <g class="tx-search-rig">
+        <circle class="tx-wash tx-search-lens-bg" cx="10.5" cy="10.5" r="6.1" />
+        <path class="tx-accent-stroke tx-search-glint" d="M7.6 9.3 A3.6 3.6 0 0 1 11.4 6.9" />
+        <circle class="tx-stroke tx-search-ring" cx="10.5" cy="10.5" r="6.1" />
+        <path class="tx-stroke tx-search-handle" d="M15.1 15.1 L20.0 20.0" />
+      </g>
+        </svg>
+        <text x="44" y="78" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="600" fill="#95A1BC">search</text>
+      </g>
+
+      <g transform="translate(924, 258)">
+        <rect x="0" y="0" width="88" height="94" rx="12" fill="#1B2133" stroke="#333D5C" stroke-width="1.3" />
+        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" class="hero-dark-out">
+          <clipPath id="tx-split-clip-h-dark-split-view"><rect x="3" y="4.2" width="18" height="15.6" rx="2.8" /></clipPath>
+      <g clip-path="url(#tx-split-clip-h-dark-split-view)">
+        
+        <rect class="tx-accent-fill tx-split-ribbon" x="13.6" y="6.1" width="5.6" height="1.8" rx="0.9" />
+      </g>
+      <rect class="tx-stroke" x="3" y="4.2" width="18" height="15.6" rx="2.8" />
+      <line class="tx-stroke tx-split-seam" x1="12" y1="4.5" x2="12" y2="19.5" />
+        </svg>
+        <text x="44" y="78" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="600" fill="#95A1BC">split</text>
+      </g>
+
+      <g transform="translate(1022, 258)">
+        <rect x="0" y="0" width="88" height="94" rx="12" fill="#1B2133" stroke="#333D5C" stroke-width="1.3" />
+        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" class="hero-dark-out">
+          <path class="tx-stroke" d="M6.8 2.8 H13.8 L19.2 8.2 V19.0 C19.2 20.2 18.2 21.2 17.0 21.2 H6.8 C5.6 21.2 4.6 20.2 4.6 19.0 V5.0 C4.6 3.8 5.6 2.8 6.8 2.8 Z" />
+      <g class="tx-doc-fold">
+        
+        <path class="tx-stroke" d="M13.8 2.8 V6.8 C13.8 7.6 14.4 8.2 15.2 8.2 H19.2" />
+      </g>
+      <line class="tx-accent-stroke tx-doc-l1" x1="7.8" y1="10.2" x2="12.6" y2="10.2" />
+      <line class="tx-stroke tx-doc-l2" x1="7.8" y1="13.8" x2="16.0" y2="13.8" />
+      <line class="tx-stroke tx-doc-l3" x1="7.8" y1="17.2" x2="14.0" y2="17.2" />
+        </svg>
+        <text x="44" y="78" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="600" fill="#95A1BC">markdown</text>
+      </g>
+
+      <g transform="translate(1120, 258)">
+        <rect x="0" y="0" width="88" height="94" rx="12" fill="#1B2133" stroke="#333D5C" stroke-width="1.3" />
+        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" class="hero-dark-out">
+          <g class="tx-gear-spin">
+        
+        <path class="tx-stroke" d="M9.87 5.25 Q10.4 5.03 10.49 4.5 L10.67 3.36 Q10.76 2.83 11.36 2.83 L12.64 2.83 Q13.24 2.83 13.33 3.36 L13.51 4.5 Q13.6 5.03 14.13 5.25 L15.27 5.72 Q15.8 5.94 16.23 5.63 L17.17 4.95 Q17.6 4.64 18.02 5.06 L18.94 5.98 Q19.36 6.4 19.05 6.83 L18.37 7.77 Q18.06 8.2 18.28 8.73 L18.75 9.87 Q18.97 10.4 19.5 10.49 L20.64 10.67 Q21.17 10.76 21.17 11.36 L21.17 12.64 Q21.17 13.24 20.64 13.33 L19.5 13.51 Q18.97 13.6 18.75 14.13 L18.28 15.27 Q18.06 15.8 18.37 16.23 L19.05 17.17 Q19.36 17.6 18.94 18.02 L18.02 18.94 Q17.6 19.36 17.17 19.05 L16.23 18.37 Q15.8 18.06 15.27 18.28 L14.13 18.75 Q13.6 18.97 13.51 19.5 L13.33 20.64 Q13.24 21.17 12.64 21.17 L11.36 21.17 Q10.76 21.17 10.67 20.64 L10.49 19.5 Q10.4 18.97 9.87 18.75 L8.73 18.28 Q8.2 18.06 7.77 18.37 L6.83 19.05 Q6.4 19.36 5.98 18.94 L5.06 18.02 Q4.64 17.6 4.95 17.17 L5.63 16.23 Q5.94 15.8 5.72 15.27 L5.25 14.13 Q5.03 13.6 4.5 13.51 L3.36 13.33 Q2.83 13.24 2.83 12.64 L2.83 11.36 Q2.83 10.76 3.36 10.67 L4.5 10.49 Q5.03 10.4 5.25 9.87 L5.72 8.73 Q5.94 8.2 5.63 7.77 L4.95 6.83 Q4.64 6.4 5.06 5.98 L5.98 5.06 Q6.4 4.64 6.83 4.95 L7.77 5.63 Q8.2 5.94 8.73 5.72 Z" />
+      </g>
+      
+      
+      <circle class="tx-stroke" cx="12" cy="12" r="3.2" />
+      <circle class="tx-accent-fill tx-gear-hub" cx="12" cy="12" r="1.6" />
+        </svg>
+        <text x="44" y="78" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="600" fill="#95A1BC">settings</text>
+      </g>
+
+    <!-- Bottom Coverage Proof Box -->
+    <rect x="924" y="376" width="284" height="102" rx="14" fill="#22293F" stroke="#333D5C" stroke-width="1.3" />
+    <text x="944" y="406" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#95A1BC">PROTOTYPE COVERAGE</text>
+    <text x="944" y="438" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="19" font-weight="700" fill="#F2F5FC">Texzi-Review.free · 87 屏</text>
+    <text x="944" y="464" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" font-weight="600" fill="#A29AFF">dist/animated + static/*</text>
+  </g>
+</svg>

@@ -1,0 +1,139 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg">
+  <img alt="Origami Icon — Texzi 折纸琉璃 84 枚动态与静态图标系统，展示 24×24 关键线校样与折纸双色/纯线性双样式对照" src="assets/readme/hero-light.svg" width="100%">
+</picture>
+
+**Origami Icon** 是为原生 Windows Markdown 与文本工作台 **[Texzi](https://github.com/AiurArtanis/texzi)** 打造的「**折纸琉璃（Origami Glass）**」全量图标系统。
+
+全套覆盖 `Texzi-Review.free` 完整原型（7 页、87 屏画板、47 组件）与 `texzi-app` 原生工作台的全部 **84 枚图标**，严格统一在 `24×24` 网格与 **折纸双色（`duotone`）/ 纯线性（`outline`）** 2 套定稿样式下，每枚均提供**零顿挫交互悬停动画**与静态导出资产。
+
+[设计规范](#设计规范) · [全量图鉴](#全量-84-枚图标总览) · [快速使用](#快速使用) · [本地构建与质检](#本地构建与质检) · [原型映射表](docs/PROTOTYPE_MAPPING.md)
+
+---
+
+## 设计规范
+
+从 Texzi `DESIGN.md`（v1.3.1）与 `v0.5.0` 主题体系提炼并冻结于 [spec/texzi-origami-style.json](spec/texzi-origami-style.json)：
+
+| 维度 | 规范定稿 |
+| :--- | :--- |
+| **画布与活性区** | `24×24` 网格，80% 光学活性区（`20×20` 安全框），所有动画帧严格不溢出 `0..24` |
+| **两套定稿样式** | **折纸双色（`duotone`）**：深石板墨主描边 > 主色单点语义焦点 > 低权重柔光衬层<br>**纯线性（`outline`）**：纯单色清晰线条（`currentColor`），零衬层与底色残留 |
+| **可调线宽** | 默认 `1.85`（支持 `1.5` / `1.85` / `2.2` 随字重调节），全圆头圆角连接 |
+| **真遮挡机制** | 文件夹前片掀合、堆叠文档、复制双页等全部采用动态 SVG `<mask>` 几何遮挡，**纯线性动画中零透视** |
+| **零顿挫动效** | 单弧顺滑旋转与分段独立缓动（`transform` / `opacity` 优先），完整支持 `prefers-reduced-motion` |
+| **5×2 主题联动** | 内置 Texzi 全部 5 套配色 × 浅/深色（柔光缎带 · 靛蓝夜海 · 秋日暖照 · 酒红琥珀 · 素白微岚） |
+
+---
+
+## 全量 84 枚图标总览
+
+> 打开本地交互预览页 [dist/index.html](dist/index.html) 可悬停试玩全部 84 枚动效、实时切换 5×2 主题、折纸双色 / 纯线性样式与 1.5–2.2 线宽。
+
+### 折纸双色（Duotone · 随深浅色主题切换）
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/gallery-duotone-dark.png">
+  <img alt="Origami Icon 全量 84 枚图标总览 — 折纸双色（Duotone）" src="assets/readme/gallery-duotone-light.png" width="100%">
+</picture>
+
+<details>
+<summary>展开查看纯线性（Outline）84 枚对照总览</summary>
+
+<img alt="Origami Icon 全量 84 枚图标总览 — 纯线性（Outline）" src="assets/readme/gallery-outline-light.png" width="100%">
+
+</details>
+
+### 分类覆盖（7 大类 · 84 枚）
+
+| 分类 | 数量 | 覆盖范围与典型图标 | 原型对应 |
+| :--- | :-: | :--- | :--- |
+| **核心经典** | 9 | `bold` · `refresh` · `search` · `workspace-folder` · `split-view` · `layout-switch` · `table-grid` · `markdown-doc` · `settings` | 首批拍板精修核心 9 枚 |
+| **工作台与窗控** | 11 | `explorer` · `toolbox` · `outline` · `zen-focus` · `sidebar-toggle` · `layout-modern` · `layout-bookshelf` · `split-vertical` · `window-min/max/close` | 活动栏、布局切换、标题栏窗控 |
+| **导航与工作区** | 12 | `plus` · `close` · `chevron-down/right` · `folder-open/plus` · `file-plus` · `trash` · `command` · `history` · `breadcrumb-path` · `open-docs` | 标签栏、面包屑、`#75` 回收站、`#76` 统一命令 |
+| **富文本与斜线块** | 17 | `rich-mode` · `source-mode` · `italic` · `strikethrough` · `inline-code` · `link` · `heading` · `list-ordered/unordered` · `task-checkbox` · `quote` · `code-block` · `divider-hr` · `image` · `formula-math` · `drag-handle` · `yaml-frontmatter` | `05-1` 斜线插入菜单、`05-4` 公式/围栏、`#77` YAML 属性 |
+| **表格与文字工具箱** | 15 | `undo` · `redo` · `cut` · `copy` · `paste` · `select-all` · `row-insert-above/below` · `row-delete` · `col-insert-left/right` · `col-delete` · `align-left/center/right` | `#74` 文字工具箱与表格上下文操作 |
+| **搜索与替换** | 8 | `replace` · `match-case` · `whole-word` · `regex` · `selection-filter` · `arrow-up/down` · `goto-line` | `#73` 侧栏搜索/跨文件替换、查找替换、转到行 |
+| **设置、外观与状态** | 12 | `sun-light` · `moon-dark` · `theme-palette` · `keyboard` · `save` · `lock-readonly` · `restore-draft` · `language-code` · `check-confirm` · `info-help` · `warning-draft` · `file-code` | `03-8` 设置页、`06-6` 只读恢复、`06-7` 草稿确认 |
+
+完整 84 枚逐一原型出处对照表见 [docs/PROTOTYPE_MAPPING.md](docs/PROTOTYPE_MAPPING.md)。
+
+---
+
+## 快速使用
+
+所有图标已预构建为 3 套开箱即用的资产目录（共 **252** 个 SVG）：
+
+| 资产路径 | 适用场景 | 说明 |
+| :--- | :--- | :--- |
+| `dist/animated/<id>.svg` | Web / Electron / 交互文档 | 独立自包含悬停动效 SVG，默认折纸双色，可通过 CSS 变量动态联动主题与线宽 |
+| `dist/static/duotone/<id>.svg` | Lunacy / Figma / Web 静态界面 | 干净静态折纸双色 SVG，无动画样式开销，支持 `--ic-stroke` / `--ic-accent` / `--ic-wash` 覆写 |
+| `dist/static/outline/<id>.svg` | Texzi Rust / NSH 原生 UI / 单色工具栏 | 干净静态纯线性 SVG，使用 `currentColor` 继承前景，零衬层残留 |
+| `dist/manifest.json` | 自动化工具与构建管线 | 全量 84 枚图标元数据、分类与文件路径清单 |
+
+### 在 HTML / CSS 中使用折纸双色与纯线性样式
+
+```html
+<!-- 折纸双色（默认） -->
+<div class="icon-host" data-style="duotone" style="--ic-stroke:#2B3042; --ic-accent:#5B50E6; --ic-wash:#D8D1FF; --ic-sw:1.85;">
+  <!-- 内联 dist/animated/workspace-folder.svg 或 dist/static/duotone/workspace-folder.svg -->
+</div>
+
+<!-- 纯线性（单色继承，零透视遮罩生效） -->
+<div class="icon-host" data-style="outline" style="--ic-stroke:#2B3042; --ic-sw:1.85;">
+  <!-- 内联 dist/animated/workspace-folder.svg 或 dist/static/outline/workspace-folder.svg -->
+</div>
+```
+
+---
+
+## 本地构建与质检
+
+需要 Node.js 18+（零 npm 第三方依赖；视觉图鉴渲染可选用本机 Edge / Chrome）：
+
+```bash
+# 重新生成全部 252 枚 SVG、dist/manifest.json、dist/index.html 与原型映射表
+npm run build
+
+# 运行全量结构校验（252 SVG 零缺失/零占位符/零高对比残留）并渲染 84 枚图鉴
+npm run qa
+
+# 重新生成并渲染 README 深浅色 SVG 封面（含 830px / 360px GitHub 预览自查）
+npm run render-hero
+```
+
+---
+
+## 仓库结构
+
+```text
+origami-icon/
+├── assets/
+│   ├── oil-explore/         # 前期 oil-icon 3×3 风格定调原图、透明切片与品红 QA
+│   └── readme/              # README 深浅色 SVG 封面、84 枚图鉴与设计记录（DESIGN.md）
+├── dist/
+│   ├── animated/            # 84 枚独立悬停动效 SVG
+│   ├── static/duotone/      # 84 枚静态折纸双色 SVG
+│   ├── static/outline/      # 84 枚静态纯线性 SVG（currentColor）
+│   ├── index.html           # 交互式 84 枚折纸琉璃图标浏览器
+│   └── manifest.json        # 机器可读全量图标清单
+├── docs/
+│   └── PROTOTYPE_MAPPING.md # Texzi-Review.free 87 屏原型 1:1 映射表
+├── scripts/
+│   ├── build.mjs            # 全量构建管线
+│   ├── qa-check.mjs         # 结构与视觉自动化质检
+│   └── render-readme-hero.mjs
+├── spec/
+│   ├── palettes.json        # Texzi 5×2 官方色板 token
+│   └── texzi-origami-style.json
+└── src/
+    ├── motion.css           # 全量 84 枚零顿挫动效引擎
+    ├── showcase-template.mjs
+    └── icons/               # 7 组分类图标源定义
+```
+
+---
+
+## 许可证
+
+[MIT](LICENSE) © 2026 AiurArtanis
