@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="文字工具箱 (Text Toolbox)">
+  <title>文字工具箱 · Text Toolbox</title>
+  <style>
+    .tx-stroke, .tx-accent-stroke, .tx-table-focus { fill: none; stroke: currentColor; stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot, .tx-accent-fill { fill: currentColor; stroke: none; }
+    .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+    .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <clipPath id="tx-tbx-clip-out-toolbox"><rect x="3.2" y="7.6" width="17.6" height="12.6" rx="2.6" /></clipPath>
+      <g clip-path="url(#tx-tbx-clip-out-toolbox)">
+        
+      </g>
+      <g class="tx-tbx-lid">
+        <path class="tx-stroke" d="M8.6 7.6 V5.6 C8.6 4.7 9.3 4.0 10.2 4.0 H13.8 C14.7 4.0 15.4 4.7 15.4 5.6 V7.6" />
+        <line class="tx-stroke" x1="3.6" y1="13.0" x2="20.4" y2="13.0" />
+      </g>
+      <rect class="tx-stroke" x="3.2" y="7.6" width="17.6" height="12.6" rx="2.6" />
+      <rect class="tx-accent-fill tx-tbx-clasp" x="10.0" y="11.3" width="4.0" height="3.2" rx="1.0" />
+</svg>

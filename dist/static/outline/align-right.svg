@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="右对齐 (Align Right)">
+  <title>右对齐 · Align Right</title>
+  <style>
+    .tx-stroke, .tx-accent-stroke, .tx-table-focus { fill: none; stroke: currentColor; stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot, .tx-accent-fill { fill: currentColor; stroke: none; }
+    .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+    .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <line class="tx-accent-stroke tx-ar-1" x1="4.4" y1="6.4" x2="20.0" y2="6.4" />
+      <line class="tx-stroke tx-ar-2" x1="9.8" y1="10.2" x2="20.0" y2="10.2" />
+      <line class="tx-stroke tx-ar-3" x1="6.0" y1="14.0" x2="20.0" y2="14.0" />
+      <line class="tx-stroke tx-ar-4" x1="11.6" y1="17.8" x2="20.0" y2="17.8" />
+</svg>

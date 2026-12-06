@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="路径导航 (Breadcrumb Path)">
+  <title>路径导航 · Breadcrumb Path</title>
+  <style>
+    .tx-stroke, .tx-accent-stroke, .tx-table-focus { fill: none; stroke: currentColor; stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot, .tx-accent-fill { fill: currentColor; stroke: none; }
+    .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+    .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <line class="tx-stroke tx-bc-1" x1="4.0" y1="12.0" x2="7.2" y2="12.0" />
+      <path class="tx-stroke tx-bc-2" d="M9.6 9.8 L11.8 12.0 L9.6 14.2" />
+      <line class="tx-accent-stroke tx-bc-3" x1="14.2" y1="12.0" x2="20.0" y2="12.0" />
+</svg>

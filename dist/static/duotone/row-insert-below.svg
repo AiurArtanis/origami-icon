@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="后插一行 (Insert Row Below)">
+  <title>后插一行 · Insert Row Below</title>
+  <style>
+    .tx-stroke { fill: none; stroke: var(--ic-stroke, #2B3042); stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot { fill: var(--ic-stroke, #2B3042); stroke: none; }
+    .tx-accent-stroke { fill: none; stroke: var(--ic-accent, #5B50E6); stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-wash { fill: var(--ic-wash, #D8D1FF); stroke: none; }
+    .tx-wash-stroke { fill: none; stroke: var(--ic-wash, #D8D1FF); stroke-width: 3.1; stroke-linecap: round; }
+    .tx-accent-fill { fill: var(--ic-accent, #5B50E6); stroke: none; }
+    .tx-paper-fill { fill: var(--ic-paper, #FCFCFE); stroke: none; }
+    .tx-paper-line { fill: none; stroke: var(--ic-paper, #FCFCFE); stroke-width: 1.3; stroke-linecap: round; }
+    .tx-table-cell-bg { fill: var(--ic-accent, #5B50E6); opacity: 0.16; }
+    .tx-table-focus { fill: none; stroke: var(--ic-accent, #5B50E6); stroke-width: 2.0; stroke-linejoin: round; }
+    .tx-folder-sheet-body { fill: var(--ic-accent, #5B50E6); }
+    .tx-folder-sheet-line { stroke: var(--ic-paper, #FCFCFE); stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <g class="tx-row-body-up">
+        <rect class="tx-stroke" x="3.4" y="3.8" width="17.2" height="8.2" rx="2.0" />
+        <line class="tx-stroke" x1="9.2" y1="4.0" x2="9.2" y2="11.8" />
+        <line class="tx-stroke" x1="14.8" y1="4.0" x2="14.8" y2="11.8" />
+      </g>
+      <g class="tx-row-down">
+        <rect class="tx-wash" x="3.4" y="15.0" width="17.2" height="5.2" rx="1.8" />
+        <rect class="tx-accent-stroke" x="3.4" y="15.0" width="17.2" height="5.2" rx="1.8" />
+      </g>
+</svg>

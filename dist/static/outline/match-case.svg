@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="区分大小写 (Match Case)">
+  <title>区分大小写 · Match Case</title>
+  <style>
+    .tx-stroke, .tx-accent-stroke, .tx-table-focus { fill: none; stroke: currentColor; stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot, .tx-accent-fill { fill: currentColor; stroke: none; }
+    .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+    .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <g class="tx-case-upper">
+        
+        <path class="tx-accent-stroke" d="M3.4 17.6 L7.6 6.4 L11.8 17.6" />
+        <line class="tx-accent-stroke" x1="5.0" y1="14.0" x2="10.2" y2="14.0" />
+      </g>
+      <line class="tx-stroke" x1="19.8" y1="12.0" x2="19.8" y2="17.6" />
+      <circle class="tx-stroke" cx="17.0" cy="14.8" r="2.8" />
+</svg>

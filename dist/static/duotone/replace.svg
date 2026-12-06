@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="查找替换 (Replace)">
+  <title>查找替换 · Replace</title>
+  <style>
+    .tx-stroke { fill: none; stroke: var(--ic-stroke, #2B3042); stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot { fill: var(--ic-stroke, #2B3042); stroke: none; }
+    .tx-accent-stroke { fill: none; stroke: var(--ic-accent, #5B50E6); stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-wash { fill: var(--ic-wash, #D8D1FF); stroke: none; }
+    .tx-wash-stroke { fill: none; stroke: var(--ic-wash, #D8D1FF); stroke-width: 3.1; stroke-linecap: round; }
+    .tx-accent-fill { fill: var(--ic-accent, #5B50E6); stroke: none; }
+    .tx-paper-fill { fill: var(--ic-paper, #FCFCFE); stroke: none; }
+    .tx-paper-line { fill: none; stroke: var(--ic-paper, #FCFCFE); stroke-width: 1.3; stroke-linecap: round; }
+    .tx-table-cell-bg { fill: var(--ic-accent, #5B50E6); opacity: 0.16; }
+    .tx-table-focus { fill: none; stroke: var(--ic-accent, #5B50E6); stroke-width: 2.0; stroke-linejoin: round; }
+    .tx-folder-sheet-body { fill: var(--ic-accent, #5B50E6); }
+    .tx-folder-sheet-line { stroke: var(--ic-paper, #FCFCFE); stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <rect class="tx-wash" x="4.6" y="7.6" width="14.8" height="8.8" rx="2.6" opacity="0.65" />
+      <g class="tx-rep-top">
+        <path class="tx-accent-stroke" d="M4.6 8.6 H18.8" />
+        <path class="tx-accent-stroke" d="M15.4 5.2 L19.0 8.6 L15.4 12.0" />
+      </g>
+      <g class="tx-rep-bot">
+        <path class="tx-stroke" d="M19.4 15.4 H5.2" />
+        <path class="tx-stroke" d="M8.6 12.0 L5.0 15.4 L8.6 18.8" />
+      </g>
+</svg>

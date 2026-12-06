@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Origami Icon · Texzi 全量 84 枚折纸琉璃图标库</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+    background: var(--tx-paper-subtle, #F6F7FB);
+    color: var(--tx-ink1, #181B25);
+    -webkit-font-smoothing: antialiased;
+  }
+  .studio { max-width: 1180px; margin: 0 auto; padding: 22px 26px 40px; }
+  .shell-frame {
+    border-radius: 14px; padding: 14px;
+    background: linear-gradient(132deg, var(--tx-wash-start) 0%, var(--tx-wash-mid) 55%, var(--tx-wash-end) 100%);
+    border: 1px solid var(--tx-hairline);
+    transition: background 220ms ease, border-color 220ms ease;
+  }
+  .studio-hd {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px 14px; margin-bottom: 12px;
+  }
+  .brand-title { display: flex; align-items: center; gap: 10px; }
+  .z-badge {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: linear-gradient(120deg, var(--tx-ribbon-start) 0%, var(--tx-ribbon-mid) 48%, var(--tx-ribbon-end) 100%);
+    color: #fff; font-weight: 700; font-size: 13px;
+    display: grid; place-items: center; box-shadow: 0 2px 6px rgba(24,28,48,0.14);
+  }
+  .brand-title h1 { margin: 0; font-size: 15.5px; font-weight: 600; color: var(--tx-ink1); }
+  .brand-title p { margin: 2px 0 0; font-size: 12px; color: var(--tx-muted); }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .ctrl-group {
+    display: inline-flex; align-items: center; gap: 2px;
+    padding: 3px; border-radius: 8px; background: var(--tx-recessed);
+  }
+  .pal-btn {
+    width: 22px; height: 22px; border: 0; border-radius: 6px; background: transparent;
+    display: grid; place-items: center; cursor: pointer; padding: 0;
+  }
+  .pal-btn .dot { width: 12px; height: 12px; border-radius: 99px; transition: transform 150ms ease; }
+  .pal-btn:hover .dot { transform: scale(1.16); }
+  .pal-btn.active { background: var(--tx-paper); box-shadow: 0 1px 2px rgba(20,24,42,0.1); }
+  .chip-btn {
+    border: 0; border-radius: 6px; background: transparent; color: var(--tx-ink2);
+    font: inherit; font-size: 12px; font-weight: 500; height: 24px; padding: 0 8px;
+    cursor: pointer; transition: background 140ms ease, color 140ms ease; white-space: nowrap;
+  }
+  .chip-btn:hover { background: var(--tx-hover-bg); color: var(--tx-ink1); }
+  .chip-btn.active {
+    background: var(--tx-paper); color: var(--tx-accent); font-weight: 600;
+    box-shadow: 0 1px 2px rgba(20,24,42,0.08);
+  }
+  .action-btn {
+    border: 0; border-radius: 7px; background: var(--tx-accent); color: var(--tx-on-primary, #fff);
+    font: inherit; font-size: 12px; font-weight: 600; height: 28px; padding: 0 11px;
+    cursor: pointer; transition: background 140ms ease;
+  }
+  .action-btn:hover { background: var(--tx-accent-hover); }
+  .action-btn.ghost {
+    background: var(--tx-paper); color: var(--tx-ink1); border: 1px solid var(--tx-hairline);
+  }
+  .action-btn.ghost.active { background: var(--tx-active-bg); color: var(--tx-accent); border-color: var(--tx-accent); }
+
+  .filter-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--tx-paper);
+    border: 1px solid var(--tx-hairline); margin-bottom: 10px;
+  }
+  .cat-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .cat-tab {
+    border: 0; border-radius: 6px; background: transparent; color: var(--tx-ink2);
+    font: inherit; font-size: 11.5px; font-weight: 500; height: 26px; padding: 0 9px;
+    cursor: pointer; transition: background 140ms ease, color 140ms ease;
+  }
+  .cat-tab:hover { background: var(--tx-hover-bg); color: var(--tx-ink1); }
+  .cat-tab.active { background: var(--tx-active-bg); color: var(--tx-accent); font-weight: 600; }
+  .search-input {
+    height: 26px; width: 188px; padding: 0 10px; border-radius: 6px;
+    border: 1px solid var(--tx-hairline); background: var(--tx-paper-subtle);
+    color: var(--tx-ink1); font: inherit; font-size: 12px; outline: none;
+  }
+  .search-input:focus { border-color: var(--tx-accent); }
+
+  .paper-stage {
+    border-radius: 12px; background: var(--tx-paper); border: 1px solid var(--tx-hairline);
+    padding: 12px;
+  }
+  .icon-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 9px;
+  }
+  .card {
+    position: relative; border-radius: 10px; padding: 10px 10px 9px;
+    background: var(--tx-paper-subtle); border: 1px solid var(--tx-hairline);
+    cursor: pointer; transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .card:hover { background: var(--tx-paper); border-color: var(--tx-accent); transform: translateY(-1px); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--tx-muted); }
+  .card-idx { font-family: "Cascadia Mono", Consolas, monospace; font-weight: 600; }
+  .hero-well {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 10px; border-radius: 8px; background: var(--tx-paper); border: 1px solid var(--tx-hairline);
+  }
+  .size-ladder { display: flex; align-items: flex-end; gap: 6px; }
+  .sz-item { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9px; color: var(--tx-muted); }
+  .card-name { font-size: 12.5px; font-weight: 600; color: var(--tx-ink1); }
+  .card-id { font-size: 10.5px; font-family: "Cascadia Mono", Consolas, monospace; color: var(--tx-muted); }
+  .card-motion { margin: 0; font-size: 10.5px; line-height: 1.4; color: var(--tx-ink2); min-height: 29px; }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--tx-accent); }
+  .spec-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    margin-top: 10px; font-size: 11px; color: var(--tx-muted); padding: 0 2px;
+  }
+  .spec-bar code { font-family: "Cascadia Mono", Consolas, monospace; color: var(--tx-ink1); }
+
+  /* Origami Glass Motion Engine — 2 Official Styles (duotone | outline), Zero-Stutter Smooth Curves */
+.tx-icon {
+  display: inline-block;
+  vertical-align: middle;
+  overflow: visible;
+  --ic-stroke: #2B3042;
+  --ic-accent: #5B50E6;
+  --ic-wash: #D8D1FF;
+  --ic-paper: #FCFCFE;
+  --ic-sw: 1.85;
+  --ic-speed: 1;
+}
+.tx-icon .tx-stroke {
+  fill: none;
+  stroke: var(--ic-stroke);
+  stroke-width: var(--ic-sw);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 180ms ease;
+}
+.tx-icon .tx-stroke-dot {
+  fill: var(--ic-stroke);
+  stroke: none;
+  transition: fill 180ms ease;
+}
+.tx-icon .tx-accent-stroke {
+  fill: none;
+  stroke: var(--ic-accent);
+  stroke-width: var(--ic-sw);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 180ms ease, opacity 180ms ease;
+}
+.tx-icon .tx-wash {
+  fill: var(--ic-wash);
+  stroke: none;
+  transition: fill 200ms ease, opacity 200ms ease;
+}
+.tx-icon .tx-wash-stroke {
+  fill: none;
+  stroke: var(--ic-wash);
+  stroke-width: 3.1;
+  stroke-linecap: round;
+  transition: stroke 200ms ease, opacity 200ms ease;
+}
+.tx-icon .tx-accent-fill {
+  fill: var(--ic-accent);
+  stroke: none;
+  transition: fill 180ms ease, opacity 180ms ease;
+}
+.tx-icon .tx-paper-fill {
+  fill: var(--ic-paper);
+  stroke: none;
+}
+.tx-icon .tx-paper-line {
+  fill: none;
+  stroke: var(--ic-paper);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+/* Official Style #2: Pure Outline (纯线性) — monochrome crisp strokes, zero wash/opaque fills */
+[data-style="outline"] .tx-icon .tx-wash,
+[data-style="outline"] .tx-icon .tx-wash-stroke,
+[data-style="outline"] .tx-icon .tx-dogear-fill,
+[data-style="outline"] .tx-icon .tx-table-cell-bg { opacity: 0; }
+[data-style="outline"] .tx-icon .tx-accent-stroke,
+[data-style="outline"] .tx-icon .tx-table-focus { stroke: var(--ic-stroke); }
+[data-style="outline"] .tx-icon .tx-accent-fill { fill: var(--ic-stroke); }
+
+/* ================= 01. CLASSICS (Refined) ================= */
+
+/* Bold */
+.tx-bold-group { transform-origin: 12px 12px; will-change: transform; }
+.tx-bold-heavy {
+  fill: none;
+  stroke: var(--ic-accent);
+  stroke-width: calc(var(--ic-sw) + 1.25);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 220ms cubic-bezier(0.25, 1, 0.5, 1), stroke 180ms ease;
+}
+[data-style="outline"] .tx-bold-heavy { stroke: var(--ic-stroke); }
+.tx-trigger.is-playing .tx-bold-group,
+.tx-standalone:hover .tx-bold-group { animation: tx-bold-press calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-bold-heavy,
+.tx-standalone:hover .tx-bold-heavy { animation: tx-bold-bloom calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-bold-glyph,
+.tx-standalone:hover .tx-bold-glyph { animation: tx-bold-ink calc(560ms * var(--ic-speed)) ease-in-out forwards; }
+[data-style="outline"] .tx-trigger.is-playing .tx-bold-glyph,
+[data-style="outline"] .tx-standalone:hover .tx-bold-glyph { animation: none; }
+.tx-trigger.is-active .tx-bold-heavy { opacity: 1; }
+.tx-trigger.is-active .tx-bold-glyph { stroke: var(--ic-accent); }
+[data-style="outline"] .tx-trigger.is-active .tx-bold-glyph { stroke: var(--ic-stroke); }
+@keyframes tx-bold-press {
+  0%   { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  46%  { transform: scale(1.065); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scale(1); }
+}
+@keyframes tx-bold-bloom {
+  0%   { opacity: 0; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  46%  { opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { opacity: 0; }
+}
+@keyframes tx-bold-ink {
+  0%   { stroke: var(--ic-stroke); }
+  46%  { stroke: var(--ic-accent); }
+  100% { stroke: var(--ic-stroke); }
+}
+
+/* Refresh — unbroken single-arc 360deg rotation */
+.tx-refresh-spin, .tx-refresh-dip { transform-origin: 12px 12px; will-change: transform; }
+.tx-trigger.is-playing .tx-refresh-spin,
+.tx-standalone:hover .tx-refresh-spin { animation: tx-refresh-rot calc(620ms * var(--ic-speed)) cubic-bezier(0.42, 0, 0.18, 1) forwards; }
+.tx-trigger.is-playing .tx-refresh-dip,
+.tx-standalone:hover .tx-refresh-dip { animation: tx-refresh-breath calc(620ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-refresh-head1,
+.tx-trigger.is-playing .tx-refresh-arc1,
+.tx-standalone:hover .tx-refresh-head1,
+.tx-standalone:hover .tx-refresh-arc1 { animation: tx-stroke-accent-flash calc(620ms * var(--ic-speed)) ease-in-out forwards; }
+[data-style="outline"] .tx-trigger.is-playing .tx-refresh-head1,
+[data-style="outline"] .tx-trigger.is-playing .tx-refresh-arc1 { animation: none; }
+@keyframes tx-refresh-rot { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes tx-refresh-breath {
+  0%   { transform: scale(1); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  48%  { transform: scale(0.935); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  100% { transform: scale(1); }
+}
+@keyframes tx-stroke-accent-flash {
+  0%   { stroke: var(--ic-stroke); }
+  42%  { stroke: var(--ic-accent); }
+  74%  { stroke: var(--ic-accent); }
+  100% { stroke: var(--ic-stroke); }
+}
+
+/* Search — smooth zoom in & out */
+.tx-search-rig { transform-origin: 11.5px 11.5px; will-change: transform; }
+.tx-search-glint { opacity: 0.48; }
+.tx-trigger.is-playing .tx-search-rig,
+.tx-standalone:hover .tx-search-rig { animation: tx-search-zoom calc(620ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-search-glint,
+.tx-standalone:hover .tx-search-glint { animation: tx-search-glint-bloom calc(620ms * var(--ic-speed)) ease-in-out forwards; }
+@keyframes tx-search-zoom {
+  0%   { transform: scale(1); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  38%  { transform: scale(1.13); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  74%  { transform: scale(0.94); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  100% { transform: scale(1); }
+}
+@keyframes tx-search-glint-bloom {
+  0%   { opacity: 0.48; }
+  42%  { opacity: 1; }
+  100% { opacity: 0.48; }
+}
+
+/* Workspace Folder — true masked flap occlusion */
+.tx-folder-flap { transform-origin: 12px 19.5px; will-change: transform; }
+.tx-folder-sheet { transform: translateY(0px); will-change: transform; }
+.tx-folder-sheet-body { fill: var(--ic-accent); stroke: none; }
+.tx-folder-sheet-line { fill: none; stroke: var(--ic-paper); stroke-width: 1.3; stroke-linecap: round; }
+[data-style="outline"] .tx-folder-sheet-body { fill: none; stroke: var(--ic-stroke); stroke-width: calc(var(--ic-sw) * 0.88); stroke-linejoin: round; }
+[data-style="outline"] .tx-folder-sheet-line { stroke: var(--ic-stroke); stroke-width: calc(var(--ic-sw) * 0.72); }
+.tx-trigger.is-playing .tx-folder-flap,
+.tx-standalone:hover .tx-folder-flap { animation: tx-flap-open calc(580ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-folder-sheet,
+.tx-standalone:hover .tx-folder-sheet { animation: tx-sheet-peek calc(580ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-flap-open {
+  0%   { transform: scaleY(1) skewX(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scaleY(0.84) skewX(-4deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleY(1) skewX(0deg); }
+}
+@keyframes tx-sheet-peek {
+  0%   { transform: translateY(0px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateY(-4.1px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateY(0px); }
+}
+
+/* Split View */
+.tx-split-wash, .tx-split-ribbon, .tx-split-seam { transition: transform 320ms cubic-bezier(0.25, 1, 0.5, 1); }
+.tx-trigger.is-active .tx-split-wash, .tx-trigger.is-active .tx-split-ribbon { transform: translateX(-9px); }
+.tx-trigger.is-playing .tx-split-seam,
+.tx-standalone:hover .tx-split-seam { animation: tx-split-seam-glide calc(540ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing:not(.is-active) .tx-split-ribbon,
+.tx-trigger.is-playing:not(.is-active) .tx-split-wash,
+.tx-standalone:hover .tx-split-ribbon,
+.tx-standalone:hover .tx-split-wash { animation: tx-split-rib-L calc(540ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing.is-active .tx-split-ribbon,
+.tx-trigger.is-playing.is-active .tx-split-wash { animation: tx-split-rib-R calc(540ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-split-seam-glide {
+  0%   { transform: translateX(0px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  46%  { transform: translateX(-2.0px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateX(0px); }
+}
+@keyframes tx-split-rib-L {
+  0%   { transform: translateX(0px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  44%  { transform: translateX(-9px); animation-timing-function: linear; }
+  62%  { transform: translateX(-9px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateX(0px); }
+}
+@keyframes tx-split-rib-R {
+  0%   { transform: translateX(-9px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  44%  { transform: translateX(0px); animation-timing-function: linear; }
+  62%  { transform: translateX(0px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateX(-9px); }
+}
+
+/* Layout Switch */
+.tx-lay-side-wash, .tx-lay-pill-side, .tx-lay-line-side { opacity: 0; transform: translateX(-4px); transition: opacity 260ms ease, transform 300ms cubic-bezier(0.25, 1, 0.5, 1); }
+.tx-lay-top-wash, .tx-lay-pill-top, .tx-lay-line-top { opacity: 1; transform: translateY(0); transition: opacity 260ms ease, transform 300ms cubic-bezier(0.25, 1, 0.5, 1); }
+.tx-trigger.is-active .tx-lay-top-wash, .tx-trigger.is-active .tx-lay-pill-top, .tx-trigger.is-active .tx-lay-line-top { opacity: 0; transform: translateY(-3.5px); }
+.tx-trigger.is-active .tx-lay-side-wash, .tx-trigger.is-active .tx-lay-pill-side, .tx-trigger.is-active .tx-lay-line-side { opacity: 1; transform: translateX(0); }
+.tx-trigger.is-playing:not(.is-active) .tx-lay-top-wash,
+.tx-trigger.is-playing:not(.is-active) .tx-lay-pill-top,
+.tx-trigger.is-playing:not(.is-active) .tx-lay-line-top,
+.tx-standalone:hover .tx-lay-top-wash,
+.tx-standalone:hover .tx-lay-pill-top,
+.tx-standalone:hover .tx-lay-line-top { animation: tx-lay-top-out calc(640ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing:not(.is-active) .tx-lay-side-wash,
+.tx-trigger.is-playing:not(.is-active) .tx-lay-pill-side,
+.tx-trigger.is-playing:not(.is-active) .tx-lay-line-side,
+.tx-standalone:hover .tx-lay-side-wash,
+.tx-standalone:hover .tx-lay-pill-side,
+.tx-standalone:hover .tx-lay-line-side { animation: tx-lay-side-in calc(640ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing.is-active .tx-lay-top-wash,
+.tx-trigger.is-playing.is-active .tx-lay-pill-top,
+.tx-trigger.is-playing.is-active .tx-lay-line-top { animation: tx-lay-side-in calc(640ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing.is-active .tx-lay-side-wash,
+.tx-trigger.is-playing.is-active .tx-lay-pill-side,
+.tx-trigger.is-playing.is-active .tx-lay-line-side { animation: tx-lay-top-out calc(640ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-lay-top-out {
+  0%   { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  36%  { opacity: 0; transform: translateY(-3.5px); animation-timing-function: linear; }
+  66%  { opacity: 0; transform: translateY(-3.5px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes tx-lay-side-in {
+  0%   { opacity: 0; transform: translateX(-4px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  38%  { opacity: 1; transform: translateX(0); animation-timing-function: linear; }
+  66%  { opacity: 1; transform: translateX(0); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { opacity: 0; transform: translateX(-4px); }
+}
+
+/* Table Grid */
+.tx-table-cell-bg { fill: var(--ic-accent); opacity: 0.16; }
+.tx-table-focus { fill: none; stroke: var(--ic-accent); stroke-width: calc(var(--ic-sw) + 0.15); stroke-linejoin: round; }
+.tx-trigger.is-playing .tx-table-focus,
+.tx-trigger.is-playing .tx-table-cell-bg,
+.tx-standalone:hover .tx-table-focus,
+.tx-standalone:hover .tx-table-cell-bg { animation: tx-tbl-step calc(660ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-tbl-step {
+  0%   { transform: translate(0px, 0px); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  32%  { transform: translate(5.8px, 0px); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  64%  { transform: translate(5.8px, 6.1px); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  100% { transform: translate(0px, 0px); }
+}
+
+/* Origami Markdown Doc */
+.tx-doc-fold { transform-origin: 16.5px 5.5px; }
+.tx-doc-l1 { stroke-dasharray: 6; stroke-dashoffset: 0; }
+.tx-doc-l2 { stroke-dasharray: 9; stroke-dashoffset: 0; }
+.tx-doc-l3 { stroke-dasharray: 7; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-doc-fold,
+.tx-standalone:hover .tx-doc-fold { animation: tx-doc-crease calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-doc-l1, .tx-standalone:hover .tx-doc-l1 { animation: tx-draw-l1 calc(560ms * var(--ic-speed)) ease-out forwards; }
+.tx-trigger.is-playing .tx-doc-l2, .tx-standalone:hover .tx-doc-l2 { animation: tx-draw-l2 calc(560ms * var(--ic-speed)) ease-out forwards; }
+.tx-trigger.is-playing .tx-doc-l3, .tx-standalone:hover .tx-doc-l3 { animation: tx-draw-l3 calc(560ms * var(--ic-speed)) ease-out forwards; }
+@keyframes tx-doc-crease {
+  0%   { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  38%  { transform: scale(0.86) translate(0.6px, -0.6px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scale(1); }
+}
+@keyframes tx-draw-l1 { 0% { stroke-dashoffset: 6; } 36% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+@keyframes tx-draw-l2 { 0%, 16% { stroke-dashoffset: 9; } 62% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+@keyframes tx-draw-l3 { 0%, 34% { stroke-dashoffset: 7; } 84% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+
+/* Settings Gear */
+.tx-gear-spin, .tx-gear-hub { transform-origin: 12px 12px; will-change: transform; }
+.tx-trigger.is-playing .tx-gear-spin,
+.tx-standalone:hover .tx-gear-spin { animation: tx-gear-step calc(540ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1) forwards; }
+.tx-trigger.is-playing .tx-gear-hub,
+.tx-standalone:hover .tx-gear-hub { animation: tx-gear-bloom calc(540ms * var(--ic-speed)) ease-in-out forwards; }
+@keyframes tx-gear-step { 0% { transform: rotate(0deg); } 100% { transform: rotate(45deg); } }
+@keyframes tx-gear-bloom { 0% { transform: scale(1); } 48% { transform: scale(1.18); } 100% { transform: scale(1); } }
+
+/* ================= 02. WORKBENCH SHELL & WINDOW CONTROLS ================= */
+
+.tx-exp-back { transform-origin: 14px 10px; }
+.tx-trigger.is-playing .tx-exp-back, .tx-standalone:hover .tx-exp-back { animation: tx-fan-ur calc(540ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-fan-ur {
+  0%   { transform: translate(0, 0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translate(1.4px, -1.2px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translate(0, 0); }
+}
+
+.tx-tbx-lid { transform-origin: 12px 8px; }
+.tx-tbx-clasp { transform-origin: 12px 12.9px; }
+.tx-trigger.is-playing .tx-tbx-lid, .tx-standalone:hover .tx-tbx-lid { animation: tx-nudge-up-sm calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-tbx-clasp, .tx-standalone:hover .tx-tbx-clasp { animation: tx-gear-bloom calc(520ms * var(--ic-speed)) ease-in-out forwards; }
+@keyframes tx-nudge-up-sm {
+  0%   { transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateY(-1.5px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateY(0); }
+}
+
+.tx-out-l1, .tx-out-l2, .tx-out-l3 { stroke-dasharray: 14; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-out-l1, .tx-standalone:hover .tx-out-l1 { animation: tx-draw-14-a calc(540ms * var(--ic-speed)) ease-out forwards; }
+.tx-trigger.is-playing .tx-out-l2, .tx-standalone:hover .tx-out-l2 { animation: tx-draw-14-b calc(540ms * var(--ic-speed)) ease-out forwards; }
+.tx-trigger.is-playing .tx-out-l3, .tx-standalone:hover .tx-out-l3 { animation: tx-draw-14-c calc(540ms * var(--ic-speed)) ease-out forwards; }
+@keyframes tx-draw-14-a { 0% { stroke-dashoffset: 14; } 38% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+@keyframes tx-draw-14-b { 0%, 15% { stroke-dashoffset: 14; } 64% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+@keyframes tx-draw-14-c { 0%, 30% { stroke-dashoffset: 14; } 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+
+.tx-zen-dot { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-zen-tl, .tx-standalone:hover .tx-zen-tl { animation: tx-zen-tl calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-zen-tr, .tx-standalone:hover .tx-zen-tr { animation: tx-zen-tr calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-zen-bl, .tx-standalone:hover .tx-zen-bl { animation: tx-zen-bl calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-zen-br, .tx-standalone:hover .tx-zen-br { animation: tx-zen-br calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-zen-dot, .tx-standalone:hover .tx-zen-dot { animation: tx-gear-bloom calc(560ms * var(--ic-speed)) ease-in-out forwards; }
+@keyframes tx-zen-tl { 0% { transform: translate(0,0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translate(-1.3px,-1.3px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translate(0,0); } }
+@keyframes tx-zen-tr { 0% { transform: translate(0,0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translate(1.3px,-1.3px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translate(0,0); } }
+@keyframes tx-zen-bl { 0% { transform: translate(0,0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translate(-1.3px,1.3px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translate(0,0); } }
+@keyframes tx-zen-br { 0% { transform: translate(0,0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translate(1.3px,1.3px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translate(0,0); } }
+
+.tx-trigger.is-playing .tx-sb-seam, .tx-trigger.is-playing .tx-sb-pane, .tx-trigger.is-playing .tx-sb-item,
+.tx-standalone:hover .tx-sb-seam, .tx-standalone:hover .tx-sb-pane, .tx-standalone:hover .tx-sb-item { animation: tx-nudge-left calc(540ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-nudge-left {
+  0%   { transform: translateX(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateX(-2.2px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateX(0); }
+}
+
+.tx-trigger.is-playing .tx-lm-tab, .tx-standalone:hover .tx-lm-tab { animation: tx-slide-r6 calc(560ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-slide-r6 {
+  0%   { transform: translateX(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  46%  { transform: translateX(7.8px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateX(0); }
+}
+
+.tx-trigger.is-playing .tx-lb-pill, .tx-standalone:hover .tx-lb-pill { animation: tx-slide-d5 calc(560ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-slide-d5 {
+  0%   { transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  46%  { transform: translateY(5.6px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateY(0); }
+}
+
+.tx-trigger.is-playing .tx-sv-wash, .tx-trigger.is-playing .tx-sv-ribbon,
+.tx-standalone:hover .tx-sv-wash, .tx-standalone:hover .tx-sv-ribbon { animation: tx-sv-up calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-sv-seam, .tx-standalone:hover .tx-sv-seam { animation: tx-nudge-up-sm calc(560ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-sv-up {
+  0%   { transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  44%  { transform: translateY(-7.8px); animation-timing-function: linear; }
+  62%  { transform: translateY(-7.8px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateY(0); }
+}
+
+.tx-win-min, .tx-win-max, .tx-win-close { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-win-min, .tx-standalone:hover .tx-win-min { animation: tx-nudge-down-sm calc(500ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-win-max, .tx-standalone:hover .tx-win-max { animation: tx-scale-up-sm calc(500ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-win-close, .tx-standalone:hover .tx-win-close { animation: tx-scale-down-sm calc(500ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-nudge-down-sm {
+  0%   { transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateY(2.0px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateY(0); }
+}
+@keyframes tx-scale-up-sm {
+  0%   { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scale(1.09); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scale(1); }
+}
+@keyframes tx-scale-down-sm {
+  0%   { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scale(0.88); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scale(1); }
+}
+
+/* ================= 03. NAVIGATION & WORKSPACE ================= */
+
+.tx-plus-spin, .tx-close-spin { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-plus-spin, .tx-standalone:hover .tx-plus-spin { animation: tx-rot-90 calc(520ms * var(--ic-speed)) cubic-bezier(0.34, 1.22, 0.64, 1) forwards; }
+.tx-trigger.is-playing .tx-close-spin, .tx-standalone:hover .tx-close-spin { animation: tx-rot-90 calc(520ms * var(--ic-speed)) cubic-bezier(0.34, 1.18, 0.64, 1) forwards; }
+@keyframes tx-rot-90 { 0% { transform: rotate(0deg); } 100% { transform: rotate(90deg); } }
+
+.tx-trigger.is-playing .tx-chev-d, .tx-standalone:hover .tx-chev-d { animation: tx-nudge-down-sm calc(480ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-chev-r, .tx-standalone:hover .tx-chev-r { animation: tx-nudge-right-sm calc(480ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-nudge-right-sm {
+  0%   { transform: translateX(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateX(2.0px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateX(0); }
+}
+
+.tx-fopen-flap { transform-origin: 12px 19px; }
+.tx-trigger.is-playing .tx-fopen-flap, .tx-standalone:hover .tx-fopen-flap { animation: tx-fopen-tilt calc(560ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-fopen-tilt {
+  0%   { transform: scaleY(1) skewX(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scaleY(0.86) skewX(-5deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleY(1) skewX(0deg); }
+}
+
+.tx-lift-subtle { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-lift-subtle, .tx-standalone:hover .tx-lift-subtle { animation: tx-nudge-up-sm calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-fplus-badge { transform-origin: 12px 13.2px; }
+.tx-docplus-badge { transform-origin: 11.9px 14.2px; }
+.tx-trigger.is-playing .tx-fplus-badge, .tx-standalone:hover .tx-fplus-badge,
+.tx-trigger.is-playing .tx-docplus-badge, .tx-standalone:hover .tx-docplus-badge { animation: tx-rot-90 calc(520ms * var(--ic-speed)) cubic-bezier(0.34, 1.22, 0.64, 1) forwards; }
+
+.tx-trash-lid { transform-origin: 18px 6.6px; }
+.tx-trigger.is-playing .tx-trash-lid, .tx-standalone:hover .tx-trash-lid { animation: tx-lid-open calc(560ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-lid-open {
+  0%   { transform: rotate(0deg) translateY(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: rotate(14deg) translateY(-0.8px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: rotate(0deg) translateY(0); }
+}
+
+.tx-cmd-pulse { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-cmd-pulse, .tx-standalone:hover .tx-cmd-pulse { animation: tx-scale-up-sm calc(540ms * var(--ic-speed)) linear forwards; }
+
+.tx-hist-arc, .tx-hist-hand { transform-origin: 12.2px 12px; }
+.tx-trigger.is-playing .tx-hist-arc, .tx-standalone:hover .tx-hist-arc { animation: tx-rock-ccw calc(580ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-hist-hand, .tx-standalone:hover .tx-hist-hand { animation: tx-rock-cw calc(580ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-rock-ccw {
+  0%   { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: rotate(-28deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes tx-rock-cw {
+  0%   { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: rotate(22deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: rotate(0deg); }
+}
+
+.tx-trigger.is-playing .tx-bc-1, .tx-standalone:hover .tx-bc-1 { animation: tx-nudge-right-sm calc(500ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-bc-2, .tx-standalone:hover .tx-bc-2 { animation: tx-nudge-right-sm calc(500ms * var(--ic-speed)) linear 60ms forwards; }
+.tx-trigger.is-playing .tx-bc-3, .tx-standalone:hover .tx-bc-3 { animation: tx-nudge-right-sm calc(500ms * var(--ic-speed)) linear 120ms forwards; }
+
+.tx-odocs-back { transform-origin: 14px 9px; }
+.tx-trigger.is-playing .tx-odocs-back, .tx-standalone:hover .tx-odocs-back { animation: tx-fan-ur calc(540ms * var(--ic-speed)) linear forwards; }
+
+/* ================= 04. MARKDOWN & SLASH BLOCKS ================= */
+
+.tx-rm-l1, .tx-rm-l2, .tx-rm-l3 { stroke-dasharray: 12; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-rm-l1, .tx-standalone:hover .tx-rm-l1 { animation: tx-draw-14-a calc(540ms * var(--ic-speed)) ease-out forwards; }
+.tx-trigger.is-playing .tx-rm-l2, .tx-standalone:hover .tx-rm-l2 { animation: tx-draw-14-b calc(540ms * var(--ic-speed)) ease-out forwards; }
+.tx-trigger.is-playing .tx-rm-l3, .tx-standalone:hover .tx-rm-l3 { animation: tx-draw-14-c calc(540ms * var(--ic-speed)) ease-out forwards; }
+
+.tx-trigger.is-playing .tx-src-chev, .tx-standalone:hover .tx-src-chev { animation: tx-nudge-right-sm calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-src-cur, .tx-standalone:hover .tx-src-cur { animation: tx-blink-soft calc(520ms * var(--ic-speed)) ease-in-out forwards; }
+@keyframes tx-blink-soft { 0% { opacity: 1; } 35% { opacity: 0.25; } 70% { opacity: 1; } 100% { opacity: 1; } }
+
+.tx-italic-lean { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-italic-lean, .tx-standalone:hover .tx-italic-lean { animation: tx-lean-r calc(520ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-lean-r {
+  0%   { transform: skewX(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: skewX(-9deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: skewX(0deg); }
+}
+
+.tx-strike-bar, .tx-head-bar, .tx-hr-sweep { stroke-dasharray: 18; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-strike-bar, .tx-standalone:hover .tx-strike-bar,
+.tx-trigger.is-playing .tx-head-bar, .tx-standalone:hover .tx-head-bar,
+.tx-trigger.is-playing .tx-hr-sweep, .tx-standalone:hover .tx-hr-sweep { animation: tx-draw-18 calc(520ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes tx-draw-18 { 0% { stroke-dashoffset: 18; } 100% { stroke-dashoffset: 0; } }
+
+.tx-trigger.is-playing .tx-code-l, .tx-standalone:hover .tx-code-l { animation: tx-nudge-left-sm calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-code-r, .tx-standalone:hover .tx-code-r { animation: tx-nudge-right-sm calc(520ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-nudge-left-sm {
+  0%   { transform: translateX(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateX(-1.5px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateX(0); }
+}
+
+.tx-trigger.is-playing .tx-link-a, .tx-standalone:hover .tx-link-a { animation: tx-diag-in-a calc(540ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-link-b, .tx-standalone:hover .tx-link-b { animation: tx-diag-in-b calc(540ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-diag-in-a { 0% { transform: translate(0,0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translate(-1.0px, 1.0px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translate(0,0); } }
+@keyframes tx-diag-in-b { 0% { transform: translate(0,0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translate(1.0px, -1.0px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translate(0,0); } }
+
+.tx-bul-1 { transform-origin: 5.4px 7.2px; }
+.tx-bul-2 { transform-origin: 5.4px 12.0px; }
+.tx-bul-3 { transform-origin: 5.4px 16.8px; }
+.tx-trigger.is-playing .tx-bul-1, .tx-standalone:hover .tx-bul-1 { animation: tx-gear-bloom calc(420ms * var(--ic-speed)) ease-in-out forwards; }
+.tx-trigger.is-playing .tx-bul-2, .tx-standalone:hover .tx-bul-2 { animation: tx-gear-bloom calc(420ms * var(--ic-speed)) ease-in-out 70ms forwards; }
+.tx-trigger.is-playing .tx-bul-3, .tx-standalone:hover .tx-bul-3 { animation: tx-gear-bloom calc(420ms * var(--ic-speed)) ease-in-out 140ms forwards; }
+
+.tx-chk-draw { stroke-dasharray: 14; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-chk-draw, .tx-standalone:hover .tx-chk-draw { animation: tx-draw-14-full calc(500ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes tx-draw-14-full { 0% { stroke-dashoffset: 14; } 100% { stroke-dashoffset: 0; } }
+
+.tx-quote-bar { transform-origin: 4.8px 12px; }
+.tx-trigger.is-playing .tx-quote-bar, .tx-standalone:hover .tx-quote-bar { animation: tx-scale-y-up calc(520ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-scale-y-up {
+  0%   { transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scaleY(1.12); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleY(1); }
+}
+
+.tx-img-sun { transform-origin: 15.6px 8.4px; }
+.tx-trigger.is-playing .tx-img-sun, .tx-standalone:hover .tx-img-sun { animation: tx-nudge-up-sm calc(540ms * var(--ic-speed)) linear forwards; }
+
+.tx-math-sig { stroke-dasharray: 46; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-math-sig, .tx-standalone:hover .tx-math-sig { animation: tx-draw-46 calc(580ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes tx-draw-46 { 0% { stroke-dashoffset: 46; } 100% { stroke-dashoffset: 0; } }
+
+.tx-trigger.is-playing .tx-drag-lift, .tx-standalone:hover .tx-drag-lift { animation: tx-nudge-up-sm calc(500ms * var(--ic-speed)) linear forwards; }
+
+/* ================= 05. TABLES & TEXT TOOLBOX ================= */
+
+.tx-undo-rock, .tx-redo-rock { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-undo-rock, .tx-standalone:hover .tx-undo-rock { animation: tx-rock-ccw-sm calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-redo-rock, .tx-standalone:hover .tx-redo-rock { animation: tx-rock-cw-sm calc(520ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-rock-ccw-sm {
+  0%   { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: rotate(-14deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes tx-rock-cw-sm {
+  0%   { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: rotate(14deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: rotate(0deg); }
+}
+
+.tx-cut-top, .tx-cut-bot { transform-origin: 13.8px 12.0px; }
+.tx-trigger.is-playing .tx-cut-top, .tx-standalone:hover .tx-cut-top { animation: tx-snip-top calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-cut-bot, .tx-standalone:hover .tx-cut-bot { animation: tx-snip-bot calc(520ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-snip-top {
+  0%   { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: rotate(-12deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes tx-snip-bot {
+  0%   { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: rotate(12deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: rotate(0deg); }
+}
+
+.tx-trigger.is-playing .tx-copy-front, .tx-standalone:hover .tx-copy-front { animation: tx-copy-shift calc(540ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-copy-shift {
+  0%   { transform: translate(0, 0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translate(1.3px, 1.3px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translate(0, 0); }
+}
+
+.tx-trigger.is-playing .tx-paste-sheet, .tx-standalone:hover .tx-paste-sheet { animation: tx-nudge-down-sm calc(520ms * var(--ic-speed)) linear forwards; }
+
+.tx-sel-frame, .tx-sel-inner { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-sel-frame, .tx-standalone:hover .tx-sel-frame { animation: tx-scale-down-sm calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-sel-inner, .tx-standalone:hover .tx-sel-inner { animation: tx-scale-up-sm calc(520ms * var(--ic-speed)) linear forwards; }
+
+.tx-trigger.is-playing .tx-row-up, .tx-standalone:hover .tx-row-up,
+.tx-trigger.is-playing .tx-row-body-up, .tx-standalone:hover .tx-row-body-up { animation: tx-nudge-up-sm calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-row-down, .tx-standalone:hover .tx-row-down,
+.tx-trigger.is-playing .tx-row-body-down, .tx-standalone:hover .tx-row-body-down { animation: tx-nudge-down-sm calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-row-del { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-row-del, .tx-standalone:hover .tx-row-del { animation: tx-squash-y calc(520ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-squash-y {
+  0%   { transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scaleY(0.68); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleY(1); }
+}
+
+.tx-trigger.is-playing .tx-col-left, .tx-standalone:hover .tx-col-left,
+.tx-trigger.is-playing .tx-col-body-left, .tx-standalone:hover .tx-col-body-left { animation: tx-nudge-left-sm calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-col-right, .tx-standalone:hover .tx-col-right,
+.tx-trigger.is-playing .tx-col-body-right, .tx-standalone:hover .tx-col-body-right { animation: tx-nudge-right-sm calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-col-del { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-col-del, .tx-standalone:hover .tx-col-del { animation: tx-squash-x calc(520ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-squash-x {
+  0%   { transform: scaleX(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scaleX(0.68); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleX(1); }
+}
+
+.tx-trigger.is-playing .tx-al-2, .tx-standalone:hover .tx-al-2 { animation: tx-nudge-left-sm calc(500ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-al-4, .tx-standalone:hover .tx-al-4 { animation: tx-nudge-left-sm calc(500ms * var(--ic-speed)) linear 60ms forwards; }
+.tx-ac-2, .tx-ac-4 { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-ac-2, .tx-standalone:hover .tx-ac-2 { animation: tx-scale-up-sm calc(500ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-ac-4, .tx-standalone:hover .tx-ac-4 { animation: tx-scale-up-sm calc(500ms * var(--ic-speed)) linear 60ms forwards; }
+.tx-trigger.is-playing .tx-ar-2, .tx-standalone:hover .tx-ar-2 { animation: tx-nudge-right-sm calc(500ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-ar-4, .tx-standalone:hover .tx-ar-4 { animation: tx-nudge-right-sm calc(500ms * var(--ic-speed)) linear 60ms forwards; }
+
+/* ================= 06. SEARCH & REPLACE ================= */
+
+.tx-trigger.is-playing .tx-rep-top, .tx-standalone:hover .tx-rep-top { animation: tx-nudge-right-sm calc(540ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-rep-bot, .tx-standalone:hover .tx-rep-bot { animation: tx-nudge-left-sm calc(540ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-case-upper, .tx-standalone:hover .tx-case-upper { animation: tx-nudge-up-sm calc(500ms * var(--ic-speed)) linear forwards; }
+.tx-ww-bracket { transform-origin: 12px 17px; }
+.tx-trigger.is-playing .tx-ww-bracket, .tx-standalone:hover .tx-ww-bracket { animation: tx-squash-x calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-regex-spin { transform-origin: 15.2px 10.0px; }
+.tx-trigger.is-playing .tx-regex-spin, .tx-standalone:hover .tx-regex-spin { animation: tx-rot-60 calc(540ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1) forwards; }
+@keyframes tx-rot-60 { 0% { transform: rotate(0deg); } 100% { transform: rotate(60deg); } }
+.tx-selfilt-band { transform-origin: 3.6px 12px; }
+.tx-trigger.is-playing .tx-selfilt-band, .tx-standalone:hover .tx-selfilt-band { animation: tx-band-sweep calc(540ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes tx-band-sweep { 0% { transform: scaleX(0.35); } 100% { transform: scaleX(1); } }
+.tx-trigger.is-playing .tx-arr-up, .tx-standalone:hover .tx-arr-up { animation: tx-nudge-up-sm calc(480ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-arr-down, .tx-standalone:hover .tx-arr-down { animation: tx-nudge-down-sm calc(480ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-goto-nudge, .tx-standalone:hover .tx-goto-nudge { animation: tx-nudge-right-sm calc(500ms * var(--ic-speed)) linear forwards; }
+
+/* ================= 07. SETTINGS, APPEARANCE & STATUS ================= */
+
+.tx-sun-spin { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-sun-spin, .tx-standalone:hover .tx-sun-spin { animation: tx-gear-step calc(580ms * var(--ic-speed)) cubic-bezier(0.34, 1.18, 0.64, 1) forwards; }
+.tx-moon-rock { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-moon-rock, .tx-standalone:hover .tx-moon-rock { animation: tx-rock-ccw-sm calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-pal-fan { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-pal-fan, .tx-standalone:hover .tx-pal-fan { animation: tx-rock-cw-sm calc(540ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-key-space, .tx-standalone:hover .tx-key-space { animation: tx-nudge-down-sm calc(460ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-save-slot, .tx-standalone:hover .tx-save-slot { animation: tx-nudge-down-sm calc(500ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-lock-shackle, .tx-standalone:hover .tx-lock-shackle { animation: tx-nudge-down-sm calc(500ms * var(--ic-speed)) linear forwards; }
+.tx-info-dot { transform-origin: 12px 8px; }
+.tx-trigger.is-playing .tx-info-dot, .tx-standalone:hover .tx-info-dot { animation: tx-nudge-up-sm calc(480ms * var(--ic-speed)) linear forwards; }
+.tx-warn-pulse { transform-origin: 12px 14px; }
+.tx-trigger.is-playing .tx-warn-pulse, .tx-standalone:hover .tx-warn-pulse { animation: tx-scale-up-sm calc(520ms * var(--ic-speed)) linear forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-icon * { animation: none !important; transition-duration: 0.01ms !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="studio" id="studio" data-style="duotone">
+  <div class="shell-frame">
+    <div class="studio-hd">
+      <div class="brand-title">
+        <div class="z-badge">Z</div>
+        <div>
+          <h1>Origami Icon · Texzi 全量 84 枚折纸琉璃动态图标库</h1>
+          <p>覆盖 Texzi-Review.free 全量 87 屏原型 · 折纸双色 &amp; 纯线性 2 套定稿样式 · 悬停触发平滑动效</p>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="ctrl-group" id="palGroup" title="切换 Texzi 5 套配色"></div>
+        <div class="ctrl-group" id="modeGroup">
+          <button type="button" class="chip-btn active" data-mode="light">浅色</button>
+          <button type="button" class="chip-btn" data-mode="dark">深色</button>
+        </div>
+        <div class="ctrl-group" id="styleGroup">
+          <button type="button" class="chip-btn active" data-style="duotone">折纸双色</button>
+          <button type="button" class="chip-btn" data-style="outline">纯线性</button>
+        </div>
+        <div class="ctrl-group" id="swGroup">
+          <button type="button" class="chip-btn" data-sw="1.5">1.5</button>
+          <button type="button" class="chip-btn active" data-sw="1.85">1.85</button>
+          <button type="button" class="chip-btn" data-sw="2.2">2.2</button>
+        </div>
+        <button type="button" class="action-btn ghost" id="slowBtn">慢速 0.4×</button>
+        <button type="button" class="action-btn" id="playAllBtn">演示本组动效</button>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div class="cat-tabs" id="catTabs"></div>
+      <input type="search" class="search-input" id="searchInput" placeholder="筛选图标名 / 功能…" />
+    </div>
+
+    <div class="paper-stage">
+      <div class="icon-grid" id="iconGrid"></div>
+    </div>
+
+    <div class="spec-bar">
+      <span>规范：<code>24×24</code> 网格 · <code>折纸双色 / 纯线性</code> 双样式 · 动态 SVG <code>&lt;mask&gt;</code> 真遮挡 · 零顿挫曲线</span>
+      <span id="themeReadout"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+const PALETTES = {"soft-ribbon":{"name":"柔光缎带","en":"Soft Ribbon","dot":"#5B50E6","light":{"washStart":"#FCF0EF","washMid":"#EFEFFF","washEnd":"#EAF8F6","paper":"#FCFCFE","paperSubtle":"#F6F7FB","recessed":"#EEF0F7","ink1":"#181B25","ink2":"#52596B","muted":"#596276","stroke":"#2B3042","accent":"#5B50E6","accentHover":"#4C41D6","wash":"#D8D1FF","washStrong":"#C5BBFF","ribbonStart":"#E6B09D","ribbonMid":"#8E84EB","ribbonEnd":"#8EB2EC","hairline":"rgba(26, 32, 52, 0.08)","hoverBg":"rgba(30, 36, 58, 0.055)","activeBg":"rgba(91, 80, 230, 0.11)"},"dark":{"washStart":"#211925","washMid":"#171936","washEnd":"#14232A","paper":"#151923","paperSubtle":"#1B202D","recessed":"#212737","ink1":"#E9EDF6","ink2":"#A4AEBF","muted":"#A4AEBF","stroke":"#E4E9F4","accent":"#9B92FF","accentHover":"#AEA6FF","wash":"#322D54","washStrong":"#433C70","ribbonStart":"#F2C2B0","ribbonMid":"#AAA0FF","ribbonEnd":"#A6C5FA","hairline":"rgba(255, 255, 255, 0.075)","hoverBg":"rgba(255, 255, 255, 0.065)","activeBg":"rgba(155, 146, 255, 0.16)"}},"indigo-sea":{"name":"靛蓝夜海","en":"Indigo Sea","dot":"#2552B8","light":{"washStart":"#E8F0FC","washMid":"#E7EEFA","washEnd":"#E2F4F4","paper":"#F9FBFE","paperSubtle":"#EFF4FB","recessed":"#E5EDF8","ink1":"#101B30","ink2":"#42526F","muted":"#4B5D7A","stroke":"#1E2D4A","accent":"#2552B8","accentHover":"#1C439E","wash":"#C5DCFC","washStrong":"#ACCFF9","ribbonStart":"#384C96","ribbonMid":"#528AE6","ribbonEnd":"#339C9B","hairline":"rgba(16, 35, 72, 0.08)","hoverBg":"rgba(16, 35, 72, 0.055)","activeBg":"rgba(37, 82, 184, 0.11)"},"dark":{"washStart":"#131B32","washMid":"#101A34","washEnd":"#0E2329","paper":"#0E1524","paperSubtle":"#141E33","recessed":"#1B2842","ink1":"#E6EFFB","ink2":"#9AB0CE","muted":"#9AB0CE","stroke":"#DFEAF9","accent":"#74A9FF","accentHover":"#8FBCFF","wash":"#1C345E","washStrong":"#27467B","ribbonStart":"#6E8AF2","ribbonMid":"#7BB8FF","ribbonEnd":"#4CD4CE","hairline":"rgba(170, 212, 255, 0.08)","hoverBg":"rgba(170, 212, 255, 0.07)","activeBg":"rgba(116, 169, 255, 0.16)"}},"autumn-glow":{"name":"秋日暖照","en":"Autumn Glow","dot":"#356B52","light":{"washStart":"#FAF1DF","washMid":"#F2F2E6","washEnd":"#E6F2EC","paper":"#FCFBF7","paperSubtle":"#F4F2EA","recessed":"#ECEAE0","ink1":"#20261F","ink2":"#525C50","muted":"#586356","stroke":"#2C352B","accent":"#356B52","accentHover":"#285741","wash":"#C9E2D2","washStrong":"#B2D6BF","ribbonStart":"#E3B368","ribbonMid":"#94B295","ribbonEnd":"#6EA893","hairline":"rgba(36, 48, 36, 0.08)","hoverBg":"rgba(36, 48, 36, 0.055)","activeBg":"rgba(53, 107, 82, 0.11)"},"dark":{"washStart":"#221D15","washMid":"#181E18","washEnd":"#13211C","paper":"#151815","paperSubtle":"#1C201B","recessed":"#242A23","ink1":"#ECECE4","ink2":"#ACB4A6","muted":"#ACB4A6","stroke":"#E6E8DF","accent":"#8CC9AC","accentHover":"#A3D6BD","wash":"#26382E","washStrong":"#324B3D","ribbonStart":"#F0C886","ribbonMid":"#ADC8A6","ribbonEnd":"#88C9B0","hairline":"rgba(232, 236, 224, 0.08)","hoverBg":"rgba(232, 236, 224, 0.07)","activeBg":"rgba(140, 201, 172, 0.16)"}},"burgundy-amber":{"name":"酒红琥珀","en":"Burgundy Amber","dot":"#8F1D48","light":{"washStart":"#FCEFE3","washMid":"#F9ECF0","washEnd":"#FBF0E6","paper":"#FDFBFA","paperSubtle":"#F8F2F0","recessed":"#F1E7E4","ink1":"#26171C","ink2":"#614950","muted":"#695058","stroke":"#3A232B","accent":"#8F1D48","accentHover":"#78153B","wash":"#EFCAD6","washStrong":"#E4B1C2","ribbonStart":"#E59624","ribbonMid":"#8E1F4E","ribbonEnd":"#D96E24","hairline":"rgba(68, 24, 38, 0.085)","hoverBg":"rgba(68, 24, 38, 0.055)","activeBg":"rgba(143, 29, 72, 0.11)"},"dark":{"washStart":"#261B14","washMid":"#23131C","washEnd":"#241813","paper":"#181216","paperSubtle":"#21181E","recessed":"#2B1F27","ink1":"#F4EAEF","ink2":"#BCA6B0","muted":"#BCA6B0","stroke":"#F0E4EA","accent":"#EC7D9E","accentHover":"#F594B1","wash":"#452132","washStrong":"#5B2D43","ribbonStart":"#F8C454","ribbonMid":"#D95F8E","ribbonEnd":"#F29C50","hairline":"rgba(255, 224, 232, 0.085)","hoverBg":"rgba(255, 224, 232, 0.07)","activeBg":"rgba(236, 125, 158, 0.16)"}},"mist-white":{"name":"素白微岚","en":"Mist White","dot":"#394B61","light":{"washStart":"#F7F5F2","washMid":"#EFF3F8","washEnd":"#EEF2F6","paper":"#FFFFFF","paperSubtle":"#F5F6F8","recessed":"#ECEFF3","ink1":"#1D222B","ink2":"#505866","muted":"#586170","stroke":"#27303D","accent":"#394B61","accentHover":"#2A3A4E","wash":"#D2DCE8","washStrong":"#BDCBD9","ribbonStart":"#D9D5D0","ribbonMid":"#9EB0C5","ribbonEnd":"#C4CFD9","hairline":"rgba(29, 34, 43, 0.07)","hoverBg":"rgba(29, 34, 43, 0.055)","activeBg":"rgba(57, 75, 97, 0.11)"},"dark":{"washStart":"#1A1B1F","washMid":"#151921","washEnd":"#161A20","paper":"#14161A","paperSubtle":"#1B1E24","recessed":"#23272F","ink1":"#ECEFF4","ink2":"#A6AEB9","muted":"#A6AEB9","stroke":"#E4E9F1","accent":"#B8CBE0","accentHover":"#CADAEA","wash":"#2A323D","washStrong":"#384352","ribbonStart":"#C9CDD6","ribbonMid":"#8EA4BD","ribbonEnd":"#B2C2D2","hairline":"rgba(236, 239, 244, 0.07)","hoverBg":"rgba(236, 239, 244, 0.07)","activeBg":"rgba(184, 203, 224, 0.16)"}}};
+const CATEGORIES = [{"id":"classics","zh":"核心经典 9 枚","en":"Classic Core (9)"},{"id":"shell","zh":"工作台与窗控","en":"Workbench Shell (11)"},{"id":"navigation","zh":"导航与工作区","en":"Navigation & Workspace (12)"},{"id":"markdown","zh":"富文本与斜线块","en":"Markdown & Blocks (17)"},{"id":"table-toolbox","zh":"表格与文字工具箱","en":"Tables & Toolbox (15)"},{"id":"search","zh":"搜索与替换","en":"Search & Replace (8)"},{"id":"settings-status","zh":"设置、外观与状态","en":"Settings & Status (12)"}];
+const ICONS = [{"index":1,"id":"bold","file":"01-bold.svg","category":"classics","zh":"粗体","en":"Bold","zone":"富文本工具 · Ctrl+B","prototypeRefs":["rich_toolbar.rs::bold","03-1 · 现代 · 默认富文本","05-1 · 斜线插入菜单"],"motion":"悬停执行一次顺滑加粗墨压（重墨描边柔滑浮现并微弹回位），点击可切换加粗锁定态","toggleable":true,"toggleLabel":"点击切换激活态"},{"index":2,"id":"refresh","file":"02-refresh.svg","category":"classics","zh":"刷新 / 同步","en":"Refresh","zone":"工作区与文件树 · F5","prototypeRefs":["03-1 · 资源管理器","03-6 · 切换工作区"],"motion":"悬停顺时针一气呵成平滑旋转 360°（独立内层微缩护边防裁切，零顿挫回位）","toggleable":false,"toggleLabel":""},{"index":3,"id":"search","file":"03-search.svg","category":"classics","zh":"统一搜索","en":"Search","zone":"顶栏 Spotlight · Ctrl+K · #73/#76","prototypeRefs":["FRAME: search (20x20/18x18/16x16/15x15)","03-7 · 统一命令","06-1 · 侧栏搜索","03-8 · 设置搜索"],"motion":"悬停放大镜平滑放大再柔缓缩小回位（无顿挫缩放呼吸），镜面高光同步轻亮","toggleable":false,"toggleLabel":""},{"index":4,"id":"workspace-folder","file":"04-workspace-folder.svg","category":"classics","zh":"工作区文件夹","en":"Workspace Folder","zone":"单根工作区切换器 · #16/#75","prototypeRefs":["FRAME: folder (18x18 · 258x)","工作区槽位 / Default","03-6 · 切换工作区"],"motion":"悬停折纸前片微掀、内部书页探头并顺滑落回（前片动态遮罩真遮挡，纯线性零透视）","toggleable":false,"toggleLabel":""},{"index":5,"id":"split-view","file":"05-split-view.svg","category":"classics","zh":"左右分屏","en":"Split View","zone":"路径导航 / 顶栏 · Ctrl+\\ · #78","prototypeRefs":["FRAME: split (18x18/17x17 · 64x)","03-3 · 左右分屏","04-2 · 双组文档"],"motion":"悬停中缝轻移微调并带动 #78 顶部 2px 焦点彩条滑向另一窗格，点击可切焦点侧","toggleable":true,"toggleLabel":"点击切换左右焦点窗格"},{"index":6,"id":"layout-switch","file":"06-layout-switch.svg","category":"classics","zh":"现代 ↔ 书架","en":"Layout Switch","zone":"右上角快速切布局 · workbench.layout","prototypeRefs":["FRAME: layoutModern (18x18)","FRAME: layoutBookshelf (18x18)"],"motion":"悬停顶部标签条顺滑变形切换为左侧书架栏，点击切换现代 / 书架常驻形态","toggleable":true,"toggleLabel":"点击切换现代 / 书架态"},{"index":7,"id":"table-grid","file":"07-table-grid.svg","category":"classics","zh":"表格操作","en":"Table Grid","zone":"文字工具箱上下文 · #74","prototypeRefs":["05-2 · 表格命令","05-3 · 表格焦点与侧栏工具箱","表格工具 / Default"],"motion":"悬停主色焦点格在表格单元格间轻盈跳步巡航，呼应 [R·C] 焦点操作","toggleable":false,"toggleLabel":""},{"index":8,"id":"markdown-doc","file":"08-markdown-doc.svg","category":"classics","zh":"折纸文档","en":"Origami Paper","zone":"P1 纸面 / 富文本正文 · 05-1 文本","prototypeRefs":["03-1 · 默认富文本","05-1 · 斜线插入菜单（文本）","书架行 / Default"],"motion":"悬停右上 45° 折纸角轻盈回折，随后标题与正文三行依次自左向右落笔绘出","toggleable":false,"toggleLabel":""},{"index":9,"id":"settings","file":"09-settings.svg","category":"classics","zh":"设置与主题","en":"Settings","zone":"活动栏底端 · Ctrl+, · 5×2 主题","prototypeRefs":["FRAME: gear (20x20 · 68x)","FRAME: gearSm (15x15/16x16 · 60x)","03-8 · 设置"],"motion":"悬停齿轮单弧平滑步进 +45°（恰好一齿距无跳帧），中心主色圆点柔和呼吸点亮","toggleable":false,"toggleLabel":""},{"index":10,"id":"explorer","file":"10-explorer.svg","category":"shell","zh":"资源管理器","en":"Explorer","zone":"活动栏 · 文件树","prototypeRefs":["FRAME: explorer (20x20 · 78x)","活动栏按钮 / Default·选中","app_shell.rs::FILES_ICON"],"motion":"悬停后层折纸页轻盈向右上方展开再回位（动态遮罩防纯线性透视）","toggleable":false,"toggleLabel":""},{"index":11,"id":"toolbox","file":"11-toolbox.svg","category":"shell","zh":"文字工具箱","en":"Text Toolbox","zone":"活动栏 · #74 / 06-3","prototypeRefs":["FRAME: toolbox (20x20 · 75x)","06-3 · 文字工具箱","05-3 · 表格焦点与侧栏工具箱","app_shell.rs::TOOLBOX_ICON"],"motion":"悬停箱盖与提手轻盈向上开启微弹，锁扣主色同步点亮","toggleable":false,"toggleLabel":""},{"index":12,"id":"outline","file":"12-outline.svg","category":"shell","zh":"文档大纲","en":"Document Outline","zone":"活动栏 · 标题层级树","prototypeRefs":["FRAME: docs (20x20)","活动栏按钮 / 文档徽章","app_shell.rs::OUTLINE_ICON"],"motion":"悬停三级缩进标题线自上而下顺次轻滑入位，主色标记随动点亮","toggleable":false,"toggleLabel":""},{"index":13,"id":"zen-focus","file":"13-zen-focus.svg","category":"shell","zh":"专注写作","en":"Zen Focus","zone":"活动栏 · F11 · 03-9","prototypeRefs":["FRAME: zen (20x20 · 68x)","03-9 · 专注写作"],"motion":"悬停四角取景框向四周柔缓舒展呼吸再合拢，中心折纸光点同步微亮","toggleable":false,"toggleLabel":""},{"index":14,"id":"sidebar-toggle","file":"14-sidebar-toggle.svg","category":"shell","zh":"展开 / 收起侧栏","en":"Sidebar Toggle","zone":"工作区槽位 · 03-4 / 03-10b","prototypeRefs":["FRAME: sidebar (20x20/18x18 · 20x)","工作区槽位 / Default·收起","03-4 · 收起侧栏","03-10b · 抽屉"],"motion":"悬停左侧栏分隔线柔和向内收拢再平滑展开","toggleable":false,"toggleLabel":""},{"index":15,"id":"layout-modern","file":"15-layout-modern.svg","category":"shell","zh":"现代布局","en":"Modern Layout","zone":"顶栏布局切换 · 03-* 默认态","prototypeRefs":["FRAME: layoutModern (18x18 · 59x)","03-1 · 现代 · 默认富文本"],"motion":"悬停顶部标签激活条沿标签栏柔滑右移再归位","toggleable":false,"toggleLabel":""},{"index":16,"id":"layout-bookshelf","file":"16-layout-bookshelf.svg","category":"shell","zh":"书架布局","en":"Bookshelf Layout","zone":"顶栏布局切换 · 04-* 书架态","prototypeRefs":["FRAME: layoutBookshelf (18x18 · 8x)","04-1 · 默认与文件夹悬停","04-2 · 双组文档"],"motion":"悬停左侧书脊高亮条顺滑下移浏览文档再回位","toggleable":false,"toggleLabel":""},{"index":17,"id":"split-vertical","file":"17-split-vertical.svg","category":"shell","zh":"垂直上下分屏","en":"Split Vertical","zone":"顶栏拆分方向菜单 · #78 · 04-2e","prototypeRefs":["04-2e · 书架垂直分屏 · 底焦点","workbench_chrome.rs::SPLIT_DOWN_ICON"],"motion":"悬停水平中缝柔和微调，焦点彩条由下窗格滑至上窗格再回落","toggleable":false,"toggleLabel":""},{"index":18,"id":"window-minimize","file":"18-window-minimize.svg","category":"shell","zh":"窗口最小化","en":"Window Minimize","zone":"原生标题栏右上窗控 · 全屏","prototypeRefs":["FRAME: winMin (15x15 · 73x)"],"motion":"悬停横线平稳向下轻沉再轻盈回位","toggleable":false,"toggleLabel":""},{"index":19,"id":"window-maximize","file":"19-window-maximize.svg","category":"shell","zh":"窗口最大化","en":"Window Maximize","zone":"原生标题栏右上窗控 · 全屏","prototypeRefs":["FRAME: winMax (15x15 · 73x)"],"motion":"悬停窗框向外舒展微扩再轻柔回位","toggleable":false,"toggleLabel":""},{"index":20,"id":"window-close","file":"20-window-close.svg","category":"shell","zh":"窗口关闭","en":"Window Close","zone":"原生标题栏右上窗控 · 全屏","prototypeRefs":["FRAME: winClose (15x15 · 73x)"],"motion":"悬停交叉线微缩聚拢再平滑弹开归位","toggleable":false,"toggleLabel":""},{"index":21,"id":"plus","file":"21-plus.svg","category":"navigation","zh":"新建文档 / 标签","en":"Plus / New","zone":"标签栏 / 书架新建 · Ctrl+N","prototypeRefs":["FRAME: plus (18x18 · 67x)","app_shell.rs::ADD_ICON"],"motion":"悬停十字单弧顺时针平稳旋转 90°（完全对称零跳帧）","toggleable":false,"toggleLabel":""},{"index":22,"id":"close","file":"22-close.svg","category":"navigation","zh":"关闭 / 清除","en":"Close / Clear","zone":"标签关闭 / 搜索清除 / 抽屉关闭","prototypeRefs":["FRAME: close (17x17/13x13)","FRAME: 关闭当前标签 (24x24 · 56x)","查找替换 ×","app_shell.rs::CLOSE_ICON"],"motion":"悬停平稳旋转 90° 并轻柔缩放呼吸","toggleable":false,"toggleLabel":""},{"index":23,"id":"chevron-down","file":"23-chevron-down.svg","category":"navigation","zh":"下拉展开","en":"Chevron Down","zone":"工作区菜单 / 树展开 / 对齐下拉","prototypeRefs":["FRAME: chevD (13x13/12x12/11x11/8x8 · 416x)","06-2 展开替换 ▾","app_shell.rs::CHEVRON_DOWN_ICON"],"motion":"悬停折角轻柔下探再平滑弹回","toggleable":false,"toggleLabel":""},{"index":24,"id":"chevron-right","file":"24-chevron-right.svg","category":"navigation","zh":"层级分隔 / 折叠","en":"Chevron Right","zone":"路径导航面包屑 / 子菜单 / 折叠树","prototypeRefs":["breadcrumbs.rs::CHEVRON_RIGHT","workspace_menu.rs","03-6 切换工作区 ›","06-1 展开替换 ▸"],"motion":"悬停折角向右轻推再柔和归位","toggleable":false,"toggleLabel":""},{"index":25,"id":"folder-open","file":"25-folder-open.svg","category":"navigation","zh":"打开文件夹","en":"Folder Open","zone":"工作区下拉 / 展开目录 / 空状态","prototypeRefs":["03-6 · 打开文件夹…","03-5 · 未打开文件夹","04-4 · 无文件夹"],"motion":"悬停敞开式折纸前盖向前轻倾展开再合拢，内衬柔光同步点亮","toggleable":false,"toggleLabel":""},{"index":26,"id":"folder-plus","file":"26-folder-plus.svg","category":"navigation","zh":"新建文件夹","en":"New Folder","zone":"书架文件夹行悬停新建","prototypeRefs":["书架行 / 悬停新建","04-1 · 默认与文件夹悬停"],"motion":"悬停内置加号平稳顺时针旋过 90°，文件夹轻盈微抬","toggleable":false,"toggleLabel":""},{"index":27,"id":"file-plus","file":"27-file-plus.svg","category":"navigation","zh":"新建文件","en":"New File","zone":"资源管理器 / 书架悬停新建","prototypeRefs":["书架行 / 悬停新建","04-1 · 默认与文件夹悬停"],"motion":"悬停折纸文档微抬，中央主色加号平滑旋转 90°","toggleable":false,"toggleLabel":""},{"index":28,"id":"trash","file":"28-trash.svg","category":"navigation","zh":"移入回收站","en":"Trash / Delete","zone":"工作区删除确认 · #75 · 03-6b","prototypeRefs":["03-6 · 删除文件夹","03-6b · 删除文件夹 · 移入回收站确认"],"motion":"悬停回收站顶盖绕右侧支点轻盈掀开 14° 再平稳合拢","toggleable":false,"toggleLabel":""},{"index":29,"id":"command","file":"29-command.svg","category":"navigation","zh":"统一命令","en":"Command Palette","zone":"Ctrl+K 命令范围 · #76 · 03-7b","prototypeRefs":["03-7 · 统一命令","03-7b · 命令 · 结果及键帽","统一命令 / Default"],"motion":"悬停命令键徽标柔和外扩呼吸，中心焦点格主色微亮","toggleable":false,"toggleLabel":""},{"index":30,"id":"history","file":"30-history.svg","category":"navigation","zh":"历史记录","en":"History","zone":"Ctrl+K 历史范围 · #76 · 03-7d","prototypeRefs":["03-7d · 历史 · 完整路径","统一命令 / Default"],"motion":"悬停外圈时间弧逆时针柔缓轻摆，分针平稳步进回位","toggleable":false,"toggleLabel":""},{"index":31,"id":"breadcrumb-path","file":"31-breadcrumb-path.svg","category":"navigation","zh":"路径导航","en":"Breadcrumb Path","zone":"编辑器顶栏分段路径 · #78","prototypeRefs":["路径导航 / Default","路径导航 / 目录菜单","04-2 · 顶栏焦点路径"],"motion":"悬停三段路径节点自左向右顺次点亮轻滑","toggleable":false,"toggleLabel":""},{"index":32,"id":"open-docs","file":"32-open-docs.svg","category":"navigation","zh":"已打开文档","en":"Open Documents","zone":"书架顶部打开文档组 · 04-1 / 04-3","prototypeRefs":["04-1 · 打开的文档 4","04-3 · 收起侧栏 · 打开文档"],"motion":"悬停纸叠后两层向左上柔缓错开舒展再轻合（动态遮罩零透视）","toggleable":false,"toggleLabel":""},{"index":33,"id":"rich-mode","file":"33-rich-mode.svg","category":"markdown","zh":"富文本模式","en":"Rich Text Mode","zone":"正文模式切换 · A≡","prototypeRefs":["FRAME: richIco (17x17/15x15 · 8x)","正文模式 / Default·窄窗","app_shell.rs::FORMAT_ICON"],"motion":"悬停右侧排版三行依次轻柔绘出，字母 A 稳驻清晰","toggleable":false,"toggleLabel":""},{"index":34,"id":"source-mode","file":"34-source-mode.svg","category":"markdown","zh":"纯文本源码","en":"Source Code Mode","zone":"正文模式切换 · >_","prototypeRefs":["FRAME: srcIco (17x17/15x15 · 8x)","正文模式 / 源码·窄窗","app_shell.rs::SOURCE_ICON"],"motion":"悬停提示符 > 轻推右移，下划线光标柔缓呼吸闪烁","toggleable":false,"toggleLabel":""},{"index":35,"id":"italic","file":"35-italic.svg","category":"markdown","zh":"斜体","en":"Italic","zone":"富文本工具栏 · Ctrl+I","prototypeRefs":["rich_toolbar.rs::italic"],"motion":"悬停字干顺滑右倾倾斜强调再优雅回正","toggleable":false,"toggleLabel":""},{"index":36,"id":"strikethrough","file":"36-strikethrough.svg","category":"markdown","zh":"删除线","en":"Strikethrough","zone":"富文本工具栏 · 删除线","prototypeRefs":["rich_toolbar.rs::strikethrough"],"motion":"悬停中段主色删除横线自左向右一笔划过","toggleable":false,"toggleLabel":""},{"index":37,"id":"inline-code","file":"37-inline-code.svg","category":"markdown","zh":"行内代码","en":"Inline Code","zone":"富文本工具栏 · `code`","prototypeRefs":["rich_toolbar.rs::inlineCode"],"motion":"悬停左右尖括号 < > 向两侧柔缓张开再平滑合拢","toggleable":false,"toggleLabel":""},{"index":38,"id":"link","file":"38-link.svg","category":"markdown","zh":"链接 / Wiki 跳转","en":"Link","zone":"富文本 / 斜线菜单 / 05-6 URL 与 Wiki","prototypeRefs":["rich_toolbar.rs::LINK_GLYPH","05-1 · 斜线插入菜单（链接）","05-6 · URL 与 Wiki 跳转"],"motion":"悬停双链环沿对角轴轻盈拉近咬合再柔和松回","toggleable":false,"toggleLabel":""},{"index":39,"id":"heading","file":"39-heading.svg","category":"markdown","zh":"标题块","en":"Heading","zone":"斜线插入菜单 · # 标题","prototypeRefs":["05-1 · 斜线插入菜单（标题）"],"motion":"悬停横梁自左向右平稳绘出，整体轻盈上提强调","toggleable":false,"toggleLabel":""},{"index":40,"id":"list-ordered","file":"40-list-ordered.svg","category":"markdown","zh":"有序列表","en":"Ordered List","zone":"斜线插入菜单 · 1. 有序列表","prototypeRefs":["05-1 · 斜线插入菜单（有序列表）"],"motion":"悬停三条列表行自上而下顺次轻描显现","toggleable":false,"toggleLabel":""},{"index":41,"id":"list-unordered","file":"41-list-unordered.svg","category":"markdown","zh":"无序列表","en":"Unordered List","zone":"斜线插入菜单 · 无序列表","prototypeRefs":["05-1 · 斜线插入菜单（无序列表）"],"motion":"悬停三个项目圆点依次轻弹，正文横线顺次轻描","toggleable":false,"toggleLabel":""},{"index":42,"id":"task-checkbox","file":"42-task-checkbox.svg","category":"markdown","zh":"任务列表","en":"Task Checkbox","zone":"斜线菜单 / 03-1d 任务 / 06-2 勾选","prototypeRefs":["03-1d · 任务 · 已取消完成","05-1 · 斜线插入菜单（任务）","06-2 · 复选框·选中"],"motion":"悬停主色对勾顺畅一笔勾勒完成，外框柔光微亮","toggleable":false,"toggleLabel":""},{"index":43,"id":"quote","file":"43-quote.svg","category":"markdown","zh":"引用块","en":"Blockquote","zone":"斜线插入菜单 · > 引用","prototypeRefs":["05-1 · 斜线插入菜单（引用）","03-1 · 引用块正文"],"motion":"悬停左侧主色引线轻柔舒展，右侧引文横线平稳右滑入位","toggleable":false,"toggleLabel":""},{"index":44,"id":"code-block","file":"44-code-block.svg","category":"markdown","zh":"代码围栏","en":"Code Block","zone":"斜线菜单 / 05-4 代码围栏","prototypeRefs":["05-1 · 斜线插入菜单（代码块）","05-4 · 块手柄与公式、代码围栏"],"motion":"悬停框内 < > 代码符号柔缓张开呼吸再合拢","toggleable":false,"toggleLabel":""},{"index":45,"id":"divider-hr","file":"45-divider-hr.svg","category":"markdown","zh":"分隔线","en":"Horizontal Rule","zone":"斜线插入菜单 · --- 分隔线","prototypeRefs":["05-1 · 斜线插入菜单（分隔线）"],"motion":"悬停中央主色分隔线从中心向左右柔缓伸展再微收","toggleable":false,"toggleLabel":""},{"index":46,"id":"image","file":"46-image.svg","category":"markdown","zh":"插入图片","en":"Image","zone":"斜线菜单 / 05-5 图片宽度","prototypeRefs":["05-1 · 斜线插入菜单（图片）","05-5 · 图片宽度与未命名草稿"],"motion":"悬停折纸山棱上方的太阳圆点柔和轻升点亮再回位","toggleable":false,"toggleLabel":""},{"index":47,"id":"formula-math","file":"47-formula-math.svg","category":"markdown","zh":"数学公式","en":"Formula / Math","zone":"05-4 公式编辑 · Σ","prototypeRefs":["05-4 · 块手柄与公式、代码围栏","05-4b · 公式 · 已收起编辑","05-4c · 公式 · 已提交修改"],"motion":"悬停 Σ 折线顺畅重描一遍并微微缩放强调","toggleable":false,"toggleLabel":""},{"index":48,"id":"drag-handle","file":"48-drag-handle.svg","category":"markdown","zh":"块拖拽手柄","en":"Block Drag Handle","zone":"05-4 块级悬停手柄 · ⋮⋮","prototypeRefs":["05-4 · 块手柄与公式、代码围栏 (⋮⋮)"],"motion":"悬停六枚触感圆点整体轻盈上提再平稳回落","toggleable":false,"toggleLabel":""},{"index":49,"id":"yaml-frontmatter","file":"49-yaml-frontmatter.svg","category":"markdown","zh":"笔记属性 YAML","en":"YAML Frontmatter","zone":"笔记属性切换 · #77 · {} YAML","prototypeRefs":["03-1c · 笔记属性 · 折叠","03-1e · 笔记属性 · 单列","03-1f · 笔记属性 · YAML 原文"],"motion":"悬停左右花括号 { } 轻盈外展，内部属性条目顺势浮现","toggleable":false,"toggleLabel":""},{"index":50,"id":"undo","file":"50-undo.svg","category":"table-toolbox","zh":"撤销","en":"Undo","zone":"文字工具箱 · Ctrl+Z","prototypeRefs":["06-3 · 文字工具箱（撤销）","05-3 · 表格操作撤销"],"motion":"悬停折返弧线沿逆时针方向柔缓回摆再归位","toggleable":false,"toggleLabel":""},{"index":51,"id":"redo","file":"51-redo.svg","category":"table-toolbox","zh":"重做","en":"Redo","zone":"文字工具箱 · Ctrl+Y","prototypeRefs":["06-3 · 文字工具箱（重做）"],"motion":"悬停折返弧线沿顺时针方向柔缓前摆再归位","toggleable":false,"toggleLabel":""},{"index":52,"id":"cut","file":"52-cut.svg","category":"table-toolbox","zh":"剪切","en":"Cut","zone":"文字工具箱 · Ctrl+X","prototypeRefs":["06-3 · 文字工具箱（剪切）"],"motion":"悬停剪刃绕中枢轴轻巧开合剪裁一次","toggleable":false,"toggleLabel":""},{"index":53,"id":"copy","file":"53-copy.svg","category":"table-toolbox","zh":"复制","en":"Copy","zone":"文字工具箱 / 代码围栏 · Ctrl+C","prototypeRefs":["06-3 · 文字工具箱（复制）","05-4 · 代码围栏（复制）"],"motion":"悬停前层折纸片向右下方轻盈错位复刻再回位（动态遮罩防纯线性透视）","toggleable":false,"toggleLabel":""},{"index":54,"id":"paste","file":"54-paste.svg","category":"table-toolbox","zh":"粘贴","en":"Paste","zone":"文字工具箱 · Ctrl+V","prototypeRefs":["06-3 · 文字工具箱（粘贴）"],"motion":"悬停纸面卡片轻盈压入剪贴板卡扣并弹出确认","toggleable":false,"toggleLabel":""},{"index":55,"id":"select-all","file":"55-select-all.svg","category":"table-toolbox","zh":"全选","en":"Select All","zone":"文字工具箱 · Ctrl+A","prototypeRefs":["06-3 · 文字工具箱（全选）"],"motion":"悬停四角选区框微微向内收拢包覆，中间内容块柔光微亮","toggleable":false,"toggleLabel":""},{"index":56,"id":"row-insert-above","file":"56-row-insert-above.svg","category":"table-toolbox","zh":"前插一行","en":"Insert Row Above","zone":"表格上下文 · ＋行 / 前插一行 · #74","prototypeRefs":["05-3 · 表格焦点与侧栏工具箱（前插一行）","表格工具 / Default (＋行)"],"motion":"悬停上方新增行与加号轻盈上展，下方原表微沉留出空间","toggleable":false,"toggleLabel":""},{"index":57,"id":"row-insert-below","file":"57-row-insert-below.svg","category":"table-toolbox","zh":"后插一行","en":"Insert Row Below","zone":"表格上下文 · 后插一行 · #74","prototypeRefs":["05-3 · 表格焦点与侧栏工具箱（后插一行）"],"motion":"悬停下方新增行轻盈下展，上方原表微抬留出空间","toggleable":false,"toggleLabel":""},{"index":58,"id":"row-delete","file":"58-row-delete.svg","category":"table-toolbox","zh":"删除当前行","en":"Delete Row","zone":"表格上下文 · −行 / 删除当前行 · #74","prototypeRefs":["05-3 · 表格焦点与侧栏工具箱（删除当前行）","表格工具 / Default (−行)"],"motion":"悬停中段目标行轻柔向内收合压缩再复原","toggleable":false,"toggleLabel":""},{"index":59,"id":"col-insert-left","file":"59-col-insert-left.svg","category":"table-toolbox","zh":"前插一列","en":"Insert Column Left","zone":"表格上下文 · ＋列 / 前插一列 · #74","prototypeRefs":["05-3 · 表格焦点与侧栏工具箱（前插一列）","表格工具 / Default (＋列)"],"motion":"悬停左侧新增列轻盈左展，右侧原表微退留位","toggleable":false,"toggleLabel":""},{"index":60,"id":"col-insert-right","file":"60-col-insert-right.svg","category":"table-toolbox","zh":"后插一列","en":"Insert Column Right","zone":"表格上下文 · 后插一列 · #74","prototypeRefs":["05-3 · 表格焦点与侧栏工具箱（后插一列）"],"motion":"悬停右侧新增列轻盈右展，左侧原表微退留位","toggleable":false,"toggleLabel":""},{"index":61,"id":"col-delete","file":"61-col-delete.svg","category":"table-toolbox","zh":"删除当前列","en":"Delete Column","zone":"表格上下文 · −列 / 删除当前列 · #74","prototypeRefs":["05-3 · 表格焦点与侧栏工具箱（删除当前列）","表格工具 / Default (−列)"],"motion":"悬停中段目标列轻柔向内收合压缩再复原","toggleable":false,"toggleLabel":""},{"index":62,"id":"align-left","file":"62-align-left.svg","category":"table-toolbox","zh":"左对齐","en":"Align Left","zone":"表格列对齐 · 对齐 ▾","prototypeRefs":["表格工具 / 列对齐"],"motion":"悬停长短文本行柔和向左贴齐基准线再归位","toggleable":false,"toggleLabel":""},{"index":63,"id":"align-center","file":"63-align-center.svg","category":"table-toolbox","zh":"居中对齐","en":"Align Center","zone":"表格列对齐 · 对齐 ▾","prototypeRefs":["表格工具 / 列对齐"],"motion":"悬停四行水平居中线轻盈向中轴聚拢呼吸再复原","toggleable":false,"toggleLabel":""},{"index":64,"id":"align-right","file":"64-align-right.svg","category":"table-toolbox","zh":"右对齐","en":"Align Right","zone":"表格列对齐 · 对齐 ▾","prototypeRefs":["表格工具 / 列对齐"],"motion":"悬停长短文本行柔和向右贴齐基准线再归位","toggleable":false,"toggleLabel":""},{"index":65,"id":"replace","file":"65-replace.svg","category":"search","zh":"查找替换","en":"Replace","zone":"侧栏跨文件替换 / 文内替换 · Ctrl+H · #73","prototypeRefs":["06-2 · 侧栏搜索 · 文件夹与替换","06-3 · 替换 Ctrl+H","查找替换 / 替换"],"motion":"悬停上下反向替换箭头错身轻滑交换再平稳回位","toggleable":false,"toggleLabel":""},{"index":66,"id":"match-case","file":"66-match-case.svg","category":"search","zh":"区分大小写","en":"Match Case","zone":"搜索选项 · Aa","prototypeRefs":["06-1 · 侧栏搜索 (Aa)","06-2 · 文件夹与替换 (Aa)","查找替换 / Default (Aa)"],"motion":"悬停大写 A 轻盈上提强调大小写区分，小写 a 稳驻对比","toggleable":false,"toggleLabel":""},{"index":67,"id":"whole-word","file":"67-whole-word.svg","category":"search","zh":"全词匹配","en":"Whole Word","zone":"搜索选项 · ab","prototypeRefs":["06-1 · 侧栏搜索 (ab)","06-2 · 文件夹与替换 (ab)","查找替换 / Default (ab)"],"motion":"悬停底部全词边界托架向中间轻柔贴合框住词尾再松开","toggleable":false,"toggleLabel":""},{"index":68,"id":"regex","file":"68-regex.svg","category":"search","zh":"正则表达式","en":"Regular Expression","zone":"搜索选项 · .*","prototypeRefs":["06-1 · 侧栏搜索 (.*)","06-2 · 文件夹与替换 (.*)","查找替换 / Default (.*)"],"motion":"悬停星号单弧顺时针平稳旋转 60°（精确对称无跳帧），通配圆点微亮","toggleable":false,"toggleLabel":""},{"index":69,"id":"selection-filter","file":"69-selection-filter.svg","category":"search","zh":"在选区中查找","en":"Find in Selection","zone":"当前文件搜索过滤 · 06-1 选区","prototypeRefs":["06-1 · 侧栏搜索 · 当前文件（选区）"],"motion":"悬停中间选区高亮带自左向右平滑扫亮","toggleable":false,"toggleLabel":""},{"index":70,"id":"arrow-up","file":"70-arrow-up.svg","category":"search","zh":"上一个匹配","en":"Previous Match","zone":"查找替换导航 · ↑","prototypeRefs":["查找替换 / Default (↑)","06-1 · ↑↓ 切换命中"],"motion":"悬停箭头轻盈向上轻推再柔和回落","toggleable":false,"toggleLabel":""},{"index":71,"id":"arrow-down","file":"71-arrow-down.svg","category":"search","zh":"下一个匹配","en":"Next Match","zone":"查找替换导航 · ↓","prototypeRefs":["查找替换 / Default (↓)","06-1 · ↑↓ 切换命中"],"motion":"悬停箭头轻盈向下轻推再柔和回升","toggleable":false,"toggleLabel":""},{"index":72,"id":"goto-line","file":"72-goto-line.svg","category":"search","zh":"转到行 / 列","en":"Go to Line","zone":"转到行浮层 · Ctrl+G · 06-5b","prototypeRefs":["转到行 / Default·输入","06-5b · 转到行与列"],"motion":"悬停定位箭头向右轻推进目标高亮行再平稳归位","toggleable":false,"toggleLabel":""},{"index":73,"id":"sun-light","file":"73-sun-light.svg","category":"settings-status","zh":"浅色外观","en":"Light Mode","zone":"设置 · 外观模式 · 浅色","prototypeRefs":["03-8 · 设置（浅色）","03-8f · 外观 · 用户","07 · 5×2 主题对照墙"],"motion":"悬停八道光芒单弧平稳旋转 45°（完全对称零跳帧），日芯柔光微亮","toggleable":false,"toggleLabel":""},{"index":74,"id":"moon-dark","file":"74-moon-dark.svg","category":"settings-status","zh":"深色外观","en":"Dark Mode","zone":"设置 · 外观模式 · 深色","prototypeRefs":["03-8 · 设置（深色）","03-8f · 外观 · 用户","07 · 5×2 主题对照墙"],"motion":"悬停弯月柔缓轻摇，伴星主色圆点同步闪烁呼吸","toggleable":false,"toggleLabel":""},{"index":75,"id":"theme-palette","file":"75-theme-palette.svg","category":"settings-status","zh":"主题配色","en":"Theme Palette","zone":"设置 · 5×2 主题色板","prototypeRefs":["01-1 · 五套主题与材质","03-8 · 主题配色","主题预览 / 5套"],"motion":"悬停折纸色卡扇叶柔和轻展再合拢，主色圆点微亮","toggleable":false,"toggleLabel":""},{"index":76,"id":"keyboard","file":"76-keyboard.svg","category":"settings-status","zh":"快捷键","en":"Keyboard Shortcuts","zone":"设置分类 · 快捷键 · 03-8j","prototypeRefs":["03-8 · 设置分类（快捷键）","03-8j · 快捷键 · 用户范围"],"motion":"悬停底部空格键轻按回弹，按键阵列微亮反馈","toggleable":false,"toggleLabel":""},{"index":77,"id":"save","file":"77-save.svg","category":"settings-status","zh":"保存文档","en":"Save Document","zone":"文档保存 / 另存为 · Ctrl+S","prototypeRefs":["05-5b · 保存文档…","06-6 · 另存为…","03-8j · Ctrl+S"],"motion":"悬停上方折纸存盘卡轻柔下压落槽再平缓回弹","toggleable":false,"toggleLabel":""},{"index":78,"id":"lock-readonly","file":"78-lock-readonly.svg","category":"settings-status","zh":"只读 / 锁定","en":"Read-Only Lock","zone":"只读分页预览 / 锁定标签 · 06-6","prototypeRefs":["06-6 · 只读分页与恢复","tab_actions.rs::lock"],"motion":"悬停锁梁轻盈向下按扣落锁再柔和回位","toggleable":false,"toggleLabel":""},{"index":79,"id":"restore-draft","file":"79-restore-draft.svg","category":"settings-status","zh":"恢复草稿 / 默认","en":"Restore Draft","zone":"文件与恢复 / 恢复默认 · 06-6 / 03-8","prototypeRefs":["06-6 · 恢复上次会话的草稿","06-7b · 已保留恢复草稿","03-8 · 恢复默认"],"motion":"悬停逆时针恢复弧单弧轻摆，中心书页微抬唤回","toggleable":false,"toggleLabel":""},{"index":80,"id":"language-code","file":"80-language-code.svg","category":"settings-status","zh":"语言模式","en":"Language Selector","zone":"底栏语言选择器 · 03-10c / 06-8","prototypeRefs":["语言选择器 / Default·无结果","03-10c/d · 最小窗口语言筛选","06-8a/b · 语言模式"],"motion":"悬停折纸标签内 < > 轻盈张合呼应语法高亮切换","toggleable":false,"toggleLabel":""},{"index":81,"id":"check-confirm","file":"81-check-confirm.svg","category":"settings-status","zh":"确认 / 回执","en":"Confirm / Done","zone":"替换回执 / 当前选中 · ✓","prototypeRefs":["06-2b · 替换完成回执 (✓)","03-6 · 当前勾选 (✓)","03-8 · 柔光缎带 (✓)"],"motion":"悬停圆环柔光呼吸，主色对勾顺滑一笔勾成","toggleable":false,"toggleLabel":""},{"index":82,"id":"info-help","file":"82-info-help.svg","category":"settings-status","zh":"帮助与说明","en":"Info / Help","zone":"侧栏搜索正则说明 · ? / ℹ","prototypeRefs":["06-1 / 06-2 · 帮助图标 (?)","02 · Component Library (info circle)"],"motion":"悬停信息圆点轻盈上弹微亮再柔和归位","toggleable":false,"toggleLabel":""},{"index":83,"id":"warning-draft","file":"83-warning-draft.svg","category":"settings-status","zh":"未保存提醒","en":"Unsaved Warning","zone":"关闭未保存草稿 / 回收站确认 · 06-7","prototypeRefs":["草稿确认 / Default·保存前","06-7 · 关闭未保存草稿","03-6b · 移入回收站确认"],"motion":"悬停折纸三角警示框轻柔微震提醒，惊叹号圆点同步点亮","toggleable":false,"toggleLabel":""},{"index":84,"id":"file-code","file":"84-file-code.svg","category":"settings-status","zh":"代码源码文件","en":"Source File","zone":"文件树 RS/代码文档 · 03-2","prototypeRefs":["03-2 · 代码源码与多选","03-1 · highlight.rs (RS)"],"motion":"悬停右上折纸角微折回弹，页内 < > 代码尖括号轻盈张合","toggleable":false,"toggleLabel":""}];
+const SVG_MAP = {
+  "bold": "\n      <g class=\"tx-bold-group\">\n        <path class=\"tx-wash tx-bold-wash\" d=\"M7.2 4.6 H10.6 V19.4 H7.2 Z\" />\n        <path class=\"tx-wash tx-bold-bowl-wash\" d=\"M10.6 4.6 H13.0 C15.0 4.6 16.4 5.9 16.4 7.8 C16.4 9.7 15.0 11.1 13.0 11.1 H10.6 Z M10.6 11.1 H13.8 C16.1 11.1 17.7 12.6 17.7 15.25 C17.7 17.9 16.1 19.4 13.8 19.4 H10.6 Z\" opacity=\"0.4\" />\n        <path class=\"tx-stroke tx-bold-glyph\" d=\"M7.2 4.6 H13.0 C15.0 4.6 16.4 5.9 16.4 7.8 C16.4 9.7 15.0 11.1 13.0 11.1 H7.2 V4.6 Z M7.2 11.1 H13.8 C16.1 11.1 17.7 12.6 17.7 15.25 C17.7 17.9 16.1 19.4 13.8 19.4 H7.2 V11.1 Z\" />\n        <path class=\"tx-bold-heavy\" d=\"M7.2 4.6 H13.0 C15.0 4.6 16.4 5.9 16.4 7.8 C16.4 9.7 15.0 11.1 13.0 11.1 H7.2 V4.6 Z M7.2 11.1 H13.8 C16.1 11.1 17.7 12.6 17.7 15.25 C17.7 17.9 16.1 19.4 13.8 19.4 H7.2 V11.1 Z\" />\n      </g>\n    ",
+  "refresh": "\n      <g class=\"tx-refresh-spin\">\n        <g class=\"tx-refresh-dip\">\n          <path class=\"tx-wash-stroke tx-refresh-trail1\" d=\"M7.6 5.6 A8.2 8.2 0 0 1 16.4 5.6\" />\n          <path class=\"tx-wash-stroke tx-refresh-trail2\" d=\"M16.4 18.4 A8.2 8.2 0 0 1 7.6 18.4\" />\n          <path class=\"tx-stroke tx-refresh-arc1\" d=\"M5.11 8.79 A7.6 7.6 0 0 1 18.71 8.43\" />\n          <path class=\"tx-stroke tx-refresh-head1\" d=\"M15.88 7.17 L18.71 8.43 L19.25 5.38\" />\n          <path class=\"tx-stroke tx-refresh-arc2\" d=\"M18.89 15.21 A7.6 7.6 0 0 1 5.29 15.57\" />\n          <path class=\"tx-stroke tx-refresh-head2\" d=\"M8.12 16.83 L5.29 15.57 L4.75 18.62\" />\n        </g>\n      </g>\n    ",
+  "search": "\n      <g class=\"tx-search-rig\">\n        <circle class=\"tx-wash tx-search-lens-bg\" cx=\"10.5\" cy=\"10.5\" r=\"6.1\" />\n        <path class=\"tx-accent-stroke tx-search-glint\" d=\"M7.6 9.3 A3.6 3.6 0 0 1 11.4 6.9\" />\n        <circle class=\"tx-stroke tx-search-ring\" cx=\"10.5\" cy=\"10.5\" r=\"6.1\" />\n        <path class=\"tx-stroke tx-search-handle\" d=\"M15.1 15.1 L20.0 20.0\" />\n      </g>\n    ",
+  "workspace-folder": "\n      <defs>\n        <mask id=\"tx-folder-mask-__UID__\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\">\n          <rect x=\"0\" y=\"0\" width=\"24\" height=\"24\" fill=\"#ffffff\" />\n          <g class=\"tx-folder-flap\">\n            <path d=\"M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"1.4\" stroke-linejoin=\"round\" />\n          </g>\n        </mask>\n      </defs>\n      <rect class=\"tx-accent-fill tx-folder-tab-mark\" x=\"13.2\" y=\"4.9\" width=\"3.8\" height=\"1.6\" rx=\"0.8\" />\n      <path class=\"tx-stroke tx-folder-back\" d=\"M3 6.8 C3 5.5 4.0 4.5 5.3 4.5 H9.1 C9.7 4.5 10.3 4.8 10.7 5.3 L11.7 6.5 H18.7 C20.0 6.5 21.0 7.5 21.0 8.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z\" />\n      <g mask=\"url(#tx-folder-mask-__UID__)\">\n        <g class=\"tx-folder-sheet\">\n          <rect class=\"tx-folder-sheet-body\" x=\"8.4\" y=\"10.4\" width=\"9.8\" height=\"5.2\" rx=\"1.3\" />\n          <line class=\"tx-folder-sheet-line\" x1=\"10.4\" y1=\"12.6\" x2=\"16.2\" y2=\"12.6\" />\n        </g>\n      </g>\n      <g class=\"tx-folder-flap\">\n        <path class=\"tx-wash\" d=\"M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z\" />\n        <path class=\"tx-paper-fill tx-dogear-fill\" d=\"M3.2 13.0 L7.4 8.8 V11.8 C7.4 12.5 6.8 13.0 6.1 13.0 Z\" />\n        <path class=\"tx-stroke\" d=\"M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z\" />\n        <path class=\"tx-stroke tx-folder-crease\" d=\"M3.2 13.0 H6.1 C6.8 13.0 7.4 12.5 7.4 11.8 V9.0\" />\n      </g>\n    ",
+  "split-view": "\n      <clipPath id=\"tx-split-clip-__UID__\"><rect x=\"3\" y=\"4.2\" width=\"18\" height=\"15.6\" rx=\"2.8\" /></clipPath>\n      <g clip-path=\"url(#tx-split-clip-__UID__)\">\n        <rect class=\"tx-wash tx-split-wash\" x=\"12\" y=\"4.2\" width=\"9\" height=\"15.6\" />\n        <rect class=\"tx-accent-fill tx-split-ribbon\" x=\"13.6\" y=\"6.1\" width=\"5.6\" height=\"1.8\" rx=\"0.9\" />\n      </g>\n      <rect class=\"tx-stroke\" x=\"3\" y=\"4.2\" width=\"18\" height=\"15.6\" rx=\"2.8\" />\n      <line class=\"tx-stroke tx-split-seam\" x1=\"12\" y1=\"4.5\" x2=\"12\" y2=\"19.5\" />\n    ",
+  "layout-switch": "\n      <clipPath id=\"tx-lay-clip-__UID__\"><rect x=\"3\" y=\"4.2\" width=\"18\" height=\"15.6\" rx=\"2.8\" /></clipPath>\n      <g clip-path=\"url(#tx-lay-clip-__UID__)\">\n        <rect class=\"tx-wash tx-lay-top-wash\" x=\"3\" y=\"4.2\" width=\"18\" height=\"4.8\" />\n        <rect class=\"tx-wash tx-lay-side-wash\" x=\"3\" y=\"4.2\" width=\"6.2\" height=\"15.6\" />\n        <rect class=\"tx-accent-fill tx-lay-pill-top\" x=\"5.2\" y=\"6.0\" width=\"5.2\" height=\"1.7\" rx=\"0.85\" />\n        <rect class=\"tx-accent-fill tx-lay-pill-side\" x=\"4.8\" y=\"7.2\" width=\"2.6\" height=\"4.4\" rx=\"1.1\" />\n      </g>\n      <rect class=\"tx-stroke\" x=\"3\" y=\"4.2\" width=\"18\" height=\"15.6\" rx=\"2.8\" />\n      <line class=\"tx-stroke tx-lay-line-top\" x1=\"3.4\" y1=\"9.0\" x2=\"20.6\" y2=\"9.0\" />\n      <line class=\"tx-stroke tx-lay-line-side\" x1=\"9.2\" y1=\"4.6\" x2=\"9.2\" y2=\"19.4\" />\n    ",
+  "table-grid": "\n      <clipPath id=\"tx-tbl-clip-__UID__\"><rect x=\"3.2\" y=\"3.2\" width=\"17.6\" height=\"17.6\" rx=\"2.8\" /></clipPath>\n      <g clip-path=\"url(#tx-tbl-clip-__UID__)\">\n        <rect class=\"tx-wash\" x=\"3.2\" y=\"3.2\" width=\"17.6\" height=\"5.4\" />\n        <rect class=\"tx-table-cell-bg\" x=\"9.1\" y=\"8.6\" width=\"5.8\" height=\"6.1\" />\n      </g>\n      <rect class=\"tx-stroke\" x=\"3.2\" y=\"3.2\" width=\"17.6\" height=\"17.6\" rx=\"2.8\" />\n      <line class=\"tx-stroke\" x1=\"3.6\" y1=\"8.6\" x2=\"20.4\" y2=\"8.6\" />\n      <line class=\"tx-stroke\" x1=\"3.6\" y1=\"14.7\" x2=\"20.4\" y2=\"14.7\" />\n      <line class=\"tx-stroke\" x1=\"9.1\" y1=\"8.6\" x2=\"9.1\" y2=\"20.4\" />\n      <line class=\"tx-stroke\" x1=\"14.9\" y1=\"8.6\" x2=\"14.9\" y2=\"20.4\" />\n      <rect class=\"tx-table-focus\" x=\"9.1\" y=\"8.6\" width=\"5.8\" height=\"6.1\" rx=\"1.2\" />\n    ",
+  "markdown-doc": "\n      <path class=\"tx-stroke\" d=\"M6.8 2.8 H13.8 L19.2 8.2 V19.0 C19.2 20.2 18.2 21.2 17.0 21.2 H6.8 C5.6 21.2 4.6 20.2 4.6 19.0 V5.0 C4.6 3.8 5.6 2.8 6.8 2.8 Z\" />\n      <g class=\"tx-doc-fold\">\n        <path class=\"tx-wash\" d=\"M13.8 2.8 V6.8 C13.8 7.6 14.4 8.2 15.2 8.2 H19.2 Z\" />\n        <path class=\"tx-stroke\" d=\"M13.8 2.8 V6.8 C13.8 7.6 14.4 8.2 15.2 8.2 H19.2\" />\n      </g>\n      <line class=\"tx-accent-stroke tx-doc-l1\" x1=\"7.8\" y1=\"10.2\" x2=\"12.6\" y2=\"10.2\" />\n      <line class=\"tx-stroke tx-doc-l2\" x1=\"7.8\" y1=\"13.8\" x2=\"16.0\" y2=\"13.8\" />\n      <line class=\"tx-stroke tx-doc-l3\" x1=\"7.8\" y1=\"17.2\" x2=\"14.0\" y2=\"17.2\" />\n    ",
+  "settings": "\n      <g class=\"tx-gear-spin\">\n        <path class=\"tx-wash\" d=\"M9.87 5.25 Q10.4 5.03 10.49 4.5 L10.67 3.36 Q10.76 2.83 11.36 2.83 L12.64 2.83 Q13.24 2.83 13.33 3.36 L13.51 4.5 Q13.6 5.03 14.13 5.25 L15.27 5.72 Q15.8 5.94 16.23 5.63 L17.17 4.95 Q17.6 4.64 18.02 5.06 L18.94 5.98 Q19.36 6.4 19.05 6.83 L18.37 7.77 Q18.06 8.2 18.28 8.73 L18.75 9.87 Q18.97 10.4 19.5 10.49 L20.64 10.67 Q21.17 10.76 21.17 11.36 L21.17 12.64 Q21.17 13.24 20.64 13.33 L19.5 13.51 Q18.97 13.6 18.75 14.13 L18.28 15.27 Q18.06 15.8 18.37 16.23 L19.05 17.17 Q19.36 17.6 18.94 18.02 L18.02 18.94 Q17.6 19.36 17.17 19.05 L16.23 18.37 Q15.8 18.06 15.27 18.28 L14.13 18.75 Q13.6 18.97 13.51 19.5 L13.33 20.64 Q13.24 21.17 12.64 21.17 L11.36 21.17 Q10.76 21.17 10.67 20.64 L10.49 19.5 Q10.4 18.97 9.87 18.75 L8.73 18.28 Q8.2 18.06 7.77 18.37 L6.83 19.05 Q6.4 19.36 5.98 18.94 L5.06 18.02 Q4.64 17.6 4.95 17.17 L5.63 16.23 Q5.94 15.8 5.72 15.27 L5.25 14.13 Q5.03 13.6 4.5 13.51 L3.36 13.33 Q2.83 13.24 2.83 12.64 L2.83 11.36 Q2.83 10.76 3.36 10.67 L4.5 10.49 Q5.03 10.4 5.25 9.87 L5.72 8.73 Q5.94 8.2 5.63 7.77 L4.95 6.83 Q4.64 6.4 5.06 5.98 L5.98 5.06 Q6.4 4.64 6.83 4.95 L7.77 5.63 Q8.2 5.94 8.73 5.72 Z\" />\n        <path class=\"tx-stroke\" d=\"M9.87 5.25 Q10.4 5.03 10.49 4.5 L10.67 3.36 Q10.76 2.83 11.36 2.83 L12.64 2.83 Q13.24 2.83 13.33 3.36 L13.51 4.5 Q13.6 5.03 14.13 5.25 L15.27 5.72 Q15.8 5.94 16.23 5.63 L17.17 4.95 Q17.6 4.64 18.02 5.06 L18.94 5.98 Q19.36 6.4 19.05 6.83 L18.37 7.77 Q18.06 8.2 18.28 8.73 L18.75 9.87 Q18.97 10.4 19.5 10.49 L20.64 10.67 Q21.17 10.76 21.17 11.36 L21.17 12.64 Q21.17 13.24 20.64 13.33 L19.5 13.51 Q18.97 13.6 18.75 14.13 L18.28 15.27 Q18.06 15.8 18.37 16.23 L19.05 17.17 Q19.36 17.6 18.94 18.02 L18.02 18.94 Q17.6 19.36 17.17 19.05 L16.23 18.37 Q15.8 18.06 15.27 18.28 L14.13 18.75 Q13.6 18.97 13.51 19.5 L13.33 20.64 Q13.24 21.17 12.64 21.17 L11.36 21.17 Q10.76 21.17 10.67 20.64 L10.49 19.5 Q10.4 18.97 9.87 18.75 L8.73 18.28 Q8.2 18.06 7.77 18.37 L6.83 19.05 Q6.4 19.36 5.98 18.94 L5.06 18.02 Q4.64 17.6 4.95 17.17 L5.63 16.23 Q5.94 15.8 5.72 15.27 L5.25 14.13 Q5.03 13.6 4.5 13.51 L3.36 13.33 Q2.83 13.24 2.83 12.64 L2.83 11.36 Q2.83 10.76 3.36 10.67 L4.5 10.49 Q5.03 10.4 5.25 9.87 L5.72 8.73 Q5.94 8.2 5.63 7.77 L4.95 6.83 Q4.64 6.4 5.06 5.98 L5.98 5.06 Q6.4 4.64 6.83 4.95 L7.77 5.63 Q8.2 5.94 8.73 5.72 Z\" />\n      </g>\n      <circle class=\"tx-paper-fill tx-dogear-fill\" cx=\"12\" cy=\"12\" r=\"4.6\" />\n      <circle class=\"tx-wash\" cx=\"12\" cy=\"12\" r=\"4.6\" opacity=\"0.65\" />\n      <circle class=\"tx-stroke\" cx=\"12\" cy=\"12\" r=\"3.2\" />\n      <circle class=\"tx-accent-fill tx-gear-hub\" cx=\"12\" cy=\"12\" r=\"1.6\" />\n    ",
+  "explorer": "\n      <defs>\n        <mask id=\"tx-exp-mask-__UID__\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\">\n          <rect x=\"0\" y=\"0\" width=\"24\" height=\"24\" fill=\"#ffffff\" />\n          <path d=\"M5.8 7.0 H12.4 L16.2 10.8 V19.4 C16.2 20.4 15.4 21.2 14.4 21.2 H5.8 C4.8 21.2 4.0 20.4 4.0 19.4 V8.8 C4.0 7.8 4.8 7.0 5.8 7.0 Z\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"1.6\" />\n        </mask>\n      </defs>\n      <g mask=\"url(#tx-exp-mask-__UID__)\">\n        <g class=\"tx-exp-back\">\n          <path class=\"tx-wash\" d=\"M9.4 3.0 H15.4 L19.6 7.2 V16.2 C19.6 17.1 18.9 17.8 18.0 17.8 H9.4 C8.5 17.8 7.8 17.1 7.8 16.2 V4.6 C7.8 3.7 8.5 3.0 9.4 3.0 Z\" />\n          <path class=\"tx-stroke\" d=\"M9.4 3.0 H15.4 L19.6 7.2 V16.2 C19.6 17.1 18.9 17.8 18.0 17.8 H9.4 C8.5 17.8 7.8 17.1 7.8 16.2 V4.6 C7.8 3.7 8.5 3.0 9.4 3.0 Z\" />\n          <path class=\"tx-stroke\" d=\"M15.4 3.0 V6.4 C15.4 6.9 15.8 7.2 16.3 7.2 H19.6\" />\n        </g>\n      </g>\n      <g class=\"tx-exp-front\">\n        <path class=\"tx-wash\" d=\"M5.8 7.0 H12.4 L16.2 10.8 V19.4 C16.2 20.4 15.4 21.2 14.4 21.2 H5.8 C4.8 21.2 4.0 20.4 4.0 19.4 V8.8 C4.0 7.8 4.8 7.0 5.8 7.0 Z\" opacity=\"0.55\" />\n        <path class=\"tx-stroke\" d=\"M5.8 7.0 H12.4 L16.2 10.8 V19.4 C16.2 20.4 15.4 21.2 14.4 21.2 H5.8 C4.8 21.2 4.0 20.4 4.0 19.4 V8.8 C4.0 7.8 4.8 7.0 5.8 7.0 Z\" />\n        <path class=\"tx-stroke\" d=\"M12.4 7.0 V10.0 C12.4 10.5 12.8 10.8 13.3 10.8 H16.2\" />\n        <line class=\"tx-accent-stroke\" x1=\"7.2\" y1=\"13.8\" x2=\"12.6\" y2=\"13.8\" />\n        <line class=\"tx-stroke\" x1=\"7.2\" y1=\"17.0\" x2=\"11.2\" y2=\"17.0\" />\n      </g>\n    ",
+  "toolbox": "\n      <clipPath id=\"tx-tbx-clip-__UID__\"><rect x=\"3.2\" y=\"7.6\" width=\"17.6\" height=\"12.6\" rx=\"2.6\" /></clipPath>\n      <g clip-path=\"url(#tx-tbx-clip-__UID__)\">\n        <rect class=\"tx-wash\" x=\"3.2\" y=\"7.6\" width=\"17.6\" height=\"5.4\" />\n      </g>\n      <g class=\"tx-tbx-lid\">\n        <path class=\"tx-stroke\" d=\"M8.6 7.6 V5.6 C8.6 4.7 9.3 4.0 10.2 4.0 H13.8 C14.7 4.0 15.4 4.7 15.4 5.6 V7.6\" />\n        <line class=\"tx-stroke\" x1=\"3.6\" y1=\"13.0\" x2=\"20.4\" y2=\"13.0\" />\n      </g>\n      <rect class=\"tx-stroke\" x=\"3.2\" y=\"7.6\" width=\"17.6\" height=\"12.6\" rx=\"2.6\" />\n      <rect class=\"tx-accent-fill tx-tbx-clasp\" x=\"10.0\" y=\"11.3\" width=\"4.0\" height=\"3.2\" rx=\"1.0\" />\n    ",
+  "outline": "\n      <rect class=\"tx-wash\" x=\"3.6\" y=\"4.8\" width=\"16.8\" height=\"3.6\" rx=\"1.8\" />\n      <circle class=\"tx-accent-fill tx-out-dot\" cx=\"5.2\" cy=\"6.6\" r=\"1.5\" />\n      <line class=\"tx-stroke tx-out-l1\" x1=\"9.2\" y1=\"6.6\" x2=\"19.6\" y2=\"6.6\" />\n      <line class=\"tx-stroke tx-out-l2\" x1=\"7.4\" y1=\"12.0\" x2=\"19.6\" y2=\"12.0\" />\n      <line class=\"tx-stroke tx-out-l3\" x1=\"11.0\" y1=\"17.4\" x2=\"19.6\" y2=\"17.4\" />\n      <line class=\"tx-accent-stroke tx-out-rail\" x1=\"5.2\" y1=\"10.4\" x2=\"5.2\" y2=\"17.4\" />\n    ",
+  "zen-focus": "\n      <rect class=\"tx-wash tx-zen-core\" x=\"7.4\" y=\"7.4\" width=\"9.2\" height=\"9.2\" rx=\"2.4\" />\n      <path class=\"tx-stroke tx-zen-tl\" d=\"M4.2 8.4 V5.8 C4.2 4.9 4.9 4.2 5.8 4.2 H8.4\" />\n      <path class=\"tx-stroke tx-zen-tr\" d=\"M15.6 4.2 H18.2 C19.1 4.2 19.8 4.9 19.8 5.8 V8.4\" />\n      <path class=\"tx-stroke tx-zen-bl\" d=\"M4.2 15.6 V18.2 C4.2 19.1 4.9 19.8 5.8 19.8 H8.4\" />\n      <path class=\"tx-stroke tx-zen-br\" d=\"M15.6 19.8 H18.2 C19.1 19.8 19.8 19.1 19.8 18.2 V15.6\" />\n      <circle class=\"tx-accent-fill tx-zen-dot\" cx=\"12\" cy=\"12\" r=\"2.0\" />\n    ",
+  "sidebar-toggle": "\n      <clipPath id=\"tx-sb-clip-__UID__\"><rect x=\"3.0\" y=\"4.2\" width=\"18.0\" height=\"15.6\" rx=\"2.8\" /></clipPath>\n      <g clip-path=\"url(#tx-sb-clip-__UID__)\">\n        <rect class=\"tx-wash tx-sb-pane\" x=\"3.0\" y=\"4.2\" width=\"6.2\" height=\"15.6\" />\n        <line class=\"tx-accent-stroke tx-sb-item\" x1=\"5.2\" y1=\"8.8\" x2=\"7.2\" y2=\"8.8\" />\n        <line class=\"tx-stroke tx-sb-item\" x1=\"5.2\" y1=\"12.2\" x2=\"7.2\" y2=\"12.2\" />\n      </g>\n      <rect class=\"tx-stroke\" x=\"3.0\" y=\"4.2\" width=\"18.0\" height=\"15.6\" rx=\"2.8\" />\n      <line class=\"tx-stroke tx-sb-seam\" x1=\"9.2\" y1=\"4.5\" x2=\"9.2\" y2=\"19.5\" />\n    ",
+  "layout-modern": "\n      <clipPath id=\"tx-lm-clip-__UID__\"><rect x=\"3.0\" y=\"4.2\" width=\"18.0\" height=\"15.6\" rx=\"2.8\" /></clipPath>\n      <g clip-path=\"url(#tx-lm-clip-__UID__)\">\n        <rect class=\"tx-wash\" x=\"3.0\" y=\"4.2\" width=\"18.0\" height=\"5.0\" />\n        <rect class=\"tx-accent-fill tx-lm-tab\" x=\"4.8\" y=\"5.9\" width=\"5.2\" height=\"1.8\" rx=\"0.9\" />\n      </g>\n      <rect class=\"tx-stroke\" x=\"3.0\" y=\"4.2\" width=\"18.0\" height=\"15.6\" rx=\"2.8\" />\n      <line class=\"tx-stroke\" x1=\"3.4\" y1=\"9.2\" x2=\"20.6\" y2=\"9.2\" />\n      <line class=\"tx-stroke\" x1=\"11.6\" y1=\"4.6\" x2=\"11.6\" y2=\"9.0\" />\n    ",
+  "layout-bookshelf": "\n      <clipPath id=\"tx-lb-clip-__UID__\"><rect x=\"3.0\" y=\"4.2\" width=\"18.0\" height=\"15.6\" rx=\"2.8\" /></clipPath>\n      <g clip-path=\"url(#tx-lb-clip-__UID__)\">\n        <rect class=\"tx-wash\" x=\"3.0\" y=\"4.2\" width=\"6.2\" height=\"15.6\" />\n        <rect class=\"tx-accent-fill tx-lb-pill\" x=\"4.9\" y=\"6.8\" width=\"2.4\" height=\"4.2\" rx=\"1.1\" />\n      </g>\n      <rect class=\"tx-stroke\" x=\"3.0\" y=\"4.2\" width=\"18.0\" height=\"15.6\" rx=\"2.8\" />\n      <line class=\"tx-stroke\" x1=\"9.2\" y1=\"4.6\" x2=\"9.2\" y2=\"19.4\" />\n      <line class=\"tx-stroke\" x1=\"12.2\" y1=\"9.6\" x2=\"17.8\" y2=\"9.6\" />\n      <line class=\"tx-stroke\" x1=\"12.2\" y1=\"13.6\" x2=\"16.2\" y2=\"13.6\" />\n    ",
+  "split-vertical": "\n      <clipPath id=\"tx-sv-clip-__UID__\"><rect x=\"3.0\" y=\"4.2\" width=\"18.0\" height=\"15.6\" rx=\"2.8\" /></clipPath>\n      <g clip-path=\"url(#tx-sv-clip-__UID__)\">\n        <rect class=\"tx-wash tx-sv-wash\" x=\"3.0\" y=\"12.0\" width=\"18.0\" height=\"7.8\" />\n        <rect class=\"tx-accent-fill tx-sv-ribbon\" x=\"5.6\" y=\"13.8\" width=\"5.8\" height=\"1.8\" rx=\"0.9\" />\n      </g>\n      <rect class=\"tx-stroke\" x=\"3.0\" y=\"4.2\" width=\"18.0\" height=\"15.6\" rx=\"2.8\" />\n      <line class=\"tx-stroke tx-sv-seam\" x1=\"3.4\" y1=\"12.0\" x2=\"20.6\" y2=\"12.0\" />\n    ",
+  "window-minimize": "\n      <rect class=\"tx-wash\" x=\"5.2\" y=\"10.4\" width=\"13.6\" height=\"3.2\" rx=\"1.6\" />\n      <line class=\"tx-stroke tx-win-min\" x1=\"5.6\" y1=\"12.0\" x2=\"18.4\" y2=\"12.0\" />\n    ",
+  "window-maximize": "\n      <g class=\"tx-win-max\">\n        <rect class=\"tx-wash\" x=\"5.2\" y=\"5.2\" width=\"13.6\" height=\"13.6\" rx=\"2.4\" />\n        <rect class=\"tx-stroke\" x=\"5.2\" y=\"5.2\" width=\"13.6\" height=\"13.6\" rx=\"2.4\" />\n      </g>\n    ",
+  "window-close": "\n      <g class=\"tx-win-close\">\n        <circle class=\"tx-wash\" cx=\"12\" cy=\"12\" r=\"7.4\" opacity=\"0.65\" />\n        <line class=\"tx-stroke\" x1=\"6.8\" y1=\"6.8\" x2=\"17.2\" y2=\"17.2\" />\n        <line class=\"tx-stroke\" x1=\"17.2\" y1=\"6.8\" x2=\"6.8\" y2=\"17.2\" />\n      </g>\n    ",
+  "plus": "\n      <circle class=\"tx-wash\" cx=\"12\" cy=\"12\" r=\"7.4\" opacity=\"0.7\" />\n      <g class=\"tx-plus-spin\">\n        <line class=\"tx-stroke\" x1=\"12\" y1=\"5.6\" x2=\"12\" y2=\"18.4\" />\n        <line class=\"tx-stroke\" x1=\"5.6\" y1=\"12\" x2=\"18.4\" y2=\"12\" />\n      </g>\n    ",
+  "close": "\n      <circle class=\"tx-wash\" cx=\"12\" cy=\"12\" r=\"6.8\" opacity=\"0.6\" />\n      <g class=\"tx-close-spin\">\n        <line class=\"tx-stroke\" x1=\"7.4\" y1=\"7.4\" x2=\"16.6\" y2=\"16.6\" />\n        <line class=\"tx-stroke\" x1=\"16.6\" y1=\"7.4\" x2=\"7.4\" y2=\"16.6\" />\n      </g>\n    ",
+  "chevron-down": "\n      <path class=\"tx-wash\" d=\"M6.2 9.2 L12.0 15.2 L17.8 9.2 Z\" opacity=\"0.7\" />\n      <path class=\"tx-stroke tx-chev-d\" d=\"M6.2 9.2 L12.0 15.2 L17.8 9.2\" />\n    ",
+  "chevron-right": "\n      <path class=\"tx-wash\" d=\"M9.2 6.2 L15.2 12.0 L9.2 17.8 Z\" opacity=\"0.7\" />\n      <path class=\"tx-stroke tx-chev-r\" d=\"M9.2 6.2 L15.2 12.0 L9.2 17.8\" />\n    ",
+  "folder-open": "\n      <path class=\"tx-stroke\" d=\"M3.4 17.4 V6.6 C3.4 5.5 4.3 4.6 5.4 4.6 H9.2 C9.8 4.6 10.4 4.9 10.8 5.4 L11.8 6.6 H17.8 C18.9 6.6 19.8 7.5 19.8 8.6 V10.4\" />\n      <g class=\"tx-fopen-flap\">\n        <path class=\"tx-wash\" d=\"M3.4 17.4 L5.4 11.0 C5.6 10.4 6.2 10.0 6.8 10.0 H19.6 C20.5 10.0 21.1 10.8 20.8 11.7 L19.1 17.6 C18.9 18.4 18.2 19.0 17.4 19.0 H4.8 C3.9 19.0 3.2 18.2 3.4 17.4 Z\" />\n        <path class=\"tx-stroke\" d=\"M3.4 17.4 L5.4 11.0 C5.6 10.4 6.2 10.0 6.8 10.0 H19.6 C20.5 10.0 21.1 10.8 20.8 11.7 L19.1 17.6 C18.9 18.4 18.2 19.0 17.4 19.0 H4.8 C3.9 19.0 3.2 18.2 3.4 17.4 Z\" />\n        <line class=\"tx-accent-stroke\" x1=\"8.2\" y1=\"13.6\" x2=\"12.8\" y2=\"13.6\" />\n      </g>\n    ",
+  "folder-plus": "\n      <g class=\"tx-lift-subtle\">\n        <path class=\"tx-wash\" d=\"M3.2 10.2 H20.8 V17.2 C20.8 18.4 19.8 19.4 18.6 19.4 H5.4 C4.2 19.4 3.2 18.4 3.2 17.2 Z\" />\n        <path class=\"tx-stroke\" d=\"M3.2 6.8 C3.2 5.6 4.2 4.6 5.4 4.6 H9.1 C9.7 4.6 10.3 4.9 10.7 5.4 L11.7 6.6 H18.6 C19.8 6.6 20.8 7.6 20.8 8.8 V17.2 C20.8 18.4 19.8 19.4 18.6 19.4 H5.4 C4.2 19.4 3.2 18.4 3.2 17.2 Z\" />\n        <g class=\"tx-fplus-badge\">\n          <line class=\"tx-accent-stroke\" x1=\"12\" y1=\"10.4\" x2=\"12\" y2=\"16.0\" />\n          <line class=\"tx-accent-stroke\" x1=\"9.2\" y1=\"13.2\" x2=\"14.8\" y2=\"13.2\" />\n        </g>\n      </g>\n    ",
+  "file-plus": "\n      <g class=\"tx-lift-subtle\">\n        <path class=\"tx-stroke\" d=\"M6.8 2.8 H13.8 L19.2 8.2 V19.0 C19.2 20.2 18.2 21.2 17.0 21.2 H6.8 C5.6 21.2 4.6 20.2 4.6 19.0 V5.0 C4.6 3.8 5.6 2.8 6.8 2.8 Z\" />\n        <path class=\"tx-wash\" d=\"M13.8 2.8 V6.8 C13.8 7.6 14.4 8.2 15.2 8.2 H19.2 Z\" />\n        <path class=\"tx-stroke\" d=\"M13.8 2.8 V6.8 C13.8 7.6 14.4 8.2 15.2 8.2 H19.2\" />\n        <g class=\"tx-docplus-badge\">\n          <line class=\"tx-accent-stroke\" x1=\"11.9\" y1=\"11.2\" x2=\"11.9\" y2=\"17.2\" />\n          <line class=\"tx-accent-stroke\" x1=\"8.9\" y1=\"14.2\" x2=\"14.9\" y2=\"14.2\" />\n        </g>\n      </g>\n    ",
+  "trash": "\n      <g class=\"tx-trash-lid\">\n        <path class=\"tx-stroke\" d=\"M9.0 6.6 V4.8 C9.0 4.0 9.6 3.4 10.4 3.4 H13.6 C14.4 3.4 15.0 4.0 15.0 4.8 V6.6\" />\n        <line class=\"tx-stroke\" x1=\"4.4\" y1=\"6.6\" x2=\"19.6\" y2=\"6.6\" />\n      </g>\n      <path class=\"tx-wash\" d=\"M6.4 7.0 H17.6 L16.8 18.8 C16.7 19.9 15.8 20.8 14.6 20.8 H9.4 C8.2 20.8 7.3 19.9 7.2 18.8 Z\" />\n      <path class=\"tx-stroke\" d=\"M6.4 6.6 L7.2 18.8 C7.3 19.9 8.2 20.8 9.4 20.8 H14.6 C15.8 20.8 16.7 19.9 16.8 18.8 L17.6 6.6\" />\n      <line class=\"tx-accent-stroke\" x1=\"10.0\" y1=\"10.8\" x2=\"10.2\" y2=\"16.8\" />\n      <line class=\"tx-accent-stroke\" x1=\"14.0\" y1=\"10.8\" x2=\"13.8\" y2=\"16.8\" />\n    ",
+  "command": "\n      <g class=\"tx-cmd-pulse\">\n        <rect class=\"tx-wash\" x=\"9.0\" y=\"9.0\" width=\"6.0\" height=\"6.0\" />\n        <path class=\"tx-stroke\" d=\"M9.0 9.0 V6.5 A2.5 2.5 0 1 0 6.5 9.0 H17.5 A2.5 2.5 0 1 0 15.0 6.5 V17.5 A2.5 2.5 0 1 0 17.5 15.0 H6.5 A2.5 2.5 0 1 0 9.0 17.5 Z\" />\n        <circle class=\"tx-accent-fill\" cx=\"12\" cy=\"12\" r=\"1.4\" />\n      </g>\n    ",
+  "history": "\n      <circle class=\"tx-wash\" cx=\"12.2\" cy=\"12.0\" r=\"7.2\" opacity=\"0.7\" />\n      <g class=\"tx-hist-arc\">\n        <path class=\"tx-stroke\" d=\"M4.8 11.2 A7.4 7.4 0 1 1 6.8 17.2\" />\n        <path class=\"tx-stroke\" d=\"M4.6 7.4 V11.2 H8.4\" />\n      </g>\n      <g class=\"tx-hist-hand\">\n        <path class=\"tx-accent-stroke\" d=\"M12.2 8.2 V12.2 L15.2 14.0\" />\n      </g>\n    ",
+  "breadcrumb-path": "\n      <rect class=\"tx-wash\" x=\"3.2\" y=\"8.4\" width=\"17.6\" height=\"7.2\" rx=\"2.4\" />\n      <line class=\"tx-stroke tx-bc-1\" x1=\"4.0\" y1=\"12.0\" x2=\"7.2\" y2=\"12.0\" />\n      <path class=\"tx-stroke tx-bc-2\" d=\"M9.6 9.8 L11.8 12.0 L9.6 14.2\" />\n      <line class=\"tx-accent-stroke tx-bc-3\" x1=\"14.2\" y1=\"12.0\" x2=\"20.0\" y2=\"12.0\" />\n    ",
+  "open-docs": "\n      <defs>\n        <mask id=\"tx-odocs-mask-__UID__\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\">\n          <rect x=\"0\" y=\"0\" width=\"24\" height=\"24\" fill=\"#ffffff\" />\n          <rect x=\"4.0\" y=\"9.2\" width=\"12.4\" height=\"11.2\" rx=\"2.2\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"1.6\" />\n        </mask>\n      </defs>\n      <g mask=\"url(#tx-odocs-mask-__UID__)\">\n        <g class=\"tx-odocs-back\">\n          <rect class=\"tx-wash\" x=\"7.6\" y=\"3.8\" width=\"12.4\" height=\"11.2\" rx=\"2.2\" />\n          <rect class=\"tx-stroke\" x=\"7.6\" y=\"3.8\" width=\"12.4\" height=\"11.2\" rx=\"2.2\" />\n        </g>\n      </g>\n      <rect class=\"tx-wash\" x=\"4.0\" y=\"9.2\" width=\"12.4\" height=\"11.2\" rx=\"2.2\" opacity=\"0.55\" />\n      <rect class=\"tx-stroke\" x=\"4.0\" y=\"9.2\" width=\"12.4\" height=\"11.2\" rx=\"2.2\" />\n      <line class=\"tx-accent-stroke\" x1=\"7.0\" y1=\"13.2\" x2=\"13.4\" y2=\"13.2\" />\n      <line class=\"tx-stroke\" x1=\"7.0\" y1=\"16.4\" x2=\"11.6\" y2=\"16.4\" />\n    ",
+  "rich-mode": "\n      <path class=\"tx-wash\" d=\"M3.6 18.2 L7.8 6.4 L12.0 18.2 Z\" opacity=\"0.85\" />\n      <path class=\"tx-stroke\" d=\"M3.6 18.2 L7.8 6.4 L12.0 18.2\" />\n      <line class=\"tx-stroke\" x1=\"5.2\" y1=\"14.2\" x2=\"10.4\" y2=\"14.2\" />\n      <line class=\"tx-accent-stroke tx-rm-l1\" x1=\"14.6\" y1=\"8.2\" x2=\"20.4\" y2=\"8.2\" />\n      <line class=\"tx-stroke tx-rm-l2\" x1=\"14.6\" y1=\"12.4\" x2=\"20.4\" y2=\"12.4\" />\n      <line class=\"tx-stroke tx-rm-l3\" x1=\"14.6\" y1=\"16.6\" x2=\"18.8\" y2=\"16.6\" />\n    ",
+  "source-mode": "\n      <rect class=\"tx-wash\" x=\"3.2\" y=\"4.8\" width=\"17.6\" height=\"14.4\" rx=\"2.8\" />\n      <rect class=\"tx-stroke\" x=\"3.2\" y=\"4.8\" width=\"17.6\" height=\"14.4\" rx=\"2.8\" />\n      <path class=\"tx-stroke tx-src-chev\" d=\"M7.2 9.2 L10.4 12.0 L7.2 14.8\" />\n      <line class=\"tx-accent-stroke tx-src-cur\" x1=\"12.6\" y1=\"14.8\" x2=\"17.0\" y2=\"14.8\" />\n    ",
+  "italic": "\n      <g class=\"tx-italic-lean\">\n        <path class=\"tx-wash\" d=\"M12.2 5.2 H15.8 L11.8 18.8 H8.2 Z\" opacity=\"0.85\" />\n        <line class=\"tx-stroke\" x1=\"10.2\" y1=\"5.2\" x2=\"17.6\" y2=\"5.2\" />\n        <line class=\"tx-stroke\" x1=\"6.4\" y1=\"18.8\" x2=\"13.8\" y2=\"18.8\" />\n        <line class=\"tx-accent-stroke\" x1=\"14.0\" y1=\"5.2\" x2=\"10.0\" y2=\"18.8\" />\n      </g>\n    ",
+  "strikethrough": "\n      <rect class=\"tx-wash\" x=\"4.0\" y=\"10.4\" width=\"16.0\" height=\"3.2\" rx=\"1.6\" />\n      <path class=\"tx-stroke\" d=\"M16.2 7.6 C15.5 5.8 13.8 4.8 11.8 4.8 C9.2 4.8 7.6 6.2 7.6 8.0 C7.6 9.1 8.1 9.9 9.0 10.4\" />\n      <path class=\"tx-stroke\" d=\"M15.6 13.8 C16.3 14.4 16.6 15.2 16.6 16.2 C16.6 18.0 14.8 19.2 12.0 19.2 C9.6 19.2 7.9 18.2 7.2 16.4\" />\n      <line class=\"tx-accent-stroke tx-strike-bar\" x1=\"4.0\" y1=\"12.0\" x2=\"20.0\" y2=\"12.0\" />\n    ",
+  "inline-code": "\n      <rect class=\"tx-wash\" x=\"8.6\" y=\"6.2\" width=\"6.8\" height=\"11.6\" rx=\"2.0\" />\n      <path class=\"tx-stroke tx-code-l\" d=\"M8.0 7.6 L3.6 12.0 L8.0 16.4\" />\n      <path class=\"tx-stroke tx-code-r\" d=\"M16.0 7.6 L20.4 12.0 L16.0 16.4\" />\n      <line class=\"tx-accent-stroke\" x1=\"13.6\" y1=\"5.6\" x2=\"10.4\" y2=\"18.4\" />\n    ",
+  "link": "\n      <rect class=\"tx-wash\" x=\"7.6\" y=\"9.2\" width=\"8.8\" height=\"5.6\" rx=\"2.8\" transform=\"rotate(-45 12 12)\" />\n      <g class=\"tx-link-a\">\n        <path class=\"tx-stroke\" d=\"M10.4 13.6 A3.6 3.6 0 0 1 9.8 8.8 L12.4 6.2 A3.6 3.6 0 0 1 17.5 11.3 L16.0 12.8\" />\n      </g>\n      <g class=\"tx-link-b\">\n        <path class=\"tx-stroke\" d=\"M13.6 10.4 A3.6 3.6 0 0 1 14.2 15.2 L11.6 17.8 A3.6 3.6 0 0 1 6.5 12.7 L8.0 11.2\" />\n      </g>\n      <line class=\"tx-accent-stroke\" x1=\"9.8\" y1=\"14.2\" x2=\"14.2\" y2=\"9.8\" />\n    ",
+  "heading": "\n      <g class=\"tx-lift-subtle\">\n        <rect class=\"tx-wash\" x=\"5.4\" y=\"4.8\" width=\"13.2\" height=\"7.2\" rx=\"1.6\" />\n        <line class=\"tx-stroke\" x1=\"6.4\" y1=\"4.8\" x2=\"6.4\" y2=\"19.2\" />\n        <line class=\"tx-stroke\" x1=\"17.6\" y1=\"4.8\" x2=\"17.6\" y2=\"19.2\" />\n        <line class=\"tx-accent-stroke tx-head-bar\" x1=\"6.4\" y1=\"12.0\" x2=\"17.6\" y2=\"12.0\" />\n      </g>\n    ",
+  "list-ordered": "\n      <rect class=\"tx-wash\" x=\"3.6\" y=\"4.8\" width=\"4.4\" height=\"14.4\" rx=\"1.6\" />\n      <path class=\"tx-accent-stroke\" d=\"M4.8 6.8 L6.0 5.8 V9.2\" />\n      <path class=\"tx-stroke\" d=\"M4.6 14.4 H7.0 L4.6 17.8 H7.2\" />\n      <line class=\"tx-stroke tx-rm-l1\" x1=\"10.6\" y1=\"7.2\" x2=\"20.0\" y2=\"7.2\" />\n      <line class=\"tx-stroke tx-rm-l2\" x1=\"10.6\" y1=\"12.0\" x2=\"20.0\" y2=\"12.0\" />\n      <line class=\"tx-stroke tx-rm-l3\" x1=\"10.6\" y1=\"16.8\" x2=\"20.0\" y2=\"16.8\" />\n    ",
+  "list-unordered": "\n      <circle class=\"tx-accent-fill tx-bul-1\" cx=\"5.4\" cy=\"7.2\" r=\"1.5\" />\n      <circle class=\"tx-wash\" cx=\"5.4\" cy=\"12.0\" r=\"2.2\" />\n      <circle class=\"tx-stroke tx-bul-2\" cx=\"5.4\" cy=\"12.0\" r=\"1.1\" />\n      <circle class=\"tx-stroke tx-bul-3\" cx=\"5.4\" cy=\"16.8\" r=\"1.1\" />\n      <line class=\"tx-stroke tx-rm-l1\" x1=\"10.0\" y1=\"7.2\" x2=\"20.0\" y2=\"7.2\" />\n      <line class=\"tx-stroke tx-rm-l2\" x1=\"10.0\" y1=\"12.0\" x2=\"20.0\" y2=\"12.0\" />\n      <line class=\"tx-stroke tx-rm-l3\" x1=\"10.0\" y1=\"16.8\" x2=\"20.0\" y2=\"16.8\" />\n    ",
+  "task-checkbox": "\n      <rect class=\"tx-wash\" x=\"3.8\" y=\"3.8\" width=\"16.4\" height=\"16.4\" rx=\"3.4\" />\n      <rect class=\"tx-stroke\" x=\"3.8\" y=\"3.8\" width=\"16.4\" height=\"16.4\" rx=\"3.4\" />\n      <path class=\"tx-accent-stroke tx-chk-draw\" d=\"M8.0 12.2 L10.9 15.0 L16.2 9.4\" />\n    ",
+  "quote": "\n      <rect class=\"tx-wash\" x=\"4.4\" y=\"5.0\" width=\"15.6\" height=\"14.0\" rx=\"2.2\" opacity=\"0.65\" />\n      <line class=\"tx-accent-stroke tx-quote-bar\" x1=\"4.8\" y1=\"5.4\" x2=\"4.8\" y2=\"18.6\" />\n      <line class=\"tx-stroke tx-rm-l1\" x1=\"9.2\" y1=\"7.8\" x2=\"19.2\" y2=\"7.8\" />\n      <line class=\"tx-stroke tx-rm-l2\" x1=\"9.2\" y1=\"12.0\" x2=\"17.8\" y2=\"12.0\" />\n      <line class=\"tx-stroke tx-rm-l3\" x1=\"9.2\" y1=\"16.2\" x2=\"15.0\" y2=\"16.2\" />\n    ",
+  "code-block": "\n      <clipPath id=\"tx-cb-clip-__UID__\"><rect x=\"3.0\" y=\"4.0\" width=\"18.0\" height=\"16.0\" rx=\"2.8\" /></clipPath>\n      <g clip-path=\"url(#tx-cb-clip-__UID__)\">\n        <rect class=\"tx-wash\" x=\"3.0\" y=\"4.0\" width=\"18.0\" height=\"4.4\" />\n      </g>\n      <rect class=\"tx-stroke\" x=\"3.0\" y=\"4.0\" width=\"18.0\" height=\"16.0\" rx=\"2.8\" />\n      <line class=\"tx-stroke\" x1=\"3.4\" y1=\"8.4\" x2=\"20.6\" y2=\"8.4\" />\n      <path class=\"tx-accent-stroke tx-code-l\" d=\"M9.6 11.6 L6.8 14.2 L9.6 16.8\" />\n      <path class=\"tx-accent-stroke tx-code-r\" d=\"M14.4 11.6 L17.2 14.2 L14.4 16.8\" />\n    ",
+  "divider-hr": "\n      <rect class=\"tx-wash\" x=\"5.6\" y=\"4.8\" width=\"12.8\" height=\"3.0\" rx=\"1.5\" />\n      <rect class=\"tx-wash\" x=\"5.6\" y=\"16.2\" width=\"12.8\" height=\"3.0\" rx=\"1.5\" />\n      <line class=\"tx-stroke\" x1=\"6.4\" y1=\"6.4\" x2=\"17.6\" y2=\"6.4\" />\n      <line class=\"tx-accent-stroke tx-hr-sweep\" x1=\"3.4\" y1=\"12.0\" x2=\"20.6\" y2=\"12.0\" />\n      <line class=\"tx-stroke\" x1=\"6.4\" y1=\"17.6\" x2=\"17.6\" y2=\"17.6\" />\n    ",
+  "image": "\n      <clipPath id=\"tx-img-clip-__UID__\"><rect x=\"3.2\" y=\"4.2\" width=\"17.6\" height=\"15.6\" rx=\"2.8\" /></clipPath>\n      <g clip-path=\"url(#tx-img-clip-__UID__)\">\n        <path class=\"tx-wash\" d=\"M3.2 17.0 L8.8 11.4 L12.8 15.2 L15.8 12.4 L20.8 17.4 V20.0 H3.2 Z\" />\n      </g>\n      <rect class=\"tx-stroke\" x=\"3.2\" y=\"4.2\" width=\"17.6\" height=\"15.6\" rx=\"2.8\" />\n      <path class=\"tx-stroke\" d=\"M3.8 16.8 L8.8 11.6 L12.8 15.2 L15.8 12.4 L20.2 16.8\" />\n      <circle class=\"tx-accent-fill tx-img-sun\" cx=\"15.6\" cy=\"8.4\" r=\"1.6\" />\n    ",
+  "formula-math": "\n      <path class=\"tx-wash\" d=\"M17.6 5.2 H6.4 L12.2 12.0 L6.4 18.8 H17.6 Z\" opacity=\"0.7\" />\n      <path class=\"tx-stroke tx-math-sig\" d=\"M17.8 6.4 V5.0 H6.4 L12.4 12.0 L6.4 19.0 H17.8 V17.6\" />\n      <circle class=\"tx-accent-fill tx-gear-hub\" cx=\"16.8\" cy=\"12.0\" r=\"1.4\" />\n    ",
+  "drag-handle": "\n      <rect class=\"tx-wash\" x=\"6.4\" y=\"3.8\" width=\"11.2\" height=\"16.4\" rx=\"2.8\" opacity=\"0.65\" />\n      <g class=\"tx-drag-lift\">\n        <circle class=\"tx-accent-fill\" cx=\"9.2\" cy=\"7.2\" r=\"1.4\" />\n        <circle class=\"tx-accent-fill\" cx=\"14.8\" cy=\"7.2\" r=\"1.4\" />\n        <circle class=\"tx-stroke-dot\" cx=\"9.2\" cy=\"12.0\" r=\"1.4\" />\n        <circle class=\"tx-stroke-dot\" cx=\"14.8\" cy=\"12.0\" r=\"1.4\" />\n        <circle class=\"tx-stroke-dot\" cx=\"9.2\" cy=\"16.8\" r=\"1.4\" />\n        <circle class=\"tx-stroke-dot\" cx=\"14.8\" cy=\"16.8\" r=\"1.4\" />\n      </g>\n    ",
+  "yaml-frontmatter": "\n      <rect class=\"tx-wash\" x=\"8.6\" y=\"6.6\" width=\"6.8\" height=\"10.8\" rx=\"1.8\" />\n      <path class=\"tx-stroke tx-code-l\" d=\"M8.4 4.8 C6.8 4.8 6.4 5.8 6.4 7.0 V9.8 C6.4 11.0 5.6 11.8 4.4 12.0 C5.6 12.2 6.4 13.0 6.4 14.2 V17.0 C6.4 18.2 6.8 19.2 8.4 19.2\" />\n      <path class=\"tx-stroke tx-code-r\" d=\"M15.6 4.8 C17.2 4.8 17.6 5.8 17.6 7.0 V9.8 C17.6 11.0 18.4 11.8 19.6 12.0 C18.4 12.2 17.6 13.0 17.6 14.2 V17.0 C17.6 18.2 17.2 19.2 15.6 19.2\" />\n      <line class=\"tx-accent-stroke\" x1=\"10.2\" y1=\"10.0\" x2=\"13.8\" y2=\"10.0\" />\n      <line class=\"tx-stroke\" x1=\"10.2\" y1=\"14.0\" x2=\"13.8\" y2=\"14.0\" />\n    ",
+  "undo": "\n      <g class=\"tx-undo-rock\">\n        <path class=\"tx-wash\" d=\"M5.6 9.4 H14.4 C17.4 9.4 19.6 11.4 19.6 14.2 C19.6 16.8 17.6 18.6 14.8 18.6 H9.6 V13.6 H5.6 Z\" opacity=\"0.6\" />\n        <path class=\"tx-stroke\" d=\"M8.6 5.6 L4.6 9.4 L8.6 13.2\" />\n        <path class=\"tx-stroke\" d=\"M5.2 9.4 H14.4 C17.4 9.4 19.6 11.4 19.6 14.2 C19.6 16.8 17.6 18.6 14.8 18.6 H9.8\" />\n        <circle class=\"tx-accent-fill\" cx=\"9.8\" cy=\"18.6\" r=\"1.3\" />\n      </g>\n    ",
+  "redo": "\n      <g class=\"tx-redo-rock\">\n        <path class=\"tx-wash\" d=\"M18.4 9.4 H9.6 C6.6 9.4 4.4 11.4 4.4 14.2 C4.4 16.8 6.4 18.6 9.2 18.6 H14.4 V13.6 H18.4 Z\" opacity=\"0.6\" />\n        <path class=\"tx-stroke\" d=\"M15.4 5.6 L19.4 9.4 L15.4 13.2\" />\n        <path class=\"tx-stroke\" d=\"M18.8 9.4 H9.6 C6.6 9.4 4.4 11.4 4.4 14.2 C4.4 16.8 6.4 18.6 9.2 18.6 H14.2\" />\n        <circle class=\"tx-accent-fill\" cx=\"14.2\" cy=\"18.6\" r=\"1.3\" />\n      </g>\n    ",
+  "cut": "\n      <circle class=\"tx-wash\" cx=\"6.8\" cy=\"7.2\" r=\"2.8\" />\n      <circle class=\"tx-wash\" cx=\"6.8\" cy=\"16.8\" r=\"2.8\" />\n      <g class=\"tx-cut-top\">\n        <circle class=\"tx-stroke\" cx=\"6.8\" cy=\"7.2\" r=\"2.8\" />\n        <line class=\"tx-stroke\" x1=\"9.1\" y1=\"8.8\" x2=\"19.6\" y2=\"16.4\" />\n      </g>\n      <g class=\"tx-cut-bot\">\n        <circle class=\"tx-stroke\" cx=\"6.8\" cy=\"16.8\" r=\"2.8\" />\n        <line class=\"tx-stroke\" x1=\"9.1\" y1=\"15.2\" x2=\"19.6\" y2=\"7.6\" />\n      </g>\n      <circle class=\"tx-accent-fill\" cx=\"13.8\" cy=\"12.0\" r=\"1.35\" />\n    ",
+  "copy": "\n      <defs>\n        <mask id=\"tx-copy-mask-__UID__\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\">\n          <rect x=\"0\" y=\"0\" width=\"24\" height=\"24\" fill=\"#ffffff\" />\n          <g class=\"tx-copy-front\">\n            <rect x=\"8.6\" y=\"8.4\" width=\"11.4\" height=\"11.8\" rx=\"2.4\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"1.6\" />\n          </g>\n        </mask>\n      </defs>\n      <g mask=\"url(#tx-copy-mask-__UID__)\">\n        <rect class=\"tx-wash\" x=\"4.0\" y=\"3.8\" width=\"11.4\" height=\"11.8\" rx=\"2.4\" />\n        <rect class=\"tx-stroke\" x=\"4.0\" y=\"3.8\" width=\"11.4\" height=\"11.8\" rx=\"2.4\" />\n      </g>\n      <g class=\"tx-copy-front\">\n        <rect class=\"tx-wash\" x=\"8.6\" y=\"8.4\" width=\"11.4\" height=\"11.8\" rx=\"2.4\" opacity=\"0.55\" />\n        <rect class=\"tx-stroke\" x=\"8.6\" y=\"8.4\" width=\"11.4\" height=\"11.8\" rx=\"2.4\" />\n        <line class=\"tx-accent-stroke\" x1=\"11.6\" y1=\"13.2\" x2=\"17.0\" y2=\"13.2\" />\n        <line class=\"tx-stroke\" x1=\"11.6\" y1=\"16.4\" x2=\"15.4\" y2=\"16.4\" />\n      </g>\n    ",
+  "paste": "\n      <path class=\"tx-wash\" d=\"M5.4 6.2 H18.6 C19.5 6.2 20.2 6.9 20.2 7.8 V19.0 C20.2 19.9 19.5 20.6 18.6 20.6 H5.4 C4.5 20.6 3.8 19.9 3.8 19.0 V7.8 C3.8 6.9 4.5 6.2 5.4 6.2 Z\" opacity=\"0.65\" />\n      <path class=\"tx-stroke\" d=\"M8.6 5.6 H5.8 C4.7 5.6 3.8 6.5 3.8 7.6 V18.8 C3.8 19.9 4.7 20.8 5.8 20.8 H18.2 C19.3 20.8 20.2 19.9 20.2 18.8 V7.6 C20.2 6.5 19.3 5.6 18.2 5.6 H15.4\" />\n      <rect class=\"tx-stroke\" x=\"8.6\" y=\"3.4\" width=\"6.8\" height=\"3.8\" rx=\"1.4\" />\n      <g class=\"tx-paste-sheet\">\n        <line class=\"tx-accent-stroke\" x1=\"8.0\" y1=\"12.2\" x2=\"16.0\" y2=\"12.2\" />\n        <line class=\"tx-stroke\" x1=\"8.0\" y1=\"15.8\" x2=\"13.8\" y2=\"15.8\" />\n      </g>\n    ",
+  "select-all": "\n      <rect class=\"tx-wash tx-sel-inner\" x=\"7.4\" y=\"7.4\" width=\"9.2\" height=\"9.2\" rx=\"1.8\" />\n      <g class=\"tx-sel-frame\">\n        <path class=\"tx-stroke\" d=\"M4.0 8.0 V5.6 C4.0 4.7 4.7 4.0 5.6 4.0 H8.0\" />\n        <path class=\"tx-stroke\" d=\"M16.0 4.0 H18.4 C19.3 4.0 20.0 4.7 20.0 5.6 V8.0\" />\n        <path class=\"tx-stroke\" d=\"M4.0 16.0 V18.4 C4.0 19.3 4.7 20.0 5.6 20.0 H8.0\" />\n        <path class=\"tx-stroke\" d=\"M16.0 20.0 H18.4 C19.3 20.0 20.0 19.3 20.0 18.4 V16.0\" />\n      </g>\n      <line class=\"tx-accent-stroke\" x1=\"8.6\" y1=\"10.4\" x2=\"15.4\" y2=\"10.4\" />\n      <line class=\"tx-accent-stroke\" x1=\"8.6\" y1=\"13.8\" x2=\"13.8\" y2=\"13.8\" />\n    ",
+  "row-insert-above": "\n      <g class=\"tx-row-up\">\n        <rect class=\"tx-wash\" x=\"3.4\" y=\"3.8\" width=\"17.2\" height=\"5.2\" rx=\"1.8\" />\n        <rect class=\"tx-accent-stroke\" x=\"3.4\" y=\"3.8\" width=\"17.2\" height=\"5.2\" rx=\"1.8\" />\n      </g>\n      <g class=\"tx-row-body-down\">\n        <rect class=\"tx-stroke\" x=\"3.4\" y=\"12.0\" width=\"17.2\" height=\"8.2\" rx=\"2.0\" />\n        <line class=\"tx-stroke\" x1=\"9.2\" y1=\"12.2\" x2=\"9.2\" y2=\"20.0\" />\n        <line class=\"tx-stroke\" x1=\"14.8\" y1=\"12.2\" x2=\"14.8\" y2=\"20.0\" />\n      </g>\n    ",
+  "row-insert-below": "\n      <g class=\"tx-row-body-up\">\n        <rect class=\"tx-stroke\" x=\"3.4\" y=\"3.8\" width=\"17.2\" height=\"8.2\" rx=\"2.0\" />\n        <line class=\"tx-stroke\" x1=\"9.2\" y1=\"4.0\" x2=\"9.2\" y2=\"11.8\" />\n        <line class=\"tx-stroke\" x1=\"14.8\" y1=\"4.0\" x2=\"14.8\" y2=\"11.8\" />\n      </g>\n      <g class=\"tx-row-down\">\n        <rect class=\"tx-wash\" x=\"3.4\" y=\"15.0\" width=\"17.2\" height=\"5.2\" rx=\"1.8\" />\n        <rect class=\"tx-accent-stroke\" x=\"3.4\" y=\"15.0\" width=\"17.2\" height=\"5.2\" rx=\"1.8\" />\n      </g>\n    ",
+  "row-delete": "\n      <rect class=\"tx-stroke\" x=\"3.4\" y=\"3.8\" width=\"17.2\" height=\"4.4\" rx=\"1.5\" />\n      <g class=\"tx-row-del\">\n        <rect class=\"tx-wash\" x=\"3.4\" y=\"9.8\" width=\"17.2\" height=\"4.4\" rx=\"1.5\" />\n        <line class=\"tx-accent-stroke\" x1=\"8.6\" y1=\"12.0\" x2=\"15.4\" y2=\"12.0\" />\n      </g>\n      <rect class=\"tx-stroke\" x=\"3.4\" y=\"15.8\" width=\"17.2\" height=\"4.4\" rx=\"1.5\" />\n    ",
+  "col-insert-left": "\n      <g class=\"tx-col-left\">\n        <rect class=\"tx-wash\" x=\"3.8\" y=\"3.4\" width=\"5.2\" height=\"17.2\" rx=\"1.8\" />\n        <rect class=\"tx-accent-stroke\" x=\"3.8\" y=\"3.4\" width=\"5.2\" height=\"17.2\" rx=\"1.8\" />\n      </g>\n      <g class=\"tx-col-body-right\">\n        <rect class=\"tx-stroke\" x=\"12.0\" y=\"3.4\" width=\"8.2\" height=\"17.2\" rx=\"2.0\" />\n        <line class=\"tx-stroke\" x1=\"12.2\" y1=\"9.2\" x2=\"20.0\" y2=\"9.2\" />\n        <line class=\"tx-stroke\" x1=\"12.2\" y1=\"14.8\" x2=\"20.0\" y2=\"14.8\" />\n      </g>\n    ",
+  "col-insert-right": "\n      <g class=\"tx-col-body-left\">\n        <rect class=\"tx-stroke\" x=\"3.8\" y=\"3.4\" width=\"8.2\" height=\"17.2\" rx=\"2.0\" />\n        <line class=\"tx-stroke\" x1=\"4.0\" y1=\"9.2\" x2=\"11.8\" y2=\"9.2\" />\n        <line class=\"tx-stroke\" x1=\"4.0\" y1=\"14.8\" x2=\"11.8\" y2=\"14.8\" />\n      </g>\n      <g class=\"tx-col-right\">\n        <rect class=\"tx-wash\" x=\"15.0\" y=\"3.4\" width=\"5.2\" height=\"17.2\" rx=\"1.8\" />\n        <rect class=\"tx-accent-stroke\" x=\"15.0\" y=\"3.4\" width=\"5.2\" height=\"17.2\" rx=\"1.8\" />\n      </g>\n    ",
+  "col-delete": "\n      <rect class=\"tx-stroke\" x=\"3.8\" y=\"3.4\" width=\"4.4\" height=\"17.2\" rx=\"1.5\" />\n      <g class=\"tx-col-del\">\n        <rect class=\"tx-wash\" x=\"9.8\" y=\"3.4\" width=\"4.4\" height=\"17.2\" rx=\"1.5\" />\n        <line class=\"tx-accent-stroke\" x1=\"12.0\" y1=\"8.6\" x2=\"12.0\" y2=\"15.4\" />\n      </g>\n      <rect class=\"tx-stroke\" x=\"15.8\" y=\"3.4\" width=\"4.4\" height=\"17.2\" rx=\"1.5\" />\n    ",
+  "align-left": "\n      <rect class=\"tx-wash\" x=\"3.6\" y=\"4.8\" width=\"4.4\" height=\"14.4\" rx=\"1.6\" />\n      <line class=\"tx-accent-stroke tx-al-1\" x1=\"4.0\" y1=\"6.4\" x2=\"19.6\" y2=\"6.4\" />\n      <line class=\"tx-stroke tx-al-2\" x1=\"4.0\" y1=\"10.2\" x2=\"14.2\" y2=\"10.2\" />\n      <line class=\"tx-stroke tx-al-3\" x1=\"4.0\" y1=\"14.0\" x2=\"18.0\" y2=\"14.0\" />\n      <line class=\"tx-stroke tx-al-4\" x1=\"4.0\" y1=\"17.8\" x2=\"12.4\" y2=\"17.8\" />\n    ",
+  "align-center": "\n      <rect class=\"tx-wash\" x=\"9.6\" y=\"4.8\" width=\"4.8\" height=\"14.4\" rx=\"1.6\" />\n      <line class=\"tx-accent-stroke tx-ac-1\" x1=\"4.2\" y1=\"6.4\" x2=\"19.8\" y2=\"6.4\" />\n      <line class=\"tx-stroke tx-ac-2\" x1=\"6.8\" y1=\"10.2\" x2=\"17.2\" y2=\"10.2\" />\n      <line class=\"tx-stroke tx-ac-3\" x1=\"5.0\" y1=\"14.0\" x2=\"19.0\" y2=\"14.0\" />\n      <line class=\"tx-stroke tx-ac-4\" x1=\"7.8\" y1=\"17.8\" x2=\"16.2\" y2=\"17.8\" />\n    ",
+  "align-right": "\n      <rect class=\"tx-wash\" x=\"16.0\" y=\"4.8\" width=\"4.4\" height=\"14.4\" rx=\"1.6\" />\n      <line class=\"tx-accent-stroke tx-ar-1\" x1=\"4.4\" y1=\"6.4\" x2=\"20.0\" y2=\"6.4\" />\n      <line class=\"tx-stroke tx-ar-2\" x1=\"9.8\" y1=\"10.2\" x2=\"20.0\" y2=\"10.2\" />\n      <line class=\"tx-stroke tx-ar-3\" x1=\"6.0\" y1=\"14.0\" x2=\"20.0\" y2=\"14.0\" />\n      <line class=\"tx-stroke tx-ar-4\" x1=\"11.6\" y1=\"17.8\" x2=\"20.0\" y2=\"17.8\" />\n    ",
+  "replace": "\n      <rect class=\"tx-wash\" x=\"4.6\" y=\"7.6\" width=\"14.8\" height=\"8.8\" rx=\"2.6\" opacity=\"0.65\" />\n      <g class=\"tx-rep-top\">\n        <path class=\"tx-accent-stroke\" d=\"M4.6 8.6 H18.8\" />\n        <path class=\"tx-accent-stroke\" d=\"M15.4 5.2 L19.0 8.6 L15.4 12.0\" />\n      </g>\n      <g class=\"tx-rep-bot\">\n        <path class=\"tx-stroke\" d=\"M19.4 15.4 H5.2\" />\n        <path class=\"tx-stroke\" d=\"M8.6 12.0 L5.0 15.4 L8.6 18.8\" />\n      </g>\n    ",
+  "match-case": "\n      <g class=\"tx-case-upper\">\n        <path class=\"tx-wash\" d=\"M3.4 17.6 L7.6 6.4 L11.8 17.6 Z\" opacity=\"0.85\" />\n        <path class=\"tx-accent-stroke\" d=\"M3.4 17.6 L7.6 6.4 L11.8 17.6\" />\n        <line class=\"tx-accent-stroke\" x1=\"5.0\" y1=\"14.0\" x2=\"10.2\" y2=\"14.0\" />\n      </g>\n      <line class=\"tx-stroke\" x1=\"19.8\" y1=\"12.0\" x2=\"19.8\" y2=\"17.6\" />\n      <circle class=\"tx-stroke\" cx=\"17.0\" cy=\"14.8\" r=\"2.8\" />\n    ",
+  "whole-word": "\n      <rect class=\"tx-wash\" x=\"4.6\" y=\"6.8\" width=\"14.8\" height=\"8.0\" rx=\"2.0\" />\n      <circle class=\"tx-stroke\" cx=\"7.4\" cy=\"11.2\" r=\"2.5\" />\n      <line class=\"tx-stroke\" x1=\"9.9\" y1=\"8.8\" x2=\"9.9\" y2=\"13.7\" />\n      <line class=\"tx-stroke\" x1=\"14.0\" y1=\"6.4\" x2=\"14.0\" y2=\"13.7\" />\n      <circle class=\"tx-stroke\" cx=\"16.5\" cy=\"11.2\" r=\"2.5\" />\n      <path class=\"tx-accent-stroke tx-ww-bracket\" d=\"M3.6 15.8 V18.2 H20.4 V15.8\" />\n    ",
+  "regex": "\n      <circle class=\"tx-wash\" cx=\"15.2\" cy=\"10.0\" r=\"5.0\" opacity=\"0.75\" />\n      <circle class=\"tx-accent-fill tx-gear-hub\" cx=\"6.2\" cy=\"16.8\" r=\"1.9\" />\n      <g class=\"tx-regex-spin\">\n        <line class=\"tx-stroke\" x1=\"15.2\" y1=\"5.2\" x2=\"15.2\" y2=\"14.8\" />\n        <line class=\"tx-stroke\" x1=\"11.0\" y1=\"7.6\" x2=\"19.4\" y2=\"12.4\" />\n        <line class=\"tx-stroke\" x1=\"19.4\" y1=\"7.6\" x2=\"11.0\" y2=\"12.4\" />\n      </g>\n    ",
+  "selection-filter": "\n      <rect class=\"tx-wash tx-selfilt-band\" x=\"3.6\" y=\"9.2\" width=\"16.8\" height=\"5.6\" rx=\"1.8\" />\n      <line class=\"tx-stroke\" x1=\"4.4\" y1=\"6.0\" x2=\"16.4\" y2=\"6.0\" />\n      <line class=\"tx-accent-stroke\" x1=\"6.4\" y1=\"12.0\" x2=\"17.6\" y2=\"12.0\" />\n      <line class=\"tx-stroke\" x1=\"4.4\" y1=\"18.0\" x2=\"14.8\" y2=\"18.0\" />\n      <line class=\"tx-accent-stroke\" x1=\"19.2\" y1=\"9.2\" x2=\"19.2\" y2=\"14.8\" />\n    ",
+  "arrow-up": "\n      <circle class=\"tx-wash\" cx=\"12\" cy=\"12\" r=\"7.2\" opacity=\"0.65\" />\n      <g class=\"tx-arr-up\">\n        <line class=\"tx-stroke\" x1=\"12\" y1=\"18.4\" x2=\"12\" y2=\"6.0\" />\n        <path class=\"tx-stroke\" d=\"M6.8 11.0 L12 5.8 L17.2 11.0\" />\n      </g>\n    ",
+  "arrow-down": "\n      <circle class=\"tx-wash\" cx=\"12\" cy=\"12\" r=\"7.2\" opacity=\"0.65\" />\n      <g class=\"tx-arr-down\">\n        <line class=\"tx-stroke\" x1=\"12\" y1=\"5.6\" x2=\"12\" y2=\"18.0\" />\n        <path class=\"tx-stroke\" d=\"M6.8 13.0 L12 18.2 L17.2 13.0\" />\n      </g>\n    ",
+  "goto-line": "\n      <rect class=\"tx-wash\" x=\"11.0\" y=\"9.4\" width=\"9.6\" height=\"5.2\" rx=\"1.6\" />\n      <g class=\"tx-goto-nudge\">\n        <line class=\"tx-accent-stroke\" x1=\"3.8\" y1=\"12.0\" x2=\"10.4\" y2=\"12.0\" />\n        <path class=\"tx-accent-stroke\" d=\"M7.6 9.2 L10.6 12.0 L7.6 14.8\" />\n      </g>\n      <line class=\"tx-stroke\" x1=\"12.8\" y1=\"6.4\" x2=\"19.8\" y2=\"6.4\" />\n      <line class=\"tx-accent-stroke\" x1=\"12.8\" y1=\"12.0\" x2=\"19.8\" y2=\"12.0\" />\n      <line class=\"tx-stroke\" x1=\"12.8\" y1=\"17.6\" x2=\"18.0\" y2=\"17.6\" />\n    ",
+  "sun-light": "\n      <circle class=\"tx-wash\" cx=\"12\" cy=\"12\" r=\"4.2\" />\n      <circle class=\"tx-stroke\" cx=\"12\" cy=\"12\" r=\"4.0\" />\n      <g class=\"tx-sun-spin\">\n        <line class=\"tx-accent-stroke\" x1=\"12\" y1=\"3.2\" x2=\"12\" y2=\"5.0\" />\n        <line class=\"tx-accent-stroke\" x1=\"12\" y1=\"19.0\" x2=\"12\" y2=\"20.8\" />\n        <line class=\"tx-accent-stroke\" x1=\"3.2\" y1=\"12\" x2=\"5.0\" y2=\"12\" />\n        <line class=\"tx-accent-stroke\" x1=\"19.0\" y1=\"12\" x2=\"20.8\" y2=\"12\" />\n        <line class=\"tx-stroke\" x1=\"5.8\" y1=\"5.8\" x2=\"7.1\" y2=\"7.1\" />\n        <line class=\"tx-stroke\" x1=\"16.9\" y1=\"16.9\" x2=\"18.2\" y2=\"18.2\" />\n        <line class=\"tx-stroke\" x1=\"18.2\" y1=\"5.8\" x2=\"16.9\" y2=\"7.1\" />\n        <line class=\"tx-stroke\" x1=\"7.1\" y1=\"16.9\" x2=\"5.8\" y2=\"18.2\" />\n      </g>\n    ",
+  "moon-dark": "\n      <g class=\"tx-moon-rock\">\n        <path class=\"tx-wash\" d=\"M19.2 14.4 A7.4 7.4 0 1 1 9.6 4.8 A5.8 5.8 0 0 0 19.2 14.4 Z\" />\n        <path class=\"tx-stroke\" d=\"M19.2 14.4 A7.4 7.4 0 1 1 9.6 4.8 A5.8 5.8 0 0 0 19.2 14.4 Z\" />\n      </g>\n      <circle class=\"tx-accent-fill tx-gear-hub\" cx=\"17.4\" cy=\"6.6\" r=\"1.5\" />\n    ",
+  "theme-palette": "\n      <g class=\"tx-pal-fan\">\n        <path class=\"tx-wash\" d=\"M12 4.0 C7.4 4.0 3.8 7.4 3.8 11.8 C3.8 16.2 7.4 19.8 11.8 19.8 C13.2 19.8 14.2 18.8 14.2 17.5 C14.2 16.8 13.9 16.2 13.6 15.8 C13.3 15.4 13.6 14.6 14.4 14.6 H16.4 C18.6 14.6 20.2 13.0 20.2 10.8 C20.2 7.0 16.5 4.0 12 4.0 Z\" />\n        <path class=\"tx-stroke\" d=\"M12 4.0 C7.4 4.0 3.8 7.4 3.8 11.8 C3.8 16.2 7.4 19.8 11.8 19.8 C13.2 19.8 14.2 18.8 14.2 17.5 C14.2 16.8 13.9 16.2 13.6 15.8 C13.3 15.4 13.6 14.6 14.4 14.6 H16.4 C18.6 14.6 20.2 13.0 20.2 10.8 C20.2 7.0 16.5 4.0 12 4.0 Z\" />\n        <circle class=\"tx-accent-fill\" cx=\"8.6\" cy=\"9.6\" r=\"1.4\" />\n        <circle class=\"tx-stroke-dot\" cx=\"12.6\" cy=\"7.8\" r=\"1.2\" />\n        <circle class=\"tx-stroke-dot\" cx=\"16.2\" cy=\"10.4\" r=\"1.2\" />\n      </g>\n    ",
+  "keyboard": "\n      <rect class=\"tx-wash\" x=\"3.0\" y=\"5.6\" width=\"18.0\" height=\"12.8\" rx=\"2.8\" />\n      <rect class=\"tx-stroke\" x=\"3.0\" y=\"5.6\" width=\"18.0\" height=\"12.8\" rx=\"2.8\" />\n      <line class=\"tx-stroke\" x1=\"6.6\" y1=\"9.6\" x2=\"8.2\" y2=\"9.6\" />\n      <line class=\"tx-stroke\" x1=\"11.2\" y1=\"9.6\" x2=\"12.8\" y2=\"9.6\" />\n      <line class=\"tx-stroke\" x1=\"15.8\" y1=\"9.6\" x2=\"17.4\" y2=\"9.6\" />\n      <line class=\"tx-accent-stroke tx-key-space\" x1=\"7.6\" y1=\"14.4\" x2=\"16.4\" y2=\"14.4\" />\n    ",
+  "save": "\n      <path class=\"tx-stroke\" d=\"M5.4 3.8 H15.6 L20.2 8.4 V18.6 C20.2 19.6 19.4 20.4 18.4 20.4 H5.4 C4.4 20.4 3.6 19.6 3.6 18.6 V5.6 C3.6 4.6 4.4 3.8 5.4 3.8 Z\" />\n      <rect class=\"tx-wash\" x=\"7.0\" y=\"13.2\" width=\"10.0\" height=\"7.2\" rx=\"1.2\" />\n      <rect class=\"tx-stroke\" x=\"7.0\" y=\"13.2\" width=\"10.0\" height=\"7.2\" rx=\"1.2\" />\n      <g class=\"tx-save-slot\">\n        <path class=\"tx-stroke\" d=\"M7.8 3.8 V8.8 H14.8 V3.8\" />\n        <line class=\"tx-accent-stroke\" x1=\"12.4\" y1=\"5.6\" x2=\"12.4\" y2=\"7.2\" />\n      </g>\n    ",
+  "lock-readonly": "\n      <path class=\"tx-stroke tx-lock-shackle\" d=\"M8.0 10.6 V7.8 C8.0 5.6 9.8 3.8 12.0 3.8 C14.2 3.8 16.0 5.6 16.0 7.8 V10.6\" />\n      <rect class=\"tx-wash\" x=\"5.0\" y=\"10.6\" width=\"14.0\" height=\"9.6\" rx=\"2.6\" />\n      <rect class=\"tx-stroke\" x=\"5.0\" y=\"10.6\" width=\"14.0\" height=\"9.6\" rx=\"2.6\" />\n      <circle class=\"tx-accent-fill tx-gear-hub\" cx=\"12.0\" cy=\"15.2\" r=\"1.6\" />\n    ",
+  "restore-draft": "\n      <circle class=\"tx-wash\" cx=\"12.2\" cy=\"12.2\" r=\"6.4\" opacity=\"0.65\" />\n      <g class=\"tx-hist-arc\">\n        <path class=\"tx-stroke\" d=\"M4.8 11.4 A7.4 7.4 0 1 1 7.6 18.0\" />\n        <path class=\"tx-stroke\" d=\"M4.6 7.4 V11.4 H8.6\" />\n      </g>\n      <path class=\"tx-accent-stroke tx-chk-draw\" d=\"M9.8 12.4 L11.8 14.4 L15.6 10.2\" />\n    ",
+  "language-code": "\n      <rect class=\"tx-wash\" x=\"3.2\" y=\"4.6\" width=\"17.6\" height=\"14.8\" rx=\"3.0\" />\n      <rect class=\"tx-stroke\" x=\"3.2\" y=\"4.6\" width=\"17.6\" height=\"14.8\" rx=\"3.0\" />\n      <path class=\"tx-accent-stroke tx-code-l\" d=\"M9.4 9.0 L6.4 12.0 L9.4 15.0\" />\n      <path class=\"tx-accent-stroke tx-code-r\" d=\"M14.6 9.0 L17.6 12.0 L14.6 15.0\" />\n      <line class=\"tx-stroke\" x1=\"12.8\" y1=\"8.4\" x2=\"11.2\" y2=\"15.6\" />\n    ",
+  "check-confirm": "\n      <circle class=\"tx-wash\" cx=\"12\" cy=\"12\" r=\"8.4\" />\n      <circle class=\"tx-stroke\" cx=\"12\" cy=\"12\" r=\"8.4\" />\n      <path class=\"tx-accent-stroke tx-chk-draw\" d=\"M8.2 12.2 L10.9 14.9 L16.0 9.4\" />\n    ",
+  "info-help": "\n      <circle class=\"tx-wash\" cx=\"12\" cy=\"12\" r=\"8.4\" />\n      <circle class=\"tx-stroke\" cx=\"12\" cy=\"12\" r=\"8.4\" />\n      <line class=\"tx-stroke\" x1=\"12\" y1=\"11.4\" x2=\"12\" y2=\"16.2\" />\n      <circle class=\"tx-accent-fill tx-info-dot\" cx=\"12\" cy=\"8.0\" r=\"1.35\" />\n    ",
+  "warning-draft": "\n      <g class=\"tx-warn-pulse\">\n        <path class=\"tx-wash\" d=\"M10.4 4.8 L3.6 17.2 C3.0 18.4 3.8 19.8 5.2 19.8 H18.8 C20.2 19.8 21.0 18.4 20.4 17.2 L13.6 4.8 C12.9 3.6 11.1 3.6 10.4 4.8 Z\" />\n        <path class=\"tx-stroke\" d=\"M10.4 4.8 L3.6 17.2 C3.0 18.4 3.8 19.8 5.2 19.8 H18.8 C20.2 19.8 21.0 18.4 20.4 17.2 L13.6 4.8 C12.9 3.6 11.1 3.6 10.4 4.8 Z\" />\n        <line class=\"tx-accent-stroke\" x1=\"12\" y1=\"9.2\" x2=\"12\" y2=\"13.8\" />\n        <circle class=\"tx-accent-fill\" cx=\"12\" cy=\"16.8\" r=\"1.25\" />\n      </g>\n    ",
+  "file-code": "\n      <path class=\"tx-stroke\" d=\"M6.8 2.8 H13.8 L19.2 8.2 V19.0 C19.2 20.2 18.2 21.2 17.0 21.2 H6.8 C5.6 21.2 4.6 20.2 4.6 19.0 V5.0 C4.6 3.8 5.6 2.8 6.8 2.8 Z\" />\n      <g class=\"tx-doc-fold\">\n        <path class=\"tx-wash\" d=\"M13.8 2.8 V6.8 C13.8 7.6 14.4 8.2 15.2 8.2 H19.2 Z\" />\n        <path class=\"tx-stroke\" d=\"M13.8 2.8 V6.8 C13.8 7.6 14.4 8.2 15.2 8.2 H19.2\" />\n      </g>\n      <path class=\"tx-accent-stroke tx-code-l\" d=\"M10.0 12.2 L7.6 14.6 L10.0 17.0\" />\n      <path class=\"tx-accent-stroke tx-code-r\" d=\"M14.0 12.2 L16.4 14.6 L14.0 17.0\" />\n    "
+};
+
+const qs = new URLSearchParams(location.search);
+let state = {
+  palette: qs.get('palette') || 'soft-ribbon',
+  mode: qs.get('mode') === 'dark' ? 'dark' : 'light',
+  style: qs.get('style') === 'outline' ? 'outline' : 'duotone',
+  sw: parseFloat(qs.get('sw') || '1.85') || 1.85,
+  slow: false,
+  category: qs.get('cat') || 'all',
+  query: '',
+};
+
+let uid = 0;
+function makeSvg(id, size) {
+  const u = (++uid) + '-' + id;
+  return '<svg class="tx-icon" viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true">' + SVG_MAP[id].replace(/__UID__/g, u) + '</svg>';
+}
+
+function applyTheme() {
+  const p = PALETTES[state.palette] || PALETTES['soft-ribbon'];
+  const t = p[state.mode];
+  const el = document.getElementById('studio');
+  el.setAttribute('data-style', state.style);
+  const vars = {
+    '--tx-wash-start': t.washStart, '--tx-wash-mid': t.washMid, '--tx-wash-end': t.washEnd,
+    '--tx-paper': t.paper, '--tx-paper-subtle': t.paperSubtle, '--tx-recessed': t.recessed,
+    '--tx-ink1': t.ink1, '--tx-ink2': t.ink2, '--tx-muted': t.muted,
+    '--tx-accent': t.accent, '--tx-accent-hover': t.accentHover, '--tx-wash': t.wash,
+    '--tx-ribbon-start': t.ribbonStart, '--tx-ribbon-mid': t.ribbonMid, '--tx-ribbon-end': t.ribbonEnd,
+    '--tx-hairline': t.hairline, '--tx-hover-bg': t.hoverBg, '--tx-active-bg': t.activeBg,
+    '--tx-on-primary': state.mode === 'dark' ? '#151923' : '#FFFFFF',
+    '--ic-stroke': t.stroke, '--ic-accent': t.accent, '--ic-wash': t.wash, '--ic-paper': t.paper,
+    '--ic-sw': String(state.sw), '--ic-speed': state.slow ? '2.4' : '1',
+  };
+  for (const [k, v] of Object.entries(vars)) el.style.setProperty(k, v);
+  document.querySelectorAll('.tx-icon').forEach(s => {
+    s.style.setProperty('--ic-stroke', t.stroke);
+    s.style.setProperty('--ic-accent', t.accent);
+    s.style.setProperty('--ic-wash', t.wash);
+    s.style.setProperty('--ic-paper', t.paper);
+    s.style.setProperty('--ic-sw', String(state.sw));
+    s.style.setProperty('--ic-speed', state.slow ? '2.4' : '1');
+  });
+  document.querySelectorAll('#modeGroup .chip-btn').forEach(x => x.classList.toggle('active', x.dataset.mode === state.mode));
+  document.querySelectorAll('#styleGroup .chip-btn').forEach(x => x.classList.toggle('active', x.dataset.style === state.style));
+  document.querySelectorAll('#swGroup .chip-btn').forEach(x => x.classList.toggle('active', parseFloat(x.dataset.sw) === state.sw));
+  document.getElementById('themeReadout').textContent =
+    '当前：' + p.name + ' · ' + (state.mode === 'light' ? '浅色' : '深色') + ' · ' + (state.style === 'outline' ? '纯线性' : '折纸双色') + ' · 线宽 ' + state.sw;
+}
+
+function triggerPlay(el) {
+  el.classList.remove('is-playing');
+  void el.offsetWidth;
+  el.classList.add('is-playing');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('is-playing'), Math.round(760 * (state.slow ? 2.4 : 1)));
+}
+
+const palGroup = document.getElementById('palGroup');
+for (const [id, p] of Object.entries(PALETTES)) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'pal-btn' + (id === state.palette ? ' active' : '');
+  b.title = p.name; b.dataset.pal = id;
+  b.innerHTML = '<span class="dot" style="background:' + p.dot + '"></span>';
+  b.addEventListener('click', () => {
+    state.palette = id;
+    palGroup.querySelectorAll('.pal-btn').forEach(x => x.classList.toggle('active', x.dataset.pal === id));
+    applyTheme();
+  });
+  palGroup.appendChild(b);
+}
+
+document.getElementById('modeGroup').addEventListener('click', e => {
+  const b = e.target.closest('[data-mode]'); if (!b) return;
+  state.mode = b.dataset.mode; applyTheme();
+});
+document.getElementById('styleGroup').addEventListener('click', e => {
+  const b = e.target.closest('[data-style]'); if (!b) return;
+  state.style = b.dataset.style; applyTheme();
+});
+document.getElementById('swGroup').addEventListener('click', e => {
+  const b = e.target.closest('[data-sw]'); if (!b) return;
+  state.sw = parseFloat(b.dataset.sw); applyTheme();
+});
+document.getElementById('slowBtn').addEventListener('click', function() {
+  state.slow = !state.slow; this.classList.toggle('active', state.slow); applyTheme();
+});
+
+const catTabs = document.getElementById('catTabs');
+const allTabs = [{ id: 'all', zh: '全部 (' + ICONS.length + ')' }, ...CATEGORIES];
+allTabs.forEach(c => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'cat-tab' + (c.id === state.category ? ' active' : '');
+  b.dataset.cat = c.id; b.textContent = c.zh;
+  b.addEventListener('click', () => {
+    state.category = c.id;
+    catTabs.querySelectorAll('.cat-tab').forEach(x => x.classList.toggle('active', x.dataset.cat === c.id));
+    renderGrid();
+  });
+  catTabs.appendChild(b);
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  state.query = e.target.value.trim().toLowerCase();
+  renderGrid();
+});
+
+let visibleCards = [];
+function renderGrid() {
+  const grid = document.getElementById('iconGrid');
+  grid.innerHTML = '';
+  visibleCards = [];
+  const filtered = ICONS.filter(ic => {
+    if (state.category !== 'all' && ic.category !== state.category) return false;
+    if (!state.query) return true;
+    return (ic.id + ' ' + ic.zh + ' ' + ic.en + ' ' + ic.zone).toLowerCase().includes(state.query);
+  });
+  filtered.forEach(ic => {
+    const card = document.createElement('div');
+    card.className = 'card tx-trigger';
+    card.innerHTML =
+      '<div class="card-top"><span class="card-idx">#' + String(ic.index).padStart(2, '0') + '</span><span>' + ic.zone.split(' · ')[0] + '</span></div>' +
+      '<div class="hero-well">' +
+        '<div>' + makeSvg(ic.id, 34) + '</div>' +
+        '<div class="size-ladder">' +
+          '<div class="sz-item">' + makeSvg(ic.id, 22) + '<span>22</span></div>' +
+          '<div class="sz-item">' + makeSvg(ic.id, 16) + '<span>16</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div><div class="card-name">' + ic.zh + '</div><div class="card-id">' + ic.id + '</div></div>' +
+      '<p class="card-motion">' + ic.motion + '</p>' +
+      '<div class="card-foot"><span>' + (ic.toggleable ? ic.toggleLabel : '悬停 / 点击试播') + '</span></div>';
+    card.addEventListener('mouseenter', () => triggerPlay(card));
+    card.addEventListener('click', () => {
+      if (ic.toggleable) card.classList.toggle('is-active');
+      triggerPlay(card);
+    });
+    grid.appendChild(card);
+    visibleCards.push(card);
+  });
+  applyTheme();
+}
+
+document.getElementById('playAllBtn').addEventListener('click', () => {
+  const step = state.slow ? 140 : 65;
+  visibleCards.slice(0, 24).forEach((c, i) => setTimeout(() => triggerPlay(c), i * step));
+});
+
+renderGrid();
+</script>
+</body>
+</html>

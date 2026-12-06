@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="深色外观 (Dark Mode)">
+  <title>深色外观 · Dark Mode</title>
+  <style>
+    .tx-stroke, .tx-accent-stroke, .tx-table-focus { fill: none; stroke: currentColor; stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot, .tx-accent-fill { fill: currentColor; stroke: none; }
+    .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+    .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <g class="tx-moon-rock">
+        
+        <path class="tx-stroke" d="M19.2 14.4 A7.4 7.4 0 1 1 9.6 4.8 A5.8 5.8 0 0 0 19.2 14.4 Z" />
+      </g>
+      <circle class="tx-accent-fill tx-gear-hub" cx="17.4" cy="6.6" r="1.5" />
+</svg>

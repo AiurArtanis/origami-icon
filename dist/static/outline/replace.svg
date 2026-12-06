@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="查找替换 (Replace)">
+  <title>查找替换 · Replace</title>
+  <style>
+    .tx-stroke, .tx-accent-stroke, .tx-table-focus { fill: none; stroke: currentColor; stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot, .tx-accent-fill { fill: currentColor; stroke: none; }
+    .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+    .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <g class="tx-rep-top">
+        <path class="tx-accent-stroke" d="M4.6 8.6 H18.8" />
+        <path class="tx-accent-stroke" d="M15.4 5.2 L19.0 8.6 L15.4 12.0" />
+      </g>
+      <g class="tx-rep-bot">
+        <path class="tx-stroke" d="M19.4 15.4 H5.2" />
+        <path class="tx-stroke" d="M8.6 12.0 L5.0 15.4 L8.6 18.8" />
+      </g>
+</svg>
