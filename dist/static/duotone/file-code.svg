@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="代码源码文件 (Source File)">
+  <title>代码源码文件 · Source File</title>
+  <style>
+    .tx-stroke { fill: none; stroke: var(--ic-stroke, #2B3042); stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot { fill: var(--ic-stroke, #2B3042); stroke: none; }
+    .tx-accent-stroke { fill: none; stroke: var(--ic-accent, #5B50E6); stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-wash { fill: var(--ic-wash, #D8D1FF); stroke: none; }
+    .tx-wash-stroke { fill: none; stroke: var(--ic-wash, #D8D1FF); stroke-width: 3.1; stroke-linecap: round; }
+    .tx-accent-fill { fill: var(--ic-accent, #5B50E6); stroke: none; }
+    .tx-paper-fill { fill: var(--ic-paper, #FCFCFE); stroke: none; }
+    .tx-paper-line { fill: none; stroke: var(--ic-paper, #FCFCFE); stroke-width: 1.3; stroke-linecap: round; }
+    .tx-table-cell-bg { fill: var(--ic-accent, #5B50E6); opacity: 0.16; }
+    .tx-table-focus { fill: none; stroke: var(--ic-accent, #5B50E6); stroke-width: 2.0; stroke-linejoin: round; }
+    .tx-folder-sheet-body { fill: var(--ic-accent, #5B50E6); }
+    .tx-folder-sheet-line { stroke: var(--ic-paper, #FCFCFE); stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <path class="tx-stroke" d="M6.8 2.8 H13.8 L19.2 8.2 V19.0 C19.2 20.2 18.2 21.2 17.0 21.2 H6.8 C5.6 21.2 4.6 20.2 4.6 19.0 V5.0 C4.6 3.8 5.6 2.8 6.8 2.8 Z" />
+      <g class="tx-doc-fold">
+        <path class="tx-wash" d="M13.8 2.8 V6.8 C13.8 7.6 14.4 8.2 15.2 8.2 H19.2 Z" />
+        <path class="tx-stroke" d="M13.8 2.8 V6.8 C13.8 7.6 14.4 8.2 15.2 8.2 H19.2" />
+      </g>
+      <path class="tx-accent-stroke tx-code-l" d="M10.0 12.2 L7.6 14.6 L10.0 17.0" />
+      <path class="tx-accent-stroke tx-code-r" d="M14.0 12.2 L16.4 14.6 L14.0 17.0" />
+</svg>

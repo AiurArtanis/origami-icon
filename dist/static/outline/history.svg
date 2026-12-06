@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="历史记录 (History)">
+  <title>历史记录 · History</title>
+  <style>
+    .tx-stroke, .tx-accent-stroke, .tx-table-focus { fill: none; stroke: currentColor; stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot, .tx-accent-fill { fill: currentColor; stroke: none; }
+    .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+    .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <g class="tx-hist-arc">
+        <path class="tx-stroke" d="M4.8 11.2 A7.4 7.4 0 1 1 6.8 17.2" />
+        <path class="tx-stroke" d="M4.6 7.4 V11.2 H8.4" />
+      </g>
+      <g class="tx-hist-hand">
+        <path class="tx-accent-stroke" d="M12.2 8.2 V12.2 L15.2 14.0" />
+      </g>
+</svg>

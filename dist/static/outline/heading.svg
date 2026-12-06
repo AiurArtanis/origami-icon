@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="标题块 (Heading)">
+  <title>标题块 · Heading</title>
+  <style>
+    .tx-stroke, .tx-accent-stroke, .tx-table-focus { fill: none; stroke: currentColor; stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot, .tx-accent-fill { fill: currentColor; stroke: none; }
+    .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+    .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <g class="tx-lift-subtle">
+        
+        <line class="tx-stroke" x1="6.4" y1="4.8" x2="6.4" y2="19.2" />
+        <line class="tx-stroke" x1="17.6" y1="4.8" x2="17.6" y2="19.2" />
+        <line class="tx-accent-stroke tx-head-bar" x1="6.4" y1="12.0" x2="17.6" y2="12.0" />
+      </g>
+</svg>

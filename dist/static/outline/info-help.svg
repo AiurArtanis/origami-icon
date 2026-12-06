@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="帮助与说明 (Info / Help)">
+  <title>帮助与说明 · Info / Help</title>
+  <style>
+    .tx-stroke, .tx-accent-stroke, .tx-table-focus { fill: none; stroke: currentColor; stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot, .tx-accent-fill { fill: currentColor; stroke: none; }
+    .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+    .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <circle class="tx-stroke" cx="12" cy="12" r="8.4" />
+      <line class="tx-stroke" x1="12" y1="11.4" x2="12" y2="16.2" />
+      <circle class="tx-accent-fill tx-info-dot" cx="12" cy="8.0" r="1.35" />
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="统一搜索 (Search)">
+  <title>统一搜索 · Search</title>
+  <style>
+    .tx-stroke, .tx-accent-stroke, .tx-table-focus { fill: none; stroke: currentColor; stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot, .tx-accent-fill { fill: currentColor; stroke: none; }
+    .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+    .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <g class="tx-search-rig">
+        
+        <path class="tx-accent-stroke tx-search-glint" d="M7.6 9.3 A3.6 3.6 0 0 1 11.4 6.9" />
+        <circle class="tx-stroke tx-search-ring" cx="10.5" cy="10.5" r="6.1" />
+        <path class="tx-stroke tx-search-handle" d="M15.1 15.1 L20.0 20.0" />
+      </g>
+</svg>

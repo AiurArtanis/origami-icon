@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="块拖拽手柄 (Block Drag Handle)">
+  <title>块拖拽手柄 · Block Drag Handle</title>
+  <style>
+    .tx-stroke, .tx-accent-stroke, .tx-table-focus { fill: none; stroke: currentColor; stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot, .tx-accent-fill { fill: currentColor; stroke: none; }
+    .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+    .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <g class="tx-drag-lift">
+        <circle class="tx-accent-fill" cx="9.2" cy="7.2" r="1.4" />
+        <circle class="tx-accent-fill" cx="14.8" cy="7.2" r="1.4" />
+        <circle class="tx-stroke-dot" cx="9.2" cy="12.0" r="1.4" />
+        <circle class="tx-stroke-dot" cx="14.8" cy="12.0" r="1.4" />
+        <circle class="tx-stroke-dot" cx="9.2" cy="16.8" r="1.4" />
+        <circle class="tx-stroke-dot" cx="14.8" cy="16.8" r="1.4" />
+      </g>
+</svg>
