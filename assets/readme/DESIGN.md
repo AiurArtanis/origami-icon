@@ -17,9 +17,9 @@
 
 | Visual Element | Value | Source |
 | :--- | :--- | :--- |
-| Icon Count | `85` | `dist/manifest.json` (`totalIcons`) |
+| Icon Count | `86` | `dist/manifest.json` (`totalIcons`) |
 | Official Styles | `2` (`duotone` / `outline`) | `src/motion.css` & `scripts/build.mjs` |
-| SVG Deliverables | `255` (`85 × 3`) | `dist/animated/`, `dist/static/duotone/`, `dist/static/outline/` |
+| SVG Deliverables | `258` (`86 × 3`) | `dist/animated/`, `dist/static/duotone/`, `dist/static/outline/` |
 | Theme Linkage | `5×2` palettes | `spec/palettes.json` |
 | Prototype Scope | `Texzi-Review.free · 87 屏` | `docs/PROTOTYPE_MAPPING.md` |
 | Embedded Vectors | 7 real SVG icons | `src/icons/classics.mjs` |

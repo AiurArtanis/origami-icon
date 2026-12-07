@@ -8,7 +8,7 @@
     "outline"
   ],
   "defaultStrokeWidth": 1.85,
-  "totalIcons": 85,
+  "totalIcons": 86,
   "categories": [
     {
       "id": "classics",
@@ -43,7 +43,7 @@
     {
       "id": "settings-status",
       "zh": "设置、外观与状态",
-      "en": "Settings & Status (12)"
+      "en": "Settings & Status (13)"
     }
   ],
   "icons": [
@@ -948,7 +948,7 @@
         "05-1 · 斜线插入菜单（图片）",
         "05-5 · 图片宽度与未命名草稿"
       ],
-      "motion": "悬停太阳圆点沿天际弧线向西（左）落入山后，再自东（右）山脊缓缓升起归位",
+      "motion": "悬停太阳沿纯圆弧轨道平滑向西落下山后，再自东山脊缓缓升起归位（山体清障遮罩零重叠）",
       "toggleable": false,
       "files": {
         "animated": "dist/animated/image.svg",
@@ -1477,7 +1477,7 @@
         "03-8f · 外观 · 用户",
         "07 · 5×2 主题对照墙"
       ],
-      "motion": "悬停月相自半月顺滑盈亏演变为眉月，同时星点于月弯处轻盈浮现",
+      "motion": "悬停单路径圆润月相从半月顺滑演变为眉月，同时星点于月弯浮现（零拼缝洁净线条）",
       "toggleable": false,
       "files": {
         "animated": "dist/animated/moon-dark.svg",
@@ -1487,6 +1487,25 @@
     },
     {
       "index": 76,
+      "id": "theme-mode-toggle",
+      "category": "settings-status",
+      "zh": "浅色 ↔ 深色切换",
+      "en": "Theme Mode Toggle",
+      "zone": "设置 / 顶栏快捷外观切换 · 太阳 ↔ 眉月",
+      "prototypeRefs": [
+        "03-8 · 外观模式（浅色 / 深色切换）",
+        "07 · 5×2 主题对照墙"
+      ],
+      "motion": "点击顺滑切换太阳（浅色）↔ 眉月与星点（深色），悬停播放当前态呼吸动效",
+      "toggleable": true,
+      "files": {
+        "animated": "dist/animated/theme-mode-toggle.svg",
+        "staticDuotone": "dist/static/duotone/theme-mode-toggle.svg",
+        "staticOutline": "dist/static/outline/theme-mode-toggle.svg"
+      }
+    },
+    {
+      "index": 77,
       "id": "theme-palette",
       "category": "settings-status",
       "zh": "主题配色",
@@ -1506,7 +1525,7 @@
       }
     },
     {
-      "index": 77,
+      "index": 78,
       "id": "keyboard",
       "category": "settings-status",
       "zh": "快捷键",
@@ -1525,7 +1544,7 @@
       }
     },
     {
-      "index": 78,
+      "index": 79,
       "id": "save",
       "category": "settings-status",
       "zh": "保存文档",
@@ -1545,7 +1564,7 @@
       }
     },
     {
-      "index": 79,
+      "index": 80,
       "id": "lock-readonly",
       "category": "settings-status",
       "zh": "只读 / 锁定",
@@ -1564,7 +1583,7 @@
       }
     },
     {
-      "index": 80,
+      "index": 81,
       "id": "restore-draft",
       "category": "settings-status",
       "zh": "恢复草稿 / 默认",
@@ -1584,7 +1603,7 @@
       }
     },
     {
-      "index": 81,
+      "index": 82,
       "id": "language-code",
       "category": "settings-status",
       "zh": "语言模式",
@@ -1604,7 +1623,7 @@
       }
     },
     {
-      "index": 82,
+      "index": 83,
       "id": "check-confirm",
       "category": "settings-status",
       "zh": "确认 / 回执",
@@ -1624,7 +1643,7 @@
       }
     },
     {
-      "index": 83,
+      "index": 84,
       "id": "info-help",
       "category": "settings-status",
       "zh": "帮助与说明",
@@ -1643,7 +1662,7 @@
       }
     },
     {
-      "index": 84,
+      "index": 85,
       "id": "warning-draft",
       "category": "settings-status",
       "zh": "未保存提醒",
@@ -1663,7 +1682,7 @@
       }
     },
     {
-      "index": 85,
+      "index": 86,
       "id": "file-code",
       "category": "settings-status",
       "zh": "代码源码文件",

@@ -6,23 +6,6 @@
     .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
     .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
   </style>
-  <defs>
-        <clipPath id="tx-moon-body-out-moon-dark"><circle cx="11.4" cy="12.6" r="7.2" /></clipPath>
-        <mask id="tx-moon-cut-out-moon-dark" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
-          <g class="tx-moon-eclipse">
-            <circle cx="13.8" cy="10.2" r="6.6" fill="#000000" />
-          </g>
-        </mask>
-      </defs>
-      <g mask="url(#tx-moon-cut-out-moon-dark)">
-        
-        <circle class="tx-stroke" cx="11.4" cy="12.6" r="7.2" />
-      </g>
-      <g clip-path="url(#tx-moon-body-out-moon-dark)">
-        <g class="tx-moon-eclipse">
-          <circle class="tx-stroke" cx="13.8" cy="10.2" r="6.6" />
-        </g>
-      </g>
-      <circle class="tx-accent-fill tx-moon-star" cx="17.6" cy="6.2" r="1.45" />
+  <path class="tx-stroke tx-moon-path" d="M10.4 4.8 A7.4 7.4 0 1 0 19.2 14.4 C14.0 15.6 9.4 10.6 10.4 4.8 Z" />
+      <circle class="tx-accent-fill tx-moon-star" cx="17.6" cy="6.6" r="1.45" />
 </svg>

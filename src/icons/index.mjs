@@ -13,7 +13,7 @@ export const CATEGORIES = [
   { id: 'markdown', zh: '富文本与斜线块', en: 'Markdown & Blocks (17)' },
   { id: 'table-toolbox', zh: '表格与文字工具箱', en: 'Tables & Toolbox (15)' },
   { id: 'search', zh: '搜索与替换', en: 'Search & Replace (8)' },
-  { id: 'settings-status', zh: '设置、外观与状态', en: 'Settings & Status (12)' },
+  { id: 'settings-status', zh: '设置、外观与状态', en: 'Settings & Status (13)' },
 ];
 
 export const ALL_ICONS = [

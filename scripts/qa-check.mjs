@@ -168,12 +168,23 @@ function renderFilmstrip(rows, outPng, height) {
 }
 
 renderFilmstrip([
-  { id: 'window-minimize', label: '02a. Window Minimize (Fold Flat)', dur: 620, style: 'duotone' },
-  { id: 'window-minimize', label: '02a. Window Minimize (OUTLINE)', dur: 620, style: 'outline' },
-  { id: 'drag-handle', label: '05. Drag Handle 3-Tier Spread', dur: 560 },
-  { id: 'keyboard', label: '11. Keyboard 3 Dots + Bar', dur: 720 },
-  { id: 'moon-dark', label: '09. Half-Moon -> Crescent (OUT)', dur: 740, style: 'outline' },
-], path.join(QA_TMP, 'opt12-verify-polish.png'), 470);
+  { id: 'image', label: '01. Image Solar Orbit (Duotone)', dur: 1120, style: 'duotone' },
+  { id: 'image', label: '01. Image Solar Orbit (OUTLINE)', dur: 1120, style: 'outline' },
+  { id: 'moon-dark', label: '02. Moon Clean Crescent (Duo)', dur: 760, style: 'duotone' },
+  { id: 'moon-dark', label: '02. Moon Clean Crescent (OUT)', dur: 760, style: 'outline' },
+  { id: 'theme-mode-toggle', label: '03. Theme Toggle Sun <-> Moon', activeOnly: true, restLabel: 'Light Sun', actLabel: 'Dark Moon', style: 'duotone' },
+  { id: 'theme-mode-toggle', label: '03. Theme Toggle (OUTLINE)', activeOnly: true, restLabel: 'Light Sun', actLabel: 'Dark Moon', style: 'outline' },
+], path.join(QA_TMP, 'opt3-zoom-qa.png'), 560);
+
+// Also capture top of dist/index.html showing the new live state-transition demo bar
+execFileSync(browser, [
+  '--headless=new', '--disable-gpu', '--hide-scrollbars',
+  '--window-size=1180,740', '--force-device-scale-factor=2',
+  `--user-data-dir=${path.join(QA_TMP, 'prof-showcase-demo')}`,
+  `--screenshot=${path.join(QA_TMP, 'showcase-state-demo.png')}`,
+  'file:///' + path.join(DIST, 'index.html').replace(/\\/g, '/'),
+], { stdio: 'pipe' });
+console.log('Rendered showcase state demo:', path.join(QA_TMP, 'showcase-state-demo.png'));
 
 renderFilmstrip([
   { id: 'row-insert-above', label: '06a. Row Insert (L->R Wipe)', dur: 620 },

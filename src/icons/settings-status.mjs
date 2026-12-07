@@ -32,27 +32,44 @@ export const SETTINGS_STATUS_ICONS = [
     en: 'Dark Mode',
     zone: '设置 · 外观模式 · 深色',
     prototypeRefs: ['03-8 · 设置（深色）', '03-8f · 外观 · 用户', '07 · 5×2 主题对照墙'],
-    motion: '悬停月相自半月顺滑盈亏演变为眉月，同时星点于月弯处轻盈浮现',
+    motion: '悬停单路径圆润月相从半月顺滑演变为眉月，同时星点于月弯浮现（零拼缝洁净线条）',
     innerSvg: `
-      <defs>
-        <clipPath id="tx-moon-body-__UID__"><circle cx="11.4" cy="12.6" r="7.2" /></clipPath>
-        <mask id="tx-moon-cut-__UID__" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
-          <g class="tx-moon-eclipse">
-            <circle cx="13.8" cy="10.2" r="6.6" fill="#000000" />
-          </g>
-        </mask>
-      </defs>
-      <g mask="url(#tx-moon-cut-__UID__)">
-        <circle class="tx-wash" cx="11.4" cy="12.6" r="7.2" />
-        <circle class="tx-stroke" cx="11.4" cy="12.6" r="7.2" />
-      </g>
-      <g clip-path="url(#tx-moon-body-__UID__)">
-        <g class="tx-moon-eclipse">
-          <circle class="tx-stroke" cx="13.8" cy="10.2" r="6.6" />
+      <path class="tx-wash tx-moon-path" d="M10.4 4.8 A7.4 7.4 0 1 0 19.2 14.4 C14.0 15.6 9.4 10.6 10.4 4.8 Z" />
+      <path class="tx-stroke tx-moon-path" d="M10.4 4.8 A7.4 7.4 0 1 0 19.2 14.4 C14.0 15.6 9.4 10.6 10.4 4.8 Z" />
+      <circle class="tx-accent-fill tx-moon-star" cx="17.6" cy="6.6" r="1.45" />
+    `,
+  },
+  {
+    id: 'theme-mode-toggle',
+    category: 'settings-status',
+    zh: '浅色 ↔ 深色切换',
+    en: 'Theme Mode Toggle',
+    zone: '设置 / 顶栏快捷外观切换 · 太阳 ↔ 眉月',
+    prototypeRefs: ['03-8 · 外观模式（浅色 / 深色切换）', '07 · 5×2 主题对照墙'],
+    motion: '点击顺滑切换太阳（浅色）↔ 眉月与星点（深色），悬停播放当前态呼吸动效',
+    toggleable: true,
+    toggleLabel: '点击切换浅色 / 深色 ⇄',
+    stateLabels: ['浅色 ☀', '深色 🌙'],
+    innerSvg: `
+      <g class="tx-tm-sun">
+        <circle class="tx-wash" cx="12" cy="12" r="4.1" />
+        <circle class="tx-stroke" cx="12" cy="12" r="3.9" />
+        <g class="tx-tm-rays">
+          <line class="tx-accent-stroke" x1="12" y1="3.4" x2="12" y2="5.1" />
+          <line class="tx-accent-stroke" x1="12" y1="18.9" x2="12" y2="20.6" />
+          <line class="tx-accent-stroke" x1="3.4" y1="12" x2="5.1" y2="12" />
+          <line class="tx-accent-stroke" x1="18.9" y1="12" x2="20.6" y2="12" />
+          <line class="tx-stroke" x1="5.9" y1="5.9" x2="7.1" y2="7.1" />
+          <line class="tx-stroke" x1="16.9" y1="16.9" x2="18.1" y2="18.1" />
+          <line class="tx-stroke" x1="18.1" y1="5.9" x2="16.9" y2="7.1" />
+          <line class="tx-stroke" x1="7.1" y1="16.9" x2="5.9" y2="18.1" />
         </g>
       </g>
-      <circle class="tx-accent-fill tx-moon-star" cx="17.6" cy="6.2" r="1.45" />
+      <g class="tx-tm-moon">
+        <path class="tx-wash" d="M10.4 4.8 A7.4 7.4 0 1 0 19.2 14.4 C14.0 15.6 9.4 10.6 10.4 4.8 Z" />
+        <path class="tx-stroke" d="M10.4 4.8 A7.4 7.4 0 1 0 19.2 14.4 C14.0 15.6 9.4 10.6 10.4 4.8 Z" />
+        <circle class="tx-accent-fill tx-tm-star" cx="17.6" cy="6.6" r="1.45" />
+      </g>
     `,
   },
   {
