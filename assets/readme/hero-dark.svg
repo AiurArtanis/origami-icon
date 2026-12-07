@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" role="img" aria-label="Origami Icon — Texzi 84-icon Origami Glass keyline specimen (dark)">
-  <title>Origami Icon · Texzi 折纸琉璃图标系统 (85 Icons · dark)</title>
+  <title>Origami Icon · Texzi 折纸琉璃图标系统 (86 Icons · dark)</title>
   <defs>
     <linearGradient id="bg-wash-dark" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#16192A" />
@@ -68,13 +68,13 @@
 
   <!-- Grounded Evidence Telemetry Strip -->
   <g transform="translate(72, 356)">
-    <text x="0" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#F2F5FC">85</text>
+    <text x="0" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#F2F5FC">86</text>
     <text x="0" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="#95A1BC">全量原型图标</text>
 
     <text x="144" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#A29AFF">2</text>
     <text x="144" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="#95A1BC">双色 / 纯线性</text>
 
-    <text x="296" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#F2F5FC">255</text>
+    <text x="296" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#F2F5FC">258</text>
     <text x="296" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="#95A1BC">SVG 资产文件</text>
 
     <text x="444" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#F2F5FC">5×2</text>

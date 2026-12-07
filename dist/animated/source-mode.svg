@@ -637,21 +637,18 @@
   100% { transform: scaleY(1); }
 }
 
-/* 1. Image — Sun Sets to West (Left) Behind Mountain & Rises from East (Right) */
-.tx-img-sun-orbit { will-change: transform, opacity; }
+/* 1. Image — Pure Unbroken Circular Solar Orbit (Sets West Behind Mountain -> Rises East) */
+.tx-img-sun-orbit {
+  transform-origin: 12px 16px;
+  will-change: transform;
+}
 .tx-trigger.is-playing .tx-img-sun-orbit,
 .tx-standalone:hover .tx-img-sun-orbit {
-  animation: tx-sun-west-east calc(920ms * var(--ic-speed)) linear forwards;
+  animation: tx-sun-west-east calc(1120ms * var(--ic-speed)) cubic-bezier(0.36, 0, 0.24, 1) forwards;
 }
 @keyframes tx-sun-west-east {
-  0%   { transform: translate(0px, 0px); opacity: 1; animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
-  22%  { transform: translate(-4.8px, -1.1px); opacity: 1; animation-timing-function: cubic-bezier(0.4, 0, 0.85, 0.6); }
-  46%  { transform: translate(-10.2px, 6.2px); opacity: 1; animation-timing-function: linear; }
-  50%  { transform: translate(-10.6px, 7.6px); opacity: 0; animation-timing-function: linear; }
-  54%  { transform: translate(3.4px, 7.8px); opacity: 0; animation-timing-function: linear; }
-  58%  { transform: translate(3.2px, 6.8px); opacity: 1; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-  78%  { transform: translate(1.6px, 1.8px); opacity: 1; animation-timing-function: cubic-bezier(0.35, 0, 0.4, 1); }
-  100% { transform: translate(0px, 0px); opacity: 1; }
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); }
 }
 
 .tx-math-sig { stroke-dasharray: 46; stroke-dashoffset: 0; }
@@ -819,23 +816,47 @@
 .tx-sun-spin { transform-origin: 12px 12px; }
 .tx-trigger.is-playing .tx-sun-spin, .tx-standalone:hover .tx-sun-spin { animation: tx-gear-step calc(580ms * var(--ic-speed)) cubic-bezier(0.34, 1.18, 0.64, 1) forwards; }
 
-/* 9. Moon Dark — Lunar Phase Morph: Half-Moon -> Crescent Moon + Star Appears */
-.tx-moon-eclipse { will-change: transform; }
-.tx-moon-star { transform-origin: 17.6px 6.2px; will-change: transform, opacity; }
-.tx-trigger.is-playing .tx-moon-eclipse,
-.tx-standalone:hover .tx-moon-eclipse { animation: tx-lunar-phase calc(740ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.4, 1) forwards; }
+/* 9. Moon Dark — Single-Path Razor-Clean Cubic Bezier Lunar Phase (Half-Moon -> Crescent + Star) */
+.tx-moon-path {
+  d: path("M10.4 4.8 A7.4 7.4 0 1 0 19.2 14.4 C14.0 15.6 9.4 10.6 10.4 4.8 Z");
+}
+.tx-moon-star { transform-origin: 17.6px 6.6px; will-change: transform, opacity; }
+.tx-trigger.is-playing .tx-moon-path,
+.tx-standalone:hover .tx-moon-path { animation: tx-lunar-bezier calc(760ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.38, 1) forwards; }
 .tx-trigger.is-playing .tx-moon-star,
-.tx-standalone:hover .tx-moon-star { animation: tx-star-emerge calc(740ms * var(--ic-speed)) linear forwards; }
-@keyframes tx-lunar-phase {
-  0%   { transform: translate(4.0px, -4.0px); }
-  76%  { transform: translate(0px, 0px); }
-  100% { transform: translate(0px, 0px); }
+.tx-standalone:hover .tx-moon-star { animation: tx-star-emerge calc(760ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-lunar-bezier {
+  0% {
+    d: path("M10.4 4.8 A7.4 7.4 0 1 0 19.2 14.4 C16.4 11.3 13.4 8.0 10.4 4.8 Z");
+  }
+  78%, 100% {
+    d: path("M10.4 4.8 A7.4 7.4 0 1 0 19.2 14.4 C14.0 15.6 9.4 10.6 10.4 4.8 Z");
+  }
 }
 @keyframes tx-star-emerge {
-  0%, 28% { transform: scale(0); opacity: 0; animation-timing-function: cubic-bezier(0.34, 1.35, 0.64, 1); }
+  0%, 26% { transform: scale(0); opacity: 0; animation-timing-function: cubic-bezier(0.34, 1.35, 0.64, 1); }
   76%     { transform: scale(1.16); opacity: 1; animation-timing-function: ease-out; }
   100%    { transform: scale(1); opacity: 1; }
 }
+
+/* Theme Mode Toggle — Smooth Sun (Light) <-> Crescent Moon + Star (Dark) State Transition */
+.tx-tm-sun, .tx-tm-moon, .tx-tm-rays {
+  transform-origin: 12px 12px;
+  transition: transform 380ms cubic-bezier(0.34, 1.2, 0.64, 1), opacity 260ms ease;
+}
+.tx-tm-star {
+  transform-origin: 17.6px 6.6px;
+  transition: transform 380ms cubic-bezier(0.34, 1.35, 0.64, 1) 80ms, opacity 240ms ease 80ms;
+}
+.tx-tm-sun { opacity: 1; transform: scale(1) rotate(0deg); }
+.tx-tm-moon { opacity: 0; transform: scale(0.55) rotate(45deg); }
+.tx-tm-moon .tx-tm-star { opacity: 0; transform: scale(0); }
+.tx-trigger.is-active .tx-tm-sun { opacity: 0; transform: scale(0.5) rotate(-45deg); }
+.tx-trigger.is-active .tx-tm-moon { opacity: 1; transform: scale(1) rotate(0deg); }
+.tx-trigger.is-active .tx-tm-moon .tx-tm-star { opacity: 1; transform: scale(1); }
+.tx-trigger.is-playing:not(.is-active) .tx-tm-rays,
+.tx-standalone:hover .tx-tm-rays { animation: tx-gear-step calc(580ms * var(--ic-speed)) cubic-bezier(0.34, 1.18, 0.64, 1) forwards; }
+.tx-trigger.is-playing.is-active .tx-tm-moon { animation: tx-rock-ccw-sm calc(560ms * var(--ic-speed)) linear forwards; }
 
 /* 10. Theme Palette — 3 Paint Dots Appear Sequentially on Steady Board */
 .tx-pal-d1 { transform-origin: 8.6px 9.6px; }

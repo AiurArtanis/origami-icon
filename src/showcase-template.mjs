@@ -78,6 +78,39 @@ export function buildShowcaseHtml({ icons, categories, palettes, motionCss, isIn
   }
   .action-btn.ghost.active { background: var(--tx-active-bg); color: var(--tx-accent); border-color: var(--tx-accent); }
 
+  .state-demo-panel {
+    border-radius: 11px; padding: 10px 12px; margin-bottom: 10px;
+    background: var(--tx-paper); border: 1px solid var(--tx-hairline);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .demo-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .demo-title { font-size: 12px; font-weight: 600; color: var(--tx-ink1); }
+  .demo-sub { font-size: 11px; color: var(--tx-muted); }
+  .demo-sample-text {
+    font-size: 12px; padding: 3px 9px; border-radius: 6px;
+    background: var(--tx-paper-subtle); border: 1px solid var(--tx-hairline);
+    color: var(--tx-ink1); transition: all 180ms ease;
+  }
+  .demo-sample-text.is-b { font-weight: 700; }
+  .demo-sample-text.is-i { font-style: italic; }
+  .demo-sample-text.is-s { text-decoration: line-through; opacity: 0.72; }
+  .demo-strip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  }
+  .demo-sep { width: 1px; height: 20px; background: var(--tx-hairline); margin: 0 2px; }
+  .demo-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 30px; padding: 0 9px 0 7px; border-radius: 7px;
+    border: 1px solid var(--tx-hairline); background: var(--tx-paper-subtle);
+    color: var(--tx-ink1); font: inherit; font-size: 11.5px; font-weight: 500;
+    cursor: pointer; transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+  .demo-btn:hover { background: var(--tx-hover-bg); border-color: var(--tx-accent); }
+  .demo-btn.is-active { background: var(--tx-active-bg); border-color: var(--tx-accent); color: var(--tx-accent); font-weight: 600; }
+  .demo-btn .d-lbl { white-space: nowrap; }
+
   .filter-bar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--tx-paper);
@@ -171,6 +204,18 @@ export function buildShowcaseHtml({ icons, categories, palettes, motionCss, isIn
       </div>
     </div>
 
+    <!-- Interactive Live State-Transition Workbench Demo -->
+    <div class="state-demo-panel">
+      <div class="demo-head">
+        <div>
+          <span class="demo-title">状态切换实景案例（点击真实联动）</span>
+          <span class="demo-sub"> · 点击下方工具栏图标可现场体验粗体/斜体/删除线、太阳↔眉月切主题、最大化↔窗口化、展开↔收起、锁定↔解锁等状态动画</span>
+        </div>
+        <span class="demo-sample-text" id="demoSampleText">Texzi 折纸琉璃 · 实时格式预览</span>
+      </div>
+      <div class="demo-strip" id="stateDemoStrip"></div>
+    </div>
+
     <div class="filter-bar">
       <div class="cat-tabs" id="catTabs"></div>
       <input type="search" class="search-input" id="searchInput" placeholder="筛选图标名 / 功能…" />
@@ -253,7 +298,7 @@ function triggerPlay(el) {
   void el.offsetWidth;
   el.classList.add('is-playing');
   clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('is-playing'), Math.round(980 * (state.slow ? 2.4 : 1)));
+  el._t = setTimeout(() => el.classList.remove('is-playing'), Math.round(1180 * (state.slow ? 2.4 : 1)));
 }
 
 const palGroup = document.getElementById('palGroup');
@@ -362,6 +407,59 @@ document.getElementById('playAllBtn').addEventListener('click', () => {
   const step = state.slow ? 140 : 65;
   visibleCards.slice(0, 24).forEach((c, i) => setTimeout(() => triggerPlay(c), i * step));
 });
+
+// Build Live Interactive State-Transition Showcase Strip
+const demoStrip = document.getElementById('stateDemoStrip');
+const sampleText = document.getElementById('demoSampleText');
+const demoDefs = [
+  { id: 'bold', labels: ['粗体', '已加粗'], onToggle: on => sampleText.classList.toggle('is-b', on) },
+  { id: 'italic', labels: ['斜体', '已斜体'], onToggle: on => sampleText.classList.toggle('is-i', on) },
+  { id: 'strikethrough', labels: ['删除线', '已划线'], onToggle: on => sampleText.classList.toggle('is-s', on) },
+  { sep: true },
+  { id: 'chevron-down', labels: ['已展开 ▾', '已收起 ▴'] },
+  { id: 'sidebar-toggle', labels: ['侧栏展开', '侧栏收起'] },
+  { id: 'layout-switch', labels: ['现代布局', '书架布局'] },
+  { id: 'split-view', labels: ['右窗焦点', '左窗焦点'] },
+  { id: 'lock-readonly', labels: ['已锁定', '已解锁'] },
+  { sep: true },
+  { id: 'theme-mode-toggle', labels: ['浅色 ☀', '深色 🌙'], syncMode: true, onToggle: on => { state.mode = on ? 'dark' : 'light'; applyTheme(); } },
+  { id: 'window-maximize', labels: ['最大化', '窗口化'] },
+  { id: 'window-close', labels: ['红叉关闭', '红叉关闭'], hoverOnly: true },
+];
+let themeDemoBtn = null;
+demoDefs.forEach(item => {
+  if (item.sep) {
+    const s = document.createElement('span'); s.className = 'demo-sep'; demoStrip.appendChild(s); return;
+  }
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'demo-btn tx-trigger' + (item.defaultActive ? ' is-active' : '');
+  const initActive = item.syncMode ? (state.mode === 'dark') : !!item.defaultActive;
+  if (initActive) btn.classList.add('is-active');
+  btn.innerHTML = makeSvg(item.id, 18) + '<span class="d-lbl">' + (initActive ? item.labels[1] : item.labels[0]) + '</span>';
+  if (item.syncMode) themeDemoBtn = { btn, item };
+  btn.addEventListener('mouseenter', () => {
+    if (item.hoverOnly || !btn.classList.contains('is-active')) triggerPlay(btn);
+  });
+  btn.addEventListener('click', () => {
+    if (item.hoverOnly) { triggerPlay(btn); return; }
+    const active = btn.classList.toggle('is-active');
+    btn.classList.remove('is-playing');
+    btn.querySelector('.d-lbl').textContent = active ? item.labels[1] : item.labels[0];
+    if (item.onToggle) item.onToggle(active);
+  });
+  demoStrip.appendChild(btn);
+});
+// Keep sun/moon demo button in sync when top light/dark buttons are clicked
+const _origApply = applyTheme;
+applyTheme = function() {
+  _origApply();
+  if (themeDemoBtn) {
+    const isDark = state.mode === 'dark';
+    themeDemoBtn.btn.classList.toggle('is-active', isDark);
+    themeDemoBtn.btn.querySelector('.d-lbl').textContent = isDark ? themeDemoBtn.item.labels[1] : themeDemoBtn.item.labels[0];
+  }
+};
 
 renderGrid();
 </script>

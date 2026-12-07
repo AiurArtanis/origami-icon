@@ -235,23 +235,25 @@ export const MARKDOWN_ICONS = [
     en: 'Image',
     zone: '斜线菜单 / 05-5 图片宽度',
     prototypeRefs: ['05-1 · 斜线插入菜单（图片）', '05-5 · 图片宽度与未命名草稿'],
-    motion: '悬停太阳圆点沿天际弧线向西（左）落入山后，再自东（右）山脊缓缓升起归位',
+    motion: '悬停太阳沿纯圆弧轨道平滑向西落下山后，再自东山脊缓缓升起归位（山体清障遮罩零重叠）',
     innerSvg: `
       <defs>
-        <clipPath id="tx-img-clip-__UID__"><rect x="3.6" y="4.6" width="16.8" height="14.8" rx="2.4" /></clipPath>
+        <clipPath id="tx-img-clip-__UID__"><rect x="4.1" y="5.1" width="15.8" height="13.8" rx="1.9" /></clipPath>
         <mask id="tx-img-sky-__UID__" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
-          <path d="M3.2 17.0 L8.8 11.4 L12.8 15.2 L15.8 12.4 L20.8 17.4 V20.4 H3.2 Z" fill="#000000" stroke="#000000" stroke-width="1.3" />
+          <path d="M3.2 17.6 L8.6 13.0 L12.4 16.0 L15.6 13.4 L20.8 17.8 V21.0 H3.2 Z" fill="#000000" stroke="#000000" stroke-width="2.8" stroke-linejoin="round" />
         </mask>
       </defs>
       <g clip-path="url(#tx-img-clip-__UID__)">
         <g mask="url(#tx-img-sky-__UID__)">
-          <circle class="tx-accent-fill tx-img-sun-orbit" cx="15.6" cy="8.4" r="1.65" />
+          <g class="tx-img-sun-orbit">
+            <circle class="tx-accent-fill" cx="15.4" cy="8.4" r="1.5" />
+          </g>
         </g>
-        <path class="tx-wash" d="M3.2 17.0 L8.8 11.4 L12.8 15.2 L15.8 12.4 L20.8 17.4 V20.0 H3.2 Z" />
+        <path class="tx-wash" d="M3.2 17.6 L8.6 13.0 L12.4 16.0 L15.6 13.4 L20.8 17.8 V20.0 H3.2 Z" />
       </g>
       <rect class="tx-stroke" x="3.2" y="4.2" width="17.6" height="15.6" rx="2.8" />
-      <path class="tx-stroke" d="M3.8 16.8 L8.8 11.6 L12.8 15.2 L15.8 12.4 L20.2 16.8" />
+      <path class="tx-stroke" d="M3.8 17.4 L8.6 13.0 L12.4 16.0 L15.6 13.4 L20.2 17.4" />
     `,
   },
   {
