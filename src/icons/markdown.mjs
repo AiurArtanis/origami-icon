@@ -41,7 +41,10 @@ export const MARKDOWN_ICONS = [
     en: 'Italic',
     zone: '富文本工具栏 · Ctrl+I',
     prototypeRefs: ['rich_toolbar.rs::italic'],
-    motion: '悬停字干顺滑右倾倾斜强调再优雅回正',
+    motion: '悬停字干顺滑右倾倾斜强调，点击可切换斜体激活锁定态',
+    toggleable: true,
+    toggleLabel: '点击切换斜体态 ⇄',
+    stateLabels: ['常规', '已斜体'],
     innerSvg: `
       <g class="tx-italic-lean">
         <path class="tx-wash" d="M12.2 5.2 H15.8 L11.8 18.8 H8.2 Z" opacity="0.85" />
@@ -58,12 +61,15 @@ export const MARKDOWN_ICONS = [
     en: 'Strikethrough',
     zone: '富文本工具栏 · 删除线',
     prototypeRefs: ['rich_toolbar.rs::strikethrough'],
-    motion: '悬停中段主色删除横线自左向右一笔划过',
+    motion: '悬停中段主色删除横线自左向右一笔划过，点击可切换删除线开关态',
+    toggleable: true,
+    toggleLabel: '点击切换删除线 ⇄',
+    stateLabels: ['已开启', '已关闭'],
     innerSvg: `
-      <rect class="tx-wash" x="4.0" y="10.4" width="16.0" height="3.2" rx="1.6" />
+      <rect class="tx-wash tx-strike-wash" x="4.0" y="10.4" width="16.0" height="3.2" rx="1.6" />
       <path class="tx-stroke" d="M16.2 7.6 C15.5 5.8 13.8 4.8 11.8 4.8 C9.2 4.8 7.6 6.2 7.6 8.0 C7.6 9.1 8.1 9.9 9.0 10.4" />
       <path class="tx-stroke" d="M15.6 13.8 C16.3 14.4 16.6 15.2 16.6 16.2 C16.6 18.0 14.8 19.2 12.0 19.2 C9.6 19.2 7.9 18.2 7.2 16.4" />
-      <line class="tx-accent-stroke tx-strike-bar" x1="4.0" y1="12.0" x2="20.0" y2="12.0" />
+      <line class="tx-accent-stroke tx-strike-bar" pathLength="100" x1="4.0" y1="12.0" x2="20.0" y2="12.0" />
     `,
   },
   {
@@ -159,11 +165,16 @@ export const MARKDOWN_ICONS = [
     en: 'Task Checkbox',
     zone: '斜线菜单 / 03-1d 任务 / 06-2 勾选',
     prototypeRefs: ['03-1d · 任务 · 已取消完成', '05-1 · 斜线插入菜单（任务）', '06-2 · 复选框·选中'],
-    motion: '悬停主色对勾顺畅一笔勾勒完成，外框柔光微亮',
+    motion: '悬停从零完整一笔绘出对勾（先落短笔再扫长笔），点击可切换已完成 / 待办态',
+    toggleable: true,
+    toggleLabel: '点击切换勾选 / 未选 ⇄',
+    stateLabels: ['已完成 ☑', '待办 ☐'],
     innerSvg: `
-      <rect class="tx-wash" x="3.8" y="3.8" width="16.4" height="16.4" rx="3.4" />
-      <rect class="tx-stroke" x="3.8" y="3.8" width="16.4" height="16.4" rx="3.4" />
-      <path class="tx-accent-stroke tx-chk-draw" d="M8.0 12.2 L10.9 15.0 L16.2 9.4" />
+      <g class="tx-chk-box">
+        <rect class="tx-wash tx-chk-wash" x="3.8" y="3.8" width="16.4" height="16.4" rx="3.4" />
+        <rect class="tx-stroke" x="3.8" y="3.8" width="16.4" height="16.4" rx="3.4" />
+        <path class="tx-accent-stroke tx-chk-draw" pathLength="100" d="M7.6 12.2 L10.7 15.2 L16.6 9.0" />
+      </g>
     `,
   },
   {
@@ -224,15 +235,23 @@ export const MARKDOWN_ICONS = [
     en: 'Image',
     zone: '斜线菜单 / 05-5 图片宽度',
     prototypeRefs: ['05-1 · 斜线插入菜单（图片）', '05-5 · 图片宽度与未命名草稿'],
-    motion: '悬停折纸山棱上方的太阳圆点柔和轻升点亮再回位',
+    motion: '悬停太阳圆点沿天际弧线向西（左）落入山后，再自东（右）山脊缓缓升起归位',
     innerSvg: `
-      <clipPath id="tx-img-clip-__UID__"><rect x="3.2" y="4.2" width="17.6" height="15.6" rx="2.8" /></clipPath>
+      <defs>
+        <clipPath id="tx-img-clip-__UID__"><rect x="3.6" y="4.6" width="16.8" height="14.8" rx="2.4" /></clipPath>
+        <mask id="tx-img-sky-__UID__" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
+          <path d="M3.2 17.0 L8.8 11.4 L12.8 15.2 L15.8 12.4 L20.8 17.4 V20.4 H3.2 Z" fill="#000000" stroke="#000000" stroke-width="1.3" />
+        </mask>
+      </defs>
       <g clip-path="url(#tx-img-clip-__UID__)">
+        <g mask="url(#tx-img-sky-__UID__)">
+          <circle class="tx-accent-fill tx-img-sun-orbit" cx="15.6" cy="8.4" r="1.65" />
+        </g>
         <path class="tx-wash" d="M3.2 17.0 L8.8 11.4 L12.8 15.2 L15.8 12.4 L20.8 17.4 V20.0 H3.2 Z" />
       </g>
       <rect class="tx-stroke" x="3.2" y="4.2" width="17.6" height="15.6" rx="2.8" />
       <path class="tx-stroke" d="M3.8 16.8 L8.8 11.6 L12.8 15.2 L15.8 12.4 L20.2 16.8" />
-      <circle class="tx-accent-fill tx-img-sun" cx="15.6" cy="8.4" r="1.6" />
     `,
   },
   {
@@ -256,17 +275,15 @@ export const MARKDOWN_ICONS = [
     en: 'Block Drag Handle',
     zone: '05-4 块级悬停手柄 · ⋮⋮',
     prototypeRefs: ['05-4 · 块手柄与公式、代码围栏 (⋮⋮)'],
-    motion: '悬停六枚触感圆点整体轻盈上提再平稳回落',
+    motion: '悬停六枚圆点分三排按不同幅度向两侧左右对称微扩散再柔和收回',
     innerSvg: `
       <rect class="tx-wash" x="6.4" y="3.8" width="11.2" height="16.4" rx="2.8" opacity="0.65" />
-      <g class="tx-drag-lift">
-        <circle class="tx-accent-fill" cx="9.2" cy="7.2" r="1.4" />
-        <circle class="tx-accent-fill" cx="14.8" cy="7.2" r="1.4" />
-        <circle class="tx-stroke-dot" cx="9.2" cy="12.0" r="1.4" />
-        <circle class="tx-stroke-dot" cx="14.8" cy="12.0" r="1.4" />
-        <circle class="tx-stroke-dot" cx="9.2" cy="16.8" r="1.4" />
-        <circle class="tx-stroke-dot" cx="14.8" cy="16.8" r="1.4" />
-      </g>
+      <circle class="tx-accent-fill tx-dh-l1" cx="9.2" cy="7.2" r="1.4" />
+      <circle class="tx-accent-fill tx-dh-r1" cx="14.8" cy="7.2" r="1.4" />
+      <circle class="tx-stroke-dot tx-dh-l2" cx="9.2" cy="12.0" r="1.4" />
+      <circle class="tx-stroke-dot tx-dh-r2" cx="14.8" cy="12.0" r="1.4" />
+      <circle class="tx-stroke-dot tx-dh-l3" cx="9.2" cy="16.8" r="1.4" />
+      <circle class="tx-stroke-dot tx-dh-r3" cx="14.8" cy="16.8" r="1.4" />
     `,
   },
   {

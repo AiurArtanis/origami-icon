@@ -11,7 +11,8 @@ export const CLASSICS_ICONS = [
     prototypeRefs: ['rich_toolbar.rs::bold', '03-1 · 现代 · 默认富文本', '05-1 · 斜线插入菜单'],
     motion: '悬停执行一次顺滑加粗墨压（重墨描边柔滑浮现并微弹回位），点击可切换加粗锁定态',
     toggleable: true,
-    toggleLabel: '点击切换激活态',
+    toggleLabel: '点击切换激活态 ⇄',
+    stateLabels: ['常规', '已加粗'],
     innerSvg: `
       <g class="tx-bold-group">
         <path class="tx-wash tx-bold-wash" d="M7.2 4.6 H10.6 V19.4 H7.2 Z" />
@@ -66,7 +67,10 @@ export const CLASSICS_ICONS = [
     en: 'Workspace Folder',
     zone: '单根工作区切换器 · #16/#75',
     prototypeRefs: ['FRAME: folder (18x18 · 258x)', '工作区槽位 / Default', '03-6 · 切换工作区'],
-    motion: '悬停折纸前片微掀、内部书页探头并顺滑落回（前片动态遮罩真遮挡，纯线性零透视）',
+    motion: '悬停折纸前片微掀、内部书页探头并顺滑落回（纯线性零透视），点击可切换展开 / 合拢态',
+    toggleable: true,
+    toggleLabel: '点击切换展开 / 合拢 ⇄',
+    stateLabels: ['合拢', '已展开'],
     innerSvg: `
       <defs>
         <mask id="tx-folder-mask-__UID__" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
@@ -101,7 +105,8 @@ export const CLASSICS_ICONS = [
     prototypeRefs: ['FRAME: split (18x18/17x17 · 64x)', '03-3 · 左右分屏', '04-2 · 双组文档'],
     motion: '悬停中缝轻移微调并带动 #78 顶部 2px 焦点彩条滑向另一窗格，点击可切焦点侧',
     toggleable: true,
-    toggleLabel: '点击切换左右焦点窗格',
+    toggleLabel: '点击切换左右焦点窗格 ⇄',
+    stateLabels: ['右窗格焦点', '左窗格焦点'],
     innerSvg: `
       <clipPath id="tx-split-clip-__UID__"><rect x="3" y="4.2" width="18" height="15.6" rx="2.8" /></clipPath>
       <g clip-path="url(#tx-split-clip-__UID__)">
@@ -121,7 +126,8 @@ export const CLASSICS_ICONS = [
     prototypeRefs: ['FRAME: layoutModern (18x18)', 'FRAME: layoutBookshelf (18x18)'],
     motion: '悬停顶部标签条顺滑变形切换为左侧书架栏，点击切换现代 / 书架常驻形态',
     toggleable: true,
-    toggleLabel: '点击切换现代 / 书架态',
+    toggleLabel: '点击切换现代 / 书架态 ⇄',
+    stateLabels: ['现代布局', '书架布局'],
     innerSvg: `
       <clipPath id="tx-lay-clip-__UID__"><rect x="3" y="4.2" width="18" height="15.6" rx="2.8" /></clipPath>
       <g clip-path="url(#tx-lay-clip-__UID__)">

@@ -177,7 +177,7 @@ function buildHeroSvg(mode) {
     <text x="144" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="${T.accent}">2</text>
     <text x="144" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="${T.muted}">双色 / 纯线性</text>
 
-    <text x="296" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="${T.ink1}">252</text>
+    <text x="296" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="${T.ink1}">${ALL_ICONS.length * 3}</text>
     <text x="296" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="${T.muted}">SVG 资产文件</text>
 
     <text x="444" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="${T.ink1}">5×2</text>

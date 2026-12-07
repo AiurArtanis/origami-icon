@@ -94,15 +94,13 @@ export const TABLE_TOOLBOX_ICONS = [
     en: 'Paste',
     zone: '文字工具箱 · Ctrl+V',
     prototypeRefs: ['06-3 · 文字工具箱（粘贴）'],
-    motion: '悬停纸面卡片轻盈压入剪贴板卡扣并弹出确认',
+    motion: '悬停卡片内两行内容线自左向右逐条依次绘出',
     innerSvg: `
       <path class="tx-wash" d="M5.4 6.2 H18.6 C19.5 6.2 20.2 6.9 20.2 7.8 V19.0 C20.2 19.9 19.5 20.6 18.6 20.6 H5.4 C4.5 20.6 3.8 19.9 3.8 19.0 V7.8 C3.8 6.9 4.5 6.2 5.4 6.2 Z" opacity="0.65" />
       <path class="tx-stroke" d="M8.6 5.6 H5.8 C4.7 5.6 3.8 6.5 3.8 7.6 V18.8 C3.8 19.9 4.7 20.8 5.8 20.8 H18.2 C19.3 20.8 20.2 19.9 20.2 18.8 V7.6 C20.2 6.5 19.3 5.6 18.2 5.6 H15.4" />
       <rect class="tx-stroke" x="8.6" y="3.4" width="6.8" height="3.8" rx="1.4" />
-      <g class="tx-paste-sheet">
-        <line class="tx-accent-stroke" x1="8.0" y1="12.2" x2="16.0" y2="12.2" />
-        <line class="tx-stroke" x1="8.0" y1="15.8" x2="13.8" y2="15.8" />
-      </g>
+      <line class="tx-accent-stroke tx-paste-l1" pathLength="100" x1="8.0" y1="12.2" x2="16.0" y2="12.2" />
+      <line class="tx-stroke tx-paste-l2" pathLength="100" x1="8.0" y1="15.8" x2="13.8" y2="15.8" />
     `,
   },
   {
@@ -132,17 +130,20 @@ export const TABLE_TOOLBOX_ICONS = [
     en: 'Insert Row Above',
     zone: '表格上下文 · ＋行 / 前插一行 · #74',
     prototypeRefs: ['05-3 · 表格焦点与侧栏工具箱（前插一行）', '表格工具 / Default (＋行)'],
-    motion: '悬停上方新增行与加号轻盈上展，下方原表微沉留出空间',
+    motion: '悬停上方新增行自左向右顺滑绘出成型',
     innerSvg: `
-      <g class="tx-row-up">
+      <defs>
+        <mask id="tx-ria-mask-__UID__" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect class="tx-wipe-lr" x="2.0" y="2.0" width="20.0" height="9.0" fill="#ffffff" />
+        </mask>
+      </defs>
+      <g mask="url(#tx-ria-mask-__UID__)">
         <rect class="tx-wash" x="3.4" y="3.8" width="17.2" height="5.2" rx="1.8" />
         <rect class="tx-accent-stroke" x="3.4" y="3.8" width="17.2" height="5.2" rx="1.8" />
       </g>
-      <g class="tx-row-body-down">
-        <rect class="tx-stroke" x="3.4" y="12.0" width="17.2" height="8.2" rx="2.0" />
-        <line class="tx-stroke" x1="9.2" y1="12.2" x2="9.2" y2="20.0" />
-        <line class="tx-stroke" x1="14.8" y1="12.2" x2="14.8" y2="20.0" />
-      </g>
+      <rect class="tx-stroke" x="3.4" y="12.0" width="17.2" height="8.2" rx="2.0" />
+      <line class="tx-stroke" x1="9.2" y1="12.2" x2="9.2" y2="20.0" />
+      <line class="tx-stroke" x1="14.8" y1="12.2" x2="14.8" y2="20.0" />
     `,
   },
   {
@@ -152,14 +153,17 @@ export const TABLE_TOOLBOX_ICONS = [
     en: 'Insert Row Below',
     zone: '表格上下文 · 后插一行 · #74',
     prototypeRefs: ['05-3 · 表格焦点与侧栏工具箱（后插一行）'],
-    motion: '悬停下方新增行轻盈下展，上方原表微抬留出空间',
+    motion: '悬停下方新增行自左向右顺滑绘出成型',
     innerSvg: `
-      <g class="tx-row-body-up">
-        <rect class="tx-stroke" x="3.4" y="3.8" width="17.2" height="8.2" rx="2.0" />
-        <line class="tx-stroke" x1="9.2" y1="4.0" x2="9.2" y2="11.8" />
-        <line class="tx-stroke" x1="14.8" y1="4.0" x2="14.8" y2="11.8" />
-      </g>
-      <g class="tx-row-down">
+      <defs>
+        <mask id="tx-rib-mask-__UID__" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect class="tx-wipe-lr" x="2.0" y="13.0" width="20.0" height="9.0" fill="#ffffff" />
+        </mask>
+      </defs>
+      <rect class="tx-stroke" x="3.4" y="3.8" width="17.2" height="8.2" rx="2.0" />
+      <line class="tx-stroke" x1="9.2" y1="4.0" x2="9.2" y2="11.8" />
+      <line class="tx-stroke" x1="14.8" y1="4.0" x2="14.8" y2="11.8" />
+      <g mask="url(#tx-rib-mask-__UID__)">
         <rect class="tx-wash" x="3.4" y="15.0" width="17.2" height="5.2" rx="1.8" />
         <rect class="tx-accent-stroke" x="3.4" y="15.0" width="17.2" height="5.2" rx="1.8" />
       </g>
@@ -172,12 +176,17 @@ export const TABLE_TOOLBOX_ICONS = [
     en: 'Delete Row',
     zone: '表格上下文 · −行 / 删除当前行 · #74',
     prototypeRefs: ['05-3 · 表格焦点与侧栏工具箱（删除当前行）', '表格工具 / Default (−行)'],
-    motion: '悬停中段目标行轻柔向内收合压缩再复原',
+    motion: '悬停中段目标行自左向右顺滑擦除删去再复现',
     innerSvg: `
+      <defs>
+        <mask id="tx-rdel-mask-__UID__" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect class="tx-erase-lr" x="2.0" y="8.4" width="20.0" height="7.2" fill="#ffffff" />
+        </mask>
+      </defs>
       <rect class="tx-stroke" x="3.4" y="3.8" width="17.2" height="4.4" rx="1.5" />
-      <g class="tx-row-del">
+      <g mask="url(#tx-rdel-mask-__UID__)">
         <rect class="tx-wash" x="3.4" y="9.8" width="17.2" height="4.4" rx="1.5" />
-        <line class="tx-accent-stroke" x1="8.6" y1="12.0" x2="15.4" y2="12.0" />
+        <rect class="tx-accent-stroke" x="3.4" y="9.8" width="17.2" height="4.4" rx="1.5" />
       </g>
       <rect class="tx-stroke" x="3.4" y="15.8" width="17.2" height="4.4" rx="1.5" />
     `,
@@ -189,17 +198,20 @@ export const TABLE_TOOLBOX_ICONS = [
     en: 'Insert Column Left',
     zone: '表格上下文 · ＋列 / 前插一列 · #74',
     prototypeRefs: ['05-3 · 表格焦点与侧栏工具箱（前插一列）', '表格工具 / Default (＋列)'],
-    motion: '悬停左侧新增列轻盈左展，右侧原表微退留位',
+    motion: '悬停左侧新增列自上向下顺滑绘出成型',
     innerSvg: `
-      <g class="tx-col-left">
+      <defs>
+        <mask id="tx-cil-mask-__UID__" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect class="tx-wipe-tb" x="2.0" y="2.0" width="9.0" height="20.0" fill="#ffffff" />
+        </mask>
+      </defs>
+      <g mask="url(#tx-cil-mask-__UID__)">
         <rect class="tx-wash" x="3.8" y="3.4" width="5.2" height="17.2" rx="1.8" />
         <rect class="tx-accent-stroke" x="3.8" y="3.4" width="5.2" height="17.2" rx="1.8" />
       </g>
-      <g class="tx-col-body-right">
-        <rect class="tx-stroke" x="12.0" y="3.4" width="8.2" height="17.2" rx="2.0" />
-        <line class="tx-stroke" x1="12.2" y1="9.2" x2="20.0" y2="9.2" />
-        <line class="tx-stroke" x1="12.2" y1="14.8" x2="20.0" y2="14.8" />
-      </g>
+      <rect class="tx-stroke" x="12.0" y="3.4" width="8.2" height="17.2" rx="2.0" />
+      <line class="tx-stroke" x1="12.2" y1="9.2" x2="20.0" y2="9.2" />
+      <line class="tx-stroke" x1="12.2" y1="14.8" x2="20.0" y2="14.8" />
     `,
   },
   {
@@ -209,14 +221,17 @@ export const TABLE_TOOLBOX_ICONS = [
     en: 'Insert Column Right',
     zone: '表格上下文 · 后插一列 · #74',
     prototypeRefs: ['05-3 · 表格焦点与侧栏工具箱（后插一列）'],
-    motion: '悬停右侧新增列轻盈右展，左侧原表微退留位',
+    motion: '悬停右侧新增列自上向下顺滑绘出成型',
     innerSvg: `
-      <g class="tx-col-body-left">
-        <rect class="tx-stroke" x="3.8" y="3.4" width="8.2" height="17.2" rx="2.0" />
-        <line class="tx-stroke" x1="4.0" y1="9.2" x2="11.8" y2="9.2" />
-        <line class="tx-stroke" x1="4.0" y1="14.8" x2="11.8" y2="14.8" />
-      </g>
-      <g class="tx-col-right">
+      <defs>
+        <mask id="tx-cir-mask-__UID__" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect class="tx-wipe-tb" x="13.0" y="2.0" width="9.0" height="20.0" fill="#ffffff" />
+        </mask>
+      </defs>
+      <rect class="tx-stroke" x="3.8" y="3.4" width="8.2" height="17.2" rx="2.0" />
+      <line class="tx-stroke" x1="4.0" y1="9.2" x2="11.8" y2="9.2" />
+      <line class="tx-stroke" x1="4.0" y1="14.8" x2="11.8" y2="14.8" />
+      <g mask="url(#tx-cir-mask-__UID__)">
         <rect class="tx-wash" x="15.0" y="3.4" width="5.2" height="17.2" rx="1.8" />
         <rect class="tx-accent-stroke" x="15.0" y="3.4" width="5.2" height="17.2" rx="1.8" />
       </g>
@@ -229,12 +244,17 @@ export const TABLE_TOOLBOX_ICONS = [
     en: 'Delete Column',
     zone: '表格上下文 · −列 / 删除当前列 · #74',
     prototypeRefs: ['05-3 · 表格焦点与侧栏工具箱（删除当前列）', '表格工具 / Default (−列)'],
-    motion: '悬停中段目标列轻柔向内收合压缩再复原',
+    motion: '悬停中段目标列自上向下顺滑擦除删去再复现',
     innerSvg: `
+      <defs>
+        <mask id="tx-cdel-mask-__UID__" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect class="tx-erase-tb" x="8.4" y="2.0" width="7.2" height="20.0" fill="#ffffff" />
+        </mask>
+      </defs>
       <rect class="tx-stroke" x="3.8" y="3.4" width="4.4" height="17.2" rx="1.5" />
-      <g class="tx-col-del">
+      <g mask="url(#tx-cdel-mask-__UID__)">
         <rect class="tx-wash" x="9.8" y="3.4" width="4.4" height="17.2" rx="1.5" />
-        <line class="tx-accent-stroke" x1="12.0" y1="8.6" x2="12.0" y2="15.4" />
+        <rect class="tx-accent-stroke" x="9.8" y="3.4" width="4.4" height="17.2" rx="1.5" />
       </g>
       <rect class="tx-stroke" x="15.8" y="3.4" width="4.4" height="17.2" rx="1.5" />
     `,

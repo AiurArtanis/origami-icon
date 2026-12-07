@@ -99,7 +99,7 @@ function renderSheet(mode, style, outPng) {
   const prof = path.join(QA_TMP, `prof-${mode}-${style}`);
   execFileSync(browser, [
     '--headless=new', '--disable-gpu', '--hide-scrollbars',
-    '--window-size=1280,820', '--force-device-scale-factor=2',
+    '--window-size=1280,910', '--force-device-scale-factor=2',
     `--user-data-dir=${prof}`,
     `--screenshot=${outPng}`,
     'file:///' + htmlPath.replace(/\\/g, '/'),
@@ -110,4 +110,90 @@ function renderSheet(mode, style, outPng) {
 renderSheet('light', 'duotone', path.join(ROOT, 'assets', 'readme', 'gallery-duotone-light.png'));
 renderSheet('light', 'outline', path.join(ROOT, 'assets', 'readme', 'gallery-outline-light.png'));
 renderSheet('dark', 'duotone', path.join(ROOT, 'assets', 'readme', 'gallery-duotone-dark.png'));
+
+// 3. Render dedicated Multi-Frame Animation & State-Toggle QA Filmstrip for all 12 optimizations
+const byId = Object.fromEntries(ALL_ICONS.map(ic => [ic.id, ic]));
+const palL = palettes['soft-ribbon'].light;
+let qUid = 0;
+
+function renderFilmstrip(rows, outPng, height) {
+  const fracs = [0, 0.22, 0.46, 0.72, 0.96];
+  const rowHtml = rows.map(r => {
+    const ic = byId[r.id];
+    const cells = r.activeOnly
+      ? [false, true].map(isAct => {
+          const inner = ic.innerSvg.replace(/__UID__/g, 'qa-' + (++qUid));
+          return `<div class="cell" data-style="${r.style || 'duotone'}">
+            <div class="box tx-trigger ${isAct ? 'is-active' : ''}">
+              <svg class="tx-icon" viewBox="0 0 24 24" width="44" height="44">${inner}</svg>
+            </div>
+            <span>${isAct ? r.actLabel : r.restLabel}</span>
+          </div>`;
+        }).join('')
+      : fracs.map(f => {
+          const negMs = -Math.round(r.dur * f);
+          const inner = ic.innerSvg.replace(/__UID__/g, 'qa-' + (++qUid));
+          return `<div class="cell" data-style="${r.style || 'duotone'}">
+            <div class="box tx-trigger is-playing" style="--qa-delay:${negMs}ms">
+              <svg class="tx-icon" viewBox="0 0 24 24" width="44" height="44">${inner}</svg>
+            </div>
+            <span>t=${Math.round(f * 100)}%</span>
+          </div>`;
+        }).join('');
+    return `<div class="row"><div class="rl">${r.label}</div><div class="cells">${cells}</div></div>`;
+  }).join('');
+
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    body { margin: 0; padding: 14px; font-family: "Segoe UI", sans-serif; background: #F4F5FA; color: #181B25; }
+    .row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; background: #fff; padding: 8px 12px; border-radius: 9px; border: 1px solid #dfe3f0; }
+    .rl { width: 220px; font-size: 12px; font-weight: 600; flex-shrink: 0; }
+    .cells { display: flex; gap: 10px; }
+    .cell { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .box { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 8px; background: #F7F8FC; border: 1px dashed #d6daea; }
+    .cell span { font-size: 10px; color: #596276; }
+    ${motionCss}
+    .tx-icon { --ic-stroke: ${palL.stroke}; --ic-accent: ${palL.accent}; --ic-wash: ${palL.wash}; --ic-paper: ${palL.paper}; --ic-danger: #E5484D; --ic-danger-wash: rgba(229,72,77,0.16); --ic-sw: 1.85; --ic-speed: 1; }
+    .box.is-playing * { animation-play-state: paused !important; animation-delay: var(--qa-delay) !important; }
+  </style></head><body>${rowHtml}</body></html>`;
+  const h = path.join(QA_TMP, path.basename(outPng, '.png') + '.html');
+  fs.writeFileSync(h, html, 'utf8');
+  execFileSync(browser, [
+    '--headless=new', '--disable-gpu', '--hide-scrollbars',
+    `--window-size=680,${height}`, '--force-device-scale-factor=2',
+    `--user-data-dir=${path.join(QA_TMP, 'prof-' + path.basename(outPng, '.png'))}`,
+    `--screenshot=${outPng}`,
+    'file:///' + h.replace(/\\/g, '/'),
+  ], { stdio: 'pipe' });
+  console.log('Rendered motion QA filmstrip:', outPng);
+}
+
+renderFilmstrip([
+  { id: 'window-minimize', label: '02a. Window Minimize (Fold Flat)', dur: 620, style: 'duotone' },
+  { id: 'window-minimize', label: '02a. Window Minimize (OUTLINE)', dur: 620, style: 'outline' },
+  { id: 'drag-handle', label: '05. Drag Handle 3-Tier Spread', dur: 560 },
+  { id: 'keyboard', label: '11. Keyboard 3 Dots + Bar', dur: 720 },
+  { id: 'moon-dark', label: '09. Half-Moon -> Crescent (OUT)', dur: 740, style: 'outline' },
+], path.join(QA_TMP, 'opt12-verify-polish.png'), 470);
+
+renderFilmstrip([
+  { id: 'row-insert-above', label: '06a. Row Insert (L->R Wipe)', dur: 620 },
+  { id: 'col-insert-left', label: '06b. Col Insert (T->B Wipe)', dur: 620 },
+  { id: 'row-delete', label: '07a. Row Delete (L->R Erase)', dur: 700 },
+  { id: 'col-delete', label: '07b. Col Delete (T->B Erase)', dur: 700 },
+  { id: 'goto-line', label: '08. Goto Line Up->Down->Lock', dur: 760 },
+  { id: 'moon-dark', label: '09. Half-Moon -> Crescent+Star', dur: 740 },
+  { id: 'theme-palette', label: '10. Palette 3 Dots Sequential', dur: 720 },
+  { id: 'keyboard', label: '11. Keyboard 3 Dots + Bar', dur: 720 },
+], path.join(QA_TMP, 'opt12-filmstrip-b.png'), 680);
+
+renderFilmstrip([
+  { id: 'window-maximize', label: '12a. Maximize <-> Restore (Duo)', activeOnly: true, restLabel: 'Maximize', actLabel: 'Windowed', style: 'duotone' },
+  { id: 'window-maximize', label: '12a. Maximize <-> Restore (OUT)', activeOnly: true, restLabel: 'Maximize', actLabel: 'Windowed', style: 'outline' },
+  { id: 'chevron-down', label: '12b. Chevron Expand <-> Collapse', activeOnly: true, restLabel: 'Expanded', actLabel: 'Collapsed' },
+  { id: 'italic', label: '12c. Italic Off <-> On', activeOnly: true, restLabel: 'Normal', actLabel: 'Italic' },
+  { id: 'task-checkbox', label: '12d. Checkbox Done <-> Todo', activeOnly: true, restLabel: 'Checked', actLabel: 'Unchecked' },
+  { id: 'lock-readonly', label: '12e. Lock <-> Unlock', activeOnly: true, restLabel: 'Locked', actLabel: 'Unlocked' },
+  { id: 'sidebar-toggle', label: '12f. Sidebar Open <-> Closed', activeOnly: true, restLabel: 'Open', actLabel: 'Collapsed' },
+], path.join(QA_TMP, 'opt12-states-c.png'), 600);
+
 console.log('All QA checks & visual specimen renders passed!');

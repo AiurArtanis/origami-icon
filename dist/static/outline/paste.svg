@@ -8,8 +8,6 @@
   </style>
   <path class="tx-stroke" d="M8.6 5.6 H5.8 C4.7 5.6 3.8 6.5 3.8 7.6 V18.8 C3.8 19.9 4.7 20.8 5.8 20.8 H18.2 C19.3 20.8 20.2 19.9 20.2 18.8 V7.6 C20.2 6.5 19.3 5.6 18.2 5.6 H15.4" />
       <rect class="tx-stroke" x="8.6" y="3.4" width="6.8" height="3.8" rx="1.4" />
-      <g class="tx-paste-sheet">
-        <line class="tx-accent-stroke" x1="8.0" y1="12.2" x2="16.0" y2="12.2" />
-        <line class="tx-stroke" x1="8.0" y1="15.8" x2="13.8" y2="15.8" />
-      </g>
+      <line class="tx-accent-stroke tx-paste-l1" pathLength="100" x1="8.0" y1="12.2" x2="16.0" y2="12.2" />
+      <line class="tx-stroke tx-paste-l2" pathLength="100" x1="8.0" y1="15.8" x2="13.8" y2="15.8" />
 </svg>

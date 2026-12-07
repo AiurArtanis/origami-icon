@@ -29,7 +29,10 @@ export const SEARCH_ICONS = [
     en: 'Match Case',
     zone: '搜索选项 · Aa',
     prototypeRefs: ['06-1 · 侧栏搜索 (Aa)', '06-2 · 文件夹与替换 (Aa)', '查找替换 / Default (Aa)'],
-    motion: '悬停大写 A 轻盈上提强调大小写区分，小写 a 稳驻对比',
+    motion: '悬停大写 A 轻盈上提强调，点击可切换大小写锁定启用态',
+    toggleable: true,
+    toggleLabel: '点击切换启用态 ⇄',
+    stateLabels: ['未启用', '已启用 Aa'],
     innerSvg: `
       <g class="tx-case-upper">
         <path class="tx-wash" d="M3.4 17.6 L7.6 6.4 L11.8 17.6 Z" opacity="0.85" />
@@ -47,7 +50,10 @@ export const SEARCH_ICONS = [
     en: 'Whole Word',
     zone: '搜索选项 · ab',
     prototypeRefs: ['06-1 · 侧栏搜索 (ab)', '06-2 · 文件夹与替换 (ab)', '查找替换 / Default (ab)'],
-    motion: '悬停底部全词边界托架向中间轻柔贴合框住词尾再松开',
+    motion: '悬停底部边界托架轻柔贴合词尾，点击可切换全词启用态',
+    toggleable: true,
+    toggleLabel: '点击切换启用态 ⇄',
+    stateLabels: ['未启用', '已启用 ab'],
     innerSvg: `
       <rect class="tx-wash" x="4.6" y="6.8" width="14.8" height="8.0" rx="2.0" />
       <circle class="tx-stroke" cx="7.4" cy="11.2" r="2.5" />
@@ -64,7 +70,10 @@ export const SEARCH_ICONS = [
     en: 'Regular Expression',
     zone: '搜索选项 · .*',
     prototypeRefs: ['06-1 · 侧栏搜索 (.*)', '06-2 · 文件夹与替换 (.*)', '查找替换 / Default (.*)'],
-    motion: '悬停星号单弧顺时针平稳旋转 60°（精确对称无跳帧），通配圆点微亮',
+    motion: '悬停星号单弧平稳旋转 60°，点击可切换正则启用态',
+    toggleable: true,
+    toggleLabel: '点击切换启用态 ⇄',
+    stateLabels: ['未启用', '已启用 .*'],
     innerSvg: `
       <circle class="tx-wash" cx="15.2" cy="10.0" r="5.0" opacity="0.75" />
       <circle class="tx-accent-fill tx-gear-hub" cx="6.2" cy="16.8" r="1.9" />
@@ -130,12 +139,12 @@ export const SEARCH_ICONS = [
     en: 'Go to Line',
     zone: '转到行浮层 · Ctrl+G · 06-5b',
     prototypeRefs: ['转到行 / Default·输入', '06-5b · 转到行与列'],
-    motion: '悬停定位箭头向右轻推进目标高亮行再平稳归位',
+    motion: '悬停定位箭头先上移至首行、再下扫至末行，最后精准定格至目标高亮行',
     innerSvg: `
-      <rect class="tx-wash" x="11.0" y="9.4" width="9.6" height="5.2" rx="1.6" />
-      <g class="tx-goto-nudge">
-        <line class="tx-accent-stroke" x1="3.8" y1="12.0" x2="10.4" y2="12.0" />
-        <path class="tx-accent-stroke" d="M7.6 9.2 L10.6 12.0 L7.6 14.8" />
+      <rect class="tx-wash tx-goto-target" x="11.0" y="9.4" width="9.6" height="5.2" rx="1.6" />
+      <g class="tx-goto-scan">
+        <line class="tx-accent-stroke" x1="3.8" y1="12.0" x2="10.2" y2="12.0" />
+        <path class="tx-accent-stroke" d="M7.6 9.4 L10.4 12.0 L7.6 14.6" />
       </g>
       <line class="tx-stroke" x1="12.8" y1="6.4" x2="19.8" y2="6.4" />
       <line class="tx-accent-stroke" x1="12.8" y1="12.0" x2="19.8" y2="12.0" />

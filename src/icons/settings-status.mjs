@@ -32,13 +32,27 @@ export const SETTINGS_STATUS_ICONS = [
     en: 'Dark Mode',
     zone: '设置 · 外观模式 · 深色',
     prototypeRefs: ['03-8 · 设置（深色）', '03-8f · 外观 · 用户', '07 · 5×2 主题对照墙'],
-    motion: '悬停弯月柔缓轻摇，伴星主色圆点同步闪烁呼吸',
+    motion: '悬停月相自半月顺滑盈亏演变为眉月，同时星点于月弯处轻盈浮现',
     innerSvg: `
-      <g class="tx-moon-rock">
-        <path class="tx-wash" d="M19.2 14.4 A7.4 7.4 0 1 1 9.6 4.8 A5.8 5.8 0 0 0 19.2 14.4 Z" />
-        <path class="tx-stroke" d="M19.2 14.4 A7.4 7.4 0 1 1 9.6 4.8 A5.8 5.8 0 0 0 19.2 14.4 Z" />
+      <defs>
+        <clipPath id="tx-moon-body-__UID__"><circle cx="11.4" cy="12.6" r="7.2" /></clipPath>
+        <mask id="tx-moon-cut-__UID__" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
+          <g class="tx-moon-eclipse">
+            <circle cx="13.8" cy="10.2" r="6.6" fill="#000000" />
+          </g>
+        </mask>
+      </defs>
+      <g mask="url(#tx-moon-cut-__UID__)">
+        <circle class="tx-wash" cx="11.4" cy="12.6" r="7.2" />
+        <circle class="tx-stroke" cx="11.4" cy="12.6" r="7.2" />
       </g>
-      <circle class="tx-accent-fill tx-gear-hub" cx="17.4" cy="6.6" r="1.5" />
+      <g clip-path="url(#tx-moon-body-__UID__)">
+        <g class="tx-moon-eclipse">
+          <circle class="tx-stroke" cx="13.8" cy="10.2" r="6.6" />
+        </g>
+      </g>
+      <circle class="tx-accent-fill tx-moon-star" cx="17.6" cy="6.2" r="1.45" />
     `,
   },
   {
@@ -48,15 +62,13 @@ export const SETTINGS_STATUS_ICONS = [
     en: 'Theme Palette',
     zone: '设置 · 5×2 主题色板',
     prototypeRefs: ['01-1 · 五套主题与材质', '03-8 · 主题配色', '主题预览 / 5套'],
-    motion: '悬停折纸色卡扇叶柔和轻展再合拢，主色圆点微亮',
+    motion: '悬停画板稳驻，三枚色点自左向右依次柔和浮现',
     innerSvg: `
-      <g class="tx-pal-fan">
-        <path class="tx-wash" d="M12 4.0 C7.4 4.0 3.8 7.4 3.8 11.8 C3.8 16.2 7.4 19.8 11.8 19.8 C13.2 19.8 14.2 18.8 14.2 17.5 C14.2 16.8 13.9 16.2 13.6 15.8 C13.3 15.4 13.6 14.6 14.4 14.6 H16.4 C18.6 14.6 20.2 13.0 20.2 10.8 C20.2 7.0 16.5 4.0 12 4.0 Z" />
-        <path class="tx-stroke" d="M12 4.0 C7.4 4.0 3.8 7.4 3.8 11.8 C3.8 16.2 7.4 19.8 11.8 19.8 C13.2 19.8 14.2 18.8 14.2 17.5 C14.2 16.8 13.9 16.2 13.6 15.8 C13.3 15.4 13.6 14.6 14.4 14.6 H16.4 C18.6 14.6 20.2 13.0 20.2 10.8 C20.2 7.0 16.5 4.0 12 4.0 Z" />
-        <circle class="tx-accent-fill" cx="8.6" cy="9.6" r="1.4" />
-        <circle class="tx-stroke-dot" cx="12.6" cy="7.8" r="1.2" />
-        <circle class="tx-stroke-dot" cx="16.2" cy="10.4" r="1.2" />
-      </g>
+      <path class="tx-wash" d="M12 4.0 C7.4 4.0 3.8 7.4 3.8 11.8 C3.8 16.2 7.4 19.8 11.8 19.8 C13.2 19.8 14.2 18.8 14.2 17.5 C14.2 16.8 13.9 16.2 13.6 15.8 C13.3 15.4 13.6 14.6 14.4 14.6 H16.4 C18.6 14.6 20.2 13.0 20.2 10.8 C20.2 7.0 16.5 4.0 12 4.0 Z" />
+      <path class="tx-stroke" d="M12 4.0 C7.4 4.0 3.8 7.4 3.8 11.8 C3.8 16.2 7.4 19.8 11.8 19.8 C13.2 19.8 14.2 18.8 14.2 17.5 C14.2 16.8 13.9 16.2 13.6 15.8 C13.3 15.4 13.6 14.6 14.4 14.6 H16.4 C18.6 14.6 20.2 13.0 20.2 10.8 C20.2 7.0 16.5 4.0 12 4.0 Z" />
+      <circle class="tx-accent-fill tx-pal-d1" cx="8.6" cy="9.6" r="1.45" />
+      <circle class="tx-stroke-dot tx-pal-d2" cx="12.6" cy="7.8" r="1.3" />
+      <circle class="tx-stroke-dot tx-pal-d3" cx="16.2" cy="10.4" r="1.3" />
     `,
   },
   {
@@ -66,14 +78,15 @@ export const SETTINGS_STATUS_ICONS = [
     en: 'Keyboard Shortcuts',
     zone: '设置分类 · 快捷键 · 03-8j',
     prototypeRefs: ['03-8 · 设置分类（快捷键）', '03-8j · 快捷键 · 用户范围'],
-    motion: '悬停底部空格键轻按回弹，按键阵列微亮反馈',
+    motion: '悬停上方三枚键位圆点依次浮现，同时底部空格长条对称缩短再伸长',
     innerSvg: `
       <rect class="tx-wash" x="3.0" y="5.6" width="18.0" height="12.8" rx="2.8" />
       <rect class="tx-stroke" x="3.0" y="5.6" width="18.0" height="12.8" rx="2.8" />
-      <line class="tx-stroke" x1="6.6" y1="9.6" x2="8.2" y2="9.6" />
-      <line class="tx-stroke" x1="11.2" y1="9.6" x2="12.8" y2="9.6" />
-      <line class="tx-stroke" x1="15.8" y1="9.6" x2="17.4" y2="9.6" />
-      <line class="tx-accent-stroke tx-key-space" x1="7.6" y1="14.4" x2="16.4" y2="14.4" />
+      <circle class="tx-stroke-dot tx-kb-d1" cx="7.4" cy="9.8" r="1.2" />
+      <circle class="tx-stroke-dot tx-kb-d2" cx="12.0" cy="9.8" r="1.2" />
+      <circle class="tx-stroke-dot tx-kb-d3" cx="16.6" cy="9.8" r="1.2" />
+      <path class="tx-accent-stroke tx-kb-bar" pathLength="100" d="M12.0 14.4 H7.4" />
+      <path class="tx-accent-stroke tx-kb-bar" pathLength="100" d="M12.0 14.4 H16.6" />
     `,
   },
   {
@@ -101,7 +114,10 @@ export const SETTINGS_STATUS_ICONS = [
     en: 'Read-Only Lock',
     zone: '只读分页预览 / 锁定标签 · 06-6',
     prototypeRefs: ['06-6 · 只读分页与恢复', 'tab_actions.rs::lock'],
-    motion: '悬停锁梁轻盈向下按扣落锁再柔和回位',
+    motion: '悬停锁梁轻扣微压，点击可顺滑抬起锁梁切换锁定 / 解锁态',
+    toggleable: true,
+    toggleLabel: '点击切换锁定 / 解锁 ⇄',
+    stateLabels: ['已锁定 🔒', '已解锁 🔓'],
     innerSvg: `
       <path class="tx-stroke tx-lock-shackle" d="M8.0 10.6 V7.8 C8.0 5.6 9.8 3.8 12.0 3.8 C14.2 3.8 16.0 5.6 16.0 7.8 V10.6" />
       <rect class="tx-wash" x="5.0" y="10.6" width="14.0" height="9.6" rx="2.6" />
@@ -149,11 +165,13 @@ export const SETTINGS_STATUS_ICONS = [
     en: 'Confirm / Done',
     zone: '替换回执 / 当前选中 · ✓',
     prototypeRefs: ['06-2b · 替换完成回执 (✓)', '03-6 · 当前勾选 (✓)', '03-8 · 柔光缎带 (✓)'],
-    motion: '悬停圆环柔光呼吸，主色对勾顺滑一笔勾成',
+    motion: '悬停圆环柔光轻呼吸，主色对勾从零完整一笔绘成',
     innerSvg: `
-      <circle class="tx-wash" cx="12" cy="12" r="8.4" />
-      <circle class="tx-stroke" cx="12" cy="12" r="8.4" />
-      <path class="tx-accent-stroke tx-chk-draw" d="M8.2 12.2 L10.9 14.9 L16.0 9.4" />
+      <g class="tx-chk-box">
+        <circle class="tx-wash" cx="12" cy="12" r="8.4" />
+        <circle class="tx-stroke" cx="12" cy="12" r="8.4" />
+        <path class="tx-accent-stroke tx-chk-draw" pathLength="100" d="M7.6 12.2 L10.7 15.2 L16.6 9.0" />
+      </g>
     `,
   },
   {
