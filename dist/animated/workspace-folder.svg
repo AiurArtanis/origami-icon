@@ -67,15 +67,35 @@
 [data-style="outline"] .tx-icon .tx-wash,
 [data-style="outline"] .tx-icon .tx-wash-stroke,
 [data-style="outline"] .tx-icon .tx-dogear-fill,
-[data-style="outline"] .tx-icon .tx-table-cell-bg { opacity: 0; }
+[data-style="outline"] .tx-icon .tx-table-cell-bg { opacity: 0 !important; }
 [data-style="outline"] .tx-icon .tx-accent-stroke,
 [data-style="outline"] .tx-icon .tx-table-focus { stroke: var(--ic-stroke); }
 [data-style="outline"] .tx-icon .tx-accent-fill { fill: var(--ic-stroke); }
 
-/* ================= 01. CLASSICS (Refined + State Transitions) ================= */
+/* Decoupled Outer Hover Micro-Breath for Stateful Icons (Zero Collision with .is-active Transitions!) */
+.tx-hover-breathe,
+.tx-wmax-hover {
+  transform-origin: 12px 12px;
+  will-change: transform;
+}
+.tx-trigger.is-playing .tx-hover-breathe,
+.tx-trigger.is-playing .tx-wmax-hover {
+  animation: tx-stateful-hover-breathe calc(460ms * var(--ic-speed)) linear forwards;
+}
+@keyframes tx-stateful-hover-breathe {
+  0%   { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  42%  { transform: scale(1.065); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scale(1); }
+}
 
-/* Bold (Hover + Active Lock State Transition) */
-.tx-bold-group { transform-origin: 12px 12px; will-change: transform; transition: transform 260ms cubic-bezier(0.25, 1, 0.5, 1); }
+/* ================= 01. CLASSICS (Refined + Unified Spring State Transitions) ================= */
+
+/* Bold (Decoupled Hover + Smooth Active Lock State Transition) */
+.tx-bold-group {
+  transform-origin: 12px 12px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1);
+}
 .tx-bold-heavy {
   fill: none;
   stroke: var(--ic-accent);
@@ -83,18 +103,15 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   opacity: 0;
-  transition: opacity 240ms cubic-bezier(0.25, 1, 0.5, 1), stroke 180ms ease;
+  transition: opacity calc(280ms * var(--ic-speed)) ease, stroke calc(240ms * var(--ic-speed)) ease;
 }
 [data-style="outline"] .tx-bold-heavy { stroke: var(--ic-stroke); }
-.tx-trigger.is-playing:not(.is-active) .tx-bold-group,
+.tx-bold-glyph { transition: stroke calc(240ms * var(--ic-speed)) ease; }
 .tx-standalone:hover .tx-bold-group { animation: tx-bold-press calc(560ms * var(--ic-speed)) linear forwards; }
-.tx-trigger.is-playing:not(.is-active) .tx-bold-heavy,
 .tx-standalone:hover .tx-bold-heavy { animation: tx-bold-bloom calc(560ms * var(--ic-speed)) linear forwards; }
-.tx-trigger.is-playing:not(.is-active) .tx-bold-glyph,
 .tx-standalone:hover .tx-bold-glyph { animation: tx-bold-ink calc(560ms * var(--ic-speed)) ease-in-out forwards; }
-[data-style="outline"] .tx-trigger.is-playing .tx-bold-glyph,
 [data-style="outline"] .tx-standalone:hover .tx-bold-glyph { animation: none; }
-.tx-trigger.is-active .tx-bold-group { transform: scale(1.04); }
+.tx-trigger.is-active .tx-bold-group { transform: scale(1.05); }
 .tx-trigger.is-active .tx-bold-heavy { opacity: 1; }
 .tx-trigger.is-active .tx-bold-glyph { stroke: var(--ic-accent); }
 [data-style="outline"] .tx-trigger.is-active .tx-bold-glyph { stroke: var(--ic-stroke); }
@@ -158,18 +175,24 @@
   100% { opacity: 0.48; }
 }
 
-/* Workspace Folder — true masked flap occlusion + Open/Closed state toggle */
-.tx-folder-flap { transform-origin: 12px 19.5px; will-change: transform; transition: transform 320ms cubic-bezier(0.25, 1, 0.5, 1); }
-.tx-folder-sheet { transform: translateY(0px); will-change: transform; transition: transform 320ms cubic-bezier(0.25, 1, 0.5, 1); }
+/* Workspace Folder — true masked flap occlusion + Unified Spring Open/Closed State Toggle */
+.tx-folder-flap {
+  transform-origin: 12px 19.5px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.tx-folder-sheet {
+  transform: translateY(0px);
+  will-change: transform;
+  transition: transform calc(400ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1);
+}
 .tx-folder-sheet-body { fill: var(--ic-accent); stroke: none; }
 .tx-folder-sheet-line { fill: none; stroke: var(--ic-paper); stroke-width: 1.3; stroke-linecap: round; }
 [data-style="outline"] .tx-folder-sheet-body { fill: none; stroke: var(--ic-stroke); stroke-width: calc(var(--ic-sw) * 0.88); stroke-linejoin: round; }
 [data-style="outline"] .tx-folder-sheet-line { stroke: var(--ic-stroke); stroke-width: calc(var(--ic-sw) * 0.72); }
 .tx-trigger.is-active .tx-folder-flap { transform: scaleY(0.84) skewX(-4deg); }
-.tx-trigger.is-active .tx-folder-sheet { transform: translateY(-4.0px); }
-.tx-trigger.is-playing:not(.is-active) .tx-folder-flap,
+.tx-trigger.is-active .tx-folder-sheet { transform: translateY(-4.1px); }
 .tx-standalone:hover .tx-folder-flap { animation: tx-flap-open calc(580ms * var(--ic-speed)) linear forwards; }
-.tx-trigger.is-playing:not(.is-active) .tx-folder-sheet,
 .tx-standalone:hover .tx-folder-sheet { animation: tx-sheet-peek calc(580ms * var(--ic-speed)) linear forwards; }
 @keyframes tx-flap-open {
   0%   { transform: scaleY(1) skewX(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
@@ -182,17 +205,15 @@
   100% { transform: translateY(0px); }
 }
 
-/* Split View (Left/Right Focus State Toggle) */
-.tx-split-wash, .tx-split-ribbon, .tx-split-seam { transition: transform 320ms cubic-bezier(0.25, 1, 0.5, 1); }
+/* Split View (Unified Spring Left/Right Focus State Toggle) */
+.tx-split-wash, .tx-split-ribbon, .tx-split-seam {
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1);
+}
 .tx-trigger.is-active .tx-split-wash, .tx-trigger.is-active .tx-split-ribbon { transform: translateX(-9px); }
-.tx-trigger.is-playing .tx-split-seam,
 .tx-standalone:hover .tx-split-seam { animation: tx-split-seam-glide calc(540ms * var(--ic-speed)) linear forwards; }
-.tx-trigger.is-playing:not(.is-active) .tx-split-ribbon,
-.tx-trigger.is-playing:not(.is-active) .tx-split-wash,
 .tx-standalone:hover .tx-split-ribbon,
 .tx-standalone:hover .tx-split-wash { animation: tx-split-rib-L calc(540ms * var(--ic-speed)) linear forwards; }
-.tx-trigger.is-playing.is-active .tx-split-ribbon,
-.tx-trigger.is-playing.is-active .tx-split-wash { animation: tx-split-rib-R calc(540ms * var(--ic-speed)) linear forwards; }
 @keyframes tx-split-seam-glide {
   0%   { transform: translateX(0px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
   46%  { transform: translateX(-2.0px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
@@ -204,36 +225,28 @@
   62%  { transform: translateX(-9px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
   100% { transform: translateX(0px); }
 }
-@keyframes tx-split-rib-R {
-  0%   { transform: translateX(-9px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
-  44%  { transform: translateX(0px); animation-timing-function: linear; }
-  62%  { transform: translateX(0px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
-  100% { transform: translateX(-9px); }
-}
 
-/* Layout Switch (Modern <-> Bookshelf State Toggle) */
-.tx-lay-side-wash, .tx-lay-pill-side, .tx-lay-line-side { opacity: 0; transform: translateX(-4px); transition: opacity 260ms ease, transform 300ms cubic-bezier(0.25, 1, 0.5, 1); }
-.tx-lay-top-wash, .tx-lay-pill-top, .tx-lay-line-top { opacity: 1; transform: translateY(0); transition: opacity 260ms ease, transform 300ms cubic-bezier(0.25, 1, 0.5, 1); }
-.tx-trigger.is-active .tx-lay-top-wash, .tx-trigger.is-active .tx-lay-pill-top, .tx-trigger.is-active .tx-lay-line-top { opacity: 0; transform: translateY(-3.5px); }
+/* Layout Switch (Unified Spring Modern <-> Bookshelf State Toggle) */
+.tx-lay-side-wash, .tx-lay-pill-side, .tx-lay-line-side {
+  opacity: 0;
+  transform: translateX(-4.2px);
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(260ms * var(--ic-speed)) ease;
+}
+.tx-lay-top-wash, .tx-lay-pill-top, .tx-lay-line-top {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(260ms * var(--ic-speed)) ease;
+}
+.tx-trigger.is-active .tx-lay-top-wash, .tx-trigger.is-active .tx-lay-pill-top, .tx-trigger.is-active .tx-lay-line-top { opacity: 0; transform: translateY(-3.6px); }
 .tx-trigger.is-active .tx-lay-side-wash, .tx-trigger.is-active .tx-lay-pill-side, .tx-trigger.is-active .tx-lay-line-side { opacity: 1; transform: translateX(0); }
-.tx-trigger.is-playing:not(.is-active) .tx-lay-top-wash,
-.tx-trigger.is-playing:not(.is-active) .tx-lay-pill-top,
-.tx-trigger.is-playing:not(.is-active) .tx-lay-line-top,
 .tx-standalone:hover .tx-lay-top-wash,
 .tx-standalone:hover .tx-lay-pill-top,
 .tx-standalone:hover .tx-lay-line-top { animation: tx-lay-top-out calc(640ms * var(--ic-speed)) linear forwards; }
-.tx-trigger.is-playing:not(.is-active) .tx-lay-side-wash,
-.tx-trigger.is-playing:not(.is-active) .tx-lay-pill-side,
-.tx-trigger.is-playing:not(.is-active) .tx-lay-line-side,
 .tx-standalone:hover .tx-lay-side-wash,
 .tx-standalone:hover .tx-lay-pill-side,
 .tx-standalone:hover .tx-lay-line-side { animation: tx-lay-side-in calc(640ms * var(--ic-speed)) linear forwards; }
-.tx-trigger.is-playing.is-active .tx-lay-top-wash,
-.tx-trigger.is-playing.is-active .tx-lay-pill-top,
-.tx-trigger.is-playing.is-active .tx-lay-line-top { animation: tx-lay-side-in calc(640ms * var(--ic-speed)) linear forwards; }
-.tx-trigger.is-playing.is-active .tx-lay-side-wash,
-.tx-trigger.is-playing.is-active .tx-lay-pill-side,
-.tx-trigger.is-playing.is-active .tx-lay-line-side { animation: tx-lay-top-out calc(640ms * var(--ic-speed)) linear forwards; }
 @keyframes tx-lay-top-out {
   0%   { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
   36%  { opacity: 0; transform: translateY(-3.5px); animation-timing-function: linear; }
@@ -317,34 +330,48 @@
 @keyframes tx-draw-14-b { 0%, 15% { stroke-dashoffset: 14; } 64% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
 @keyframes tx-draw-14-c { 0%, 30% { stroke-dashoffset: 14; } 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
 
-/* Zen Focus (Hover + Active Expanded State Toggle) */
-.tx-zen-dot { transform-origin: 12px 12px; transition: transform 280ms cubic-bezier(0.25, 1, 0.5, 1); }
-.tx-zen-tl, .tx-zen-tr, .tx-zen-bl, .tx-zen-br { transition: transform 300ms cubic-bezier(0.25, 1, 0.5, 1), stroke 180ms ease; }
-.tx-trigger.is-active .tx-zen-tl { transform: translate(-1.3px, -1.3px); stroke: var(--ic-accent); }
-.tx-trigger.is-active .tx-zen-tr { transform: translate(1.3px, -1.3px); stroke: var(--ic-accent); }
-.tx-trigger.is-active .tx-zen-bl { transform: translate(-1.3px, 1.3px); stroke: var(--ic-accent); }
-.tx-trigger.is-active .tx-zen-br { transform: translate(1.3px, 1.3px); stroke: var(--ic-accent); }
+/* Zen Focus (Unified Spring Active Expanded State Toggle) */
+.tx-zen-dot {
+  transform-origin: 12px 12px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+.tx-zen-core {
+  transform-origin: 12px 12px;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(260ms * var(--ic-speed)) ease;
+}
+.tx-zen-tl, .tx-zen-tr, .tx-zen-bl, .tx-zen-br {
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), stroke calc(240ms * var(--ic-speed)) ease;
+}
+.tx-trigger.is-active .tx-zen-tl { transform: translate(-1.35px, -1.35px); stroke: var(--ic-accent); }
+.tx-trigger.is-active .tx-zen-tr { transform: translate(1.35px, -1.35px); stroke: var(--ic-accent); }
+.tx-trigger.is-active .tx-zen-bl { transform: translate(-1.35px, 1.35px); stroke: var(--ic-accent); }
+.tx-trigger.is-active .tx-zen-br { transform: translate(1.35px, 1.35px); stroke: var(--ic-accent); }
+.tx-trigger.is-active .tx-zen-core { transform: scale(1.14); }
 [data-style="outline"] .tx-trigger.is-active .tx-zen-tl,
 [data-style="outline"] .tx-trigger.is-active .tx-zen-tr,
 [data-style="outline"] .tx-trigger.is-active .tx-zen-bl,
 [data-style="outline"] .tx-trigger.is-active .tx-zen-br { stroke: var(--ic-stroke); }
-.tx-trigger.is-active .tx-zen-dot { transform: scale(1.25); }
-.tx-trigger.is-playing:not(.is-active) .tx-zen-tl, .tx-standalone:hover .tx-zen-tl { animation: tx-zen-tl calc(560ms * var(--ic-speed)) linear forwards; }
-.tx-trigger.is-playing:not(.is-active) .tx-zen-tr, .tx-standalone:hover .tx-zen-tr { animation: tx-zen-tr calc(560ms * var(--ic-speed)) linear forwards; }
-.tx-trigger.is-playing:not(.is-active) .tx-zen-bl, .tx-standalone:hover .tx-zen-bl { animation: tx-zen-bl calc(560ms * var(--ic-speed)) linear forwards; }
-.tx-trigger.is-playing:not(.is-active) .tx-zen-br, .tx-standalone:hover .tx-zen-br { animation: tx-zen-br calc(560ms * var(--ic-speed)) linear forwards; }
-.tx-trigger.is-playing:not(.is-active) .tx-zen-dot, .tx-standalone:hover .tx-zen-dot { animation: tx-gear-bloom calc(560ms * var(--ic-speed)) ease-in-out forwards; }
+.tx-trigger.is-active .tx-zen-dot { transform: scale(1.28); }
+.tx-standalone:hover .tx-zen-tl { animation: tx-zen-tl calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-zen-tr { animation: tx-zen-tr calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-zen-bl { animation: tx-zen-bl calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-zen-br { animation: tx-zen-br calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-zen-dot { animation: tx-gear-bloom calc(560ms * var(--ic-speed)) ease-in-out forwards; }
 @keyframes tx-zen-tl { 0% { transform: translate(0,0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translate(-1.3px,-1.3px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translate(0,0); } }
 @keyframes tx-zen-tr { 0% { transform: translate(0,0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translate(1.3px,-1.3px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translate(0,0); } }
 @keyframes tx-zen-bl { 0% { transform: translate(0,0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translate(-1.3px,1.3px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translate(0,0); } }
 @keyframes tx-zen-br { 0% { transform: translate(0,0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translate(1.3px,1.3px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translate(0,0); } }
 
-/* Sidebar Toggle (Expanded <-> Collapsed State Transition) */
-.tx-sb-seam, .tx-sb-pane, .tx-sb-item { transition: transform 300ms cubic-bezier(0.25, 1, 0.5, 1), opacity 220ms ease; }
+/* Sidebar Toggle (Unified Spring Expanded <-> Collapsed State Transition) */
+.tx-sb-seam, .tx-sb-pane, .tx-sb-item {
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(240ms * var(--ic-speed)) ease;
+}
 .tx-trigger.is-active .tx-sb-seam,
 .tx-trigger.is-active .tx-sb-pane { transform: translateX(-4.6px); }
 .tx-trigger.is-active .tx-sb-item { transform: translateX(-4.6px); opacity: 0; }
-.tx-trigger.is-playing:not(.is-active) .tx-sb-seam, .tx-trigger.is-playing:not(.is-active) .tx-sb-pane, .tx-trigger.is-playing:not(.is-active) .tx-sb-item,
 .tx-standalone:hover .tx-sb-seam, .tx-standalone:hover .tx-sb-pane, .tx-standalone:hover .tx-sb-item { animation: tx-nudge-left calc(540ms * var(--ic-speed)) linear forwards; }
 @keyframes tx-nudge-left {
   0%   { transform: translateX(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
@@ -366,24 +393,19 @@
   100% { transform: translateY(0); }
 }
 
-/* Split Vertical (Bottom <-> Top Focus State Toggle) */
-.tx-sv-wash, .tx-sv-ribbon, .tx-sv-seam { transition: transform 320ms cubic-bezier(0.25, 1, 0.5, 1); }
+/* Split Vertical (Unified Spring Bottom <-> Top Focus State Toggle) */
+.tx-sv-wash, .tx-sv-ribbon, .tx-sv-seam {
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1);
+}
 .tx-trigger.is-active .tx-sv-wash, .tx-trigger.is-active .tx-sv-ribbon { transform: translateY(-7.8px); }
-.tx-trigger.is-playing:not(.is-active) .tx-sv-wash, .tx-trigger.is-playing:not(.is-active) .tx-sv-ribbon,
 .tx-standalone:hover .tx-sv-wash, .tx-standalone:hover .tx-sv-ribbon { animation: tx-sv-up calc(560ms * var(--ic-speed)) linear forwards; }
-.tx-trigger.is-playing.is-active .tx-sv-wash, .tx-trigger.is-playing.is-active .tx-sv-ribbon { animation: tx-sv-down calc(560ms * var(--ic-speed)) linear forwards; }
-.tx-trigger.is-playing .tx-sv-seam, .tx-standalone:hover .tx-sv-seam { animation: tx-nudge-up-sm calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-sv-seam { animation: tx-nudge-up-sm calc(560ms * var(--ic-speed)) linear forwards; }
 @keyframes tx-sv-up {
   0%   { transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
   44%  { transform: translateY(-7.8px); animation-timing-function: linear; }
   62%  { transform: translateY(-7.8px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
   100% { transform: translateY(0); }
-}
-@keyframes tx-sv-down {
-  0%   { transform: translateY(-7.8px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
-  44%  { transform: translateY(0); animation-timing-function: linear; }
-  62%  { transform: translateY(0); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
-  100% { transform: translateY(-7.8px); }
 }
 
 /* 2.1 Window Minimize — Origami Folded Sheet Flattens Smoothly onto Horizontal Dock Bar */
@@ -403,43 +425,45 @@
   100% { transform: translateY(0); }
 }
 
-/* 2.2 Window Maximize <-> Windowed Restore (Smooth Bidirectional State Morph + Zero-Bleed Mask!) */
-.tx-wmax-front-wrap {
+/* 2.2 Window Maximize <-> Exact #20 Windowed Restore (Unified Spring Morph + Zero-Bleed Mask) */
+.tx-wmax-front {
   transform-origin: 4.8px 19.2px;
-  transition: transform 340ms cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1);
 }
-.tx-wmax-back-win {
+.tx-wmax-front-wash {
+  opacity: 1;
+  transition: opacity calc(260ms * var(--ic-speed)) ease;
+}
+.tx-wmax-back {
   opacity: 0;
-  transform: translate(-3.0px, 3.0px) scale(0.92);
+  transform: translate(-3.2px, 3.2px) scale(0.88);
   transform-origin: 14px 10px;
-  transition: transform 340ms cubic-bezier(0.25, 1, 0.5, 1), opacity 240ms ease;
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(240ms * var(--ic-speed)) ease;
 }
-.tx-wmax-corner { transition: opacity 200ms ease; }
-.tx-trigger.is-active .tx-wmax-front-wrap { transform: translate(-0.4px, 0.4px) scale(0.82); }
-.tx-trigger.is-active .tx-wmax-back-win { opacity: 1; transform: translate(0px, 0px) scale(1); }
-.tx-trigger.is-active .tx-wmax-corner { opacity: 0; }
-.tx-trigger.is-playing:not(.is-active) .tx-wmax-front-wrap,
-.tx-standalone:hover .tx-wmax-front-wrap { animation: tx-wmax-expand calc(520ms * var(--ic-speed)) linear forwards; }
-@keyframes tx-wmax-expand {
-  0%   { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
-  45%  { transform: scale(1.07); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
-  100% { transform: scale(1); }
+.tx-wmax-corner {
+  transform-origin: 15.2px 8.8px;
+  opacity: 1;
+  transform: scale(1);
+  transition: transform calc(260ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1), opacity calc(200ms * var(--ic-speed)) ease;
 }
-
-/* Dedicated Window Restore Icon Hover */
-.tx-wres-front, .tx-wres-back { transform-origin: 12px 12px; }
-.tx-trigger.is-playing .tx-wres-front, .tx-standalone:hover .tx-wres-front { animation: tx-wres-in-f calc(540ms * var(--ic-speed)) linear forwards; }
-.tx-trigger.is-playing .tx-wres-back, .tx-standalone:hover .tx-wres-back { animation: tx-wres-in-b calc(540ms * var(--ic-speed)) linear forwards; }
-@keyframes tx-wres-in-f {
-  0%   { transform: translate(0, 0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
-  45%  { transform: translate(1.0px, -1.0px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
-  100% { transform: translate(0, 0); }
+.tx-wmax-restore-bar {
+  transform-origin: 10.1px 10.8px;
+  opacity: 0;
+  transform: scaleX(0.3);
+  transition: transform calc(300ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) 0ms, opacity calc(180ms * var(--ic-speed)) ease 0ms;
 }
-@keyframes tx-wres-in-b {
-  0%   { transform: translate(0, 0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
-  45%  { transform: translate(-1.0px, 1.0px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
-  100% { transform: translate(0, 0); }
+.tx-trigger.is-active .tx-wmax-front { transform: translate(-0.6px, 0.4px) scale(0.81944); }
+.tx-trigger.is-active .tx-wmax-front-wash { opacity: 0.55; }
+.tx-trigger.is-active .tx-wmax-back { opacity: 1; transform: translate(0px, 0px) scale(1); }
+.tx-trigger.is-active .tx-wmax-corner { opacity: 0; transform: scale(0.5); }
+.tx-trigger.is-active .tx-wmax-restore-bar {
+  opacity: 1;
+  transform: scaleX(1);
+  transition: transform calc(360ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1) calc(80ms * var(--ic-speed)), opacity calc(220ms * var(--ic-speed)) ease calc(80ms * var(--ic-speed));
 }
+.tx-standalone:hover .tx-wmax-hover { animation: tx-stateful-hover-breathe calc(480ms * var(--ic-speed)) linear forwards; }
 
 /* 2.3 Window Close — Turns Danger Red in BOTH Duotone & Outline, Draws Outward from Center to 4 Corners */
 .tx-wclose-arm { stroke-dasharray: 100; stroke-dashoffset: 0; }
@@ -489,10 +513,11 @@
 .tx-trigger.is-playing .tx-close-spin, .tx-standalone:hover .tx-close-spin { animation: tx-rot-90 calc(520ms * var(--ic-speed)) cubic-bezier(0.34, 1.18, 0.64, 1) forwards; }
 @keyframes tx-rot-90 { 0% { transform: rotate(0deg); } 100% { transform: rotate(90deg); } }
 
-/* Chevrons with Smooth State Flip Transitions (180deg Expand/Collapse & 90deg Fold/Unfold) */
+/* Chevrons with Unified Spring State Flip Transitions (180deg Expand/Collapse & 90deg Fold/Unfold) */
 .tx-chev-d-flip, .tx-chev-r-flip {
   transform-origin: 12px 12px;
-  transition: transform 340ms cubic-bezier(0.34, 1.24, 0.64, 1);
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1);
 }
 .tx-trigger.is-active .tx-chev-d-flip { transform: rotate(180deg); }
 .tx-trigger.is-active .tx-chev-r-flip { transform: rotate(90deg); }
@@ -562,29 +587,61 @@
 .tx-trigger.is-playing .tx-src-cur, .tx-standalone:hover .tx-src-cur { animation: tx-blink-soft calc(520ms * var(--ic-speed)) ease-in-out forwards; }
 @keyframes tx-blink-soft { 0% { opacity: 1; } 35% { opacity: 0.25; } 70% { opacity: 1; } 100% { opacity: 1; } }
 
-/* Italic (Hover + Active Slant State Toggle) */
-.tx-italic-lean { transform-origin: 12px 12px; transition: transform 300ms cubic-bezier(0.25, 1, 0.5, 1); }
-.tx-trigger.is-active .tx-italic-lean { transform: skewX(-10deg) scale(1.03); }
+/* Italic (Unified Spring Active Slant State Toggle) */
+.tx-italic-lean {
+  transform-origin: 12px 12px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.22, 0.64, 1);
+}
+.tx-italic-lean .tx-stroke { transition: stroke calc(240ms * var(--ic-speed)) ease; }
+.tx-trigger.is-active .tx-italic-lean { transform: skewX(-11deg) scale(1.04); }
 .tx-trigger.is-active .tx-italic-lean .tx-stroke { stroke: var(--ic-accent); }
 [data-style="outline"] .tx-trigger.is-active .tx-italic-lean .tx-stroke { stroke: var(--ic-stroke); }
-.tx-trigger.is-playing:not(.is-active) .tx-italic-lean, .tx-standalone:hover .tx-italic-lean { animation: tx-lean-r calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-italic-lean { animation: tx-lean-r calc(520ms * var(--ic-speed)) linear forwards; }
 @keyframes tx-lean-r {
   0%   { transform: skewX(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
   45%  { transform: skewX(-10deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
   100% { transform: skewX(0deg); }
 }
 
-/* Strikethrough (Hover + Active Off/On State Toggle) */
-.tx-strike-bar { stroke-dasharray: 100; stroke-dashoffset: 0; transition: stroke-dashoffset 300ms cubic-bezier(0.25, 1, 0.5, 1), opacity 220ms ease; }
-.tx-strike-wash { transition: opacity 220ms ease; }
-.tx-trigger.is-active .tx-strike-bar { stroke-dashoffset: 100; opacity: 0; }
-.tx-trigger.is-active .tx-strike-wash { opacity: 0; }
-.tx-trigger.is-playing:not(.is-active) .tx-strike-bar, .tx-standalone:hover .tx-strike-bar { animation: tx-draw-100 calc(520ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+/* Strikethrough (Unified Spring Sweep Off -> On State Toggle, Non-Inverted) */
+.tx-strike-s {
+  transform-origin: 12px 12px;
+  transition: transform calc(360ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(260ms * var(--ic-speed)) ease;
+}
+.tx-strike-base {
+  opacity: 0.72;
+  transition: opacity calc(240ms * var(--ic-speed)) ease;
+}
+.tx-strike-wash {
+  transform-origin: 4.0px 12.0px;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(240ms * var(--ic-speed)) ease;
+}
+.tx-strike-active {
+  transform-origin: 3.8px 12.0px;
+  transform: scaleX(0);
+  opacity: 0;
+  stroke-width: calc(var(--ic-sw) + 0.45);
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(220ms * var(--ic-speed)) ease;
+}
+.tx-trigger.is-active .tx-strike-s { opacity: 0.62; transform: scale(0.95); }
+.tx-trigger.is-active .tx-strike-base { opacity: 0; }
+.tx-trigger.is-active .tx-strike-wash { transform: scaleX(1); opacity: 1; }
+.tx-trigger.is-active .tx-strike-active { transform: scaleX(1); opacity: 1; }
+.tx-standalone:hover .tx-strike-active { animation: tx-strike-preview calc(560ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-strike-preview {
+  0%   { transform: scaleX(0); opacity: 0; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  48%  { transform: scaleX(1); opacity: 1; animation-timing-function: linear; }
+  66%  { transform: scaleX(1); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleX(0); opacity: 0; }
+}
 .tx-head-bar, .tx-hr-sweep { stroke-dasharray: 18; stroke-dashoffset: 0; }
 .tx-trigger.is-playing .tx-head-bar, .tx-standalone:hover .tx-head-bar,
 .tx-trigger.is-playing .tx-hr-sweep, .tx-standalone:hover .tx-hr-sweep { animation: tx-draw-18 calc(520ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
 @keyframes tx-draw-18 { 0% { stroke-dashoffset: 18; } 100% { stroke-dashoffset: 0; } }
-@keyframes tx-draw-100 { 0% { stroke-dashoffset: 100; } 100% { stroke-dashoffset: 0; } }
 
 .tx-trigger.is-playing .tx-code-l, .tx-standalone:hover .tx-code-l { animation: tx-nudge-left-sm calc(520ms * var(--ic-speed)) linear forwards; }
 .tx-trigger.is-playing .tx-code-r, .tx-standalone:hover .tx-code-r { animation: tx-nudge-right-sm calc(520ms * var(--ic-speed)) linear forwards; }
@@ -606,15 +663,38 @@
 .tx-trigger.is-playing .tx-bul-2, .tx-standalone:hover .tx-bul-2 { animation: tx-gear-bloom calc(420ms * var(--ic-speed)) ease-in-out 70ms forwards; }
 .tx-trigger.is-playing .tx-bul-3, .tx-standalone:hover .tx-bul-3 { animation: tx-gear-bloom calc(420ms * var(--ic-speed)) ease-in-out 140ms forwards; }
 
-/* 3. Task Checkbox & Check Confirm — Complete Full-Stroke Checkmark Draw + State Toggle */
+/* 3. Task Checkbox (Unified Spring Toggle) & Check Confirm (Full-Stroke Checkmark Draw) */
+.tx-tchk-box {
+  transform-origin: 12px 12px;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.tx-tchk-wash {
+  transform-origin: 12px 12px;
+  transform: scale(1);
+  opacity: 1;
+  transition: transform calc(360ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(240ms * var(--ic-speed)) ease;
+}
+.tx-tchk-mark {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.15, 0.64, 1), opacity calc(100ms * var(--ic-speed)) ease 0ms;
+}
+.tx-trigger.is-active .tx-tchk-box { transform: scale(0.95); }
+.tx-trigger.is-active .tx-tchk-wash { transform: scale(0.55); opacity: 0; }
+.tx-trigger.is-active .tx-tchk-mark {
+  stroke-dashoffset: 100;
+  opacity: 0;
+  transition: stroke-dashoffset calc(320ms * var(--ic-speed)) cubic-bezier(0.4, 0, 0.2, 1), opacity calc(90ms * var(--ic-speed)) ease calc(230ms * var(--ic-speed));
+}
+.tx-standalone:hover .tx-tchk-mark { animation: tx-chk-full-write calc(620ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-tchk-box { animation: tx-chk-pop calc(620ms * var(--ic-speed)) linear forwards; }
+
 .tx-chk-box { transform-origin: 12px 12px; }
-.tx-chk-draw { stroke-dasharray: 100; stroke-dashoffset: 0; transition: stroke-dashoffset 320ms cubic-bezier(0.25, 1, 0.5, 1), opacity 220ms ease; }
-.tx-chk-wash { transition: opacity 240ms ease; }
-.tx-trigger.is-active .tx-chk-draw { stroke-dashoffset: 100; opacity: 0; }
-.tx-trigger.is-active .tx-chk-wash { opacity: 0; }
-.tx-trigger.is-playing:not(.is-active) .tx-chk-draw,
+.tx-chk-draw { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-chk-draw,
 .tx-standalone:hover .tx-chk-draw { animation: tx-chk-full-write calc(620ms * var(--ic-speed)) linear forwards; }
-.tx-trigger.is-playing:not(.is-active) .tx-chk-box,
+.tx-trigger.is-playing .tx-chk-box,
 .tx-standalone:hover .tx-chk-box { animation: tx-chk-pop calc(620ms * var(--ic-speed)) linear forwards; }
 @keyframes tx-chk-full-write {
   0%   { stroke-dashoffset: 100; opacity: 0; animation-timing-function: linear; }
@@ -771,22 +851,40 @@
 
 .tx-trigger.is-playing .tx-rep-top, .tx-standalone:hover .tx-rep-top { animation: tx-nudge-right-sm calc(540ms * var(--ic-speed)) linear forwards; }
 .tx-trigger.is-playing .tx-rep-bot, .tx-standalone:hover .tx-rep-bot { animation: tx-nudge-left-sm calc(540ms * var(--ic-speed)) linear forwards; }
-.tx-case-upper { transition: transform 240ms cubic-bezier(0.25, 1, 0.5, 1); }
-.tx-trigger.is-active .tx-case-upper { transform: translateY(-1.2px); }
-.tx-trigger.is-playing:not(.is-active) .tx-case-upper, .tx-standalone:hover .tx-case-upper { animation: tx-nudge-up-sm calc(500ms * var(--ic-speed)) linear forwards; }
-.tx-ww-bracket { transform-origin: 12px 17px; transition: transform 240ms cubic-bezier(0.25, 1, 0.5, 1); }
-.tx-trigger.is-active .tx-ww-bracket { transform: scaleX(0.84); }
-.tx-trigger.is-playing:not(.is-active) .tx-ww-bracket, .tx-standalone:hover .tx-ww-bracket { animation: tx-squash-x calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-case-upper {
+  transform-origin: 7.6px 12px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1);
+}
+.tx-trigger.is-active .tx-case-upper { transform: translateY(-1.5px) scale(1.06); }
+.tx-standalone:hover .tx-case-upper { animation: tx-nudge-up-sm calc(500ms * var(--ic-speed)) linear forwards; }
+.tx-ww-bracket {
+  transform-origin: 12px 17px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1);
+}
+.tx-trigger.is-active .tx-ww-bracket { transform: scaleX(0.82) translateY(-0.5px); }
+.tx-standalone:hover .tx-ww-bracket { animation: tx-squash-x calc(520ms * var(--ic-speed)) linear forwards; }
 @keyframes tx-squash-x {
   0%   { transform: scaleX(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
   45%  { transform: scaleX(0.74); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
   100% { transform: scaleX(1); }
 }
-.tx-regex-spin { transform-origin: 15.2px 10.0px; transition: transform 300ms cubic-bezier(0.34, 1.2, 0.64, 1); }
-.tx-trigger.is-active .tx-regex-spin { transform: rotate(30deg); }
+.tx-regex-spin {
+  transform-origin: 15.2px 10.0px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1);
+}
+.tx-regex-dot {
+  transform-origin: 6.2px 16.8px;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+.tx-regex-spin .tx-stroke { transition: stroke calc(240ms * var(--ic-speed)) ease; }
+.tx-trigger.is-active .tx-regex-spin { transform: rotate(30deg) scale(1.05); }
+.tx-trigger.is-active .tx-regex-dot { transform: scale(1.22); }
 .tx-trigger.is-active .tx-regex-spin .tx-stroke { stroke: var(--ic-accent); }
 [data-style="outline"] .tx-trigger.is-active .tx-regex-spin .tx-stroke { stroke: var(--ic-stroke); }
-.tx-trigger.is-playing:not(.is-active) .tx-regex-spin, .tx-standalone:hover .tx-regex-spin { animation: tx-rot-60 calc(540ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1) forwards; }
+.tx-standalone:hover .tx-regex-spin { animation: tx-rot-60 calc(540ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1) forwards; }
 @keyframes tx-rot-60 { 0% { transform: rotate(0deg); } 100% { transform: rotate(60deg); } }
 .tx-selfilt-band { transform-origin: 3.6px 12px; }
 .tx-trigger.is-playing .tx-selfilt-band, .tx-standalone:hover .tx-selfilt-band { animation: tx-band-sweep calc(540ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
@@ -840,13 +938,14 @@
 }
 
 /* Theme Mode Toggle — Smooth Sun (Light) <-> Crescent Moon + Star (Dark) State Transition */
-.tx-tm-sun, .tx-tm-moon, .tx-tm-rays {
+.tx-tm-sun, .tx-tm-moon, .tx-tm-rays, .tx-tm-moon-inner {
   transform-origin: 12px 12px;
-  transition: transform 380ms cubic-bezier(0.34, 1.2, 0.64, 1), opacity 260ms ease;
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(260ms * var(--ic-speed)) ease;
 }
 .tx-tm-star {
   transform-origin: 17.6px 6.6px;
-  transition: transform 380ms cubic-bezier(0.34, 1.35, 0.64, 1) 80ms, opacity 240ms ease 80ms;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.35, 0.64, 1) calc(80ms * var(--ic-speed)), opacity calc(240ms * var(--ic-speed)) ease calc(80ms * var(--ic-speed));
 }
 .tx-tm-sun { opacity: 1; transform: scale(1) rotate(0deg); }
 .tx-tm-moon { opacity: 0; transform: scale(0.55) rotate(45deg); }
@@ -856,7 +955,7 @@
 .tx-trigger.is-active .tx-tm-moon .tx-tm-star { opacity: 1; transform: scale(1); }
 .tx-trigger.is-playing:not(.is-active) .tx-tm-rays,
 .tx-standalone:hover .tx-tm-rays { animation: tx-gear-step calc(580ms * var(--ic-speed)) cubic-bezier(0.34, 1.18, 0.64, 1) forwards; }
-.tx-trigger.is-playing.is-active .tx-tm-moon { animation: tx-rock-ccw-sm calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing.is-active .tx-tm-moon-inner { animation: tx-rock-ccw-sm calc(560ms * var(--ic-speed)) linear forwards; }
 
 /* 10. Theme Palette — 3 Paint Dots Appear Sequentially on Steady Board */
 .tx-pal-d1 { transform-origin: 8.6px 9.6px; }
@@ -898,13 +997,24 @@
 
 .tx-trigger.is-playing .tx-save-slot, .tx-standalone:hover .tx-save-slot { animation: tx-nudge-down-sm calc(500ms * var(--ic-speed)) linear forwards; }
 
-/* Lock Read-Only (Hover + Locked <-> Unlocked State Transition) */
+/* Lock Read-Only (Unified Spring Locked <-> Unlocked State Transition, Anchored Masked Shackle) */
 .tx-lock-shackle {
   transform-origin: 16.0px 10.6px;
-  transition: transform 340ms cubic-bezier(0.34, 1.24, 0.64, 1);
+  will-change: transform;
+  transition: transform calc(400ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1);
 }
-.tx-trigger.is-active .tx-lock-shackle { transform: translateY(-2.2px) rotate(18deg); }
-.tx-trigger.is-playing:not(.is-active) .tx-lock-shackle, .tx-standalone:hover .tx-lock-shackle { animation: tx-nudge-down-sm calc(500ms * var(--ic-speed)) linear forwards; }
+.tx-lock-body {
+  transform-origin: 12px 15.4px;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.tx-lock-key {
+  transform-origin: 12px 15.2px;
+  transition: transform calc(360ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1), opacity calc(240ms * var(--ic-speed)) ease;
+}
+.tx-trigger.is-active .tx-lock-shackle { transform: translateY(-2.0px) rotate(22deg); }
+.tx-trigger.is-active .tx-lock-body { transform: translateY(0.45px); }
+.tx-trigger.is-active .tx-lock-key { transform: scale(0.84); opacity: 0.55; }
+.tx-standalone:hover .tx-lock-shackle { animation: tx-nudge-down-sm calc(500ms * var(--ic-speed)) linear forwards; }
 
 .tx-info-dot { transform-origin: 12px 8px; }
 .tx-trigger.is-playing .tx-info-dot, .tx-standalone:hover .tx-info-dot { animation: tx-nudge-up-sm calc(480ms * var(--ic-speed)) linear forwards; }
@@ -923,18 +1033,20 @@
           </g>
         </mask>
       </defs>
-      <rect class="tx-accent-fill tx-folder-tab-mark" x="13.2" y="4.9" width="3.8" height="1.6" rx="0.8" />
-      <path class="tx-stroke tx-folder-back" d="M3 6.8 C3 5.5 4.0 4.5 5.3 4.5 H9.1 C9.7 4.5 10.3 4.8 10.7 5.3 L11.7 6.5 H18.7 C20.0 6.5 21.0 7.5 21.0 8.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
-      <g mask="url(#tx-folder-mask-anim-workspace-folder)">
-        <g class="tx-folder-sheet">
-          <rect class="tx-folder-sheet-body" x="8.4" y="10.4" width="9.8" height="5.2" rx="1.3" />
-          <line class="tx-folder-sheet-line" x1="10.4" y1="12.6" x2="16.2" y2="12.6" />
+      <g class="tx-hover-breathe">
+        <rect class="tx-accent-fill tx-folder-tab-mark" x="13.2" y="4.9" width="3.8" height="1.6" rx="0.8" />
+        <path class="tx-stroke tx-folder-back" d="M3 6.8 C3 5.5 4.0 4.5 5.3 4.5 H9.1 C9.7 4.5 10.3 4.8 10.7 5.3 L11.7 6.5 H18.7 C20.0 6.5 21.0 7.5 21.0 8.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
+        <g mask="url(#tx-folder-mask-anim-workspace-folder)">
+          <g class="tx-folder-sheet">
+            <rect class="tx-folder-sheet-body" x="8.4" y="10.4" width="9.8" height="5.2" rx="1.3" />
+            <line class="tx-folder-sheet-line" x1="10.4" y1="12.6" x2="16.2" y2="12.6" />
+          </g>
         </g>
-      </g>
-      <g class="tx-folder-flap">
-        <path class="tx-wash" d="M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
-        <path class="tx-paper-fill tx-dogear-fill" d="M3.2 13.0 L7.4 8.8 V11.8 C7.4 12.5 6.8 13.0 6.1 13.0 Z" />
-        <path class="tx-stroke" d="M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
-        <path class="tx-stroke tx-folder-crease" d="M3.2 13.0 H6.1 C6.8 13.0 7.4 12.5 7.4 11.8 V9.0" />
+        <g class="tx-folder-flap">
+          <path class="tx-wash" d="M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
+          <path class="tx-paper-fill tx-dogear-fill" d="M3.2 13.0 L7.4 8.8 V11.8 C7.4 12.5 6.8 13.0 6.1 13.0 Z" />
+          <path class="tx-stroke" d="M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
+          <path class="tx-stroke tx-folder-crease" d="M3.2 13.0 H6.1 C6.8 13.0 7.4 12.5 7.4 11.8 V9.0" />
+        </g>
       </g>
 </svg>

@@ -1,4 +1,4 @@
-// Category 02: Workbench Shell, Activity Rail & Window Controls (12 icons)
+// Category 02: Workbench Shell, Activity Rail & Window Controls (11 icons)
 // Directly traced to Texzi-Review.free activity rail, titlebar, split groups & window chrome.
 
 export const SHELL_ICONS = [
@@ -78,17 +78,19 @@ export const SHELL_ICONS = [
     en: 'Zen Focus',
     zone: '活动栏 · F11 · 03-9',
     prototypeRefs: ['FRAME: zen (20x20 · 68x)', '03-9 · 专注写作'],
-    motion: '悬停四角取景框向外舒展呼吸，点击可切换专注展开 / 常规态',
+    motion: '悬停四角微息，点击顺滑展开四角并点亮中心焦点切换专注态',
     toggleable: true,
     toggleLabel: '点击切换专注展开态 ⇄',
     stateLabels: ['常规视窗', '专注已开启'],
     innerSvg: `
-      <rect class="tx-wash tx-zen-core" x="7.4" y="7.4" width="9.2" height="9.2" rx="2.4" />
-      <path class="tx-stroke tx-zen-tl" d="M4.2 8.4 V5.8 C4.2 4.9 4.9 4.2 5.8 4.2 H8.4" />
-      <path class="tx-stroke tx-zen-tr" d="M15.6 4.2 H18.2 C19.1 4.2 19.8 4.9 19.8 5.8 V8.4" />
-      <path class="tx-stroke tx-zen-bl" d="M4.2 15.6 V18.2 C4.2 19.1 4.9 19.8 5.8 19.8 H8.4" />
-      <path class="tx-stroke tx-zen-br" d="M15.6 19.8 H18.2 C19.1 19.8 19.8 19.1 19.8 18.2 V15.6" />
-      <circle class="tx-accent-fill tx-zen-dot" cx="12" cy="12" r="2.0" />
+      <g class="tx-hover-breathe">
+        <rect class="tx-wash tx-zen-core" x="7.4" y="7.4" width="9.2" height="9.2" rx="2.4" />
+        <path class="tx-stroke tx-zen-tl" d="M4.2 8.4 V5.8 C4.2 4.9 4.9 4.2 5.8 4.2 H8.4" />
+        <path class="tx-stroke tx-zen-tr" d="M15.6 4.2 H18.2 C19.1 4.2 19.8 4.9 19.8 5.8 V8.4" />
+        <path class="tx-stroke tx-zen-bl" d="M4.2 15.6 V18.2 C4.2 19.1 4.9 19.8 5.8 19.8 H8.4" />
+        <path class="tx-stroke tx-zen-br" d="M15.6 19.8 H18.2 C19.1 19.8 19.8 19.1 19.8 18.2 V15.6" />
+        <circle class="tx-accent-fill tx-zen-dot" cx="12" cy="12" r="2.0" />
+      </g>
     `,
   },
   {
@@ -98,19 +100,21 @@ export const SHELL_ICONS = [
     en: 'Sidebar Toggle',
     zone: '工作区槽位 · 03-4 / 03-10b',
     prototypeRefs: ['FRAME: sidebar (20x20/18x18 · 20x)', '工作区槽位 / Default·收起', '03-4 · 收起侧栏', '03-10b · 抽屉'],
-    motion: '悬停左侧栏分隔线轻收再展，点击可顺滑切换展开 / 收起常驻态',
+    motion: '悬停整体轻息，点击左侧栏面板与分隔线顺滑收拢 / 展开切换',
     toggleable: true,
     toggleLabel: '点击切换展开 / 收起 ⇄',
     stateLabels: ['侧栏展开', '侧栏收起'],
     innerSvg: `
-      <clipPath id="tx-sb-clip-__UID__"><rect x="3.0" y="4.2" width="18.0" height="15.6" rx="2.8" /></clipPath>
-      <g clip-path="url(#tx-sb-clip-__UID__)">
-        <rect class="tx-wash tx-sb-pane" x="3.0" y="4.2" width="6.2" height="15.6" />
-        <line class="tx-accent-stroke tx-sb-item" x1="5.2" y1="8.8" x2="7.2" y2="8.8" />
-        <line class="tx-stroke tx-sb-item" x1="5.2" y1="12.2" x2="7.2" y2="12.2" />
+      <g class="tx-hover-breathe">
+        <clipPath id="tx-sb-clip-__UID__"><rect x="3.0" y="4.2" width="18.0" height="15.6" rx="2.8" /></clipPath>
+        <g clip-path="url(#tx-sb-clip-__UID__)">
+          <rect class="tx-wash tx-sb-pane" x="3.0" y="4.2" width="6.2" height="15.6" />
+          <line class="tx-accent-stroke tx-sb-item" x1="5.2" y1="8.8" x2="7.2" y2="8.8" />
+          <line class="tx-stroke tx-sb-item" x1="5.2" y1="12.2" x2="7.2" y2="12.2" />
+        </g>
+        <rect class="tx-stroke" x="3.0" y="4.2" width="18.0" height="15.6" rx="2.8" />
+        <line class="tx-stroke tx-sb-seam" x1="9.2" y1="4.5" x2="9.2" y2="19.5" />
       </g>
-      <rect class="tx-stroke" x="3.0" y="4.2" width="18.0" height="15.6" rx="2.8" />
-      <line class="tx-stroke tx-sb-seam" x1="9.2" y1="4.5" x2="9.2" y2="19.5" />
     `,
   },
   {
@@ -164,13 +168,15 @@ export const SHELL_ICONS = [
     toggleLabel: '点击切换上下焦点窗格 ⇄',
     stateLabels: ['下窗格焦点', '上窗格焦点'],
     innerSvg: `
-      <clipPath id="tx-sv-clip-__UID__"><rect x="3.0" y="4.2" width="18.0" height="15.6" rx="2.8" /></clipPath>
-      <g clip-path="url(#tx-sv-clip-__UID__)">
-        <rect class="tx-wash tx-sv-wash" x="3.0" y="12.0" width="18.0" height="7.8" />
-        <rect class="tx-accent-fill tx-sv-ribbon" x="5.6" y="13.8" width="5.8" height="1.8" rx="0.9" />
+      <g class="tx-hover-breathe">
+        <clipPath id="tx-sv-clip-__UID__"><rect x="3.0" y="4.2" width="18.0" height="15.6" rx="2.8" /></clipPath>
+        <g clip-path="url(#tx-sv-clip-__UID__)">
+          <rect class="tx-wash tx-sv-wash" x="3.0" y="12.0" width="18.0" height="7.8" />
+          <rect class="tx-accent-fill tx-sv-ribbon" x="5.6" y="13.8" width="5.8" height="1.8" rx="0.9" />
+        </g>
+        <rect class="tx-stroke" x="3.0" y="4.2" width="18.0" height="15.6" rx="2.8" />
+        <line class="tx-stroke tx-sv-seam" x1="3.4" y1="12.0" x2="20.6" y2="12.0" />
       </g>
-      <rect class="tx-stroke" x="3.0" y="4.2" width="18.0" height="15.6" rx="2.8" />
-      <line class="tx-stroke tx-sv-seam" x1="3.4" y1="12.0" x2="20.6" y2="12.0" />
     `,
   },
   {
@@ -195,9 +201,9 @@ export const SHELL_ICONS = [
     category: 'shell',
     zh: '最大化 ↔ 窗口化',
     en: 'Maximize / Restore',
-    zone: '原生标题栏右上窗控 · 双态切换',
-    prototypeRefs: ['FRAME: winMax (15x15 · 73x)'],
-    motion: '悬停窗框轻盈外扩，点击顺滑变形切换最大化 / 叠窗窗口化（纯线性零透视）',
+    zone: '原生标题栏右上窗控 · 双态合一',
+    prototypeRefs: ['FRAME: winMax (15x15 · 73x · 最大化 / 窗口化还原双态)'],
+    motion: '合并最大化与窗口化还原：点击顺滑变形为叠窗还原态（带标题栏主色条，纯线性零透视）',
     toggleable: true,
     toggleLabel: '点击切换最大化 / 窗口化 ⇄',
     stateLabels: ['最大化', '窗口化'],
@@ -205,51 +211,24 @@ export const SHELL_ICONS = [
       <defs>
         <mask id="tx-wmax-mask-__UID__" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
-          <g class="tx-wmax-front-wrap">
-            <rect x="4.8" y="4.8" width="14.4" height="14.4" rx="2.6" fill="#000000" stroke="#000000" stroke-width="1.8" />
+          <g class="tx-wmax-front">
+            <rect x="4.8" y="4.8" width="14.4" height="14.4" rx="2.6" fill="#000000" stroke="#000000" stroke-width="2.2" />
           </g>
         </mask>
       </defs>
-      <g mask="url(#tx-wmax-mask-__UID__)">
-        <g class="tx-wmax-back-win">
-          <rect class="tx-wash" x="7.8" y="4.4" width="11.8" height="11.8" rx="2.3" />
-          <rect class="tx-stroke" x="7.8" y="4.4" width="11.8" height="11.8" rx="2.3" />
-        </g>
-      </g>
-      <g class="tx-wmax-front-wrap">
-        <rect class="tx-wash tx-wmax-front-wash" x="4.8" y="4.8" width="14.4" height="14.4" rx="2.6" />
-        <rect class="tx-stroke" vector-effect="non-scaling-stroke" x="4.8" y="4.8" width="14.4" height="14.4" rx="2.6" />
-        <path class="tx-accent-stroke tx-wmax-corner" d="M13.6 7.8 H16.2 V10.4" />
-      </g>
-    `,
-  },
-  {
-    id: 'window-restore',
-    category: 'shell',
-    zh: '窗口化 / 还原',
-    en: 'Window Restore',
-    zone: '原生标题栏右上窗控 · 最大化后状态',
-    prototypeRefs: ['FRAME: winMax (已最大化态 · 窗口化还原)'],
-    motion: '悬停前窗与后窗轻盈向中心微收再弹开（动态遮罩纯线性零透视）',
-    innerSvg: `
-      <defs>
-        <mask id="tx-wres-mask-__UID__" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
-          <g class="tx-wres-front">
-            <rect x="4.2" y="7.8" width="11.8" height="11.8" rx="2.3" fill="#000000" stroke="#000000" stroke-width="1.6" />
+      <g class="tx-wmax-hover">
+        <g mask="url(#tx-wmax-mask-__UID__)">
+          <g class="tx-wmax-back">
+            <rect class="tx-wash" x="8.0" y="4.2" width="11.8" height="11.8" rx="2.3" />
+            <rect class="tx-stroke" x="8.0" y="4.2" width="11.8" height="11.8" rx="2.3" />
           </g>
-        </mask>
-      </defs>
-      <g mask="url(#tx-wres-mask-__UID__)">
-        <g class="tx-wres-back">
-          <rect class="tx-wash" x="8.0" y="4.2" width="11.8" height="11.8" rx="2.3" />
-          <rect class="tx-stroke" x="8.0" y="4.2" width="11.8" height="11.8" rx="2.3" />
         </g>
-      </g>
-      <g class="tx-wres-front">
-        <rect class="tx-wash" x="4.2" y="7.8" width="11.8" height="11.8" rx="2.3" opacity="0.6" />
-        <rect class="tx-stroke" x="4.2" y="7.8" width="11.8" height="11.8" rx="2.3" />
-        <line class="tx-accent-stroke" x1="7.0" y1="10.8" x2="13.2" y2="10.8" />
+        <g class="tx-wmax-front">
+          <rect class="tx-wash tx-wmax-front-wash" x="4.8" y="4.8" width="14.4" height="14.4" rx="2.6" />
+          <rect class="tx-stroke" vector-effect="non-scaling-stroke" x="4.8" y="4.8" width="14.4" height="14.4" rx="2.6" />
+          <path class="tx-accent-stroke tx-wmax-corner" d="M13.6 7.8 H16.2 V10.4" />
+        </g>
+        <line class="tx-accent-stroke tx-wmax-restore-bar" x1="7.0" y1="10.8" x2="13.2" y2="10.8" />
       </g>
     `,
   },

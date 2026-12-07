@@ -34,13 +34,15 @@ export const SEARCH_ICONS = [
     toggleLabel: '点击切换启用态 ⇄',
     stateLabels: ['未启用', '已启用 Aa'],
     innerSvg: `
-      <g class="tx-case-upper">
-        <path class="tx-wash" d="M3.4 17.6 L7.6 6.4 L11.8 17.6 Z" opacity="0.85" />
-        <path class="tx-accent-stroke" d="M3.4 17.6 L7.6 6.4 L11.8 17.6" />
-        <line class="tx-accent-stroke" x1="5.0" y1="14.0" x2="10.2" y2="14.0" />
+      <g class="tx-hover-breathe">
+        <g class="tx-case-upper">
+          <path class="tx-wash" d="M3.4 17.6 L7.6 6.4 L11.8 17.6 Z" opacity="0.85" />
+          <path class="tx-accent-stroke" d="M3.4 17.6 L7.6 6.4 L11.8 17.6" />
+          <line class="tx-accent-stroke" x1="5.0" y1="14.0" x2="10.2" y2="14.0" />
+        </g>
+        <line class="tx-stroke" x1="19.8" y1="12.0" x2="19.8" y2="17.6" />
+        <circle class="tx-stroke" cx="17.0" cy="14.8" r="2.8" />
       </g>
-      <line class="tx-stroke" x1="19.8" y1="12.0" x2="19.8" y2="17.6" />
-      <circle class="tx-stroke" cx="17.0" cy="14.8" r="2.8" />
     `,
   },
   {
@@ -55,12 +57,14 @@ export const SEARCH_ICONS = [
     toggleLabel: '点击切换启用态 ⇄',
     stateLabels: ['未启用', '已启用 ab'],
     innerSvg: `
-      <rect class="tx-wash" x="4.6" y="6.8" width="14.8" height="8.0" rx="2.0" />
-      <circle class="tx-stroke" cx="7.4" cy="11.2" r="2.5" />
-      <line class="tx-stroke" x1="9.9" y1="8.8" x2="9.9" y2="13.7" />
-      <line class="tx-stroke" x1="14.0" y1="6.4" x2="14.0" y2="13.7" />
-      <circle class="tx-stroke" cx="16.5" cy="11.2" r="2.5" />
-      <path class="tx-accent-stroke tx-ww-bracket" d="M3.6 15.8 V18.2 H20.4 V15.8" />
+      <g class="tx-hover-breathe">
+        <rect class="tx-wash" x="4.6" y="6.8" width="14.8" height="8.0" rx="2.0" />
+        <circle class="tx-stroke" cx="7.4" cy="11.2" r="2.5" />
+        <line class="tx-stroke" x1="9.9" y1="8.8" x2="9.9" y2="13.7" />
+        <line class="tx-stroke" x1="14.0" y1="6.4" x2="14.0" y2="13.7" />
+        <circle class="tx-stroke" cx="16.5" cy="11.2" r="2.5" />
+        <path class="tx-accent-stroke tx-ww-bracket" d="M3.6 15.8 V18.2 H20.4 V15.8" />
+      </g>
     `,
   },
   {
@@ -75,12 +79,14 @@ export const SEARCH_ICONS = [
     toggleLabel: '点击切换启用态 ⇄',
     stateLabels: ['未启用', '已启用 .*'],
     innerSvg: `
-      <circle class="tx-wash" cx="15.2" cy="10.0" r="5.0" opacity="0.75" />
-      <circle class="tx-accent-fill tx-gear-hub" cx="6.2" cy="16.8" r="1.9" />
-      <g class="tx-regex-spin">
-        <line class="tx-stroke" x1="15.2" y1="5.2" x2="15.2" y2="14.8" />
-        <line class="tx-stroke" x1="11.0" y1="7.6" x2="19.4" y2="12.4" />
-        <line class="tx-stroke" x1="19.4" y1="7.6" x2="11.0" y2="12.4" />
+      <g class="tx-hover-breathe">
+        <circle class="tx-wash" cx="15.2" cy="10.0" r="5.0" opacity="0.75" />
+        <circle class="tx-accent-fill tx-regex-dot" cx="6.2" cy="16.8" r="1.9" />
+        <g class="tx-regex-spin">
+          <line class="tx-stroke" x1="15.2" y1="5.2" x2="15.2" y2="14.8" />
+          <line class="tx-stroke" x1="11.0" y1="7.6" x2="19.4" y2="12.4" />
+          <line class="tx-stroke" x1="19.4" y1="7.6" x2="11.0" y2="12.4" />
+        </g>
       </g>
     `,
   },

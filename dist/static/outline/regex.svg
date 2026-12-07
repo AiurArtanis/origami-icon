@@ -6,10 +6,13 @@
     .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
     .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
   </style>
-  <circle class="tx-accent-fill tx-gear-hub" cx="6.2" cy="16.8" r="1.9" />
-      <g class="tx-regex-spin">
-        <line class="tx-stroke" x1="15.2" y1="5.2" x2="15.2" y2="14.8" />
-        <line class="tx-stroke" x1="11.0" y1="7.6" x2="19.4" y2="12.4" />
-        <line class="tx-stroke" x1="19.4" y1="7.6" x2="11.0" y2="12.4" />
+  <g class="tx-hover-breathe">
+        
+        <circle class="tx-accent-fill tx-regex-dot" cx="6.2" cy="16.8" r="1.9" />
+        <g class="tx-regex-spin">
+          <line class="tx-stroke" x1="15.2" y1="5.2" x2="15.2" y2="14.8" />
+          <line class="tx-stroke" x1="11.0" y1="7.6" x2="19.4" y2="12.4" />
+          <line class="tx-stroke" x1="19.4" y1="7.6" x2="11.0" y2="12.4" />
+        </g>
       </g>
 </svg>

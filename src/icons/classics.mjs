@@ -14,11 +14,13 @@ export const CLASSICS_ICONS = [
     toggleLabel: '点击切换激活态 ⇄',
     stateLabels: ['常规', '已加粗'],
     innerSvg: `
-      <g class="tx-bold-group">
-        <path class="tx-wash tx-bold-wash" d="M7.2 4.6 H10.6 V19.4 H7.2 Z" />
-        <path class="tx-wash tx-bold-bowl-wash" d="M10.6 4.6 H13.0 C15.0 4.6 16.4 5.9 16.4 7.8 C16.4 9.7 15.0 11.1 13.0 11.1 H10.6 Z M10.6 11.1 H13.8 C16.1 11.1 17.7 12.6 17.7 15.25 C17.7 17.9 16.1 19.4 13.8 19.4 H10.6 Z" opacity="0.4" />
-        <path class="tx-stroke tx-bold-glyph" d="M7.2 4.6 H13.0 C15.0 4.6 16.4 5.9 16.4 7.8 C16.4 9.7 15.0 11.1 13.0 11.1 H7.2 V4.6 Z M7.2 11.1 H13.8 C16.1 11.1 17.7 12.6 17.7 15.25 C17.7 17.9 16.1 19.4 13.8 19.4 H7.2 V11.1 Z" />
-        <path class="tx-bold-heavy" d="M7.2 4.6 H13.0 C15.0 4.6 16.4 5.9 16.4 7.8 C16.4 9.7 15.0 11.1 13.0 11.1 H7.2 V4.6 Z M7.2 11.1 H13.8 C16.1 11.1 17.7 12.6 17.7 15.25 C17.7 17.9 16.1 19.4 13.8 19.4 H7.2 V11.1 Z" />
+      <g class="tx-hover-breathe">
+        <g class="tx-bold-group">
+          <path class="tx-wash tx-bold-wash" d="M7.2 4.6 H10.6 V19.4 H7.2 Z" />
+          <path class="tx-wash tx-bold-bowl-wash" d="M10.6 4.6 H13.0 C15.0 4.6 16.4 5.9 16.4 7.8 C16.4 9.7 15.0 11.1 13.0 11.1 H10.6 Z M10.6 11.1 H13.8 C16.1 11.1 17.7 12.6 17.7 15.25 C17.7 17.9 16.1 19.4 13.8 19.4 H10.6 Z" opacity="0.4" />
+          <path class="tx-stroke tx-bold-glyph" d="M7.2 4.6 H13.0 C15.0 4.6 16.4 5.9 16.4 7.8 C16.4 9.7 15.0 11.1 13.0 11.1 H7.2 V4.6 Z M7.2 11.1 H13.8 C16.1 11.1 17.7 12.6 17.7 15.25 C17.7 17.9 16.1 19.4 13.8 19.4 H7.2 V11.1 Z" />
+          <path class="tx-bold-heavy" d="M7.2 4.6 H13.0 C15.0 4.6 16.4 5.9 16.4 7.8 C16.4 9.7 15.0 11.1 13.0 11.1 H7.2 V4.6 Z M7.2 11.1 H13.8 C16.1 11.1 17.7 12.6 17.7 15.25 C17.7 17.9 16.1 19.4 13.8 19.4 H7.2 V11.1 Z" />
+        </g>
       </g>
     `,
   },
@@ -80,19 +82,21 @@ export const CLASSICS_ICONS = [
           </g>
         </mask>
       </defs>
-      <rect class="tx-accent-fill tx-folder-tab-mark" x="13.2" y="4.9" width="3.8" height="1.6" rx="0.8" />
-      <path class="tx-stroke tx-folder-back" d="M3 6.8 C3 5.5 4.0 4.5 5.3 4.5 H9.1 C9.7 4.5 10.3 4.8 10.7 5.3 L11.7 6.5 H18.7 C20.0 6.5 21.0 7.5 21.0 8.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
-      <g mask="url(#tx-folder-mask-__UID__)">
-        <g class="tx-folder-sheet">
-          <rect class="tx-folder-sheet-body" x="8.4" y="10.4" width="9.8" height="5.2" rx="1.3" />
-          <line class="tx-folder-sheet-line" x1="10.4" y1="12.6" x2="16.2" y2="12.6" />
+      <g class="tx-hover-breathe">
+        <rect class="tx-accent-fill tx-folder-tab-mark" x="13.2" y="4.9" width="3.8" height="1.6" rx="0.8" />
+        <path class="tx-stroke tx-folder-back" d="M3 6.8 C3 5.5 4.0 4.5 5.3 4.5 H9.1 C9.7 4.5 10.3 4.8 10.7 5.3 L11.7 6.5 H18.7 C20.0 6.5 21.0 7.5 21.0 8.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
+        <g mask="url(#tx-folder-mask-__UID__)">
+          <g class="tx-folder-sheet">
+            <rect class="tx-folder-sheet-body" x="8.4" y="10.4" width="9.8" height="5.2" rx="1.3" />
+            <line class="tx-folder-sheet-line" x1="10.4" y1="12.6" x2="16.2" y2="12.6" />
+          </g>
         </g>
-      </g>
-      <g class="tx-folder-flap">
-        <path class="tx-wash" d="M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
-        <path class="tx-paper-fill tx-dogear-fill" d="M3.2 13.0 L7.4 8.8 V11.8 C7.4 12.5 6.8 13.0 6.1 13.0 Z" />
-        <path class="tx-stroke" d="M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
-        <path class="tx-stroke tx-folder-crease" d="M3.2 13.0 H6.1 C6.8 13.0 7.4 12.5 7.4 11.8 V9.0" />
+        <g class="tx-folder-flap">
+          <path class="tx-wash" d="M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
+          <path class="tx-paper-fill tx-dogear-fill" d="M3.2 13.0 L7.4 8.8 V11.8 C7.4 12.5 6.8 13.0 6.1 13.0 Z" />
+          <path class="tx-stroke" d="M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
+          <path class="tx-stroke tx-folder-crease" d="M3.2 13.0 H6.1 C6.8 13.0 7.4 12.5 7.4 11.8 V9.0" />
+        </g>
       </g>
     `,
   },
@@ -108,13 +112,15 @@ export const CLASSICS_ICONS = [
     toggleLabel: '点击切换左右焦点窗格 ⇄',
     stateLabels: ['右窗格焦点', '左窗格焦点'],
     innerSvg: `
-      <clipPath id="tx-split-clip-__UID__"><rect x="3" y="4.2" width="18" height="15.6" rx="2.8" /></clipPath>
-      <g clip-path="url(#tx-split-clip-__UID__)">
-        <rect class="tx-wash tx-split-wash" x="12" y="4.2" width="9" height="15.6" />
-        <rect class="tx-accent-fill tx-split-ribbon" x="13.6" y="6.1" width="5.6" height="1.8" rx="0.9" />
+      <g class="tx-hover-breathe">
+        <clipPath id="tx-split-clip-__UID__"><rect x="3" y="4.2" width="18" height="15.6" rx="2.8" /></clipPath>
+        <g clip-path="url(#tx-split-clip-__UID__)">
+          <rect class="tx-wash tx-split-wash" x="12" y="4.2" width="9" height="15.6" />
+          <rect class="tx-accent-fill tx-split-ribbon" x="13.6" y="6.1" width="5.6" height="1.8" rx="0.9" />
+        </g>
+        <rect class="tx-stroke" x="3" y="4.2" width="18" height="15.6" rx="2.8" />
+        <line class="tx-stroke tx-split-seam" x1="12" y1="4.5" x2="12" y2="19.5" />
       </g>
-      <rect class="tx-stroke" x="3" y="4.2" width="18" height="15.6" rx="2.8" />
-      <line class="tx-stroke tx-split-seam" x1="12" y1="4.5" x2="12" y2="19.5" />
     `,
   },
   {
@@ -129,16 +135,18 @@ export const CLASSICS_ICONS = [
     toggleLabel: '点击切换现代 / 书架态 ⇄',
     stateLabels: ['现代布局', '书架布局'],
     innerSvg: `
-      <clipPath id="tx-lay-clip-__UID__"><rect x="3" y="4.2" width="18" height="15.6" rx="2.8" /></clipPath>
-      <g clip-path="url(#tx-lay-clip-__UID__)">
-        <rect class="tx-wash tx-lay-top-wash" x="3" y="4.2" width="18" height="4.8" />
-        <rect class="tx-wash tx-lay-side-wash" x="3" y="4.2" width="6.2" height="15.6" />
-        <rect class="tx-accent-fill tx-lay-pill-top" x="5.2" y="6.0" width="5.2" height="1.7" rx="0.85" />
-        <rect class="tx-accent-fill tx-lay-pill-side" x="4.8" y="7.2" width="2.6" height="4.4" rx="1.1" />
+      <g class="tx-hover-breathe">
+        <clipPath id="tx-lay-clip-__UID__"><rect x="3" y="4.2" width="18" height="15.6" rx="2.8" /></clipPath>
+        <g clip-path="url(#tx-lay-clip-__UID__)">
+          <rect class="tx-wash tx-lay-top-wash" x="3" y="4.2" width="18" height="4.8" />
+          <rect class="tx-wash tx-lay-side-wash" x="3" y="4.2" width="6.2" height="15.6" />
+          <rect class="tx-accent-fill tx-lay-pill-top" x="5.2" y="6.0" width="5.2" height="1.7" rx="0.85" />
+          <rect class="tx-accent-fill tx-lay-pill-side" x="4.8" y="7.2" width="2.6" height="4.4" rx="1.1" />
+        </g>
+        <rect class="tx-stroke" x="3" y="4.2" width="18" height="15.6" rx="2.8" />
+        <line class="tx-stroke tx-lay-line-top" x1="3.4" y1="9.0" x2="20.6" y2="9.0" />
+        <line class="tx-stroke tx-lay-line-side" x1="9.2" y1="4.6" x2="9.2" y2="19.4" />
       </g>
-      <rect class="tx-stroke" x="3" y="4.2" width="18" height="15.6" rx="2.8" />
-      <line class="tx-stroke tx-lay-line-top" x1="3.4" y1="9.0" x2="20.6" y2="9.0" />
-      <line class="tx-stroke tx-lay-line-side" x1="9.2" y1="4.6" x2="9.2" y2="19.4" />
     `,
   },
   {

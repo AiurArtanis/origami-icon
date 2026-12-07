@@ -17,17 +17,20 @@
   <defs>
         <mask id="tx-wmax-mask-duo-window-maximize" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
-          <g class="tx-wmax-front-wrap">
-            <rect x="4.8" y="4.8" width="14.4" height="14.4" rx="2.6" fill="#000000" stroke="#000000" stroke-width="1.8" />
+          <g class="tx-wmax-front">
+            <rect x="4.8" y="4.8" width="14.4" height="14.4" rx="2.6" fill="#000000" stroke="#000000" stroke-width="2.2" />
           </g>
         </mask>
       </defs>
-      <g mask="url(#tx-wmax-mask-duo-window-maximize)">
+      <g class="tx-wmax-hover">
+        <g mask="url(#tx-wmax-mask-duo-window-maximize)">
+          
+        </g>
+        <g class="tx-wmax-front">
+          <rect class="tx-wash tx-wmax-front-wash" x="4.8" y="4.8" width="14.4" height="14.4" rx="2.6" />
+          <rect class="tx-stroke" vector-effect="non-scaling-stroke" x="4.8" y="4.8" width="14.4" height="14.4" rx="2.6" />
+          <path class="tx-accent-stroke tx-wmax-corner" d="M13.6 7.8 H16.2 V10.4" />
+        </g>
         
-      </g>
-      <g class="tx-wmax-front-wrap">
-        <rect class="tx-wash tx-wmax-front-wash" x="4.8" y="4.8" width="14.4" height="14.4" rx="2.6" />
-        <rect class="tx-stroke" vector-effect="non-scaling-stroke" x="4.8" y="4.8" width="14.4" height="14.4" rx="2.6" />
-        <path class="tx-accent-stroke tx-wmax-corner" d="M13.6 7.8 H16.2 V10.4" />
       </g>
 </svg>

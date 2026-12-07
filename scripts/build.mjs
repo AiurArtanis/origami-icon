@@ -29,6 +29,12 @@ const motionCss = fs.readFileSync(path.join(ROOT, 'src', 'motion.css'), 'utf8');
 for (const d of [ANIM_DIR, DUO_DIR, OUT_DIR, DOCS_DIR]) {
   fs.mkdirSync(d, { recursive: true });
 }
+// Clean stale SVGs from output directories before regenerating
+for (const d of [ANIM_DIR, DUO_DIR, OUT_DIR]) {
+  for (const f of fs.readdirSync(d)) {
+    if (f.endsWith('.svg')) fs.unlinkSync(path.join(d, f));
+  }
+}
 
 // Convert dynamic SVG markup to crisp static Duotone SVG (Soft Ribbon light baseline, CSS-var overridable)
 function toStaticDuotone(icon) {
@@ -37,7 +43,9 @@ function toStaticDuotone(icon) {
   // Remove hidden hover/toggle-only layers at rest
   inner = inner.replace(/<path class="tx-bold-heavy"[^>]*\/>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\btx-lay-(side-wash|pill-side|line-side)\b[^"]*"[^>]*\/>/g, '');
-  inner = inner.replace(/<g class="tx-wmax-back-win">[\s\S]*?<\/g>/g, '');
+  inner = inner.replace(/<g class="tx-wmax-back">[\s\S]*?<\/g>/g, '');
+  inner = inner.replace(/<[^>]*class="[^"]*\btx-wmax-restore-bar\b[^"]*"[^>]*\/>/g, '');
+  inner = inner.replace(/<[^>]*class="[^"]*\btx-strike-base\b[^"]*"[^>]*\/>/g, '');
   inner = inner.replace(/<g class="tx-tm-moon">[\s\S]*?<\/g>/g, '');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="${icon.zh} (${icon.en})">
   <title>${icon.zh} · ${icon.en}</title>
@@ -65,7 +73,9 @@ function toStaticOutline(icon) {
   let inner = icon.innerSvg.replace(/__UID__/g, uid);
   inner = inner.replace(/<path class="tx-bold-heavy"[^>]*\/>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\btx-lay-(side-wash|pill-side|line-side)\b[^"]*"[^>]*\/>/g, '');
-  inner = inner.replace(/<g class="tx-wmax-back-win">[\s\S]*?<\/g>/g, '');
+  inner = inner.replace(/<g class="tx-wmax-back">[\s\S]*?<\/g>/g, '');
+  inner = inner.replace(/<[^>]*class="[^"]*\btx-wmax-restore-bar\b[^"]*"[^>]*\/>/g, '');
+  inner = inner.replace(/<[^>]*class="[^"]*\btx-strike-base\b[^"]*"[^>]*\/>/g, '');
   inner = inner.replace(/<g class="tx-tm-moon">[\s\S]*?<\/g>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\b(tx-wash|tx-wash-stroke|tx-dogear-fill|tx-table-cell-bg)\b[^"]*"[^>]*\/>/g, '');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="${icon.zh} (${icon.en})">
@@ -128,8 +138,8 @@ fs.writeFileSync(path.join(DIST, 'index.html'), showcaseHtml, 'utf8');
 const orcaScratch = process.env.ORCA_CHAT_SCRATCH_DIR || 'C:\\Users\\eehyk\\AppData\\Roaming\\orca\\chat-scratch\\8f88e4c43576b575f9d753497951c04b';
 if (fs.existsSync(orcaScratch)) {
   const inlineHtml = buildShowcaseHtml({ icons: ALL_ICONS, categories: CATEGORIES, palettes, motionCss, isInline: true });
-  fs.writeFileSync(path.join(orcaScratch, 'origami-icon-full-86-v3.html'), inlineHtml, 'utf8');
-  console.log('Wrote Orca inline visual:', path.join(orcaScratch, 'origami-icon-full-86-v3.html'), 'bytes:', Buffer.byteLength(inlineHtml, 'utf8'));
+  fs.writeFileSync(path.join(orcaScratch, 'origami-icon-full-85-v4.html'), inlineHtml, 'utf8');
+  console.log('Wrote Orca inline visual:', path.join(orcaScratch, 'origami-icon-full-85-v4.html'), 'bytes:', Buffer.byteLength(inlineHtml, 'utf8'));
 }
 
 // 5. Write docs/PROTOTYPE_MAPPING.md

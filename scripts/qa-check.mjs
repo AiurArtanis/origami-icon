@@ -198,13 +198,16 @@ renderFilmstrip([
 ], path.join(QA_TMP, 'opt12-filmstrip-b.png'), 680);
 
 renderFilmstrip([
-  { id: 'window-maximize', label: '12a. Maximize <-> Restore (Duo)', activeOnly: true, restLabel: 'Maximize', actLabel: 'Windowed', style: 'duotone' },
-  { id: 'window-maximize', label: '12a. Maximize <-> Restore (OUT)', activeOnly: true, restLabel: 'Maximize', actLabel: 'Windowed', style: 'outline' },
-  { id: 'chevron-down', label: '12b. Chevron Expand <-> Collapse', activeOnly: true, restLabel: 'Expanded', actLabel: 'Collapsed' },
-  { id: 'italic', label: '12c. Italic Off <-> On', activeOnly: true, restLabel: 'Normal', actLabel: 'Italic' },
-  { id: 'task-checkbox', label: '12d. Checkbox Done <-> Todo', activeOnly: true, restLabel: 'Checked', actLabel: 'Unchecked' },
-  { id: 'lock-readonly', label: '12e. Lock <-> Unlock', activeOnly: true, restLabel: 'Locked', actLabel: 'Unlocked' },
-  { id: 'sidebar-toggle', label: '12f. Sidebar Open <-> Closed', activeOnly: true, restLabel: 'Open', actLabel: 'Collapsed' },
-], path.join(QA_TMP, 'opt12-states-c.png'), 600);
+  { id: 'window-maximize', label: '01. Max <-> #20 Restore (Duo)', activeOnly: true, restLabel: 'Maximize', actLabel: '#20 Windowed', style: 'duotone' },
+  { id: 'window-maximize', label: '01. Max <-> #20 Restore (OUT)', activeOnly: true, restLabel: 'Maximize', actLabel: '#20 Windowed', style: 'outline' },
+  { id: 'strikethrough', label: '02. Strikethrough Off <-> On', activeOnly: true, restLabel: 'Normal', actLabel: 'Striked' },
+  { id: 'task-checkbox', label: '03. Checkbox Done <-> Todo', activeOnly: true, restLabel: 'Checked', actLabel: 'Unchecked' },
+  { id: 'lock-readonly', label: '04. Lock <-> Unlock (Anchored)', activeOnly: true, restLabel: 'Locked', actLabel: 'Unlocked', style: 'duotone' },
+  { id: 'lock-readonly', label: '04. Lock <-> Unlock (OUTLINE)', activeOnly: true, restLabel: 'Locked', actLabel: 'Unlocked', style: 'outline' },
+  { id: 'bold', label: '05. Bold Off <-> On', activeOnly: true, restLabel: 'Normal', actLabel: 'Bold' },
+  { id: 'italic', label: '06. Italic Off <-> On', activeOnly: true, restLabel: 'Normal', actLabel: 'Italic' },
+  { id: 'sidebar-toggle', label: '07. Sidebar Open <-> Closed', activeOnly: true, restLabel: 'Open', actLabel: 'Collapsed' },
+  { id: 'layout-switch', label: '08. Layout Modern <-> Shelf (OUT)', activeOnly: true, restLabel: 'Modern', actLabel: 'Bookshelf', style: 'outline' },
+], path.join(QA_TMP, 'opt12-states-c.png'), 960);
 
 console.log('All QA checks & visual specimen renders passed!');

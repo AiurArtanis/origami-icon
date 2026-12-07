@@ -46,11 +46,13 @@ export const MARKDOWN_ICONS = [
     toggleLabel: '点击切换斜体态 ⇄',
     stateLabels: ['常规', '已斜体'],
     innerSvg: `
-      <g class="tx-italic-lean">
-        <path class="tx-wash" d="M12.2 5.2 H15.8 L11.8 18.8 H8.2 Z" opacity="0.85" />
-        <line class="tx-stroke" x1="10.2" y1="5.2" x2="17.6" y2="5.2" />
-        <line class="tx-stroke" x1="6.4" y1="18.8" x2="13.8" y2="18.8" />
-        <line class="tx-accent-stroke" x1="14.0" y1="5.2" x2="10.0" y2="18.8" />
+      <g class="tx-hover-breathe">
+        <g class="tx-italic-lean">
+          <path class="tx-wash" d="M12.2 5.2 H15.8 L11.8 18.8 H8.2 Z" opacity="0.85" />
+          <line class="tx-stroke" x1="10.2" y1="5.2" x2="17.6" y2="5.2" />
+          <line class="tx-stroke" x1="6.4" y1="18.8" x2="13.8" y2="18.8" />
+          <line class="tx-accent-stroke" x1="14.0" y1="5.2" x2="10.0" y2="18.8" />
+        </g>
       </g>
     `,
   },
@@ -61,15 +63,20 @@ export const MARKDOWN_ICONS = [
     en: 'Strikethrough',
     zone: '富文本工具栏 · 删除线',
     prototypeRefs: ['rich_toolbar.rs::strikethrough'],
-    motion: '悬停中段主色删除横线自左向右一笔划过，点击可切换删除线开关态',
+    motion: '悬停整体微息，点击主色删除线与衬底自左向右顺滑划过切换开关态',
     toggleable: true,
     toggleLabel: '点击切换删除线 ⇄',
-    stateLabels: ['已开启', '已关闭'],
+    stateLabels: ['常规', '已划线'],
     innerSvg: `
-      <rect class="tx-wash tx-strike-wash" x="4.0" y="10.4" width="16.0" height="3.2" rx="1.6" />
-      <path class="tx-stroke" d="M16.2 7.6 C15.5 5.8 13.8 4.8 11.8 4.8 C9.2 4.8 7.6 6.2 7.6 8.0 C7.6 9.1 8.1 9.9 9.0 10.4" />
-      <path class="tx-stroke" d="M15.6 13.8 C16.3 14.4 16.6 15.2 16.6 16.2 C16.6 18.0 14.8 19.2 12.0 19.2 C9.6 19.2 7.9 18.2 7.2 16.4" />
-      <line class="tx-accent-stroke tx-strike-bar" pathLength="100" x1="4.0" y1="12.0" x2="20.0" y2="12.0" />
+      <g class="tx-hover-breathe">
+        <rect class="tx-wash tx-strike-wash" x="4.0" y="10.4" width="16.0" height="3.2" rx="1.6" />
+        <g class="tx-strike-s">
+          <path class="tx-stroke" d="M16.2 7.6 C15.5 5.8 13.8 4.8 11.8 4.8 C9.2 4.8 7.6 6.2 7.6 8.0 C7.6 9.1 8.1 9.9 9.0 10.4" />
+          <path class="tx-stroke" d="M15.6 13.8 C16.3 14.4 16.6 15.2 16.6 16.2 C16.6 18.0 14.8 19.2 12.0 19.2 C9.6 19.2 7.9 18.2 7.2 16.4" />
+        </g>
+        <line class="tx-stroke tx-strike-base" x1="4.8" y1="12.0" x2="19.2" y2="12.0" />
+        <line class="tx-accent-stroke tx-strike-active" x1="3.8" y1="12.0" x2="20.2" y2="12.0" />
+      </g>
     `,
   },
   {
@@ -170,10 +177,12 @@ export const MARKDOWN_ICONS = [
     toggleLabel: '点击切换勾选 / 未选 ⇄',
     stateLabels: ['已完成 ☑', '待办 ☐'],
     innerSvg: `
-      <g class="tx-chk-box">
-        <rect class="tx-wash tx-chk-wash" x="3.8" y="3.8" width="16.4" height="16.4" rx="3.4" />
-        <rect class="tx-stroke" x="3.8" y="3.8" width="16.4" height="16.4" rx="3.4" />
-        <path class="tx-accent-stroke tx-chk-draw" pathLength="100" d="M7.6 12.2 L10.7 15.2 L16.6 9.0" />
+      <g class="tx-hover-breathe">
+        <g class="tx-tchk-box">
+          <rect class="tx-wash tx-tchk-wash" x="3.8" y="3.8" width="16.4" height="16.4" rx="3.4" />
+          <rect class="tx-stroke" x="3.8" y="3.8" width="16.4" height="16.4" rx="3.4" />
+          <path class="tx-accent-stroke tx-tchk-mark" pathLength="100" d="M7.6 12.2 L10.7 15.2 L16.6 9.0" />
+        </g>
       </g>
     `,
   },
