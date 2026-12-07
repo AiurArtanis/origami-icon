@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="闪写 (Blitz)">
+  <title>闪写 · Blitz</title>
+  <style>
+    .tx-stroke, .tx-accent-stroke, .tx-table-focus { fill: none; stroke: currentColor; stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot, .tx-accent-fill { fill: currentColor; stroke: none; }
+    .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+    .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <g class="tx-blitz-strike">
+        
+        <path class="tx-stroke" d="M13.1 3.0 L4.9 12.6 H10.9 L9.9 21.0 L18.1 11.4 H12.1 Z" />
+      </g>
+      <line class="tx-accent-stroke tx-blitz-pen" pathLength="100" x1="15.0" y1="19.6" x2="19.6" y2="19.6" />
+</svg>

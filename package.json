@@ -1,7 +1,7 @@
 {
   "name": "origami-icon",
   "version": "1.0.0",
-  "description": "Origami Glass animated & static icon system for Texzi — 85 precision-folded 24×24 duotone & outline SVGs with unified smooth stateful transitions and 5×2 theme tokens",
+  "description": "Origami Glass animated & static icon system for Texzi — 92 precision-folded 24×24 duotone & outline SVGs with unified smooth stateful transitions and 5×2 theme tokens",
   "type": "module",
   "license": "MIT",
   "repository": {

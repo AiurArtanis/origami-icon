@@ -1021,6 +1021,119 @@
 .tx-warn-pulse { transform-origin: 12px 14px; }
 .tx-trigger.is-playing .tx-warn-pulse, .tx-standalone:hover .tx-warn-pulse { animation: tx-scale-up-sm calc(520ms * var(--ic-speed)) linear forwards; }
 
+/* ================= 08. TEXZI v0.6.0 ADDITIONS (#86-#92) ================= */
+
+/* #86 Blitz (闪写) — Crisp Folded Bolt Strike + Instant Pen Stroke */
+.tx-blitz-strike { transform-origin: 12px 12px; will-change: transform; }
+.tx-blitz-pen { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-blitz-strike,
+.tx-standalone:hover .tx-blitz-strike { animation: tx-blitz-pop calc(540ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-blitz-pen,
+.tx-standalone:hover .tx-blitz-pen { animation: tx-blitz-draw calc(540ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-blitz-pop {
+  0%   { transform: scale(1) rotate(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  36%  { transform: scale(1.07) rotate(-4deg); animation-timing-function: cubic-bezier(0.34, 1.24, 0.64, 1); }
+  74%  { transform: scale(0.98) rotate(1.5deg); animation-timing-function: ease-out; }
+  100% { transform: scale(1) rotate(0deg); }
+}
+@keyframes tx-blitz-draw {
+  0%, 16% { stroke-dashoffset: 100; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  72%     { stroke-dashoffset: 0; }
+  100%    { stroke-dashoffset: 0; }
+}
+
+/* #87 Check & Download Update — Arrow Settles Smoothly into Origami Tray */
+.tx-updl-arrow, .tx-updl-tray { transform-origin: 12px 16px; will-change: transform; }
+.tx-trigger.is-playing .tx-updl-arrow,
+.tx-standalone:hover .tx-updl-arrow { animation: tx-updl-drop calc(580ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-updl-tray,
+.tx-standalone:hover .tx-updl-tray { animation: tx-updl-catch calc(580ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-updl-drop {
+  0%   { transform: translateY(0px); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  46%  { transform: translateY(2.2px); animation-timing-function: cubic-bezier(0.34, 1.2, 0.64, 1); }
+  100% { transform: translateY(0px); }
+}
+@keyframes tx-updl-catch {
+  0%, 28% { transform: translateY(0px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  52%     { transform: translateY(0.85px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100%    { transform: translateY(0px); }
+}
+
+/* #88 Restart to Update — Unbroken Clockwise 360deg Arc + Center Origami Diamond Bloom */
+.tx-upres-arc, .tx-upres-star { transform-origin: 12px 12px; will-change: transform; }
+.tx-trigger.is-playing .tx-upres-arc,
+.tx-standalone:hover .tx-upres-arc { animation: tx-refresh-rot calc(620ms * var(--ic-speed)) cubic-bezier(0.42, 0, 0.18, 1) forwards; }
+.tx-trigger.is-playing .tx-upres-star,
+.tx-standalone:hover .tx-upres-star { animation: tx-upres-spark calc(620ms * var(--ic-speed)) ease-in-out forwards; }
+@keyframes tx-upres-spark {
+  0%   { transform: scale(1) rotate(0deg); }
+  48%  { transform: scale(1.22) rotate(45deg); }
+  100% { transform: scale(1) rotate(90deg); }
+}
+
+/* #89 Bell Notice — Damped Pendulum Ring + Unread Dot Pop */
+.tx-bell-swing { transform-origin: 11.4px 5.0px; will-change: transform; }
+.tx-bell-dot { transform-origin: 17.8px 6.2px; will-change: transform; }
+.tx-trigger.is-playing .tx-bell-swing,
+.tx-standalone:hover .tx-bell-swing { animation: tx-bell-ring calc(640ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-bell-dot,
+.tx-standalone:hover .tx-bell-dot { animation: tx-gear-bloom calc(540ms * var(--ic-speed)) ease-in-out forwards; }
+@keyframes tx-bell-ring {
+  0%   { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  26%  { transform: rotate(12deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  56%  { transform: rotate(-9deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  80%  { transform: rotate(4deg); animation-timing-function: ease-out; }
+  100% { transform: rotate(0deg); }
+}
+
+/* #90 Error Octagon — Subtle Alert Shake + Danger Red Flash */
+.tx-err-shake, .tx-err-x { transform-origin: 12px 12px; will-change: transform; }
+.tx-trigger.is-playing .tx-err-shake,
+.tx-standalone:hover .tx-err-shake { animation: tx-err-jolt calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-err-arm,
+.tx-standalone:hover .tx-err-arm { animation: tx-err-red calc(560ms * var(--ic-speed)) ease-in-out forwards; }
+[data-style="outline"] .tx-trigger.is-playing .tx-err-arm,
+[data-style="outline"] .tx-standalone:hover .tx-err-arm { animation: tx-err-red-out calc(560ms * var(--ic-speed)) ease-in-out forwards; }
+.tx-trigger.is-playing .tx-err-wash,
+.tx-standalone:hover .tx-err-wash { animation: tx-wclose-wash-red calc(560ms * var(--ic-speed)) ease-in-out forwards; }
+@keyframes tx-err-jolt {
+  0%   { transform: translateX(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  22%  { transform: translateX(-1.3px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  48%  { transform: translateX(1.3px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  74%  { transform: translateX(-0.6px); animation-timing-function: ease-out; }
+  100% { transform: translateX(0); }
+}
+@keyframes tx-err-red {
+  0%   { stroke: var(--ic-accent); }
+  24%  { stroke: var(--ic-danger); }
+  78%  { stroke: var(--ic-danger); }
+  100% { stroke: var(--ic-accent); }
+}
+@keyframes tx-err-red-out {
+  0%   { stroke: var(--ic-stroke); }
+  24%  { stroke: var(--ic-danger); }
+  78%  { stroke: var(--ic-danger); }
+  100% { stroke: var(--ic-stroke); }
+}
+
+/* #91 Mobile Workbench — Gentle Lift + Sequential Direct-Write Lines */
+.tx-mob-lift { transform-origin: 12px 12px; will-change: transform; }
+.tx-mob-l1, .tx-mob-l2 { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-mob-lift,
+.tx-standalone:hover .tx-mob-lift { animation: tx-nudge-up-sm calc(580ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-mob-l1,
+.tx-standalone:hover .tx-mob-l1 { animation: tx-paste-seq-1 calc(620ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-mob-l2,
+.tx-standalone:hover .tx-mob-l2 { animation: tx-paste-seq-2 calc(620ms * var(--ic-speed)) linear forwards; }
+
+/* #92 Frame Context Menu — Active Highlight Band Sweep + Item Focus Nudge */
+.tx-cmenu-hl { transform-origin: 4.0px 12.0px; }
+.tx-cmenu-active { will-change: transform; }
+.tx-trigger.is-playing .tx-cmenu-hl,
+.tx-standalone:hover .tx-cmenu-hl { animation: tx-band-sweep calc(540ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-cmenu-active,
+.tx-standalone:hover .tx-cmenu-active { animation: tx-nudge-right-sm calc(540ms * var(--ic-speed)) linear forwards; }
+
 @media (prefers-reduced-motion: reduce) {
   .tx-icon * { animation: none !important; transition-duration: 0.01ms !important; }
 }

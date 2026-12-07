@@ -8,7 +8,7 @@
     "outline"
   ],
   "defaultStrokeWidth": 1.85,
-  "totalIcons": 85,
+  "totalIcons": 92,
   "categories": [
     {
       "id": "classics",
@@ -18,7 +18,7 @@
     {
       "id": "shell",
       "zh": "工作台与窗控",
-      "en": "Workbench Shell (11)"
+      "en": "Workbench Shell (13)"
     },
     {
       "id": "navigation",
@@ -43,7 +43,7 @@
     {
       "id": "settings-status",
       "zh": "设置、外观与状态",
-      "en": "Settings & Status (13)"
+      "en": "Settings & Status (18)"
     }
   ],
   "icons": [
@@ -1628,12 +1628,13 @@
       "index": 83,
       "id": "info-help",
       "category": "settings-status",
-      "zh": "帮助与说明",
+      "zh": "信息提示与帮助",
       "en": "Info / Help",
-      "zone": "侧栏搜索正则说明 · ? / ℹ",
+      "zone": "信息通知横幅（#94 复用） / 侧栏搜索说明 · ? / ℹ",
       "prototypeRefs": [
         "06-1 / 06-2 · 帮助图标 (?)",
-        "02 · Component Library (info circle)"
+        "02 · Component Library (info circle)",
+        "v0.6.0 #94 信息严重度通知横幅 (16 DIP · 复用去重原拟 info-circle)"
       ],
       "motion": "悬停信息圆点轻盈上弹微亮再柔和归位",
       "toggleable": false,
@@ -1680,6 +1681,134 @@
         "animated": "dist/animated/file-code.svg",
         "staticDuotone": "dist/static/duotone/file-code.svg",
         "staticOutline": "dist/static/outline/file-code.svg"
+      }
+    },
+    {
+      "index": 86,
+      "id": "blitz-bolt",
+      "category": "shell",
+      "zh": "闪写",
+      "en": "Blitz",
+      "zone": "活动栏第 4 位常驻入口 · 20 DIP · Win+B · #69 / #91",
+      "prototypeRefs": [
+        "v0.6.0 #69 闪写（活动栏 20 DIP / 独立窗顶栏 16 DIP）",
+        "v0.6.0 #91 边框右键菜单 (16 DIP)"
+      ],
+      "motion": "悬停饱满折纸闪电轻盈蓄势回正，右下主色速写笔迹自左向右一笔飞快划出",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/blitz-bolt.svg",
+        "staticDuotone": "dist/static/duotone/blitz-bolt.svg",
+        "staticOutline": "dist/static/outline/blitz-bolt.svg"
+      }
+    },
+    {
+      "index": 87,
+      "id": "update-download",
+      "category": "settings-status",
+      "zh": "检查与下载更新",
+      "en": "Check Update",
+      "zone": "设置 · 关于与更新 · 发现新版本 · #20",
+      "prototypeRefs": [
+        "v0.6.0 #20 自动更新（设置侧栏导航 16 DIP / 发现新版本卡片头与下载按钮 16·20 DIP）"
+      ],
+      "motion": "悬停主色下载箭头轻盈落入折纸托盘再平缓回升，托盘底座柔缓承接",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/update-download.svg",
+        "staticDuotone": "dist/static/duotone/update-download.svg",
+        "staticOutline": "dist/static/outline/update-download.svg"
+      }
+    },
+    {
+      "index": 88,
+      "id": "update-restart",
+      "category": "settings-status",
+      "zh": "重启并完成更新",
+      "en": "Restart to Update",
+      "zone": "更新就绪通知横幅 / P3 重启弹窗 · #20",
+      "prototypeRefs": [
+        "v0.6.0 #20 自动更新（更新已就绪横幅 16 DIP / P3 重启确认弹窗 20·24 DIP）"
+      ],
+      "motion": "悬停单向顺时针重启环一气呵成平滑旋转 360°，中心折纸菱星同步柔和点亮",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/update-restart.svg",
+        "staticDuotone": "dist/static/duotone/update-restart.svg",
+        "staticOutline": "dist/static/outline/update-restart.svg"
+      }
+    },
+    {
+      "index": 89,
+      "id": "bell-notice",
+      "category": "settings-status",
+      "zh": "通知队列",
+      "en": "Notification Stack",
+      "zone": "右下角通知栈折叠胶囊 · 14 / 16 DIP · #94",
+      "prototypeRefs": [
+        "v0.6.0 #94 通知横幅（右下角通知栈折叠胶囊 14·16 DIP）"
+      ],
+      "motion": "悬停铃铛绕顶挂点阻尼轻摇，右上主色未读点同步轻弹呼吸（遮罩防 14 DIP 粘连）",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/bell-notice.svg",
+        "staticDuotone": "dist/static/duotone/bell-notice.svg",
+        "staticOutline": "dist/static/outline/bell-notice.svg"
+      }
+    },
+    {
+      "index": 90,
+      "id": "error-octagon",
+      "category": "settings-status",
+      "zh": "错误告警",
+      "en": "Error Notice",
+      "zone": "错误持久通知横幅 / 校验失败 · #94 / #20",
+      "prototypeRefs": [
+        "v0.6.0 #94 错误持久通知横幅 (16 DIP)",
+        "v0.6.0 #20 SHA-256 校验失败 / #19 权限丢失错误卡 (16·20 DIP)"
+      ],
+      "motion": "45° 折纸正八边形与中心叉号形成色盲友好几何区分，悬停轻柔微震并闪亮警示红",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/error-octagon.svg",
+        "staticDuotone": "dist/static/duotone/error-octagon.svg",
+        "staticOutline": "dist/static/outline/error-octagon.svg"
+      }
+    },
+    {
+      "index": 91,
+      "id": "mobile-device",
+      "category": "settings-status",
+      "zh": "移动版与原件同步",
+      "en": "Mobile Workbench",
+      "zone": "移动版探索原型 / 原件直写标识 · #19",
+      "prototypeRefs": [
+        "v0.6.0 #19 移动版探索原型与原件直写标识 (16·20·24 DIP)"
+      ],
+      "motion": "悬停折纸机身轻盈微抬，屏内主副两行原件书写笔迹自左向右依次绘出",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/mobile-device.svg",
+        "staticDuotone": "dist/static/duotone/mobile-device.svg",
+        "staticOutline": "dist/static/outline/mobile-device.svg"
+      }
+    },
+    {
+      "index": 92,
+      "id": "context-menu",
+      "category": "shell",
+      "zh": "边框右键菜单",
+      "en": "Frame Context Menu",
+      "zone": "窗口边框右键常用命令菜单 · #91",
+      "prototypeRefs": [
+        "v0.6.0 #91 窗口边框右键常用命令菜单 (16·20 DIP)"
+      ],
+      "motion": "悬停菜单中段高亮选区柔光扫亮，当前主色选中项轻盈微移聚焦",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/context-menu.svg",
+        "staticDuotone": "dist/static/duotone/context-menu.svg",
+        "staticOutline": "dist/static/outline/context-menu.svg"
       }
     }
   ]

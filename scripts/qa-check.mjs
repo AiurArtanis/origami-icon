@@ -99,7 +99,7 @@ function renderSheet(mode, style, outPng) {
   const prof = path.join(QA_TMP, `prof-${mode}-${style}`);
   execFileSync(browser, [
     '--headless=new', '--disable-gpu', '--hide-scrollbars',
-    '--window-size=1280,910', '--force-device-scale-factor=2',
+    '--window-size=1280,960', '--force-device-scale-factor=2',
     `--user-data-dir=${prof}`,
     `--screenshot=${outPng}`,
     'file:///' + htmlPath.replace(/\\/g, '/'),
@@ -209,5 +209,77 @@ renderFilmstrip([
   { id: 'sidebar-toggle', label: '07. Sidebar Open <-> Closed', activeOnly: true, restLabel: 'Open', actLabel: 'Collapsed' },
   { id: 'layout-switch', label: '08. Layout Modern <-> Shelf (OUT)', activeOnly: true, restLabel: 'Modern', actLabel: 'Bookshelf', style: 'outline' },
 ], path.join(QA_TMP, 'opt12-states-c.png'), 960);
+
+renderFilmstrip([
+  { id: 'blitz-bolt', label: '#86 Blitz 闪写 (Duotone)', dur: 540, style: 'duotone' },
+  { id: 'blitz-bolt', label: '#86 Blitz 闪写 (OUTLINE)', dur: 540, style: 'outline' },
+  { id: 'update-download', label: '#87 Check Update', dur: 580, style: 'duotone' },
+  { id: 'update-restart', label: '#88 Restart to Update', dur: 620, style: 'duotone' },
+  { id: 'bell-notice', label: '#89 Bell Notice (OUTLINE)', dur: 640, style: 'outline' },
+  { id: 'error-octagon', label: '#90 Error Octagon', dur: 560, style: 'duotone' },
+  { id: 'mobile-device', label: '#91 Mobile Workbench', dur: 620, style: 'duotone' },
+  { id: 'context-menu', label: '#92 Frame Context Menu', dur: 540, style: 'duotone' },
+], path.join(QA_TMP, 'v060-filmstrip.png'), 690);
+
+// 4. Dedicated v0.6.0 Activity Rail 20 DIP Weight & Multi-Size (14/16/20/32 DIP) Visual Inspection
+{
+  const railIds = ['explorer', 'search', 'toolbox', 'blitz-bolt'];
+  const v060CheckIds = ['blitz-bolt', 'update-download', 'update-restart', 'bell-notice', 'info-help', 'warning-draft', 'error-octagon', 'mobile-device', 'context-menu'];
+  const renderIcon = (id, sz) => `<svg class="tx-icon" viewBox="0 0 24 24" width="${sz}" height="${sz}">${byId[id].innerSvg.replace(/__UID__/g, 'v6-' + (++qUid))}</svg>`;
+  const railHtml = ['duotone', 'outline'].map(st => `
+    <div class="rail-box" data-style="${st}">
+      <div class="r-title">44 DIP Activity Rail · 20 DIP (${st})</div>
+      <div class="rail-col">
+        ${railIds.map(id => `<div class="rail-slot ${id === 'blitz-bolt' ? 'hi' : ''}">${renderIcon(id, 20)}</div>`).join('')}
+      </div>
+      <div class="rail-row-lg">
+        ${railIds.map(id => `<div class="rl-item">${renderIcon(id, 36)}<span>${byId[id].zh}</span></div>`).join('')}
+      </div>
+    </div>
+  `).join('');
+  const sizeRows = v060CheckIds.map(id => {
+    const ic = byId[id];
+    return `<div class="srow">
+      <div class="sn">#${String(ic.index).padStart(2, '0')} ${ic.zh} <code>${ic.id}</code></div>
+      <div class="spair" data-style="duotone">${[14, 16, 20, 32].map(s => `<div class="sz">${renderIcon(id, s)}<span>${s}</span></div>`).join('')}</div>
+      <div class="spair" data-style="outline">${[14, 16, 20, 32].map(s => `<div class="sz">${renderIcon(id, s)}<span>${s}</span></div>`).join('')}</div>
+    </div>`;
+  }).join('');
+  const v6Html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", sans-serif; background: #F4F5FA; color: #181B25; }
+    h2 { margin: 0 0 10px; font-size: 15px; }
+    .rails { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .rail-box { background: #fff; border: 1px solid #dfe3f0; border-radius: 10px; padding: 12px; display: flex; align-items: center; gap: 16px; }
+    .r-title { font-size: 11px; font-weight: 600; color: #596276; writing-mode: vertical-rl; transform: rotate(180deg); }
+    .rail-col { width: 44px; background: #F7F8FC; border: 1px solid #dfe3f0; border-radius: 8px; padding: 6px 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .rail-slot { width: 32px; height: 32px; border-radius: 7px; display: grid; place-items: center; }
+    .rail-slot.hi { background: rgba(91,80,230,0.12); }
+    .rail-row-lg { display: flex; gap: 14px; align-items: center; }
+    .rl-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #444B5E; }
+    .srow { display: grid; grid-template-columns: 240px 1fr 1fr; align-items: center; gap: 10px; background: #fff; border: 1px solid #dfe3f0; border-radius: 8px; padding: 7px 12px; margin-bottom: 6px; }
+    .sn { font-size: 12px; font-weight: 600; }
+    .sn code { font-weight: 400; font-size: 10.5px; color: #667085; margin-left: 4px; }
+    .spair { display: flex; align-items: flex-end; gap: 14px; padding: 4px 10px; border-radius: 6px; background: #F8F9FD; }
+    .sz { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9.5px; color: #667085; }
+    ${motionCss}
+    .tx-icon { --ic-stroke: ${palL.stroke}; --ic-accent: ${palL.accent}; --ic-wash: ${palL.wash}; --ic-paper: ${palL.paper}; --ic-sw: 1.85; }
+  </style></head><body>
+    <h2>Texzi v0.6.0 Visual Weight &amp; Small-Size Clarity QA (14 / 16 / 20 / 32 DIP · Duotone vs Outline)</h2>
+    <div class="rails">${railHtml}</div>
+    ${sizeRows}
+  </body></html>`;
+  const v6Path = path.join(QA_TMP, 'v060-audit-qa.html');
+  const v6Png = path.join(QA_TMP, 'v060-audit-qa.png');
+  fs.writeFileSync(v6Path, v6Html, 'utf8');
+  execFileSync(browser, [
+    '--headless=new', '--disable-gpu', '--hide-scrollbars',
+    '--window-size=980,960', '--force-device-scale-factor=2',
+    `--user-data-dir=${path.join(QA_TMP, 'prof-v060-audit')}`,
+    `--screenshot=${v6Png}`,
+    'file:///' + v6Path.replace(/\\/g, '/'),
+  ], { stdio: 'pipe' });
+  console.log('Rendered v0.6.0 audit QA:', v6Png);
+}
 
 console.log('All QA checks & visual specimen renders passed!');
