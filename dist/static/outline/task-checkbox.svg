@@ -6,9 +6,11 @@
     .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
     .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
   </style>
-  <g class="tx-chk-box">
-        
-        <rect class="tx-stroke" x="3.8" y="3.8" width="16.4" height="16.4" rx="3.4" />
-        <path class="tx-accent-stroke tx-chk-draw" pathLength="100" d="M7.6 12.2 L10.7 15.2 L16.6 9.0" />
+  <g class="tx-hover-breathe">
+        <g class="tx-tchk-box">
+          
+          <rect class="tx-stroke" x="3.8" y="3.8" width="16.4" height="16.4" rx="3.4" />
+          <path class="tx-accent-stroke tx-tchk-mark" pathLength="100" d="M7.6 12.2 L10.7 15.2 L16.6 9.0" />
+        </g>
       </g>
 </svg>

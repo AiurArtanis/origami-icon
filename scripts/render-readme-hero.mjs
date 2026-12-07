@@ -101,7 +101,7 @@ function buildHeroSvg(mode) {
     `<circle cx="${82 + i * 28}" cy="462" r="8.5" fill="${hex}" stroke="${T.card}" stroke-width="2" />`
   ).join('');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" role="img" aria-label="Origami Icon — Texzi 84-icon Origami Glass keyline specimen (${mode})">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" role="img" aria-label="Origami Icon — Texzi ${ALL_ICONS.length}-icon Origami Glass keyline specimen (${mode})">
   <title>Origami Icon · Texzi 折纸琉璃图标系统 (${ALL_ICONS.length} Icons · ${mode})</title>
   <defs>
     <linearGradient id="bg-wash-${mode}" x1="0%" y1="0%" x2="100%" y2="100%">

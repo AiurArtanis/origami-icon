@@ -15,7 +15,7 @@ export function buildShowcaseHtml({ icons, categories, palettes, motionCss, isIn
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Origami Icon · Texzi 全量 84 枚折纸琉璃图标库</title>
+<title>Origami Icon · Texzi 全量 ${icons.length} 枚折纸琉璃图标库</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html, body {
@@ -385,12 +385,11 @@ function renderGrid() {
       '<p class="card-motion">' + ic.motion + '</p>' +
       '<div class="card-foot"><span>' + (ic.toggleable ? ic.toggleLabel : '悬停 / 点击试播') + '</span>' + pillHtml + '</div>';
     card.addEventListener('mouseenter', () => {
-      if (!card.classList.contains('is-active') || !ic.toggleable) triggerPlay(card);
+      triggerPlay(card);
     });
     card.addEventListener('click', () => {
       if (ic.toggleable) {
         const active = card.classList.toggle('is-active');
-        card.classList.remove('is-playing');
         const pill = card.querySelector('.state-pill');
         if (pill && ic.stateLabels) pill.textContent = active ? ic.stateLabels[1] : ic.stateLabels[0];
       } else {
@@ -439,12 +438,11 @@ demoDefs.forEach(item => {
   btn.innerHTML = makeSvg(item.id, 18) + '<span class="d-lbl">' + (initActive ? item.labels[1] : item.labels[0]) + '</span>';
   if (item.syncMode) themeDemoBtn = { btn, item };
   btn.addEventListener('mouseenter', () => {
-    if (item.hoverOnly || !btn.classList.contains('is-active')) triggerPlay(btn);
+    triggerPlay(btn);
   });
   btn.addEventListener('click', () => {
     if (item.hoverOnly) { triggerPlay(btn); return; }
     const active = btn.classList.toggle('is-active');
-    btn.classList.remove('is-playing');
     btn.querySelector('.d-lbl').textContent = active ? item.labels[1] : item.labels[0];
     if (item.onToggle) item.onToggle(active);
   });

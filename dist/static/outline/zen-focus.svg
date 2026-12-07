@@ -6,9 +6,12 @@
     .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
     .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
   </style>
-  <path class="tx-stroke tx-zen-tl" d="M4.2 8.4 V5.8 C4.2 4.9 4.9 4.2 5.8 4.2 H8.4" />
-      <path class="tx-stroke tx-zen-tr" d="M15.6 4.2 H18.2 C19.1 4.2 19.8 4.9 19.8 5.8 V8.4" />
-      <path class="tx-stroke tx-zen-bl" d="M4.2 15.6 V18.2 C4.2 19.1 4.9 19.8 5.8 19.8 H8.4" />
-      <path class="tx-stroke tx-zen-br" d="M15.6 19.8 H18.2 C19.1 19.8 19.8 19.1 19.8 18.2 V15.6" />
-      <circle class="tx-accent-fill tx-zen-dot" cx="12" cy="12" r="2.0" />
+  <g class="tx-hover-breathe">
+        
+        <path class="tx-stroke tx-zen-tl" d="M4.2 8.4 V5.8 C4.2 4.9 4.9 4.2 5.8 4.2 H8.4" />
+        <path class="tx-stroke tx-zen-tr" d="M15.6 4.2 H18.2 C19.1 4.2 19.8 4.9 19.8 5.8 V8.4" />
+        <path class="tx-stroke tx-zen-bl" d="M4.2 15.6 V18.2 C4.2 19.1 4.9 19.8 5.8 19.8 H8.4" />
+        <path class="tx-stroke tx-zen-br" d="M15.6 19.8 H18.2 C19.1 19.8 19.8 19.1 19.8 18.2 V15.6" />
+        <circle class="tx-accent-fill tx-zen-dot" cx="12" cy="12" r="2.0" />
+      </g>
 </svg>

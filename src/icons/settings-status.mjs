@@ -66,9 +66,11 @@ export const SETTINGS_STATUS_ICONS = [
         </g>
       </g>
       <g class="tx-tm-moon">
-        <path class="tx-wash" d="M10.4 4.8 A7.4 7.4 0 1 0 19.2 14.4 C14.0 15.6 9.4 10.6 10.4 4.8 Z" />
-        <path class="tx-stroke" d="M10.4 4.8 A7.4 7.4 0 1 0 19.2 14.4 C14.0 15.6 9.4 10.6 10.4 4.8 Z" />
-        <circle class="tx-accent-fill tx-tm-star" cx="17.6" cy="6.6" r="1.45" />
+        <g class="tx-tm-moon-inner">
+          <path class="tx-wash" d="M10.4 4.8 A7.4 7.4 0 1 0 19.2 14.4 C14.0 15.6 9.4 10.6 10.4 4.8 Z" />
+          <path class="tx-stroke" d="M10.4 4.8 A7.4 7.4 0 1 0 19.2 14.4 C14.0 15.6 9.4 10.6 10.4 4.8 Z" />
+          <circle class="tx-accent-fill tx-tm-star" cx="17.6" cy="6.6" r="1.45" />
+        </g>
       </g>
     `,
   },
@@ -136,10 +138,22 @@ export const SETTINGS_STATUS_ICONS = [
     toggleLabel: '点击切换锁定 / 解锁 ⇄',
     stateLabels: ['已锁定 🔒', '已解锁 🔓'],
     innerSvg: `
-      <path class="tx-stroke tx-lock-shackle" d="M8.0 10.6 V7.8 C8.0 5.6 9.8 3.8 12.0 3.8 C14.2 3.8 16.0 5.6 16.0 7.8 V10.6" />
-      <rect class="tx-wash" x="5.0" y="10.6" width="14.0" height="9.6" rx="2.6" />
-      <rect class="tx-stroke" x="5.0" y="10.6" width="14.0" height="9.6" rx="2.6" />
-      <circle class="tx-accent-fill tx-gear-hub" cx="12.0" cy="15.2" r="1.6" />
+      <defs>
+        <mask id="tx-lock-mask-__UID__" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
+          <rect x="5.0" y="10.6" width="14.0" height="9.6" rx="2.6" fill="#000000" stroke="#000000" stroke-width="1.2" />
+        </mask>
+      </defs>
+      <g class="tx-hover-breathe">
+        <g mask="url(#tx-lock-mask-__UID__)">
+          <path class="tx-stroke tx-lock-shackle" d="M8.0 10.6 V7.8 C8.0 5.6 9.8 3.8 12.0 3.8 C14.2 3.8 16.0 5.6 16.0 7.8 V13.2" />
+        </g>
+        <g class="tx-lock-body">
+          <rect class="tx-wash" x="5.0" y="10.6" width="14.0" height="9.6" rx="2.6" />
+          <rect class="tx-stroke" x="5.0" y="10.6" width="14.0" height="9.6" rx="2.6" />
+          <circle class="tx-accent-fill tx-lock-key" cx="12.0" cy="15.2" r="1.6" />
+        </g>
+      </g>
     `,
   },
   {
