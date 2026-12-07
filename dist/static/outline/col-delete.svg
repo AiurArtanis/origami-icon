@@ -6,10 +6,15 @@
     .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
     .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
   </style>
-  <rect class="tx-stroke" x="3.8" y="3.4" width="4.4" height="17.2" rx="1.5" />
-      <g class="tx-col-del">
+  <defs>
+        <mask id="tx-cdel-mask-out-col-delete" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect class="tx-erase-tb" x="8.4" y="2.0" width="7.2" height="20.0" fill="#ffffff" />
+        </mask>
+      </defs>
+      <rect class="tx-stroke" x="3.8" y="3.4" width="4.4" height="17.2" rx="1.5" />
+      <g mask="url(#tx-cdel-mask-out-col-delete)">
         
-        <line class="tx-accent-stroke" x1="12.0" y1="8.6" x2="12.0" y2="15.4" />
+        <rect class="tx-accent-stroke" x="9.8" y="3.4" width="4.4" height="17.2" rx="1.5" />
       </g>
       <rect class="tx-stroke" x="15.8" y="3.4" width="4.4" height="17.2" rx="1.5" />
 </svg>

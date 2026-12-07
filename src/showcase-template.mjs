@@ -1,8 +1,9 @@
 // Builds the interactive Origami Glass 84-icon Studio HTML (both standalone dist/index.html & Orca inline visual)
 
 export function buildShowcaseHtml({ icons, categories, palettes, motionCss, isInline = false }) {
-  const iconsMeta = icons.map(({ index, id, file, category, zh, en, zone, prototypeRefs, motion, toggleable, toggleLabel }) => ({
-    index, id, file, category, zh, en, zone, prototypeRefs, motion, toggleable: !!toggleable, toggleLabel: toggleLabel || '',
+  const iconsMeta = icons.map(({ index, id, file, category, zh, en, zone, prototypeRefs, motion, toggleable, toggleLabel, stateLabels }) => ({
+    index, id, file, category, zh, en, zone, prototypeRefs, motion,
+    toggleable: !!toggleable, toggleLabel: toggleLabel || '', stateLabels: stateLabels || null,
   }));
   const svgMapEntries = icons.map(ic => `  ${JSON.stringify(ic.id)}: ${JSON.stringify(ic.innerSvg)}`).join(',\n');
   const outerPad = isInline ? '0' : '22px 26px 40px';
@@ -122,7 +123,14 @@ export function buildShowcaseHtml({ icons, categories, palettes, motionCss, isIn
   .card-name { font-size: 12.5px; font-weight: 600; color: var(--tx-ink1); }
   .card-id { font-size: 10.5px; font-family: "Cascadia Mono", Consolas, monospace; color: var(--tx-muted); }
   .card-motion { margin: 0; font-size: 10.5px; line-height: 1.4; color: var(--tx-ink2); min-height: 29px; }
-  .card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--tx-accent); }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 10px; color: var(--tx-accent); }
+  .state-pill {
+    font-size: 9.5px; font-weight: 600; padding: 1px 6px; border-radius: 99px;
+    background: var(--tx-recessed); color: var(--tx-ink2); white-space: nowrap;
+    transition: background 180ms ease, color 180ms ease;
+  }
+  .card.is-active { border-color: var(--tx-accent); background: var(--tx-paper); }
+  .card.is-active .state-pill { background: var(--tx-active-bg); color: var(--tx-accent); }
   .spec-bar {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
     margin-top: 10px; font-size: 11px; color: var(--tx-muted); padding: 0 2px;
@@ -218,6 +226,8 @@ function applyTheme() {
     '--tx-hairline': t.hairline, '--tx-hover-bg': t.hoverBg, '--tx-active-bg': t.activeBg,
     '--tx-on-primary': state.mode === 'dark' ? '#151923' : '#FFFFFF',
     '--ic-stroke': t.stroke, '--ic-accent': t.accent, '--ic-wash': t.wash, '--ic-paper': t.paper,
+    '--ic-danger': state.mode === 'dark' ? '#FF6B70' : '#E5484D',
+    '--ic-danger-wash': state.mode === 'dark' ? 'rgba(255,107,112,0.22)' : 'rgba(229,72,77,0.16)',
     '--ic-sw': String(state.sw), '--ic-speed': state.slow ? '2.4' : '1',
   };
   for (const [k, v] of Object.entries(vars)) el.style.setProperty(k, v);
@@ -226,6 +236,8 @@ function applyTheme() {
     s.style.setProperty('--ic-accent', t.accent);
     s.style.setProperty('--ic-wash', t.wash);
     s.style.setProperty('--ic-paper', t.paper);
+    s.style.setProperty('--ic-danger', state.mode === 'dark' ? '#FF6B70' : '#E5484D');
+    s.style.setProperty('--ic-danger-wash', state.mode === 'dark' ? 'rgba(255,107,112,0.22)' : 'rgba(229,72,77,0.16)');
     s.style.setProperty('--ic-sw', String(state.sw));
     s.style.setProperty('--ic-speed', state.slow ? '2.4' : '1');
   });
@@ -241,7 +253,7 @@ function triggerPlay(el) {
   void el.offsetWidth;
   el.classList.add('is-playing');
   clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('is-playing'), Math.round(760 * (state.slow ? 2.4 : 1)));
+  el._t = setTimeout(() => el.classList.remove('is-playing'), Math.round(980 * (state.slow ? 2.4 : 1)));
 }
 
 const palGroup = document.getElementById('palGroup');
@@ -275,7 +287,12 @@ document.getElementById('slowBtn').addEventListener('click', function() {
 });
 
 const catTabs = document.getElementById('catTabs');
-const allTabs = [{ id: 'all', zh: '全部 (' + ICONS.length + ')' }, ...CATEGORIES];
+const statefulCount = ICONS.filter(x => x.toggleable).length;
+const allTabs = [
+  { id: 'all', zh: '全部 (' + ICONS.length + ')' },
+  { id: 'stateful', zh: '状态切换 ⇄ (' + statefulCount + ')' },
+  ...CATEGORIES
+];
 allTabs.forEach(c => {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'cat-tab' + (c.id === state.category ? ' active' : '');
@@ -299,13 +316,17 @@ function renderGrid() {
   grid.innerHTML = '';
   visibleCards = [];
   const filtered = ICONS.filter(ic => {
-    if (state.category !== 'all' && ic.category !== state.category) return false;
+    if (state.category === 'stateful' && !ic.toggleable) return false;
+    else if (state.category !== 'all' && state.category !== 'stateful' && ic.category !== state.category) return false;
     if (!state.query) return true;
     return (ic.id + ' ' + ic.zh + ' ' + ic.en + ' ' + ic.zone).toLowerCase().includes(state.query);
   });
   filtered.forEach(ic => {
     const card = document.createElement('div');
     card.className = 'card tx-trigger';
+    const pillHtml = ic.toggleable
+      ? '<span class="state-pill">' + (ic.stateLabels ? ic.stateLabels[0] : '默认态') + '</span>'
+      : '';
     card.innerHTML =
       '<div class="card-top"><span class="card-idx">#' + String(ic.index).padStart(2, '0') + '</span><span>' + ic.zone.split(' · ')[0] + '</span></div>' +
       '<div class="hero-well">' +
@@ -317,11 +338,19 @@ function renderGrid() {
       '</div>' +
       '<div><div class="card-name">' + ic.zh + '</div><div class="card-id">' + ic.id + '</div></div>' +
       '<p class="card-motion">' + ic.motion + '</p>' +
-      '<div class="card-foot"><span>' + (ic.toggleable ? ic.toggleLabel : '悬停 / 点击试播') + '</span></div>';
-    card.addEventListener('mouseenter', () => triggerPlay(card));
+      '<div class="card-foot"><span>' + (ic.toggleable ? ic.toggleLabel : '悬停 / 点击试播') + '</span>' + pillHtml + '</div>';
+    card.addEventListener('mouseenter', () => {
+      if (!card.classList.contains('is-active') || !ic.toggleable) triggerPlay(card);
+    });
     card.addEventListener('click', () => {
-      if (ic.toggleable) card.classList.toggle('is-active');
-      triggerPlay(card);
+      if (ic.toggleable) {
+        const active = card.classList.toggle('is-active');
+        card.classList.remove('is-playing');
+        const pill = card.querySelector('.state-pill');
+        if (pill && ic.stateLabels) pill.textContent = active ? ic.stateLabels[1] : ic.stateLabels[0];
+      } else {
+        triggerPlay(card);
+      }
     });
     grid.appendChild(card);
     visibleCards.push(card);

@@ -8,7 +8,7 @@ import { SETTINGS_STATUS_ICONS } from './settings-status.mjs';
 
 export const CATEGORIES = [
   { id: 'classics', zh: '核心经典 9 枚', en: 'Classic Core (9)' },
-  { id: 'shell', zh: '工作台与窗控', en: 'Workbench Shell (11)' },
+  { id: 'shell', zh: '工作台与窗控', en: 'Workbench Shell (12)' },
   { id: 'navigation', zh: '导航与工作区', en: 'Navigation & Workspace (12)' },
   { id: 'markdown', zh: '富文本与斜线块', en: 'Markdown & Blocks (17)' },
   { id: 'table-toolbox', zh: '表格与文字工具箱', en: 'Tables & Toolbox (15)' },

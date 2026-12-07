@@ -34,9 +34,10 @@ for (const d of [ANIM_DIR, DUO_DIR, OUT_DIR, DOCS_DIR]) {
 function toStaticDuotone(icon) {
   const uid = 'duo-' + icon.id;
   let inner = icon.innerSvg.replace(/__UID__/g, uid);
-  // Remove hidden hover-only heavy overlay or layout-switch hidden side elements at rest
+  // Remove hidden hover/toggle-only layers at rest
   inner = inner.replace(/<path class="tx-bold-heavy"[^>]*\/>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\btx-lay-(side-wash|pill-side|line-side)\b[^"]*"[^>]*\/>/g, '');
+  inner = inner.replace(/<g class="tx-wmax-back-win">[\s\S]*?<\/g>/g, '');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="${icon.zh} (${icon.en})">
   <title>${icon.zh} · ${icon.en}</title>
   <style>
@@ -63,6 +64,7 @@ function toStaticOutline(icon) {
   let inner = icon.innerSvg.replace(/__UID__/g, uid);
   inner = inner.replace(/<path class="tx-bold-heavy"[^>]*\/>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\btx-lay-(side-wash|pill-side|line-side)\b[^"]*"[^>]*\/>/g, '');
+  inner = inner.replace(/<g class="tx-wmax-back-win">[\s\S]*?<\/g>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\b(tx-wash|tx-wash-stroke|tx-dogear-fill|tx-table-cell-bg)\b[^"]*"[^>]*\/>/g, '');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="${icon.zh} (${icon.en})">
   <title>${icon.zh} · ${icon.en}</title>
@@ -124,8 +126,8 @@ fs.writeFileSync(path.join(DIST, 'index.html'), showcaseHtml, 'utf8');
 const orcaScratch = process.env.ORCA_CHAT_SCRATCH_DIR || 'C:\\Users\\eehyk\\AppData\\Roaming\\orca\\chat-scratch\\8f88e4c43576b575f9d753497951c04b';
 if (fs.existsSync(orcaScratch)) {
   const inlineHtml = buildShowcaseHtml({ icons: ALL_ICONS, categories: CATEGORIES, palettes, motionCss, isInline: true });
-  fs.writeFileSync(path.join(orcaScratch, 'origami-icon-full-84.html'), inlineHtml, 'utf8');
-  console.log('Wrote Orca inline visual:', path.join(orcaScratch, 'origami-icon-full-84.html'), 'bytes:', Buffer.byteLength(inlineHtml, 'utf8'));
+  fs.writeFileSync(path.join(orcaScratch, 'origami-icon-full-85-v2.html'), inlineHtml, 'utf8');
+  console.log('Wrote Orca inline visual:', path.join(orcaScratch, 'origami-icon-full-85-v2.html'), 'bytes:', Buffer.byteLength(inlineHtml, 'utf8'));
 }
 
 // 5. Write docs/PROTOTYPE_MAPPING.md
