@@ -208,10 +208,10 @@ export const SETTINGS_STATUS_ICONS = [
   {
     id: 'info-help',
     category: 'settings-status',
-    zh: '帮助与说明',
+    zh: '信息提示与帮助',
     en: 'Info / Help',
-    zone: '侧栏搜索正则说明 · ? / ℹ',
-    prototypeRefs: ['06-1 / 06-2 · 帮助图标 (?)', '02 · Component Library (info circle)'],
+    zone: '信息通知横幅（#94 复用） / 侧栏搜索说明 · ? / ℹ',
+    prototypeRefs: ['06-1 / 06-2 · 帮助图标 (?)', '02 · Component Library (info circle)', 'v0.6.0 #94 信息严重度通知横幅 (16 DIP · 复用去重原拟 info-circle)'],
     motion: '悬停信息圆点轻盈上弹微亮再柔和归位',
     innerSvg: `
       <circle class="tx-wash" cx="12" cy="12" r="8.4" />

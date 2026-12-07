@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="错误告警 (Error Notice)">
+  <title>错误告警 · Error Notice</title>
+  <style>
+    .tx-stroke, .tx-accent-stroke, .tx-table-focus { fill: none; stroke: currentColor; stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot, .tx-accent-fill { fill: currentColor; stroke: none; }
+    .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+    .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <g class="tx-err-shake">
+        
+        <path class="tx-stroke" d="M8.4 3.6 H15.6 L20.4 8.4 V15.6 L15.6 20.4 H8.4 L3.6 15.6 V8.4 Z" />
+        <g class="tx-err-x">
+          <line class="tx-accent-stroke tx-err-arm" x1="9.2" y1="9.2" x2="14.8" y2="14.8" />
+          <line class="tx-accent-stroke tx-err-arm" x1="14.8" y1="9.2" x2="9.2" y2="14.8" />
+        </g>
+      </g>
+</svg>
