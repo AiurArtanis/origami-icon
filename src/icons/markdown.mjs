@@ -1,7 +1,26 @@
-// Category 04: View Mode, Rich Markdown Formatting & Slash Insert Blocks (17 icons)
+// Category 03: View Mode, Rich Markdown Formatting & Slash Insert Blocks (19 icons)
 // Directly traced to Texzi-Review.free 03-1/03-1b/05-1..05-6, 正文模式 & rich_toolbar.rs.
 
 export const MARKDOWN_ICONS = [
+  {
+    id: 'markdown-doc',
+    category: 'markdown',
+    zh: '折纸文档',
+    en: 'Origami Paper',
+    zone: 'P1 纸面 / 富文本正文 · 05-1 文本',
+    prototypeRefs: ['03-1 · 默认富文本', '05-1 · 斜线插入菜单（文本）', '书架行 / Default'],
+    motion: '悬停右上 45° 折纸角轻盈回折，随后标题与正文三行依次自左向右落笔绘出',
+    innerSvg: `
+      <path class="tx-stroke" d="M6.8 2.8 H13.8 L19.2 8.2 V19.0 C19.2 20.2 18.2 21.2 17.0 21.2 H6.8 C5.6 21.2 4.6 20.2 4.6 19.0 V5.0 C4.6 3.8 5.6 2.8 6.8 2.8 Z" />
+      <g class="tx-doc-fold">
+        <path class="tx-wash" d="M13.8 2.8 V6.8 C13.8 7.6 14.4 8.2 15.2 8.2 H19.2 Z" />
+        <path class="tx-stroke" d="M13.8 2.8 V6.8 C13.8 7.6 14.4 8.2 15.2 8.2 H19.2" />
+      </g>
+      <line class="tx-accent-stroke tx-doc-l1" x1="7.8" y1="10.2" x2="12.6" y2="10.2" />
+      <line class="tx-stroke tx-doc-l2" x1="7.8" y1="13.8" x2="16.0" y2="13.8" />
+      <line class="tx-stroke tx-doc-l3" x1="7.8" y1="17.2" x2="14.0" y2="17.2" />
+    `,
+  },
   {
     id: 'rich-mode',
     category: 'markdown',
@@ -32,6 +51,28 @@ export const MARKDOWN_ICONS = [
       <rect class="tx-stroke" x="3.2" y="4.8" width="17.6" height="14.4" rx="2.8" />
       <path class="tx-stroke tx-src-chev" d="M7.2 9.2 L10.4 12.0 L7.2 14.8" />
       <line class="tx-accent-stroke tx-src-cur" x1="12.6" y1="14.8" x2="17.0" y2="14.8" />
+    `,
+  },
+  {
+    id: 'bold',
+    category: 'markdown',
+    zh: '粗体',
+    en: 'Bold',
+    zone: '富文本工具栏 · Ctrl+B',
+    prototypeRefs: ['rich_toolbar.rs::bold', '03-1 · 现代 · 默认富文本', '05-1 · 斜线插入菜单'],
+    motion: '悬停整体微息，点击重墨描边顺滑浮现并锁定加粗激活态',
+    toggleable: true,
+    toggleLabel: '点击切换激活态 ⇄',
+    stateLabels: ['常规', '已加粗'],
+    innerSvg: `
+      <g class="tx-hover-breathe">
+        <g class="tx-bold-group">
+          <path class="tx-wash tx-bold-wash" d="M7.2 4.6 H10.6 V19.4 H7.2 Z" />
+          <path class="tx-wash tx-bold-bowl-wash" d="M10.6 4.6 H13.0 C15.0 4.6 16.4 5.9 16.4 7.8 C16.4 9.7 15.0 11.1 13.0 11.1 H10.6 Z M10.6 11.1 H13.8 C16.1 11.1 17.7 12.6 17.7 15.25 C17.7 17.9 16.1 19.4 13.8 19.4 H10.6 Z" opacity="0.4" />
+          <path class="tx-stroke tx-bold-glyph" d="M7.2 4.6 H13.0 C15.0 4.6 16.4 5.9 16.4 7.8 C16.4 9.7 15.0 11.1 13.0 11.1 H7.2 V4.6 Z M7.2 11.1 H13.8 C16.1 11.1 17.7 12.6 17.7 15.25 C17.7 17.9 16.1 19.4 13.8 19.4 H7.2 V11.1 Z" />
+          <path class="tx-bold-heavy" d="M7.2 4.6 H13.0 C15.0 4.6 16.4 5.9 16.4 7.8 C16.4 9.7 15.0 11.1 13.0 11.1 H7.2 V4.6 Z M7.2 11.1 H13.8 C16.1 11.1 17.7 12.6 17.7 15.25 C17.7 17.9 16.1 19.4 13.8 19.4 H7.2 V11.1 Z" />
+        </g>
+      </g>
     `,
   },
   {

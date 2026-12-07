@@ -44,17 +44,16 @@
 
 </details>
 
-### 分类覆盖（7 大类 · 92 枚）
+### 分类覆盖（6 大业务分类 · 92 枚）
 
 | 分类 | 数量 | 覆盖范围与典型图标 | 原型对应 |
 | :--- | :-: | :--- | :--- |
-| **核心经典** | 9 | `bold` · `refresh` · `search` · `workspace-folder` · `split-view` · `layout-switch` · `table-grid` · `markdown-doc` · `settings` | 首批拍板精修核心 9 枚 |
-| **工作台与窗控** | 13 | `explorer` · `toolbox` · `outline` · `zen-focus` · `sidebar-toggle` · `layout-modern` · `layout-bookshelf` · `split-vertical` · `window-minimize` · `window-maximize`（含窗口化还原态） · `window-close` · `blitz-bolt`（闪写） · `context-menu` | 活动栏（含 v0.6.0 闪写入口）、布局切换、折纸窗控、边框右键菜单 |
-| **导航与工作区** | 12 | `plus` · `close` · `chevron-down/right` · `folder-open/plus` · `file-plus` · `trash` · `command` · `history` · `breadcrumb-path` · `open-docs` | 标签栏、面包屑、`#75` 回收站、`#76` 统一命令 |
-| **富文本与斜线块** | 17 | `rich-mode` · `source-mode` · `italic` · `strikethrough` · `inline-code` · `link` · `heading` · `list-ordered/unordered` · `task-checkbox` · `quote` · `code-block` · `divider-hr` · `image` · `formula-math` · `drag-handle` · `yaml-frontmatter` | `05-1` 斜线插入菜单、`05-4` 公式/围栏、`#77` YAML 属性 |
-| **表格与文字工具箱** | 15 | `undo` · `redo` · `cut` · `copy` · `paste` · `select-all` · `row-insert-above/below` · `row-delete` · `col-insert-left/right` · `col-delete` · `align-left/center/right` | `#74` 文字工具箱与表格上下文操作 |
-| **搜索与替换** | 8 | `replace` · `match-case` · `whole-word` · `regex` · `selection-filter` · `arrow-up/down` · `goto-line` | `#73` 侧栏搜索/跨文件替换、查找替换、转到行 |
-| **设置、外观与状态** | 18 | `sun-light` · `moon-dark` · `theme-mode-toggle` · `theme-palette` · `keyboard` · `save` · `lock-readonly` · `restore-draft` · `language-code` · `check-confirm` · `info-help`（复用 `#94` 信息横幅） · `warning-draft` · `file-code` · `update-download` · `update-restart` · `bell-notice` · `error-octagon` · `mobile-device` | `03-8` 设置页、v0.6.0 自动更新/通知栈/错误告警/移动版、`06-6` 只读恢复 |
+| **工作台与窗控** | 15 | `explorer` · `toolbox` · `outline` · `blitz-bolt`（闪写） · `zen-focus` · `sidebar-toggle` · `layout-switch` · `layout-modern` · `layout-bookshelf` · `split-view` · `split-vertical` · `window-minimize` · `window-maximize`（含窗口化还原态） · `window-close` · `context-menu` | 活动栏（含 v0.6.0 闪写入口）、布局与分屏切换、折纸窗控、边框右键菜单 |
+| **导航与工作区** | 14 | `workspace-folder` · `refresh` · `plus` · `close` · `chevron-down/right` · `folder-open/plus` · `file-plus` · `trash` · `command` · `history` · `breadcrumb-path` · `open-docs` | 工作区文件夹、刷新同步、标签栏、面包屑、`#75` 回收站、`#76` 统一命令 |
+| **富文本与斜线块** | 19 | `markdown-doc` · `rich-mode` · `source-mode` · `bold` · `italic` · `strikethrough` · `inline-code` · `link` · `heading` · `list-ordered/unordered` · `task-checkbox` · `quote` · `code-block` · `divider-hr` · `image` · `formula-math` · `drag-handle` · `yaml-frontmatter` | P1 折纸文档、富文本格式工具栏、`05-1` 斜线插入菜单、`05-4` 公式/围栏、`#77` YAML 属性 |
+| **表格与文字工具箱** | 16 | `table-grid` · `undo` · `redo` · `cut` · `copy` · `paste` · `select-all` · `row-insert-above/below` · `row-delete` · `col-insert-left/right` · `col-delete` · `align-left/center/right` | `#74` 文字工具箱与表格焦点上下文操作 |
+| **搜索与替换** | 9 | `search` · `replace` · `match-case` · `whole-word` · `regex` · `selection-filter` · `arrow-up/down` · `goto-line` | Spotlight 统一搜索、`#73` 侧栏搜索/跨文件替换、查找替换、转到行 |
+| **设置、外观与状态** | 19 | `settings` · `sun-light` · `moon-dark` · `theme-mode-toggle` · `theme-palette` · `keyboard` · `save` · `lock-readonly` · `restore-draft` · `language-code` · `check-confirm` · `info-help`（复用 `#94` 信息横幅） · `warning-draft` · `error-octagon` · `bell-notice` · `update-download` · `update-restart` · `mobile-device` · `file-code` | `03-8` 设置与 5×2 主题、v0.6.0 自动更新/通知栈/错误告警/移动版、`06-6` 只读恢复 |
 
 完整 92 枚逐一原型出处对照表见 [docs/PROTOTYPE_MAPPING.md](docs/PROTOTYPE_MAPPING.md)。
 
@@ -129,7 +128,7 @@ origami-icon/
 └── src/
     ├── motion.css           # 全量 92 枚零顿挫动效与状态切换引擎
     ├── showcase-template.mjs
-    └── icons/               # 7 组分类图标源定义（含 v0.6.0 扩展）
+    └── icons/               # 6 组业务分类图标源定义
 ```
 
 ---

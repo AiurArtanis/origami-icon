@@ -1,7 +1,24 @@
-// Category 06: Search, Replace & Navigation Tools (8 icons)
-// Directly traced to Texzi-Review.free 06-1/06-2/06-5 (#73), 查找替换 & 转到行.
+// Category 05: Search, Replace & Navigation Tools (9 icons)
+// Directly traced to Texzi-Review.free 06-1/06-2/06-5 (#73), Spotlight (#76), 查找替换 & 转到行.
 
 export const SEARCH_ICONS = [
+  {
+    id: 'search',
+    category: 'search',
+    zh: '统一搜索',
+    en: 'Search',
+    zone: '顶栏 Spotlight · Ctrl+K · #73/#76',
+    prototypeRefs: ['FRAME: search (20x20/18x18/16x16/15x15)', '03-7 · 统一命令', '06-1 · 侧栏搜索', '03-8 · 设置搜索'],
+    motion: '悬停放大镜平滑放大再柔缓缩小回位（无顿挫缩放呼吸），镜面高光同步轻亮',
+    innerSvg: `
+      <g class="tx-search-rig">
+        <circle class="tx-wash tx-search-lens-bg" cx="10.5" cy="10.5" r="6.1" />
+        <path class="tx-accent-stroke tx-search-glint" d="M7.6 9.3 A3.6 3.6 0 0 1 11.4 6.9" />
+        <circle class="tx-stroke tx-search-ring" cx="10.5" cy="10.5" r="6.1" />
+        <path class="tx-stroke tx-search-handle" d="M15.1 15.1 L20.0 20.0" />
+      </g>
+    `,
+  },
   {
     id: 'replace',
     category: 'search',

@@ -211,14 +211,14 @@ renderFilmstrip([
 ], path.join(QA_TMP, 'opt12-states-c.png'), 960);
 
 renderFilmstrip([
-  { id: 'blitz-bolt', label: '#86 Blitz 闪写 (Duotone)', dur: 540, style: 'duotone' },
-  { id: 'blitz-bolt', label: '#86 Blitz 闪写 (OUTLINE)', dur: 540, style: 'outline' },
-  { id: 'update-download', label: '#87 Check Update', dur: 580, style: 'duotone' },
-  { id: 'update-restart', label: '#88 Restart to Update', dur: 620, style: 'duotone' },
-  { id: 'bell-notice', label: '#89 Bell Notice (OUTLINE)', dur: 640, style: 'outline' },
-  { id: 'error-octagon', label: '#90 Error Octagon', dur: 560, style: 'duotone' },
-  { id: 'mobile-device', label: '#91 Mobile Workbench', dur: 620, style: 'duotone' },
-  { id: 'context-menu', label: '#92 Frame Context Menu', dur: 540, style: 'duotone' },
+  { id: 'info-help', label: 'Info Help (Dot Up + Stem Shorten)', dur: 520, style: 'duotone' },
+  { id: 'info-help', label: 'Info Help (OUTLINE)', dur: 520, style: 'outline' },
+  { id: 'blitz-bolt', label: 'Blitz 闪写 Dual Top->Down (Duo)', dur: 640, style: 'duotone' },
+  { id: 'blitz-bolt', label: 'Blitz 闪写 Dual Top->Down (OUT)', dur: 640, style: 'outline' },
+  { id: 'update-download', label: 'Check Update', dur: 580, style: 'duotone' },
+  { id: 'update-restart', label: 'Restart to Update', dur: 620, style: 'duotone' },
+  { id: 'bell-notice', label: 'Bell Notice (OUTLINE)', dur: 640, style: 'outline' },
+  { id: 'error-octagon', label: 'Error Octagon', dur: 560, style: 'duotone' },
 ], path.join(QA_TMP, 'v060-filmstrip.png'), 690);
 
 // 4. Dedicated v0.6.0 Activity Rail 20 DIP Weight & Multi-Size (14/16/20/32 DIP) Visual Inspection

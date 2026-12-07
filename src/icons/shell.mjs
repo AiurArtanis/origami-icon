@@ -1,5 +1,5 @@
-// Category 02: Workbench Shell, Activity Rail & Window Controls (11 icons)
-// Directly traced to Texzi-Review.free activity rail, titlebar, split groups & window chrome.
+// Category 01: Workbench Shell, Activity Rail & Window Controls (15 icons)
+// Directly traced to Texzi-Review.free activity rail, titlebar, split groups, window chrome & v0.6.0 Blitz / Frame Menu.
 
 export const SHELL_ICONS = [
   {
@@ -72,6 +72,21 @@ export const SHELL_ICONS = [
     `,
   },
   {
+    id: 'blitz-bolt',
+    category: 'shell',
+    zh: '闪写',
+    en: 'Blitz',
+    zone: '活动栏第 4 位常驻入口 · 20 DIP · Win+B · #69 / #91',
+    prototypeRefs: ['v0.6.0 #69 闪写（活动栏 20 DIP / 独立窗顶栏 16 DIP）', 'v0.6.0 #91 边框右键菜单 (16 DIP)'],
+    motion: '悬停闪电左右两条等长折线同步自顶点向下疾速绘成汇合，右下主色速写笔迹顺势一笔划出',
+    innerSvg: `
+      <path class="tx-wash tx-blitz-wash" d="M13.1 3.0 L4.9 12.6 H10.9 L9.9 21.0 L18.1 11.4 H12.1 Z" />
+      <path class="tx-stroke tx-blitz-l" pathLength="100" d="M13.1 3.0 L4.9 12.6 H10.9 L9.9 21.0" />
+      <path class="tx-stroke tx-blitz-r" pathLength="100" d="M13.1 3.0 L12.1 11.4 H18.1 L9.9 21.0" />
+      <line class="tx-accent-stroke tx-blitz-pen" pathLength="100" x1="15.0" y1="19.6" x2="19.6" y2="19.6" />
+    `,
+  },
+  {
     id: 'zen-focus',
     category: 'shell',
     zh: '专注写作',
@@ -118,6 +133,32 @@ export const SHELL_ICONS = [
     `,
   },
   {
+    id: 'layout-switch',
+    category: 'shell',
+    zh: '现代 ↔ 书架',
+    en: 'Layout Switch',
+    zone: '右上角快速切布局 · workbench.layout',
+    prototypeRefs: ['FRAME: layoutModern (18x18)', 'FRAME: layoutBookshelf (18x18)'],
+    motion: '悬停整体微息，点击顶部标签条与左侧书架栏顺滑互换常驻形态',
+    toggleable: true,
+    toggleLabel: '点击切换现代 / 书架态 ⇄',
+    stateLabels: ['现代布局', '书架布局'],
+    innerSvg: `
+      <g class="tx-hover-breathe">
+        <clipPath id="tx-lay-clip-__UID__"><rect x="3" y="4.2" width="18" height="15.6" rx="2.8" /></clipPath>
+        <g clip-path="url(#tx-lay-clip-__UID__)">
+          <rect class="tx-wash tx-lay-top-wash" x="3" y="4.2" width="18" height="4.8" />
+          <rect class="tx-wash tx-lay-side-wash" x="3" y="4.2" width="6.2" height="15.6" />
+          <rect class="tx-accent-fill tx-lay-pill-top" x="5.2" y="6.0" width="5.2" height="1.7" rx="0.85" />
+          <rect class="tx-accent-fill tx-lay-pill-side" x="4.8" y="7.2" width="2.6" height="4.4" rx="1.1" />
+        </g>
+        <rect class="tx-stroke" x="3" y="4.2" width="18" height="15.6" rx="2.8" />
+        <line class="tx-stroke tx-lay-line-top" x1="3.4" y1="9.0" x2="20.6" y2="9.0" />
+        <line class="tx-stroke tx-lay-line-side" x1="9.2" y1="4.6" x2="9.2" y2="19.4" />
+      </g>
+    `,
+  },
+  {
     id: 'layout-modern',
     category: 'shell',
     zh: '现代布局',
@@ -154,6 +195,29 @@ export const SHELL_ICONS = [
       <line class="tx-stroke" x1="9.2" y1="4.6" x2="9.2" y2="19.4" />
       <line class="tx-stroke" x1="12.2" y1="9.6" x2="17.8" y2="9.6" />
       <line class="tx-stroke" x1="12.2" y1="13.6" x2="16.2" y2="13.6" />
+    `,
+  },
+  {
+    id: 'split-view',
+    category: 'shell',
+    zh: '左右分屏',
+    en: 'Split View',
+    zone: '路径导航 / 顶栏 · Ctrl+\\ · #78',
+    prototypeRefs: ['FRAME: split (18x18/17x17 · 64x)', '03-3 · 左右分屏', '04-2 · 双组文档'],
+    motion: '悬停整体轻息，点击 #78 顶部 2px 焦点彩条与柔光衬底顺滑切向另一窗格',
+    toggleable: true,
+    toggleLabel: '点击切换左右焦点窗格 ⇄',
+    stateLabels: ['右窗格焦点', '左窗格焦点'],
+    innerSvg: `
+      <g class="tx-hover-breathe">
+        <clipPath id="tx-split-clip-__UID__"><rect x="3" y="4.2" width="18" height="15.6" rx="2.8" /></clipPath>
+        <g clip-path="url(#tx-split-clip-__UID__)">
+          <rect class="tx-wash tx-split-wash" x="12" y="4.2" width="9" height="15.6" />
+          <rect class="tx-accent-fill tx-split-ribbon" x="13.6" y="6.1" width="5.6" height="1.8" rx="0.9" />
+        </g>
+        <rect class="tx-stroke" x="3" y="4.2" width="18" height="15.6" rx="2.8" />
+        <line class="tx-stroke tx-split-seam" x1="12" y1="4.5" x2="12" y2="19.5" />
+      </g>
     `,
   },
   {
@@ -246,6 +310,28 @@ export const SHELL_ICONS = [
       <path class="tx-stroke tx-wclose-arm" pathLength="100" d="M12 12 L17.4 6.6" />
       <path class="tx-stroke tx-wclose-arm" pathLength="100" d="M12 12 L6.6 17.4" />
       <path class="tx-stroke tx-wclose-arm" pathLength="100" d="M12 12 L17.4 17.4" />
+    `,
+  },
+  {
+    id: 'context-menu',
+    category: 'shell',
+    zh: '边框右键菜单',
+    en: 'Frame Context Menu',
+    zone: '窗口边框右键常用命令菜单 · #91',
+    prototypeRefs: ['v0.6.0 #91 窗口边框右键常用命令菜单 (16·20 DIP)'],
+    motion: '悬停菜单中段高亮选区柔光扫亮，当前主色选中项轻盈微移聚焦',
+    innerSvg: `
+      <clipPath id="tx-cmenu-clip-__UID__"><rect x="4.0" y="3.6" width="16.0" height="16.8" rx="2.8" /></clipPath>
+      <g clip-path="url(#tx-cmenu-clip-__UID__)">
+        <rect class="tx-wash tx-cmenu-hl" x="4.0" y="9.6" width="16.0" height="4.8" />
+      </g>
+      <rect class="tx-stroke" x="4.0" y="3.6" width="16.0" height="16.8" rx="2.8" />
+      <line class="tx-stroke" x1="7.2" y1="7.4" x2="14.2" y2="7.4" />
+      <g class="tx-cmenu-active">
+        <circle class="tx-accent-fill" cx="7.4" cy="12.0" r="1.25" />
+        <line class="tx-accent-stroke" x1="10.4" y1="12.0" x2="16.8" y2="12.0" />
+      </g>
+      <line class="tx-stroke" x1="7.2" y1="16.6" x2="13.2" y2="16.6" />
     `,
   },
 ];
