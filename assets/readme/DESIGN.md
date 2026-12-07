@@ -8,7 +8,7 @@
 - **Signature Details:**
   1. **45° Folded Origami Corner Flap** on the top-right of the main P1 paper specimen sheet, paired with a dashed fold-crease guide and Texzi's signature 120° ribbon top strip.
   2. **24×24 Keyline Blueprint Loupe** magnifying the real `workspace-folder` vector 10× over a 24-unit grid, 20×20 safe live-area frame, and optical circle + diagonal crease guidelines.
-  3. **Live Split-Style Comparison Matrix** placing `STYLE 01 · DUOTONE 折纸双色` (`bold`, `refresh`, `search`) directly above `STYLE 02 · OUTLINE 纯线性` (`split-view`, `markdown-doc`, `settings`) using real icon paths extracted from `src/icons/classics.mjs`.
+  3. **Live Split-Style Comparison Matrix** placing `STYLE 01 · DUOTONE 折纸双色` (`bold`, `refresh`, `search`) directly above `STYLE 02 · OUTLINE 纯线性` (`split-view`, `markdown-doc`, `settings`) using real icon paths extracted from `src/icons/`.
 - **Rejected Candidates:**
   - *Generic Icon Grid Banner*: rejected (interchangeable with any icon library; fails exclusivity).
   - *Dark Neon Terminal Card*: rejected (contradicts Texzi's calm daylight-paper Origami Glass DNA).
@@ -22,7 +22,7 @@
 | SVG Deliverables | `276` (`92 × 3`) | `dist/animated/`, `dist/static/duotone/`, `dist/static/outline/` |
 | Theme Linkage | `5×2` palettes | `spec/palettes.json` |
 | Prototype Scope | `Texzi-Review.free · 87 屏` | `docs/PROTOTYPE_MAPPING.md` |
-| Embedded Vectors | 7 real SVG icons | `src/icons/classics.mjs` |
+| Embedded Vectors | 7 real SVG icons | `src/icons/` |
 
 ## Variation Signature
 

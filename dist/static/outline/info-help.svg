@@ -7,6 +7,6 @@
     .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
   </style>
   <circle class="tx-stroke" cx="12" cy="12" r="8.4" />
-      <line class="tx-stroke" x1="12" y1="11.4" x2="12" y2="16.2" />
+      <path class="tx-stroke tx-info-stem" pathLength="100" d="M12 16.2 V11.4" />
       <circle class="tx-accent-fill tx-info-dot" cx="12" cy="8.0" r="1.35" />
 </svg>

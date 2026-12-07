@@ -1,7 +1,66 @@
-// Category 03: Navigation, Tabs & Workspace Management (12 icons)
-// Directly traced to Texzi-Review.free tabs, breadcrumbs, workspace switcher, trash confirm & command palette.
+// Category 02: Navigation, Tabs & Workspace Management (14 icons)
+// Directly traced to Texzi-Review.free tabs, breadcrumbs, workspace switcher, sync, trash confirm & command palette.
 
 export const NAVIGATION_ICONS = [
+  {
+    id: 'workspace-folder',
+    category: 'navigation',
+    zh: '工作区文件夹',
+    en: 'Workspace Folder',
+    zone: '单根工作区切换器 · #16/#75',
+    prototypeRefs: ['FRAME: folder (18x18 · 258x)', '工作区槽位 / Default', '03-6 · 切换工作区'],
+    motion: '悬停折纸前片微掀、内部书页探头并顺滑落回（纯线性零透视），点击可切换展开 / 合拢态',
+    toggleable: true,
+    toggleLabel: '点击切换展开 / 合拢 ⇄',
+    stateLabels: ['合拢', '已展开'],
+    innerSvg: `
+      <defs>
+        <mask id="tx-folder-mask-__UID__" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
+          <g class="tx-folder-flap">
+            <path d="M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" fill="#000000" stroke="#000000" stroke-width="1.4" stroke-linejoin="round" />
+          </g>
+        </mask>
+      </defs>
+      <g class="tx-hover-breathe">
+        <rect class="tx-accent-fill tx-folder-tab-mark" x="13.2" y="4.9" width="3.8" height="1.6" rx="0.8" />
+        <path class="tx-stroke tx-folder-back" d="M3 6.8 C3 5.5 4.0 4.5 5.3 4.5 H9.1 C9.7 4.5 10.3 4.8 10.7 5.3 L11.7 6.5 H18.7 C20.0 6.5 21.0 7.5 21.0 8.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
+        <g mask="url(#tx-folder-mask-__UID__)">
+          <g class="tx-folder-sheet">
+            <rect class="tx-folder-sheet-body" x="8.4" y="10.4" width="9.8" height="5.2" rx="1.3" />
+            <line class="tx-folder-sheet-line" x1="10.4" y1="12.6" x2="16.2" y2="12.6" />
+          </g>
+        </g>
+        <g class="tx-folder-flap">
+          <path class="tx-wash" d="M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
+          <path class="tx-paper-fill tx-dogear-fill" d="M3.2 13.0 L7.4 8.8 V11.8 C7.4 12.5 6.8 13.0 6.1 13.0 Z" />
+          <path class="tx-stroke" d="M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
+          <path class="tx-stroke tx-folder-crease" d="M3.2 13.0 H6.1 C6.8 13.0 7.4 12.5 7.4 11.8 V9.0" />
+        </g>
+      </g>
+    `,
+  },
+  {
+    id: 'refresh',
+    category: 'navigation',
+    zh: '刷新 / 同步',
+    en: 'Refresh',
+    zone: '工作区与文件树 · F5',
+    prototypeRefs: ['03-1 · 资源管理器', '03-6 · 切换工作区'],
+    motion: '悬停顺时针一气呵成平滑旋转 360°（独立内层微缩护边防裁切，零顿挫回位）',
+    innerSvg: `
+      <g class="tx-refresh-spin">
+        <g class="tx-refresh-dip">
+          <path class="tx-wash-stroke tx-refresh-trail1" d="M7.6 5.6 A8.2 8.2 0 0 1 16.4 5.6" />
+          <path class="tx-wash-stroke tx-refresh-trail2" d="M16.4 18.4 A8.2 8.2 0 0 1 7.6 18.4" />
+          <path class="tx-stroke tx-refresh-arc1" d="M5.11 8.79 A7.6 7.6 0 0 1 18.71 8.43" />
+          <path class="tx-stroke tx-refresh-head1" d="M15.88 7.17 L18.71 8.43 L19.25 5.38" />
+          <path class="tx-stroke tx-refresh-arc2" d="M18.89 15.21 A7.6 7.6 0 0 1 5.29 15.57" />
+          <path class="tx-stroke tx-refresh-head2" d="M8.12 16.83 L5.29 15.57 L4.75 18.62" />
+        </g>
+      </g>
+    `,
+  },
   {
     id: 'plus',
     category: 'navigation',

@@ -1,7 +1,29 @@
-// Category 05: Text Toolbox & Table Operations (15 icons)
+// Category 04: Text Toolbox & Table Operations (16 icons)
 // Directly traced to Texzi-Review.free 06-3 (文字工具箱), 05-3 (表格操作) & 表格工具 / 列对齐.
 
 export const TABLE_TOOLBOX_ICONS = [
+  {
+    id: 'table-grid',
+    category: 'table-toolbox',
+    zh: '表格操作',
+    en: 'Table Grid',
+    zone: '文字工具箱上下文 · #74',
+    prototypeRefs: ['05-2 · 表格命令', '05-3 · 表格焦点与侧栏工具箱', '表格工具 / Default'],
+    motion: '悬停主色焦点格在表格单元格间轻盈跳步巡航，呼应 [R·C] 焦点操作',
+    innerSvg: `
+      <clipPath id="tx-tbl-clip-__UID__"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.8" /></clipPath>
+      <g clip-path="url(#tx-tbl-clip-__UID__)">
+        <rect class="tx-wash" x="3.2" y="3.2" width="17.6" height="5.4" />
+        <rect class="tx-table-cell-bg" x="9.1" y="8.6" width="5.8" height="6.1" />
+      </g>
+      <rect class="tx-stroke" x="3.2" y="3.2" width="17.6" height="17.6" rx="2.8" />
+      <line class="tx-stroke" x1="3.6" y1="8.6" x2="20.4" y2="8.6" />
+      <line class="tx-stroke" x1="3.6" y1="14.7" x2="20.4" y2="14.7" />
+      <line class="tx-stroke" x1="9.1" y1="8.6" x2="9.1" y2="20.4" />
+      <line class="tx-stroke" x1="14.9" y1="8.6" x2="14.9" y2="20.4" />
+      <rect class="tx-table-focus" x="9.1" y="8.6" width="5.8" height="6.1" rx="1.2" />
+    `,
+  },
   {
     id: 'undo',
     category: 'table-toolbox',

@@ -11,223 +11,39 @@
   "totalIcons": 92,
   "categories": [
     {
-      "id": "classics",
-      "zh": "核心经典 9 枚",
-      "en": "Classic Core (9)"
-    },
-    {
       "id": "shell",
       "zh": "工作台与窗控",
-      "en": "Workbench Shell (13)"
+      "en": "Workbench Shell (15)"
     },
     {
       "id": "navigation",
       "zh": "导航与工作区",
-      "en": "Navigation & Workspace (12)"
+      "en": "Navigation & Workspace (14)"
     },
     {
       "id": "markdown",
       "zh": "富文本与斜线块",
-      "en": "Markdown & Blocks (17)"
+      "en": "Markdown & Blocks (19)"
     },
     {
       "id": "table-toolbox",
       "zh": "表格与文字工具箱",
-      "en": "Tables & Toolbox (15)"
+      "en": "Tables & Toolbox (16)"
     },
     {
       "id": "search",
       "zh": "搜索与替换",
-      "en": "Search & Replace (8)"
+      "en": "Search & Replace (9)"
     },
     {
       "id": "settings-status",
       "zh": "设置、外观与状态",
-      "en": "Settings & Status (18)"
+      "en": "Settings & Status (19)"
     }
   ],
   "icons": [
     {
       "index": 1,
-      "id": "bold",
-      "category": "classics",
-      "zh": "粗体",
-      "en": "Bold",
-      "zone": "富文本工具 · Ctrl+B",
-      "prototypeRefs": [
-        "rich_toolbar.rs::bold",
-        "03-1 · 现代 · 默认富文本",
-        "05-1 · 斜线插入菜单"
-      ],
-      "motion": "悬停执行一次顺滑加粗墨压（重墨描边柔滑浮现并微弹回位），点击可切换加粗锁定态",
-      "toggleable": true,
-      "files": {
-        "animated": "dist/animated/bold.svg",
-        "staticDuotone": "dist/static/duotone/bold.svg",
-        "staticOutline": "dist/static/outline/bold.svg"
-      }
-    },
-    {
-      "index": 2,
-      "id": "refresh",
-      "category": "classics",
-      "zh": "刷新 / 同步",
-      "en": "Refresh",
-      "zone": "工作区与文件树 · F5",
-      "prototypeRefs": [
-        "03-1 · 资源管理器",
-        "03-6 · 切换工作区"
-      ],
-      "motion": "悬停顺时针一气呵成平滑旋转 360°（独立内层微缩护边防裁切，零顿挫回位）",
-      "toggleable": false,
-      "files": {
-        "animated": "dist/animated/refresh.svg",
-        "staticDuotone": "dist/static/duotone/refresh.svg",
-        "staticOutline": "dist/static/outline/refresh.svg"
-      }
-    },
-    {
-      "index": 3,
-      "id": "search",
-      "category": "classics",
-      "zh": "统一搜索",
-      "en": "Search",
-      "zone": "顶栏 Spotlight · Ctrl+K · #73/#76",
-      "prototypeRefs": [
-        "FRAME: search (20x20/18x18/16x16/15x15)",
-        "03-7 · 统一命令",
-        "06-1 · 侧栏搜索",
-        "03-8 · 设置搜索"
-      ],
-      "motion": "悬停放大镜平滑放大再柔缓缩小回位（无顿挫缩放呼吸），镜面高光同步轻亮",
-      "toggleable": false,
-      "files": {
-        "animated": "dist/animated/search.svg",
-        "staticDuotone": "dist/static/duotone/search.svg",
-        "staticOutline": "dist/static/outline/search.svg"
-      }
-    },
-    {
-      "index": 4,
-      "id": "workspace-folder",
-      "category": "classics",
-      "zh": "工作区文件夹",
-      "en": "Workspace Folder",
-      "zone": "单根工作区切换器 · #16/#75",
-      "prototypeRefs": [
-        "FRAME: folder (18x18 · 258x)",
-        "工作区槽位 / Default",
-        "03-6 · 切换工作区"
-      ],
-      "motion": "悬停折纸前片微掀、内部书页探头并顺滑落回（纯线性零透视），点击可切换展开 / 合拢态",
-      "toggleable": true,
-      "files": {
-        "animated": "dist/animated/workspace-folder.svg",
-        "staticDuotone": "dist/static/duotone/workspace-folder.svg",
-        "staticOutline": "dist/static/outline/workspace-folder.svg"
-      }
-    },
-    {
-      "index": 5,
-      "id": "split-view",
-      "category": "classics",
-      "zh": "左右分屏",
-      "en": "Split View",
-      "zone": "路径导航 / 顶栏 · Ctrl+\\ · #78",
-      "prototypeRefs": [
-        "FRAME: split (18x18/17x17 · 64x)",
-        "03-3 · 左右分屏",
-        "04-2 · 双组文档"
-      ],
-      "motion": "悬停中缝轻移微调并带动 #78 顶部 2px 焦点彩条滑向另一窗格，点击可切焦点侧",
-      "toggleable": true,
-      "files": {
-        "animated": "dist/animated/split-view.svg",
-        "staticDuotone": "dist/static/duotone/split-view.svg",
-        "staticOutline": "dist/static/outline/split-view.svg"
-      }
-    },
-    {
-      "index": 6,
-      "id": "layout-switch",
-      "category": "classics",
-      "zh": "现代 ↔ 书架",
-      "en": "Layout Switch",
-      "zone": "右上角快速切布局 · workbench.layout",
-      "prototypeRefs": [
-        "FRAME: layoutModern (18x18)",
-        "FRAME: layoutBookshelf (18x18)"
-      ],
-      "motion": "悬停顶部标签条顺滑变形切换为左侧书架栏，点击切换现代 / 书架常驻形态",
-      "toggleable": true,
-      "files": {
-        "animated": "dist/animated/layout-switch.svg",
-        "staticDuotone": "dist/static/duotone/layout-switch.svg",
-        "staticOutline": "dist/static/outline/layout-switch.svg"
-      }
-    },
-    {
-      "index": 7,
-      "id": "table-grid",
-      "category": "classics",
-      "zh": "表格操作",
-      "en": "Table Grid",
-      "zone": "文字工具箱上下文 · #74",
-      "prototypeRefs": [
-        "05-2 · 表格命令",
-        "05-3 · 表格焦点与侧栏工具箱",
-        "表格工具 / Default"
-      ],
-      "motion": "悬停主色焦点格在表格单元格间轻盈跳步巡航，呼应 [R·C] 焦点操作",
-      "toggleable": false,
-      "files": {
-        "animated": "dist/animated/table-grid.svg",
-        "staticDuotone": "dist/static/duotone/table-grid.svg",
-        "staticOutline": "dist/static/outline/table-grid.svg"
-      }
-    },
-    {
-      "index": 8,
-      "id": "markdown-doc",
-      "category": "classics",
-      "zh": "折纸文档",
-      "en": "Origami Paper",
-      "zone": "P1 纸面 / 富文本正文 · 05-1 文本",
-      "prototypeRefs": [
-        "03-1 · 默认富文本",
-        "05-1 · 斜线插入菜单（文本）",
-        "书架行 / Default"
-      ],
-      "motion": "悬停右上 45° 折纸角轻盈回折，随后标题与正文三行依次自左向右落笔绘出",
-      "toggleable": false,
-      "files": {
-        "animated": "dist/animated/markdown-doc.svg",
-        "staticDuotone": "dist/static/duotone/markdown-doc.svg",
-        "staticOutline": "dist/static/outline/markdown-doc.svg"
-      }
-    },
-    {
-      "index": 9,
-      "id": "settings",
-      "category": "classics",
-      "zh": "设置与主题",
-      "en": "Settings",
-      "zone": "活动栏底端 · Ctrl+, · 5×2 主题",
-      "prototypeRefs": [
-        "FRAME: gear (20x20 · 68x)",
-        "FRAME: gearSm (15x15/16x16 · 60x)",
-        "03-8 · 设置"
-      ],
-      "motion": "悬停齿轮单弧平滑步进 +45°（恰好一齿距无跳帧），中心主色圆点柔和呼吸点亮",
-      "toggleable": false,
-      "files": {
-        "animated": "dist/animated/settings.svg",
-        "staticDuotone": "dist/static/duotone/settings.svg",
-        "staticOutline": "dist/static/outline/settings.svg"
-      }
-    },
-    {
-      "index": 10,
       "id": "explorer",
       "category": "shell",
       "zh": "资源管理器",
@@ -247,7 +63,7 @@
       }
     },
     {
-      "index": 11,
+      "index": 2,
       "id": "toolbox",
       "category": "shell",
       "zh": "文字工具箱",
@@ -268,7 +84,7 @@
       }
     },
     {
-      "index": 12,
+      "index": 3,
       "id": "outline",
       "category": "shell",
       "zh": "文档大纲",
@@ -288,7 +104,26 @@
       }
     },
     {
-      "index": 13,
+      "index": 4,
+      "id": "blitz-bolt",
+      "category": "shell",
+      "zh": "闪写",
+      "en": "Blitz",
+      "zone": "活动栏第 4 位常驻入口 · 20 DIP · Win+B · #69 / #91",
+      "prototypeRefs": [
+        "v0.6.0 #69 闪写（活动栏 20 DIP / 独立窗顶栏 16 DIP）",
+        "v0.6.0 #91 边框右键菜单 (16 DIP)"
+      ],
+      "motion": "悬停闪电左右两条等长折线同步自顶点向下疾速绘成汇合，右下主色速写笔迹顺势一笔划出",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/blitz-bolt.svg",
+        "staticDuotone": "dist/static/duotone/blitz-bolt.svg",
+        "staticOutline": "dist/static/outline/blitz-bolt.svg"
+      }
+    },
+    {
+      "index": 5,
       "id": "zen-focus",
       "category": "shell",
       "zh": "专注写作",
@@ -307,7 +142,7 @@
       }
     },
     {
-      "index": 14,
+      "index": 6,
       "id": "sidebar-toggle",
       "category": "shell",
       "zh": "展开 / 收起侧栏",
@@ -328,7 +163,26 @@
       }
     },
     {
-      "index": 15,
+      "index": 7,
+      "id": "layout-switch",
+      "category": "shell",
+      "zh": "现代 ↔ 书架",
+      "en": "Layout Switch",
+      "zone": "右上角快速切布局 · workbench.layout",
+      "prototypeRefs": [
+        "FRAME: layoutModern (18x18)",
+        "FRAME: layoutBookshelf (18x18)"
+      ],
+      "motion": "悬停整体微息，点击顶部标签条与左侧书架栏顺滑互换常驻形态",
+      "toggleable": true,
+      "files": {
+        "animated": "dist/animated/layout-switch.svg",
+        "staticDuotone": "dist/static/duotone/layout-switch.svg",
+        "staticOutline": "dist/static/outline/layout-switch.svg"
+      }
+    },
+    {
+      "index": 8,
       "id": "layout-modern",
       "category": "shell",
       "zh": "现代布局",
@@ -347,7 +201,7 @@
       }
     },
     {
-      "index": 16,
+      "index": 9,
       "id": "layout-bookshelf",
       "category": "shell",
       "zh": "书架布局",
@@ -367,7 +221,27 @@
       }
     },
     {
-      "index": 17,
+      "index": 10,
+      "id": "split-view",
+      "category": "shell",
+      "zh": "左右分屏",
+      "en": "Split View",
+      "zone": "路径导航 / 顶栏 · Ctrl+\\ · #78",
+      "prototypeRefs": [
+        "FRAME: split (18x18/17x17 · 64x)",
+        "03-3 · 左右分屏",
+        "04-2 · 双组文档"
+      ],
+      "motion": "悬停整体轻息，点击 #78 顶部 2px 焦点彩条与柔光衬底顺滑切向另一窗格",
+      "toggleable": true,
+      "files": {
+        "animated": "dist/animated/split-view.svg",
+        "staticDuotone": "dist/static/duotone/split-view.svg",
+        "staticOutline": "dist/static/outline/split-view.svg"
+      }
+    },
+    {
+      "index": 11,
       "id": "split-vertical",
       "category": "shell",
       "zh": "垂直上下分屏",
@@ -386,7 +260,7 @@
       }
     },
     {
-      "index": 18,
+      "index": 12,
       "id": "window-minimize",
       "category": "shell",
       "zh": "窗口最小化",
@@ -404,7 +278,7 @@
       }
     },
     {
-      "index": 19,
+      "index": 13,
       "id": "window-maximize",
       "category": "shell",
       "zh": "最大化 ↔ 窗口化",
@@ -422,7 +296,7 @@
       }
     },
     {
-      "index": 20,
+      "index": 14,
       "id": "window-close",
       "category": "shell",
       "zh": "窗口关闭",
@@ -440,7 +314,64 @@
       }
     },
     {
-      "index": 21,
+      "index": 15,
+      "id": "context-menu",
+      "category": "shell",
+      "zh": "边框右键菜单",
+      "en": "Frame Context Menu",
+      "zone": "窗口边框右键常用命令菜单 · #91",
+      "prototypeRefs": [
+        "v0.6.0 #91 窗口边框右键常用命令菜单 (16·20 DIP)"
+      ],
+      "motion": "悬停菜单中段高亮选区柔光扫亮，当前主色选中项轻盈微移聚焦",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/context-menu.svg",
+        "staticDuotone": "dist/static/duotone/context-menu.svg",
+        "staticOutline": "dist/static/outline/context-menu.svg"
+      }
+    },
+    {
+      "index": 16,
+      "id": "workspace-folder",
+      "category": "navigation",
+      "zh": "工作区文件夹",
+      "en": "Workspace Folder",
+      "zone": "单根工作区切换器 · #16/#75",
+      "prototypeRefs": [
+        "FRAME: folder (18x18 · 258x)",
+        "工作区槽位 / Default",
+        "03-6 · 切换工作区"
+      ],
+      "motion": "悬停折纸前片微掀、内部书页探头并顺滑落回（纯线性零透视），点击可切换展开 / 合拢态",
+      "toggleable": true,
+      "files": {
+        "animated": "dist/animated/workspace-folder.svg",
+        "staticDuotone": "dist/static/duotone/workspace-folder.svg",
+        "staticOutline": "dist/static/outline/workspace-folder.svg"
+      }
+    },
+    {
+      "index": 17,
+      "id": "refresh",
+      "category": "navigation",
+      "zh": "刷新 / 同步",
+      "en": "Refresh",
+      "zone": "工作区与文件树 · F5",
+      "prototypeRefs": [
+        "03-1 · 资源管理器",
+        "03-6 · 切换工作区"
+      ],
+      "motion": "悬停顺时针一气呵成平滑旋转 360°（独立内层微缩护边防裁切，零顿挫回位）",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/refresh.svg",
+        "staticDuotone": "dist/static/duotone/refresh.svg",
+        "staticOutline": "dist/static/outline/refresh.svg"
+      }
+    },
+    {
+      "index": 18,
       "id": "plus",
       "category": "navigation",
       "zh": "新建文档 / 标签",
@@ -459,7 +390,7 @@
       }
     },
     {
-      "index": 22,
+      "index": 19,
       "id": "close",
       "category": "navigation",
       "zh": "关闭 / 清除",
@@ -480,7 +411,7 @@
       }
     },
     {
-      "index": 23,
+      "index": 20,
       "id": "chevron-down",
       "category": "navigation",
       "zh": "下拉展开 / 收起",
@@ -500,7 +431,7 @@
       }
     },
     {
-      "index": 24,
+      "index": 21,
       "id": "chevron-right",
       "category": "navigation",
       "zh": "折叠 / 展开箭头",
@@ -521,7 +452,7 @@
       }
     },
     {
-      "index": 25,
+      "index": 22,
       "id": "folder-open",
       "category": "navigation",
       "zh": "打开文件夹",
@@ -541,7 +472,7 @@
       }
     },
     {
-      "index": 26,
+      "index": 23,
       "id": "folder-plus",
       "category": "navigation",
       "zh": "新建文件夹",
@@ -560,7 +491,7 @@
       }
     },
     {
-      "index": 27,
+      "index": 24,
       "id": "file-plus",
       "category": "navigation",
       "zh": "新建文件",
@@ -579,7 +510,7 @@
       }
     },
     {
-      "index": 28,
+      "index": 25,
       "id": "trash",
       "category": "navigation",
       "zh": "移入回收站",
@@ -598,7 +529,7 @@
       }
     },
     {
-      "index": 29,
+      "index": 26,
       "id": "command",
       "category": "navigation",
       "zh": "统一命令",
@@ -618,7 +549,7 @@
       }
     },
     {
-      "index": 30,
+      "index": 27,
       "id": "history",
       "category": "navigation",
       "zh": "历史记录",
@@ -637,7 +568,7 @@
       }
     },
     {
-      "index": 31,
+      "index": 28,
       "id": "breadcrumb-path",
       "category": "navigation",
       "zh": "路径导航",
@@ -657,7 +588,7 @@
       }
     },
     {
-      "index": 32,
+      "index": 29,
       "id": "open-docs",
       "category": "navigation",
       "zh": "已打开文档",
@@ -676,7 +607,27 @@
       }
     },
     {
-      "index": 33,
+      "index": 30,
+      "id": "markdown-doc",
+      "category": "markdown",
+      "zh": "折纸文档",
+      "en": "Origami Paper",
+      "zone": "P1 纸面 / 富文本正文 · 05-1 文本",
+      "prototypeRefs": [
+        "03-1 · 默认富文本",
+        "05-1 · 斜线插入菜单（文本）",
+        "书架行 / Default"
+      ],
+      "motion": "悬停右上 45° 折纸角轻盈回折，随后标题与正文三行依次自左向右落笔绘出",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/markdown-doc.svg",
+        "staticDuotone": "dist/static/duotone/markdown-doc.svg",
+        "staticOutline": "dist/static/outline/markdown-doc.svg"
+      }
+    },
+    {
+      "index": 31,
       "id": "rich-mode",
       "category": "markdown",
       "zh": "富文本模式",
@@ -696,7 +647,7 @@
       }
     },
     {
-      "index": 34,
+      "index": 32,
       "id": "source-mode",
       "category": "markdown",
       "zh": "纯文本源码",
@@ -716,7 +667,27 @@
       }
     },
     {
-      "index": 35,
+      "index": 33,
+      "id": "bold",
+      "category": "markdown",
+      "zh": "粗体",
+      "en": "Bold",
+      "zone": "富文本工具栏 · Ctrl+B",
+      "prototypeRefs": [
+        "rich_toolbar.rs::bold",
+        "03-1 · 现代 · 默认富文本",
+        "05-1 · 斜线插入菜单"
+      ],
+      "motion": "悬停整体微息，点击重墨描边顺滑浮现并锁定加粗激活态",
+      "toggleable": true,
+      "files": {
+        "animated": "dist/animated/bold.svg",
+        "staticDuotone": "dist/static/duotone/bold.svg",
+        "staticOutline": "dist/static/outline/bold.svg"
+      }
+    },
+    {
+      "index": 34,
       "id": "italic",
       "category": "markdown",
       "zh": "斜体",
@@ -734,7 +705,7 @@
       }
     },
     {
-      "index": 36,
+      "index": 35,
       "id": "strikethrough",
       "category": "markdown",
       "zh": "删除线",
@@ -752,7 +723,7 @@
       }
     },
     {
-      "index": 37,
+      "index": 36,
       "id": "inline-code",
       "category": "markdown",
       "zh": "行内代码",
@@ -770,7 +741,7 @@
       }
     },
     {
-      "index": 38,
+      "index": 37,
       "id": "link",
       "category": "markdown",
       "zh": "链接 / Wiki 跳转",
@@ -790,7 +761,7 @@
       }
     },
     {
-      "index": 39,
+      "index": 38,
       "id": "heading",
       "category": "markdown",
       "zh": "标题块",
@@ -808,7 +779,7 @@
       }
     },
     {
-      "index": 40,
+      "index": 39,
       "id": "list-ordered",
       "category": "markdown",
       "zh": "有序列表",
@@ -826,7 +797,7 @@
       }
     },
     {
-      "index": 41,
+      "index": 40,
       "id": "list-unordered",
       "category": "markdown",
       "zh": "无序列表",
@@ -844,7 +815,7 @@
       }
     },
     {
-      "index": 42,
+      "index": 41,
       "id": "task-checkbox",
       "category": "markdown",
       "zh": "任务列表",
@@ -864,7 +835,7 @@
       }
     },
     {
-      "index": 43,
+      "index": 42,
       "id": "quote",
       "category": "markdown",
       "zh": "引用块",
@@ -883,7 +854,7 @@
       }
     },
     {
-      "index": 44,
+      "index": 43,
       "id": "code-block",
       "category": "markdown",
       "zh": "代码围栏",
@@ -902,7 +873,7 @@
       }
     },
     {
-      "index": 45,
+      "index": 44,
       "id": "divider-hr",
       "category": "markdown",
       "zh": "分隔线",
@@ -920,7 +891,7 @@
       }
     },
     {
-      "index": 46,
+      "index": 45,
       "id": "image",
       "category": "markdown",
       "zh": "插入图片",
@@ -939,7 +910,7 @@
       }
     },
     {
-      "index": 47,
+      "index": 46,
       "id": "formula-math",
       "category": "markdown",
       "zh": "数学公式",
@@ -959,7 +930,7 @@
       }
     },
     {
-      "index": 48,
+      "index": 47,
       "id": "drag-handle",
       "category": "markdown",
       "zh": "块拖拽手柄",
@@ -977,7 +948,7 @@
       }
     },
     {
-      "index": 49,
+      "index": 48,
       "id": "yaml-frontmatter",
       "category": "markdown",
       "zh": "笔记属性 YAML",
@@ -994,6 +965,26 @@
         "animated": "dist/animated/yaml-frontmatter.svg",
         "staticDuotone": "dist/static/duotone/yaml-frontmatter.svg",
         "staticOutline": "dist/static/outline/yaml-frontmatter.svg"
+      }
+    },
+    {
+      "index": 49,
+      "id": "table-grid",
+      "category": "table-toolbox",
+      "zh": "表格操作",
+      "en": "Table Grid",
+      "zone": "文字工具箱上下文 · #74",
+      "prototypeRefs": [
+        "05-2 · 表格命令",
+        "05-3 · 表格焦点与侧栏工具箱",
+        "表格工具 / Default"
+      ],
+      "motion": "悬停主色焦点格在表格单元格间轻盈跳步巡航，呼应 [R·C] 焦点操作",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/table-grid.svg",
+        "staticDuotone": "dist/static/duotone/table-grid.svg",
+        "staticOutline": "dist/static/outline/table-grid.svg"
       }
     },
     {
@@ -1274,6 +1265,27 @@
     },
     {
       "index": 65,
+      "id": "search",
+      "category": "search",
+      "zh": "统一搜索",
+      "en": "Search",
+      "zone": "顶栏 Spotlight · Ctrl+K · #73/#76",
+      "prototypeRefs": [
+        "FRAME: search (20x20/18x18/16x16/15x15)",
+        "03-7 · 统一命令",
+        "06-1 · 侧栏搜索",
+        "03-8 · 设置搜索"
+      ],
+      "motion": "悬停放大镜平滑放大再柔缓缩小回位（无顿挫缩放呼吸），镜面高光同步轻亮",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/search.svg",
+        "staticDuotone": "dist/static/duotone/search.svg",
+        "staticOutline": "dist/static/outline/search.svg"
+      }
+    },
+    {
+      "index": 66,
       "id": "replace",
       "category": "search",
       "zh": "查找替换",
@@ -1293,7 +1305,7 @@
       }
     },
     {
-      "index": 66,
+      "index": 67,
       "id": "match-case",
       "category": "search",
       "zh": "区分大小写",
@@ -1313,7 +1325,7 @@
       }
     },
     {
-      "index": 67,
+      "index": 68,
       "id": "whole-word",
       "category": "search",
       "zh": "全词匹配",
@@ -1333,7 +1345,7 @@
       }
     },
     {
-      "index": 68,
+      "index": 69,
       "id": "regex",
       "category": "search",
       "zh": "正则表达式",
@@ -1353,7 +1365,7 @@
       }
     },
     {
-      "index": 69,
+      "index": 70,
       "id": "selection-filter",
       "category": "search",
       "zh": "在选区中查找",
@@ -1371,7 +1383,7 @@
       }
     },
     {
-      "index": 70,
+      "index": 71,
       "id": "arrow-up",
       "category": "search",
       "zh": "上一个匹配",
@@ -1390,7 +1402,7 @@
       }
     },
     {
-      "index": 71,
+      "index": 72,
       "id": "arrow-down",
       "category": "search",
       "zh": "下一个匹配",
@@ -1409,7 +1421,7 @@
       }
     },
     {
-      "index": 72,
+      "index": 73,
       "id": "goto-line",
       "category": "search",
       "zh": "转到行 / 列",
@@ -1428,7 +1440,27 @@
       }
     },
     {
-      "index": 73,
+      "index": 74,
+      "id": "settings",
+      "category": "settings-status",
+      "zh": "设置与主题",
+      "en": "Settings",
+      "zone": "活动栏底端 · Ctrl+, · 5×2 主题",
+      "prototypeRefs": [
+        "FRAME: gear (20x20 · 68x)",
+        "FRAME: gearSm (15x15/16x16 · 60x)",
+        "03-8 · 设置"
+      ],
+      "motion": "悬停齿轮单弧平滑步进 +45°（恰好一齿距无跳帧），中心主色圆点柔和呼吸点亮",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/settings.svg",
+        "staticDuotone": "dist/static/duotone/settings.svg",
+        "staticOutline": "dist/static/outline/settings.svg"
+      }
+    },
+    {
+      "index": 75,
       "id": "sun-light",
       "category": "settings-status",
       "zh": "浅色外观",
@@ -1448,7 +1480,7 @@
       }
     },
     {
-      "index": 74,
+      "index": 76,
       "id": "moon-dark",
       "category": "settings-status",
       "zh": "深色外观",
@@ -1468,7 +1500,7 @@
       }
     },
     {
-      "index": 75,
+      "index": 77,
       "id": "theme-mode-toggle",
       "category": "settings-status",
       "zh": "浅色 ↔ 深色切换",
@@ -1487,7 +1519,7 @@
       }
     },
     {
-      "index": 76,
+      "index": 78,
       "id": "theme-palette",
       "category": "settings-status",
       "zh": "主题配色",
@@ -1507,7 +1539,7 @@
       }
     },
     {
-      "index": 77,
+      "index": 79,
       "id": "keyboard",
       "category": "settings-status",
       "zh": "快捷键",
@@ -1526,7 +1558,7 @@
       }
     },
     {
-      "index": 78,
+      "index": 80,
       "id": "save",
       "category": "settings-status",
       "zh": "保存文档",
@@ -1546,7 +1578,7 @@
       }
     },
     {
-      "index": 79,
+      "index": 81,
       "id": "lock-readonly",
       "category": "settings-status",
       "zh": "只读 / 锁定",
@@ -1565,7 +1597,7 @@
       }
     },
     {
-      "index": 80,
+      "index": 82,
       "id": "restore-draft",
       "category": "settings-status",
       "zh": "恢复草稿 / 默认",
@@ -1585,7 +1617,7 @@
       }
     },
     {
-      "index": 81,
+      "index": 83,
       "id": "language-code",
       "category": "settings-status",
       "zh": "语言模式",
@@ -1605,7 +1637,7 @@
       }
     },
     {
-      "index": 82,
+      "index": 84,
       "id": "check-confirm",
       "category": "settings-status",
       "zh": "确认 / 回执",
@@ -1625,7 +1657,7 @@
       }
     },
     {
-      "index": 83,
+      "index": 85,
       "id": "info-help",
       "category": "settings-status",
       "zh": "信息提示与帮助",
@@ -1636,7 +1668,7 @@
         "02 · Component Library (info circle)",
         "v0.6.0 #94 信息严重度通知横幅 (16 DIP · 复用去重原拟 info-circle)"
       ],
-      "motion": "悬停信息圆点轻盈上弹微亮再柔和归位",
+      "motion": "悬停信息圆点轻盈上弹，同时下方竖线同步柔缓缩短再恢复（圆头端点零畸变）",
       "toggleable": false,
       "files": {
         "animated": "dist/animated/info-help.svg",
@@ -1645,7 +1677,7 @@
       }
     },
     {
-      "index": 84,
+      "index": 86,
       "id": "warning-draft",
       "category": "settings-status",
       "zh": "未保存提醒",
@@ -1665,7 +1697,7 @@
       }
     },
     {
-      "index": 85,
+      "index": 87,
       "id": "file-code",
       "category": "settings-status",
       "zh": "代码源码文件",
@@ -1684,58 +1716,22 @@
       }
     },
     {
-      "index": 86,
-      "id": "blitz-bolt",
-      "category": "shell",
-      "zh": "闪写",
-      "en": "Blitz",
-      "zone": "活动栏第 4 位常驻入口 · 20 DIP · Win+B · #69 / #91",
-      "prototypeRefs": [
-        "v0.6.0 #69 闪写（活动栏 20 DIP / 独立窗顶栏 16 DIP）",
-        "v0.6.0 #91 边框右键菜单 (16 DIP)"
-      ],
-      "motion": "悬停饱满折纸闪电轻盈蓄势回正，右下主色速写笔迹自左向右一笔飞快划出",
-      "toggleable": false,
-      "files": {
-        "animated": "dist/animated/blitz-bolt.svg",
-        "staticDuotone": "dist/static/duotone/blitz-bolt.svg",
-        "staticOutline": "dist/static/outline/blitz-bolt.svg"
-      }
-    },
-    {
-      "index": 87,
-      "id": "update-download",
-      "category": "settings-status",
-      "zh": "检查与下载更新",
-      "en": "Check Update",
-      "zone": "设置 · 关于与更新 · 发现新版本 · #20",
-      "prototypeRefs": [
-        "v0.6.0 #20 自动更新（设置侧栏导航 16 DIP / 发现新版本卡片头与下载按钮 16·20 DIP）"
-      ],
-      "motion": "悬停主色下载箭头轻盈落入折纸托盘再平缓回升，托盘底座柔缓承接",
-      "toggleable": false,
-      "files": {
-        "animated": "dist/animated/update-download.svg",
-        "staticDuotone": "dist/static/duotone/update-download.svg",
-        "staticOutline": "dist/static/outline/update-download.svg"
-      }
-    },
-    {
       "index": 88,
-      "id": "update-restart",
+      "id": "error-octagon",
       "category": "settings-status",
-      "zh": "重启并完成更新",
-      "en": "Restart to Update",
-      "zone": "更新就绪通知横幅 / P3 重启弹窗 · #20",
+      "zh": "错误告警",
+      "en": "Error Notice",
+      "zone": "错误持久通知横幅 / 校验失败 · #94 / #20",
       "prototypeRefs": [
-        "v0.6.0 #20 自动更新（更新已就绪横幅 16 DIP / P3 重启确认弹窗 20·24 DIP）"
+        "v0.6.0 #94 错误持久通知横幅 (16 DIP)",
+        "v0.6.0 #20 SHA-256 校验失败 / #19 权限丢失错误卡 (16·20 DIP)"
       ],
-      "motion": "悬停单向顺时针重启环一气呵成平滑旋转 360°，中心折纸菱星同步柔和点亮",
+      "motion": "45° 折纸正八边形与中心叉号形成色盲友好几何区分，悬停轻柔微震并闪亮警示红",
       "toggleable": false,
       "files": {
-        "animated": "dist/animated/update-restart.svg",
-        "staticDuotone": "dist/static/duotone/update-restart.svg",
-        "staticOutline": "dist/static/outline/update-restart.svg"
+        "animated": "dist/animated/error-octagon.svg",
+        "staticDuotone": "dist/static/duotone/error-octagon.svg",
+        "staticOutline": "dist/static/outline/error-octagon.svg"
       }
     },
     {
@@ -1758,25 +1754,42 @@
     },
     {
       "index": 90,
-      "id": "error-octagon",
+      "id": "update-download",
       "category": "settings-status",
-      "zh": "错误告警",
-      "en": "Error Notice",
-      "zone": "错误持久通知横幅 / 校验失败 · #94 / #20",
+      "zh": "检查与下载更新",
+      "en": "Check Update",
+      "zone": "设置 · 关于与更新 · 发现新版本 · #20",
       "prototypeRefs": [
-        "v0.6.0 #94 错误持久通知横幅 (16 DIP)",
-        "v0.6.0 #20 SHA-256 校验失败 / #19 权限丢失错误卡 (16·20 DIP)"
+        "v0.6.0 #20 自动更新（设置侧栏导航 16 DIP / 发现新版本卡片头与下载按钮 16·20 DIP）"
       ],
-      "motion": "45° 折纸正八边形与中心叉号形成色盲友好几何区分，悬停轻柔微震并闪亮警示红",
+      "motion": "悬停主色下载箭头轻盈落入折纸托盘再平缓回升，托盘底座柔缓承接",
       "toggleable": false,
       "files": {
-        "animated": "dist/animated/error-octagon.svg",
-        "staticDuotone": "dist/static/duotone/error-octagon.svg",
-        "staticOutline": "dist/static/outline/error-octagon.svg"
+        "animated": "dist/animated/update-download.svg",
+        "staticDuotone": "dist/static/duotone/update-download.svg",
+        "staticOutline": "dist/static/outline/update-download.svg"
       }
     },
     {
       "index": 91,
+      "id": "update-restart",
+      "category": "settings-status",
+      "zh": "重启并完成更新",
+      "en": "Restart to Update",
+      "zone": "更新就绪通知横幅 / P3 重启弹窗 · #20",
+      "prototypeRefs": [
+        "v0.6.0 #20 自动更新（更新已就绪横幅 16 DIP / P3 重启确认弹窗 20·24 DIP）"
+      ],
+      "motion": "悬停单向顺时针重启环一气呵成平滑旋转 360°，中心折纸菱星同步柔和点亮",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/update-restart.svg",
+        "staticDuotone": "dist/static/duotone/update-restart.svg",
+        "staticOutline": "dist/static/outline/update-restart.svg"
+      }
+    },
+    {
+      "index": 92,
       "id": "mobile-device",
       "category": "settings-status",
       "zh": "移动版与原件同步",
@@ -1791,24 +1804,6 @@
         "animated": "dist/animated/mobile-device.svg",
         "staticDuotone": "dist/static/duotone/mobile-device.svg",
         "staticOutline": "dist/static/outline/mobile-device.svg"
-      }
-    },
-    {
-      "index": 92,
-      "id": "context-menu",
-      "category": "shell",
-      "zh": "边框右键菜单",
-      "en": "Frame Context Menu",
-      "zone": "窗口边框右键常用命令菜单 · #91",
-      "prototypeRefs": [
-        "v0.6.0 #91 窗口边框右键常用命令菜单 (16·20 DIP)"
-      ],
-      "motion": "悬停菜单中段高亮选区柔光扫亮，当前主色选中项轻盈微移聚焦",
-      "toggleable": false,
-      "files": {
-        "animated": "dist/animated/context-menu.svg",
-        "staticDuotone": "dist/static/duotone/context-menu.svg",
-        "staticOutline": "dist/static/outline/context-menu.svg"
       }
     }
   ]

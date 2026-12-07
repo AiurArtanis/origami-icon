@@ -12,7 +12,6 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ALL_ICONS } from '../src/icons/index.mjs';
-import { CLASSICS_ICONS } from '../src/icons/classics.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -66,7 +65,7 @@ function buildHeroSvg(mode) {
 
   const duoIds = ['bold', 'refresh', 'search'];
   const outIds = ['split-view', 'markdown-doc', 'settings'];
-  const byId = Object.fromEntries(CLASSICS_ICONS.map(ic => [ic.id, ic]));
+  const byId = Object.fromEntries(ALL_ICONS.map(ic => [ic.id, ic]));
   const heroIcon = byId['workspace-folder'];
 
   // 24x24 keyline blueprint loupe (x=648, y=68, size=240 -> 10px per grid unit)
