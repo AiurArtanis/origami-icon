@@ -2,12 +2,12 @@
 /**
  * Origami Icon Build Pipeline
  * Generates:
- *   1. dist/animated/*.svg         (84 standalone hover-animated SVGs)
- *   2. dist/static/duotone/*.svg   (84 clean static Origami Duotone SVGs)
- *   3. dist/static/outline/*.svg   (84 clean static Pure Outline SVGs using currentColor)
+ *   1. dist/animated/*.svg         (94 standalone hover-animated SVGs)
+ *   2. dist/static/duotone/*.svg   (94 clean static Origami Duotone SVGs)
+ *   3. dist/static/outline/*.svg   (94 clean static Pure Outline SVGs using currentColor)
  *   4. dist/manifest.json          (full machine-readable icon manifest)
- *   5. dist/index.html             (interactive 84-icon Origami Glass Studio)
- *   6. docs/PROTOTYPE_MAPPING.md   (84-icon traceability table -> Texzi-Review.free)
+ *   5. dist/index.html             (interactive 94-icon Origami Glass Studio)
+ *   6. docs/PROTOTYPE_MAPPING.md   (94-icon traceability table -> Texzi-Review.free + v0.6.0)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -138,8 +138,8 @@ fs.writeFileSync(path.join(DIST, 'index.html'), showcaseHtml, 'utf8');
 const orcaScratch = process.env.ORCA_CHAT_SCRATCH_DIR || 'C:\\Users\\eehyk\\AppData\\Roaming\\orca\\chat-scratch\\8f88e4c43576b575f9d753497951c04b';
 if (fs.existsSync(orcaScratch)) {
   const inlineHtml = buildShowcaseHtml({ icons: ALL_ICONS, categories: CATEGORIES, palettes, motionCss, isInline: true });
-  fs.writeFileSync(path.join(orcaScratch, 'origami-icon-full-92-v6.html'), inlineHtml, 'utf8');
-  console.log('Wrote Orca inline visual:', path.join(orcaScratch, 'origami-icon-full-92-v6.html'), 'bytes:', Buffer.byteLength(inlineHtml, 'utf8'));
+  fs.writeFileSync(path.join(orcaScratch, 'origami-icon-full-94-v6r2.html'), inlineHtml, 'utf8');
+  console.log('Wrote Orca inline visual:', path.join(orcaScratch, 'origami-icon-full-94-v6r2.html'), 'bytes:', Buffer.byteLength(inlineHtml, 'utf8'));
 }
 
 // 5. Write docs/PROTOTYPE_MAPPING.md

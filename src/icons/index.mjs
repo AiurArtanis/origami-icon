@@ -6,7 +6,7 @@ import { SEARCH_ICONS } from './search.mjs';
 import { SETTINGS_STATUS_ICONS } from './settings-status.mjs';
 
 export const CATEGORIES = [
-  { id: 'shell', zh: '工作台与窗控', en: 'Workbench Shell (15)' },
+  { id: 'shell', zh: '工作台与窗控', en: 'Workbench Shell (17)' },
   { id: 'navigation', zh: '导航与工作区', en: 'Navigation & Workspace (14)' },
   { id: 'markdown', zh: '富文本与斜线块', en: 'Markdown & Blocks (19)' },
   { id: 'table-toolbox', zh: '表格与文字工具箱', en: 'Tables & Toolbox (16)' },

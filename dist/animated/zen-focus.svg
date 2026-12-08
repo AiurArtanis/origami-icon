@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" class="tx-icon tx-standalone" role="img" aria-label="专注写作 (Zen Focus)">
-  <title>专注写作 · Zen Focus</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" class="tx-icon tx-standalone" role="img" aria-label="禅模式 (Zen Mode)">
+  <title>禅模式 · Zen Mode</title>
   <style>/* Origami Glass Motion & State-Transition Engine — 2 Official Styles (duotone | outline), Zero-Stutter Curves */
 .tx-icon {
   display: inline-block;
@@ -363,6 +363,124 @@
 @keyframes tx-zen-tr { 0% { transform: translate(0,0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translate(1.3px,-1.3px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translate(0,0); } }
 @keyframes tx-zen-bl { 0% { transform: translate(0,0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translate(-1.3px,1.3px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translate(0,0); } }
 @keyframes tx-zen-br { 0% { transform: translate(0,0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translate(1.3px,1.3px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translate(0,0); } }
+
+/* Spotlight Writing (#109 — Unified Spring Active Focus Band + Left Iris Rail + Dimmed Context) */
+.tx-spot-rail {
+  transform-origin: 4.2px 12.0px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1), stroke calc(240ms * var(--ic-speed)) ease;
+}
+.tx-spot-band {
+  transform-origin: 6.2px 12.0px;
+  opacity: 0.72;
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(260ms * var(--ic-speed)) ease;
+}
+.tx-spot-mid {
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.tx-spot-top {
+  transform-origin: 7.8px 4.6px;
+  opacity: 0.42;
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(260ms * var(--ic-speed)) ease;
+}
+.tx-spot-bot {
+  transform-origin: 7.8px 19.4px;
+  opacity: 0.42;
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(260ms * var(--ic-speed)) ease;
+}
+.tx-trigger.is-active .tx-spot-rail { transform: scaleY(1.1); }
+.tx-trigger.is-active .tx-spot-band { transform: scaleX(1.03); opacity: 1; }
+.tx-trigger.is-active .tx-spot-mid { transform: translateX(0.45px); }
+.tx-trigger.is-active .tx-spot-m1 { stroke: var(--ic-accent); }
+[data-style="outline"] .tx-trigger.is-active .tx-spot-m1 { stroke: var(--ic-stroke); }
+.tx-trigger.is-active .tx-spot-top { transform: translateY(-0.55px) scaleX(0.84); opacity: 0.24; }
+.tx-trigger.is-active .tx-spot-bot { transform: translateY(0.55px) scaleX(0.84); opacity: 0.24; }
+.tx-standalone:hover .tx-spot-rail { animation: tx-spot-rail-glow calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-spot-band { animation: tx-spot-band-lit calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-spot-top { animation: tx-spot-top-dim calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-spot-bot { animation: tx-spot-bot-dim calc(560ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-spot-rail-glow {
+  0%   { transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scaleY(1.1); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleY(1); }
+}
+@keyframes tx-spot-band-lit {
+  0%   { transform: scaleX(1); opacity: 0.72; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scaleX(1.03); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleX(1); opacity: 0.72; }
+}
+@keyframes tx-spot-top-dim {
+  0%   { transform: translateY(0) scaleX(1); opacity: 0.42; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateY(-0.55px) scaleX(0.84); opacity: 0.24; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateY(0) scaleX(1); opacity: 0.42; }
+}
+@keyframes tx-spot-bot-dim {
+  0%   { transform: translateY(0) scaleX(1); opacity: 0.42; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateY(0.55px) scaleX(0.84); opacity: 0.24; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateY(0) scaleX(1); opacity: 0.42; }
+}
+
+/* Typewriter Mode (#48 — Unified Spring Active Center-Row Lock + Symmetrical Inward Chevrons) */
+.tx-tw-top, .tx-tw-bot {
+  opacity: 0.62;
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1), opacity calc(240ms * var(--ic-speed)) ease;
+}
+.tx-tw-chev-t, .tx-tw-chev-b {
+  transition: stroke calc(240ms * var(--ic-speed)) ease;
+}
+.tx-tw-band {
+  transform-origin: 12.0px 12.0px;
+  opacity: 0.74;
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(260ms * var(--ic-speed)) ease;
+}
+.tx-tw-line {
+  transition: stroke calc(240ms * var(--ic-speed)) ease;
+}
+.tx-tw-caret {
+  transform-origin: 18.6px 12.0px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.28, 0.64, 1);
+}
+.tx-trigger.is-active .tx-tw-top { transform: translateY(1.15px); opacity: 1; }
+.tx-trigger.is-active .tx-tw-bot { transform: translateY(-1.15px); opacity: 1; }
+.tx-trigger.is-active .tx-tw-chev-t,
+.tx-trigger.is-active .tx-tw-chev-b { stroke: var(--ic-accent); }
+.tx-trigger.is-active .tx-tw-line { stroke: var(--ic-accent); }
+[data-style="outline"] .tx-trigger.is-active .tx-tw-chev-t,
+[data-style="outline"] .tx-trigger.is-active .tx-tw-chev-b,
+[data-style="outline"] .tx-trigger.is-active .tx-tw-line { stroke: var(--ic-stroke); }
+.tx-trigger.is-active .tx-tw-band { transform: scaleX(1.04); opacity: 1; }
+.tx-trigger.is-active .tx-tw-caret { transform: scaleY(1.12); }
+.tx-standalone:hover .tx-tw-top { animation: tx-tw-in-t calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-tw-bot { animation: tx-tw-in-b calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-tw-band { animation: tx-tw-band-lock calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-tw-caret { animation: tx-tw-caret-pop calc(560ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-tw-in-t {
+  0%   { transform: translateY(0); opacity: 0.62; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateY(1.15px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateY(0); opacity: 0.62; }
+}
+@keyframes tx-tw-in-b {
+  0%   { transform: translateY(0); opacity: 0.62; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateY(-1.15px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateY(0); opacity: 0.62; }
+}
+@keyframes tx-tw-band-lock {
+  0%   { transform: scaleX(1); opacity: 0.74; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scaleX(1.04); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleX(1); opacity: 0.74; }
+}
+@keyframes tx-tw-caret-pop {
+  0%   { transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scaleY(1.12); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleY(1); }
+}
 
 /* Sidebar Toggle (Unified Spring Expanded <-> Collapsed State Transition) */
 .tx-sb-seam, .tx-sb-pane, .tx-sb-item {

@@ -1,5 +1,5 @@
-// Category 01: Workbench Shell, Activity Rail & Window Controls (15 icons)
-// Directly traced to Texzi-Review.free activity rail, titlebar, split groups, window chrome & v0.6.0 Blitz / Frame Menu.
+// Category 01: Workbench Shell, Activity Rail & Window Controls (17 icons)
+// Directly traced to Texzi-Review.free activity rail, titlebar, writing modes (#48/#109/#110), split groups, window chrome & v0.6.0 Blitz / Frame Menu.
 
 export const SHELL_ICONS = [
   {
@@ -89,14 +89,14 @@ export const SHELL_ICONS = [
   {
     id: 'zen-focus',
     category: 'shell',
-    zh: '专注写作',
-    en: 'Zen Focus',
-    zone: '活动栏 · F11 · 03-9',
-    prototypeRefs: ['FRAME: zen (20x20 · 68x)', '03-9 · 专注写作'],
-    motion: '悬停四角微息，点击顺滑展开四角并点亮中心焦点切换专注态',
+    zh: '禅模式',
+    en: 'Zen Mode',
+    zone: '模式菜单 / 边框右键 / 活动栏 · F11 / Esc · 03-9',
+    prototypeRefs: ['FRAME: zen (20x20 · 68x)', '03-9 · 禅模式', '#110 禅模式平滑全屏过渡'],
+    motion: '悬停四角微息，点击顺滑展开四角并点亮中心焦点切换禅模式全屏态',
     toggleable: true,
-    toggleLabel: '点击切换专注展开态 ⇄',
-    stateLabels: ['常规视窗', '专注已开启'],
+    toggleLabel: '点击切换禅模式展开态 ⇄',
+    stateLabels: ['常规视窗', '禅模式已开启'],
     innerSvg: `
       <g class="tx-hover-breathe">
         <rect class="tx-wash tx-zen-core" x="7.4" y="7.4" width="9.2" height="9.2" rx="2.4" />
@@ -105,6 +105,61 @@ export const SHELL_ICONS = [
         <path class="tx-stroke tx-zen-bl" d="M4.2 15.6 V18.2 C4.2 19.1 4.9 19.8 5.8 19.8 H8.4" />
         <path class="tx-stroke tx-zen-br" d="M15.6 19.8 H18.2 C19.1 19.8 19.8 19.1 19.8 18.2 V15.6" />
         <circle class="tx-accent-fill tx-zen-dot" cx="12" cy="12" r="2.0" />
+      </g>
+    `,
+  },
+  {
+    id: 'spotlight-writing',
+    category: 'shell',
+    zh: '聚光灯模式',
+    en: 'Spotlight Writing',
+    zone: '模式菜单 / 边框右键 / 设置 · #109 · 写作模式卡 · 命令面板',
+    prototypeRefs: ['v0.6.0 #109 聚光灯模式重做（模式菜单 16 DIP / 边框右键 16 DIP / 设置写作模式卡 18 DIP / 命令面板 16 DIP）'],
+    motion: '悬停轻柔微息，点击左侧鸢尾紫细竖条与中段柔光平稳亮起，上下上下文线柔和微收',
+    toggleable: true,
+    toggleLabel: '点击切换聚光灯聚焦态 ⇄',
+    stateLabels: ['常规上下文', '聚光灯已开启'],
+    innerSvg: `
+      <g class="tx-hover-breathe">
+        <g class="tx-spot-top" opacity="0.42">
+          <line class="tx-stroke" x1="7.8" y1="4.6" x2="16.2" y2="4.6" />
+        </g>
+        <rect class="tx-wash tx-spot-band" x="6.2" y="7.8" width="14.2" height="8.4" rx="2.0" />
+        <line class="tx-accent-stroke tx-spot-rail" x1="4.2" y1="8.4" x2="4.2" y2="15.6" />
+        <g class="tx-spot-mid">
+          <line class="tx-stroke tx-spot-m1" x1="7.8" y1="10.1" x2="19.4" y2="10.1" />
+          <line class="tx-stroke tx-spot-m2" x1="7.8" y1="13.9" x2="16.8" y2="13.9" />
+        </g>
+        <g class="tx-spot-bot" opacity="0.42">
+          <line class="tx-stroke" x1="7.8" y1="19.4" x2="14.8" y2="19.4" />
+        </g>
+      </g>
+    `,
+  },
+  {
+    id: 'typewriter-mode',
+    category: 'shell',
+    zh: '打字机模式',
+    en: 'Typewriter Mode',
+    zone: '模式菜单 / 边框右键 / 设置 · #48 · 写作模式卡 · 命令面板',
+    prototypeRefs: ['v0.6.0 #48 打字机模式（活动行恒定居中锁定 · 模式菜单 16 DIP / 边框右键 16 DIP / 设置写作模式卡 18 DIP / 命令面板 16 DIP）'],
+    motion: '悬停轻柔微息，点击居中活动编辑行与主色光标稳锁高亮、上下对称折角标记向中心轻收对齐',
+    toggleable: true,
+    toggleLabel: '点击切换居中锁定态 ⇄',
+    stateLabels: ['自由滚动', '居中已锁定'],
+    innerSvg: `
+      <g class="tx-hover-breathe">
+        <g class="tx-tw-top" opacity="0.62">
+          <path class="tx-stroke tx-tw-chev-t" d="M9.6 3.8 L12.0 6.2 L14.4 3.8" />
+        </g>
+        <rect class="tx-wash tx-tw-band" x="3.2" y="9.0" width="17.6" height="6.0" rx="2.0" />
+        <g class="tx-tw-mid">
+          <line class="tx-stroke tx-tw-line" x1="5.2" y1="12.0" x2="15.2" y2="12.0" />
+          <line class="tx-accent-stroke tx-tw-caret" x1="18.6" y1="9.6" x2="18.6" y2="14.4" />
+        </g>
+        <g class="tx-tw-bot" opacity="0.62">
+          <path class="tx-stroke tx-tw-chev-b" d="M9.6 20.2 L12.0 17.8 L14.4 20.2" />
+        </g>
       </g>
     `,
   },

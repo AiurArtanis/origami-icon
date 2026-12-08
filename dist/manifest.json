@@ -8,12 +8,12 @@
     "outline"
   ],
   "defaultStrokeWidth": 1.85,
-  "totalIcons": 92,
+  "totalIcons": 94,
   "categories": [
     {
       "id": "shell",
       "zh": "工作台与窗控",
-      "en": "Workbench Shell (15)"
+      "en": "Workbench Shell (17)"
     },
     {
       "id": "navigation",
@@ -126,14 +126,15 @@
       "index": 5,
       "id": "zen-focus",
       "category": "shell",
-      "zh": "专注写作",
-      "en": "Zen Focus",
-      "zone": "活动栏 · F11 · 03-9",
+      "zh": "禅模式",
+      "en": "Zen Mode",
+      "zone": "模式菜单 / 边框右键 / 活动栏 · F11 / Esc · 03-9",
       "prototypeRefs": [
         "FRAME: zen (20x20 · 68x)",
-        "03-9 · 专注写作"
+        "03-9 · 禅模式",
+        "#110 禅模式平滑全屏过渡"
       ],
-      "motion": "悬停四角微息，点击顺滑展开四角并点亮中心焦点切换专注态",
+      "motion": "悬停四角微息，点击顺滑展开四角并点亮中心焦点切换禅模式全屏态",
       "toggleable": true,
       "files": {
         "animated": "dist/animated/zen-focus.svg",
@@ -143,6 +144,42 @@
     },
     {
       "index": 6,
+      "id": "spotlight-writing",
+      "category": "shell",
+      "zh": "聚光灯模式",
+      "en": "Spotlight Writing",
+      "zone": "模式菜单 / 边框右键 / 设置 · #109 · 写作模式卡 · 命令面板",
+      "prototypeRefs": [
+        "v0.6.0 #109 聚光灯模式重做（模式菜单 16 DIP / 边框右键 16 DIP / 设置写作模式卡 18 DIP / 命令面板 16 DIP）"
+      ],
+      "motion": "悬停轻柔微息，点击左侧鸢尾紫细竖条与中段柔光平稳亮起，上下上下文线柔和微收",
+      "toggleable": true,
+      "files": {
+        "animated": "dist/animated/spotlight-writing.svg",
+        "staticDuotone": "dist/static/duotone/spotlight-writing.svg",
+        "staticOutline": "dist/static/outline/spotlight-writing.svg"
+      }
+    },
+    {
+      "index": 7,
+      "id": "typewriter-mode",
+      "category": "shell",
+      "zh": "打字机模式",
+      "en": "Typewriter Mode",
+      "zone": "模式菜单 / 边框右键 / 设置 · #48 · 写作模式卡 · 命令面板",
+      "prototypeRefs": [
+        "v0.6.0 #48 打字机模式（活动行恒定居中锁定 · 模式菜单 16 DIP / 边框右键 16 DIP / 设置写作模式卡 18 DIP / 命令面板 16 DIP）"
+      ],
+      "motion": "悬停轻柔微息，点击居中活动编辑行与主色光标稳锁高亮、上下对称折角标记向中心轻收对齐",
+      "toggleable": true,
+      "files": {
+        "animated": "dist/animated/typewriter-mode.svg",
+        "staticDuotone": "dist/static/duotone/typewriter-mode.svg",
+        "staticOutline": "dist/static/outline/typewriter-mode.svg"
+      }
+    },
+    {
+      "index": 8,
       "id": "sidebar-toggle",
       "category": "shell",
       "zh": "展开 / 收起侧栏",
@@ -163,7 +200,7 @@
       }
     },
     {
-      "index": 7,
+      "index": 9,
       "id": "layout-switch",
       "category": "shell",
       "zh": "现代 ↔ 书架",
@@ -182,7 +219,7 @@
       }
     },
     {
-      "index": 8,
+      "index": 10,
       "id": "layout-modern",
       "category": "shell",
       "zh": "现代布局",
@@ -201,7 +238,7 @@
       }
     },
     {
-      "index": 9,
+      "index": 11,
       "id": "layout-bookshelf",
       "category": "shell",
       "zh": "书架布局",
@@ -221,7 +258,7 @@
       }
     },
     {
-      "index": 10,
+      "index": 12,
       "id": "split-view",
       "category": "shell",
       "zh": "左右分屏",
@@ -241,7 +278,7 @@
       }
     },
     {
-      "index": 11,
+      "index": 13,
       "id": "split-vertical",
       "category": "shell",
       "zh": "垂直上下分屏",
@@ -260,7 +297,7 @@
       }
     },
     {
-      "index": 12,
+      "index": 14,
       "id": "window-minimize",
       "category": "shell",
       "zh": "窗口最小化",
@@ -278,7 +315,7 @@
       }
     },
     {
-      "index": 13,
+      "index": 15,
       "id": "window-maximize",
       "category": "shell",
       "zh": "最大化 ↔ 窗口化",
@@ -296,7 +333,7 @@
       }
     },
     {
-      "index": 14,
+      "index": 16,
       "id": "window-close",
       "category": "shell",
       "zh": "窗口关闭",
@@ -314,7 +351,7 @@
       }
     },
     {
-      "index": 15,
+      "index": 17,
       "id": "context-menu",
       "category": "shell",
       "zh": "边框右键菜单",
@@ -332,7 +369,7 @@
       }
     },
     {
-      "index": 16,
+      "index": 18,
       "id": "workspace-folder",
       "category": "navigation",
       "zh": "工作区文件夹",
@@ -352,7 +389,7 @@
       }
     },
     {
-      "index": 17,
+      "index": 19,
       "id": "refresh",
       "category": "navigation",
       "zh": "刷新 / 同步",
@@ -371,7 +408,7 @@
       }
     },
     {
-      "index": 18,
+      "index": 20,
       "id": "plus",
       "category": "navigation",
       "zh": "新建文档 / 标签",
@@ -390,7 +427,7 @@
       }
     },
     {
-      "index": 19,
+      "index": 21,
       "id": "close",
       "category": "navigation",
       "zh": "关闭 / 清除",
@@ -411,7 +448,7 @@
       }
     },
     {
-      "index": 20,
+      "index": 22,
       "id": "chevron-down",
       "category": "navigation",
       "zh": "下拉展开 / 收起",
@@ -431,7 +468,7 @@
       }
     },
     {
-      "index": 21,
+      "index": 23,
       "id": "chevron-right",
       "category": "navigation",
       "zh": "折叠 / 展开箭头",
@@ -452,7 +489,7 @@
       }
     },
     {
-      "index": 22,
+      "index": 24,
       "id": "folder-open",
       "category": "navigation",
       "zh": "打开文件夹",
@@ -472,7 +509,7 @@
       }
     },
     {
-      "index": 23,
+      "index": 25,
       "id": "folder-plus",
       "category": "navigation",
       "zh": "新建文件夹",
@@ -491,7 +528,7 @@
       }
     },
     {
-      "index": 24,
+      "index": 26,
       "id": "file-plus",
       "category": "navigation",
       "zh": "新建文件",
@@ -510,7 +547,7 @@
       }
     },
     {
-      "index": 25,
+      "index": 27,
       "id": "trash",
       "category": "navigation",
       "zh": "移入回收站",
@@ -529,7 +566,7 @@
       }
     },
     {
-      "index": 26,
+      "index": 28,
       "id": "command",
       "category": "navigation",
       "zh": "统一命令",
@@ -549,7 +586,7 @@
       }
     },
     {
-      "index": 27,
+      "index": 29,
       "id": "history",
       "category": "navigation",
       "zh": "历史记录",
@@ -568,7 +605,7 @@
       }
     },
     {
-      "index": 28,
+      "index": 30,
       "id": "breadcrumb-path",
       "category": "navigation",
       "zh": "路径导航",
@@ -588,7 +625,7 @@
       }
     },
     {
-      "index": 29,
+      "index": 31,
       "id": "open-docs",
       "category": "navigation",
       "zh": "已打开文档",
@@ -607,7 +644,7 @@
       }
     },
     {
-      "index": 30,
+      "index": 32,
       "id": "markdown-doc",
       "category": "markdown",
       "zh": "折纸文档",
@@ -627,7 +664,7 @@
       }
     },
     {
-      "index": 31,
+      "index": 33,
       "id": "rich-mode",
       "category": "markdown",
       "zh": "富文本模式",
@@ -647,7 +684,7 @@
       }
     },
     {
-      "index": 32,
+      "index": 34,
       "id": "source-mode",
       "category": "markdown",
       "zh": "纯文本源码",
@@ -667,7 +704,7 @@
       }
     },
     {
-      "index": 33,
+      "index": 35,
       "id": "bold",
       "category": "markdown",
       "zh": "粗体",
@@ -687,7 +724,7 @@
       }
     },
     {
-      "index": 34,
+      "index": 36,
       "id": "italic",
       "category": "markdown",
       "zh": "斜体",
@@ -705,7 +742,7 @@
       }
     },
     {
-      "index": 35,
+      "index": 37,
       "id": "strikethrough",
       "category": "markdown",
       "zh": "删除线",
@@ -723,7 +760,7 @@
       }
     },
     {
-      "index": 36,
+      "index": 38,
       "id": "inline-code",
       "category": "markdown",
       "zh": "行内代码",
@@ -741,7 +778,7 @@
       }
     },
     {
-      "index": 37,
+      "index": 39,
       "id": "link",
       "category": "markdown",
       "zh": "链接 / Wiki 跳转",
@@ -761,7 +798,7 @@
       }
     },
     {
-      "index": 38,
+      "index": 40,
       "id": "heading",
       "category": "markdown",
       "zh": "标题块",
@@ -779,7 +816,7 @@
       }
     },
     {
-      "index": 39,
+      "index": 41,
       "id": "list-ordered",
       "category": "markdown",
       "zh": "有序列表",
@@ -797,7 +834,7 @@
       }
     },
     {
-      "index": 40,
+      "index": 42,
       "id": "list-unordered",
       "category": "markdown",
       "zh": "无序列表",
@@ -815,7 +852,7 @@
       }
     },
     {
-      "index": 41,
+      "index": 43,
       "id": "task-checkbox",
       "category": "markdown",
       "zh": "任务列表",
@@ -835,7 +872,7 @@
       }
     },
     {
-      "index": 42,
+      "index": 44,
       "id": "quote",
       "category": "markdown",
       "zh": "引用块",
@@ -854,7 +891,7 @@
       }
     },
     {
-      "index": 43,
+      "index": 45,
       "id": "code-block",
       "category": "markdown",
       "zh": "代码围栏",
@@ -873,7 +910,7 @@
       }
     },
     {
-      "index": 44,
+      "index": 46,
       "id": "divider-hr",
       "category": "markdown",
       "zh": "分隔线",
@@ -891,7 +928,7 @@
       }
     },
     {
-      "index": 45,
+      "index": 47,
       "id": "image",
       "category": "markdown",
       "zh": "插入图片",
@@ -910,7 +947,7 @@
       }
     },
     {
-      "index": 46,
+      "index": 48,
       "id": "formula-math",
       "category": "markdown",
       "zh": "数学公式",
@@ -930,7 +967,7 @@
       }
     },
     {
-      "index": 47,
+      "index": 49,
       "id": "drag-handle",
       "category": "markdown",
       "zh": "块拖拽手柄",
@@ -948,7 +985,7 @@
       }
     },
     {
-      "index": 48,
+      "index": 50,
       "id": "yaml-frontmatter",
       "category": "markdown",
       "zh": "笔记属性 YAML",
@@ -968,7 +1005,7 @@
       }
     },
     {
-      "index": 49,
+      "index": 51,
       "id": "table-grid",
       "category": "table-toolbox",
       "zh": "表格操作",
@@ -988,7 +1025,7 @@
       }
     },
     {
-      "index": 50,
+      "index": 52,
       "id": "undo",
       "category": "table-toolbox",
       "zh": "撤销",
@@ -1007,7 +1044,7 @@
       }
     },
     {
-      "index": 51,
+      "index": 53,
       "id": "redo",
       "category": "table-toolbox",
       "zh": "重做",
@@ -1025,7 +1062,7 @@
       }
     },
     {
-      "index": 52,
+      "index": 54,
       "id": "cut",
       "category": "table-toolbox",
       "zh": "剪切",
@@ -1043,7 +1080,7 @@
       }
     },
     {
-      "index": 53,
+      "index": 55,
       "id": "copy",
       "category": "table-toolbox",
       "zh": "复制",
@@ -1062,7 +1099,7 @@
       }
     },
     {
-      "index": 54,
+      "index": 56,
       "id": "paste",
       "category": "table-toolbox",
       "zh": "粘贴",
@@ -1080,7 +1117,7 @@
       }
     },
     {
-      "index": 55,
+      "index": 57,
       "id": "select-all",
       "category": "table-toolbox",
       "zh": "全选",
@@ -1098,7 +1135,7 @@
       }
     },
     {
-      "index": 56,
+      "index": 58,
       "id": "row-insert-above",
       "category": "table-toolbox",
       "zh": "前插一行",
@@ -1117,7 +1154,7 @@
       }
     },
     {
-      "index": 57,
+      "index": 59,
       "id": "row-insert-below",
       "category": "table-toolbox",
       "zh": "后插一行",
@@ -1135,7 +1172,7 @@
       }
     },
     {
-      "index": 58,
+      "index": 60,
       "id": "row-delete",
       "category": "table-toolbox",
       "zh": "删除当前行",
@@ -1154,7 +1191,7 @@
       }
     },
     {
-      "index": 59,
+      "index": 61,
       "id": "col-insert-left",
       "category": "table-toolbox",
       "zh": "前插一列",
@@ -1173,7 +1210,7 @@
       }
     },
     {
-      "index": 60,
+      "index": 62,
       "id": "col-insert-right",
       "category": "table-toolbox",
       "zh": "后插一列",
@@ -1191,7 +1228,7 @@
       }
     },
     {
-      "index": 61,
+      "index": 63,
       "id": "col-delete",
       "category": "table-toolbox",
       "zh": "删除当前列",
@@ -1210,7 +1247,7 @@
       }
     },
     {
-      "index": 62,
+      "index": 64,
       "id": "align-left",
       "category": "table-toolbox",
       "zh": "左对齐",
@@ -1228,7 +1265,7 @@
       }
     },
     {
-      "index": 63,
+      "index": 65,
       "id": "align-center",
       "category": "table-toolbox",
       "zh": "居中对齐",
@@ -1246,7 +1283,7 @@
       }
     },
     {
-      "index": 64,
+      "index": 66,
       "id": "align-right",
       "category": "table-toolbox",
       "zh": "右对齐",
@@ -1264,7 +1301,7 @@
       }
     },
     {
-      "index": 65,
+      "index": 67,
       "id": "search",
       "category": "search",
       "zh": "统一搜索",
@@ -1285,7 +1322,7 @@
       }
     },
     {
-      "index": 66,
+      "index": 68,
       "id": "replace",
       "category": "search",
       "zh": "查找替换",
@@ -1305,7 +1342,7 @@
       }
     },
     {
-      "index": 67,
+      "index": 69,
       "id": "match-case",
       "category": "search",
       "zh": "区分大小写",
@@ -1325,7 +1362,7 @@
       }
     },
     {
-      "index": 68,
+      "index": 70,
       "id": "whole-word",
       "category": "search",
       "zh": "全词匹配",
@@ -1345,7 +1382,7 @@
       }
     },
     {
-      "index": 69,
+      "index": 71,
       "id": "regex",
       "category": "search",
       "zh": "正则表达式",
@@ -1365,7 +1402,7 @@
       }
     },
     {
-      "index": 70,
+      "index": 72,
       "id": "selection-filter",
       "category": "search",
       "zh": "在选区中查找",
@@ -1383,7 +1420,7 @@
       }
     },
     {
-      "index": 71,
+      "index": 73,
       "id": "arrow-up",
       "category": "search",
       "zh": "上一个匹配",
@@ -1402,7 +1439,7 @@
       }
     },
     {
-      "index": 72,
+      "index": 74,
       "id": "arrow-down",
       "category": "search",
       "zh": "下一个匹配",
@@ -1421,7 +1458,7 @@
       }
     },
     {
-      "index": 73,
+      "index": 75,
       "id": "goto-line",
       "category": "search",
       "zh": "转到行 / 列",
@@ -1440,7 +1477,7 @@
       }
     },
     {
-      "index": 74,
+      "index": 76,
       "id": "settings",
       "category": "settings-status",
       "zh": "设置与主题",
@@ -1460,7 +1497,7 @@
       }
     },
     {
-      "index": 75,
+      "index": 77,
       "id": "sun-light",
       "category": "settings-status",
       "zh": "浅色外观",
@@ -1480,7 +1517,7 @@
       }
     },
     {
-      "index": 76,
+      "index": 78,
       "id": "moon-dark",
       "category": "settings-status",
       "zh": "深色外观",
@@ -1500,7 +1537,7 @@
       }
     },
     {
-      "index": 77,
+      "index": 79,
       "id": "theme-mode-toggle",
       "category": "settings-status",
       "zh": "浅色 ↔ 深色切换",
@@ -1519,7 +1556,7 @@
       }
     },
     {
-      "index": 78,
+      "index": 80,
       "id": "theme-palette",
       "category": "settings-status",
       "zh": "主题配色",
@@ -1539,7 +1576,7 @@
       }
     },
     {
-      "index": 79,
+      "index": 81,
       "id": "keyboard",
       "category": "settings-status",
       "zh": "快捷键",
@@ -1558,7 +1595,7 @@
       }
     },
     {
-      "index": 80,
+      "index": 82,
       "id": "save",
       "category": "settings-status",
       "zh": "保存文档",
@@ -1578,7 +1615,7 @@
       }
     },
     {
-      "index": 81,
+      "index": 83,
       "id": "lock-readonly",
       "category": "settings-status",
       "zh": "只读 / 锁定",
@@ -1597,7 +1634,7 @@
       }
     },
     {
-      "index": 82,
+      "index": 84,
       "id": "restore-draft",
       "category": "settings-status",
       "zh": "恢复草稿 / 默认",
@@ -1617,7 +1654,7 @@
       }
     },
     {
-      "index": 83,
+      "index": 85,
       "id": "language-code",
       "category": "settings-status",
       "zh": "语言模式",
@@ -1637,7 +1674,7 @@
       }
     },
     {
-      "index": 84,
+      "index": 86,
       "id": "check-confirm",
       "category": "settings-status",
       "zh": "确认 / 回执",
@@ -1657,7 +1694,7 @@
       }
     },
     {
-      "index": 85,
+      "index": 87,
       "id": "info-help",
       "category": "settings-status",
       "zh": "信息提示与帮助",
@@ -1677,7 +1714,7 @@
       }
     },
     {
-      "index": 86,
+      "index": 88,
       "id": "warning-draft",
       "category": "settings-status",
       "zh": "未保存提醒",
@@ -1697,7 +1734,7 @@
       }
     },
     {
-      "index": 87,
+      "index": 89,
       "id": "file-code",
       "category": "settings-status",
       "zh": "代码源码文件",
@@ -1716,7 +1753,7 @@
       }
     },
     {
-      "index": 88,
+      "index": 90,
       "id": "error-octagon",
       "category": "settings-status",
       "zh": "错误告警",
@@ -1735,7 +1772,7 @@
       }
     },
     {
-      "index": 89,
+      "index": 91,
       "id": "bell-notice",
       "category": "settings-status",
       "zh": "通知队列",
@@ -1753,7 +1790,7 @@
       }
     },
     {
-      "index": 90,
+      "index": 92,
       "id": "update-download",
       "category": "settings-status",
       "zh": "检查与下载更新",
@@ -1771,7 +1808,7 @@
       }
     },
     {
-      "index": 91,
+      "index": 93,
       "id": "update-restart",
       "category": "settings-status",
       "zh": "重启并完成更新",
@@ -1789,7 +1826,7 @@
       }
     },
     {
-      "index": 92,
+      "index": 94,
       "id": "mobile-device",
       "category": "settings-status",
       "zh": "移动版与原件同步",

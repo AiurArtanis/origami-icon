@@ -282,4 +282,66 @@ renderFilmstrip([
   console.log('Rendered v0.6.0 audit QA:', v6Png);
 }
 
+// 5. Dedicated v0.6.0-R2 Writing Modes Trio (#05 zen-focus, #06 spotlight-writing, #07 typewriter-mode) QA
+renderFilmstrip([
+  { id: 'zen-focus', label: '#05 Zen Mode 禅模式 (Duo)', activeOnly: true, restLabel: '常规视窗', actLabel: '禅模式已开启', style: 'duotone' },
+  { id: 'zen-focus', label: '#05 Zen Mode 禅模式 (OUT)', activeOnly: true, restLabel: '常规视窗', actLabel: '禅模式已开启', style: 'outline' },
+  { id: 'spotlight-writing', label: '#06 Spotlight 聚光灯 (Duo)', activeOnly: true, restLabel: '常规上下文', actLabel: '聚光灯已开启', style: 'duotone' },
+  { id: 'spotlight-writing', label: '#06 Spotlight 聚光灯 (OUT)', activeOnly: true, restLabel: '常规上下文', actLabel: '聚光灯已开启', style: 'outline' },
+  { id: 'typewriter-mode', label: '#07 Typewriter 打字机 (Duo)', activeOnly: true, restLabel: '自由滚动', actLabel: '居中已锁定', style: 'duotone' },
+  { id: 'typewriter-mode', label: '#07 Typewriter 打字机 (OUT)', activeOnly: true, restLabel: '自由滚动', actLabel: '居中已锁定', style: 'outline' },
+], path.join(QA_TMP, 'v060-r2-writing-states.png'), 620);
+
+{
+  const trioIds = ['zen-focus', 'spotlight-writing', 'typewriter-mode', 'align-center', 'outline'];
+  const renderIcon = (id, sz, active = false) =>
+    `<span class="tx-trigger ${active ? 'is-active' : ''}" style="display:inline-grid;place-items:center"><svg class="tx-icon" viewBox="0 0 24 24" width="${sz}" height="${sz}">${byId[id].innerSvg.replace(/__UID__/g, 'r2-' + (++qUid))}</svg></span>`;
+  const palD = palettes['soft-ribbon'].dark;
+  const rows = trioIds.map(id => {
+    const ic = byId[id];
+    const isTrio = ['zen-focus', 'spotlight-writing', 'typewriter-mode'].includes(id);
+    return `<div class="srow ${isTrio ? 'trio' : 'ref'}">
+      <div class="sn">#${String(ic.index).padStart(2, '0')} ${ic.zh}<br><code>${ic.id}</code></div>
+      <div class="spair light" data-style="duotone">${[14, 16, 18, 20, 24, 32].map(s => `<div class="sz">${renderIcon(id, s)}<span>${s}</span></div>`).join('')}</div>
+      <div class="spair light" data-style="outline">${[14, 16, 18, 20, 24, 32].map(s => `<div class="sz">${renderIcon(id, s)}<span>${s}</span></div>`).join('')}</div>
+      <div class="spair dark" data-style="duotone">${[16, 20, 24].map(s => `<div class="sz">${renderIcon(id, s, isTrio)}<span>${s}${isTrio ? '★' : ''}</span></div>`).join('')}</div>
+    </div>`;
+  }).join('');
+  const r2Html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", sans-serif; background: #F4F5FA; color: #181B25; }
+    h2 { margin: 0 0 4px; font-size: 15px; }
+    p { margin: 0 0 12px; font-size: 11.5px; color: #596276; }
+    .hdr { display: grid; grid-template-columns: 185px 1fr 1fr 170px; gap: 8px; padding: 0 12px 6px; font-size: 11px; font-weight: 600; color: #596276; }
+    .srow { display: grid; grid-template-columns: 185px 1fr 1fr 170px; align-items: center; gap: 8px; background: #fff; border: 1px solid #dfe3f0; border-radius: 9px; padding: 8px 12px; margin-bottom: 7px; }
+    .srow.ref { background: #F8F9FC; border-style: dashed; }
+    .sn { font-size: 12px; font-weight: 600; line-height: 1.35; }
+    .sn code { font-weight: 400; font-size: 10.5px; color: #667085; }
+    .spair { display: flex; align-items: flex-end; justify-content: space-around; gap: 8px; padding: 7px 10px; border-radius: 7px; }
+    .spair.light { background: ${palL.paper}; border: 1px solid #eceef6; }
+    .spair.dark { background: ${palD.paper}; color: ${palD.ink1}; border: 1px solid #262c3d; }
+    .spair.dark .tx-icon { --ic-stroke: ${palD.stroke}; --ic-accent: ${palD.accent}; --ic-wash: ${palD.wash}; --ic-paper: ${palD.paper}; }
+    .sz { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9.5px; color: #667085; }
+    .spair.dark .sz { color: #9aa4b8; }
+    ${motionCss}
+    .tx-icon { --ic-stroke: ${palL.stroke}; --ic-accent: ${palL.accent}; --ic-wash: ${palL.wash}; --ic-paper: ${palL.paper}; --ic-sw: 1.85; }
+  </style></head><body>
+    <h2>Texzi v0.6.0-R2 Writing Modes Trio QA (#05 禅模式 · #06 聚光灯 · #07 打字机 vs 对齐/大纲对照)</h2>
+    <p>验证 14 / 16 / 18 / 20 / 24 / 32 DIP 下折纸双色与纯线性清晰度、防粘连及深色激活态（★）</p>
+    <div class="hdr"><div>图标</div><div>Duotone Light (14–32 DIP)</div><div>Outline Light (14–32 DIP)</div><div>Dark Active (★)</div></div>
+    ${rows}
+  </body></html>`;
+  const r2Path = path.join(QA_TMP, 'v060-r2-writing-modes-qa.html');
+  const r2Png = path.join(QA_TMP, 'v060-r2-writing-modes-qa.png');
+  fs.writeFileSync(r2Path, r2Html, 'utf8');
+  execFileSync(browser, [
+    '--headless=new', '--disable-gpu', '--hide-scrollbars',
+    '--window-size=1100,560', '--force-device-scale-factor=2',
+    `--user-data-dir=${path.join(QA_TMP, 'prof-v060-r2')}`,
+    `--screenshot=${r2Png}`,
+    'file:///' + r2Path.replace(/\\/g, '/'),
+  ], { stdio: 'pipe' });
+  console.log('Rendered v0.6.0-R2 writing modes QA:', r2Png);
+}
+
 console.log('All QA checks & visual specimen renders passed!');
