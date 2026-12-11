@@ -207,8 +207,8 @@ export const NAVIGATION_ICONS = [
     category: 'navigation',
     zh: '统一命令',
     en: 'Command Palette',
-    zone: 'Ctrl+K 命令范围 · #76 · 03-7b',
-    prototypeRefs: ['03-7 · 统一命令', '03-7b · 命令 · 结果及键帽', '统一命令 / Default'],
+    zone: 'Spotlight / 统一命令面板入口与面板头 · Ctrl+K · #76/#92/#118',
+    prototypeRefs: ['03-7 · 统一命令（Spotlight 与命令面板为同一面板，顶栏入口与面板头统一使用本图标）', '03-7b · 命令 · 结果及键帽', 'v0.6.1 #92 / #118 统一命令入口与面板头'],
     motion: '悬停命令键徽标柔和外扩呼吸，中心焦点格主色微亮',
     innerSvg: `
       <g class="tx-cmd-pulse">

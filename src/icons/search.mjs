@@ -1,5 +1,5 @@
 // Category 05: Search, Replace & Navigation Tools (9 icons)
-// Directly traced to Texzi-Review.free 06-1/06-2/06-5 (#73), 查找替换 & 转到行. (Top-bar Spotlight command entry uses #95 command-spotlight.)
+// Directly traced to Texzi-Review.free 06-1/06-2/06-5 (#73), 查找替换 & 转到行. (Spotlight / unified command panel uses #28 command.)
 
 export const SEARCH_ICONS = [
   {
@@ -7,8 +7,8 @@ export const SEARCH_ICONS = [
     category: 'search',
     zh: '搜索',
     en: 'Search',
-    zone: '独立搜索 · 侧栏搜索 / 文内查找 / 设置筛选 · Ctrl+F · #73',
-    prototypeRefs: ['FRAME: search (20x20/18x18/16x16/15x15)', '06-1 · 侧栏搜索', '03-8 · 设置搜索', 'v0.6.1 #92 专用于独立搜索（统一命令入口改用 #95 command-spotlight）'],
+    zone: '独立搜索 · 侧栏跨文件搜索 / 文内查找 / 设置筛选 · Ctrl+F · #73',
+    prototypeRefs: ['FRAME: search (20x20/18x18/16x16/15x15)', '06-1 · 侧栏搜索', '03-8 · 设置搜索', 'v0.6.1 #92 专用于独立搜索（Spotlight / 统一命令面板入口与面板头统一采用 #28 command）'],
     motion: '悬停放大镜平滑放大再柔缓缩小回位（无顿挫缩放呼吸），镜面高光同步轻亮',
     innerSvg: `
       <g class="tx-search-rig">

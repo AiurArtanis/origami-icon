@@ -7,8 +7,8 @@ export const V061_062_ICONS = [
     category: 'navigation',
     zh: '统一命令入口',
     en: 'Command Spotlight',
-    zone: '顶栏 Spotlight 统一命令入口 · Ctrl+K · #76 / #92',
-    prototypeRefs: ['v0.6.1 #92 顶栏统一命令入口（改用 Spotlight 图标，与独立搜索 #67 search 明确区分）', '03-7 · 统一命令面板'],
+    zone: '备选命令入口图标（当前 Spotlight / 统一命令面板采用 #28 command）',
+    prototypeRefs: ['备选命令入口图标（保留于 99 枚库中，当前 Spotlight / 统一命令面板入口与面板头统一采用 #28 command）'],
     motion: '悬停左侧 Spotlight 四芒星平滑轻旋点亮，右侧指令横线自左向右顺滑绘出',
     innerSvg: `
       <rect class="tx-wash" x="3.0" y="5.4" width="18.0" height="13.2" rx="3.4" />
