@@ -28,7 +28,7 @@
 
 ## 全量 99 枚图标总览
 
-> 打开本地交互预览页 [dist/index.html](dist/index.html) 可直接操作顶部「**状态切换实景案例**」工具条（支持点击太阳↔眉月实时切换浅/深主题、实时预览粗体/斜体/删除线、三写作模式与最大化↔窗口化等双态），并悬停试玩全部 99 枚动效。
+> 打开本地交互预览页 [dist/index.html](dist/index.html) 可直接使用顶部 **5×2 官方配色切换条**（柔光缎带 · 靛蓝夜海 · 秋日暖照 · 酒红琥珀 · 素白微岚，实时同步全部 99 枚图标、`--ic-stroke`/`--ic-accent`/`--ic-wash` 令牌与顶部「状态切换实景案例」工具条），并自由组合浅/深色、折纸双色/纯线性、线宽与 `0.4×` 慢速动效。
 
 ### 折纸双色（Duotone · 随深浅色主题切换）
 
@@ -36,6 +36,34 @@
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/gallery-duotone-dark.png">
   <img alt="Origami Icon 全量 99 枚图标总览 — 折纸双色（Duotone）" src="assets/readme/gallery-duotone-light.png" width="100%">
 </picture>
+
+### 五套官方配色对比（5×2 Duotone 实时主题联动）
+
+以下 12 枚跨 6 大业务分类的代表图标由 HTML 渲染管线基于 `spec/palettes.json`（严格对齐 Texzi `DESIGN.md` 5×2 主题令牌）自动生成，展示全部 5 套官方配色在折纸双色样式下的视觉对照：
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/palette-compare-dark.png">
+  <img alt="Origami Icon 五套官方配色折纸双色对比（柔光缎带 · 靛蓝夜海 · 秋日暖照 · 酒红琥珀 · 素白微岚）" src="assets/readme/palette-compare-light.png" width="100%">
+</picture>
+
+<details>
+<summary>展开查看五套官方配色深色 / 浅色完整双版对照与令牌表</summary>
+
+#### 浅色模式（Light · 5 套配色）
+<img alt="Origami Icon 五套官方配色对比 — 浅色（Light）" src="assets/readme/palette-compare-light.png" width="100%">
+
+#### 深色模式（Dark · 5 套配色）
+<img alt="Origami Icon 五套官方配色对比 — 深色（Dark）" src="assets/readme/palette-compare-dark.png" width="100%">
+
+| 配色 ID | 中文名 | 英文名 | 浅色令牌（`stroke` / `accent` / `wash`） | 深色令牌（`stroke` / `accent` / `wash`） |
+| :--- | :--- | :--- | :--- | :--- |
+| `soft-ribbon` | **柔光缎带**（默认） | Soft Ribbon | `#2B3042` / `#5B50E6` / `#D8D1FF` | `#E4E9F4` / `#9B92FF` / `#322D54` |
+| `indigo-sea` | **靛蓝夜海** | Indigo Sea | `#1E2D4A` / `#2552B8` / `#C5DCFC` | `#DFEAF9` / `#74A9FF` / `#1C345E` |
+| `autumn-glow` | **秋日暖照** | Autumn Glow | `#2C352B` / `#356B52` / `#C9E2D2` | `#E6E8DF` / `#8CC9AC` / `#26382E` |
+| `burgundy-amber` | **酒红琥珀** | Burgundy Amber | `#3A232B` / `#8F1D48` / `#EFCAD6` | `#F0E4EA` / `#EC7D9E` / `#452132` |
+| `mist-white` | **素白微岚** | Mist White | `#27303D` / `#394B61` / `#D2DCE8` | `#E4E9F1` / `#B8CBE0` / `#2A323D` |
+
+</details>
 
 <details>
 <summary>展开查看纯线性（Outline）99 枚对照总览</summary>
@@ -94,7 +122,7 @@
 # 重新生成全部 297 枚 SVG、dist/manifest.json、dist/index.html 与原型映射表
 npm run build
 
-# 运行全量结构校验（297 SVG 零缺失/零占位符/零高对比残留）并渲染 99 枚图鉴与动效逐帧 QA
+# 运行全量结构校验（297 SVG 零缺失/零占位符/零高对比残留）并重新渲染全量 99 枚图鉴、5 套配色对比图与动效逐帧 QA
 npm run qa
 
 # 重新生成并渲染 README 深浅色 SVG 封面（含 830px / 360px GitHub 预览自查）
@@ -109,12 +137,12 @@ npm run render-hero
 origami-icon/
 ├── assets/
 │   ├── oil-explore/         # 前期 oil-icon 3×3 风格定调原图、透明切片与品红 QA
-│   └── readme/              # README 深浅色 SVG 封面、99 枚图鉴与设计记录（DESIGN.md）
+│   └── readme/              # README 深浅色 SVG 封面、99 枚全量图鉴、5 套配色对比图与设计记录（DESIGN.md）
 ├── dist/
 │   ├── animated/            # 99 枚独立悬停与状态切换动效 SVG
 │   ├── static/duotone/      # 99 枚静态折纸双色 SVG
 │   ├── static/outline/      # 99 枚静态纯线性 SVG（currentColor）
-│   ├── index.html           # 交互式 99 枚折纸琉璃图标浏览器（含状态切换实景案例区）
+│   ├── index.html           # 交互式 99 枚折纸琉璃图标浏览器（含 5×2 配色实时切换与状态切换实景案例区）
 │   └── manifest.json        # 机器可读全量图标清单
 ├── docs/
 │   └── PROTOTYPE_MAPPING.md # Texzi-Review.free 87 屏 + v0.6.0–v0.6.2 原型 1:1 映射表

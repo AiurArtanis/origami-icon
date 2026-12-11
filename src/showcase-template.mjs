@@ -50,13 +50,54 @@ export function buildShowcaseHtml({ icons, categories, palettes, motionCss, isIn
     display: inline-flex; align-items: center; gap: 2px;
     padding: 3px; border-radius: 8px; background: var(--tx-recessed);
   }
-  .pal-btn {
-    width: 22px; height: 22px; border: 0; border-radius: 6px; background: transparent;
-    display: grid; place-items: center; cursor: pointer; padding: 0;
+  .pal-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px 12px; padding: 7px 10px; border-radius: 10px; margin-bottom: 10px;
+    background: var(--tx-paper); border: 1px solid var(--tx-hairline);
+    transition: background 200ms ease, border-color 200ms ease;
   }
-  .pal-btn .dot { width: 12px; height: 12px; border-radius: 99px; transition: transform 150ms ease; }
-  .pal-btn:hover .dot { transform: scale(1.16); }
-  .pal-btn.active { background: var(--tx-paper); box-shadow: 0 1px 2px rgba(20,24,42,0.1); }
+  .pal-bar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .pal-bar-lbl { font-size: 11.5px; font-weight: 600; color: var(--tx-ink2); margin-right: 2px; white-space: nowrap; }
+  .pal-pills { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .pal-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 27px; padding: 0 9px 0 7px; border-radius: 7px;
+    border: 1px solid transparent; background: var(--tx-recessed);
+    color: var(--tx-ink2); font: inherit; font-size: 11.5px; font-weight: 500;
+    cursor: pointer; transition: background 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    white-space: nowrap;
+  }
+  .pal-btn:hover { background: var(--tx-hover-bg); color: var(--tx-ink1); }
+  .pal-btn.active {
+    background: var(--tx-paper); color: var(--tx-accent); font-weight: 600;
+    border-color: var(--tx-accent); box-shadow: 0 1px 3px rgba(20,24,42,0.08);
+  }
+  .pal-btn .sw-pair {
+    display: inline-flex; align-items: center;
+  }
+  .pal-btn .dot-acc {
+    width: 11px; height: 11px; border-radius: 99px; border: 1px solid rgba(0,0,0,0.08);
+    transition: transform 150ms ease, background 180ms ease;
+  }
+  .pal-btn .dot-wash {
+    width: 9px; height: 9px; border-radius: 99px; margin-left: -3px;
+    border: 1px solid rgba(0,0,0,0.08); transition: background 180ms ease;
+  }
+  .pal-btn:hover .dot-acc { transform: scale(1.12); }
+  .token-chips {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    font-family: "Cascadia Mono", Consolas, monospace; font-size: 10.5px; color: var(--tx-muted);
+  }
+  .tok-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 7px; border-radius: 6px; background: var(--tx-paper-subtle);
+    border: 1px solid var(--tx-hairline);
+  }
+  .tok-sw { width: 9px; height: 9px; border-radius: 3px; border: 1px solid rgba(128,128,128,0.28); }
+  .tok-ribbon {
+    width: 28px; height: 8px; border-radius: 99px;
+    background: linear-gradient(120deg, var(--tx-ribbon-start) 0%, var(--tx-ribbon-mid) 50%, var(--tx-ribbon-end) 100%);
+  }
   .chip-btn {
     border: 0; border-radius: 6px; background: transparent; color: var(--tx-ink2);
     font: inherit; font-size: 12px; font-weight: 500; height: 24px; padding: 0 8px;
@@ -181,11 +222,10 @@ export function buildShowcaseHtml({ icons, categories, palettes, motionCss, isIn
         <div class="z-badge">Z</div>
         <div>
           <h1>Origami Icon · Texzi 全量 ${icons.length} 枚折纸琉璃动态图标库</h1>
-          <p>覆盖 Texzi-Review.free 全量 87 屏原型 · 折纸双色 &amp; 纯线性 2 套定稿样式 · 悬停触发平滑动效</p>
+          <p>覆盖 Texzi-Review.free 全量 87 屏与 v0.6.x 原型 · 5×2 官方主题配色实时联动 · 折纸双色 &amp; 纯线性 2 套定稿样式</p>
         </div>
       </div>
       <div class="controls">
-        <div class="ctrl-group" id="palGroup" title="切换 Texzi 5 套配色"></div>
         <div class="ctrl-group" id="modeGroup">
           <button type="button" class="chip-btn active" data-mode="light">浅色</button>
           <button type="button" class="chip-btn" data-mode="dark">深色</button>
@@ -202,6 +242,15 @@ export function buildShowcaseHtml({ icons, categories, palettes, motionCss, isIn
         <button type="button" class="action-btn ghost" id="slowBtn">慢速 0.4×</button>
         <button type="button" class="action-btn" id="playAllBtn">演示本组动效</button>
       </div>
+    </div>
+
+    <!-- Texzi 5x2 Official Theme Palette Switcher (Live Duotone Preview) -->
+    <div class="pal-bar">
+      <div class="pal-bar-left">
+        <span class="pal-bar-lbl">官方配色 (5×2)：</span>
+        <div class="pal-pills" id="palGroup" role="radiogroup" aria-label="切换 Texzi 5 套官方配色"></div>
+      </div>
+      <div class="token-chips" id="tokenChips"></div>
     </div>
 
     <!-- Interactive Live State-Transition Workbench Demo -->
@@ -275,7 +324,10 @@ function applyTheme() {
     '--ic-danger-wash': state.mode === 'dark' ? 'rgba(255,107,112,0.22)' : 'rgba(229,72,77,0.16)',
     '--ic-sw': String(state.sw), '--ic-speed': state.slow ? '2.4' : '1',
   };
-  for (const [k, v] of Object.entries(vars)) el.style.setProperty(k, v);
+  for (const [k, v] of Object.entries(vars)) {
+    el.style.setProperty(k, v);
+    document.documentElement.style.setProperty(k, v);
+  }
   document.querySelectorAll('.tx-icon').forEach(s => {
     s.style.setProperty('--ic-stroke', t.stroke);
     s.style.setProperty('--ic-accent', t.accent);
@@ -286,11 +338,29 @@ function applyTheme() {
     s.style.setProperty('--ic-sw', String(state.sw));
     s.style.setProperty('--ic-speed', state.slow ? '2.4' : '1');
   });
+  document.querySelectorAll('#palGroup .pal-btn').forEach(x => {
+    const pid = x.dataset.pal;
+    const pt = PALETTES[pid][state.mode];
+    x.classList.toggle('active', pid === state.palette);
+    x.setAttribute('aria-checked', pid === state.palette ? 'true' : 'false');
+    const da = x.querySelector('.dot-acc');
+    const dw = x.querySelector('.dot-wash');
+    if (da) da.style.background = pt.accent;
+    if (dw) dw.style.background = pt.wash;
+  });
+  const tokenChips = document.getElementById('tokenChips');
+  if (tokenChips) {
+    tokenChips.innerHTML =
+      '<span class="tok-chip" title="120° z-ribbon"><span class="tok-ribbon"></span><span>' + p.en + '</span></span>' +
+      '<span class="tok-chip"><span class="tok-sw" style="background:' + t.stroke + '"></span><span>stroke ' + t.stroke + '</span></span>' +
+      '<span class="tok-chip"><span class="tok-sw" style="background:' + t.accent + '"></span><span>accent ' + t.accent + '</span></span>' +
+      '<span class="tok-chip"><span class="tok-sw" style="background:' + t.wash + '"></span><span>wash ' + t.wash + '</span></span>';
+  }
   document.querySelectorAll('#modeGroup .chip-btn').forEach(x => x.classList.toggle('active', x.dataset.mode === state.mode));
   document.querySelectorAll('#styleGroup .chip-btn').forEach(x => x.classList.toggle('active', x.dataset.style === state.style));
   document.querySelectorAll('#swGroup .chip-btn').forEach(x => x.classList.toggle('active', parseFloat(x.dataset.sw) === state.sw));
   document.getElementById('themeReadout').textContent =
-    '当前：' + p.name + ' · ' + (state.mode === 'light' ? '浅色' : '深色') + ' · ' + (state.style === 'outline' ? '纯线性' : '折纸双色') + ' · 线宽 ' + state.sw;
+    '当前：' + p.name + ' (' + p.en + ') · ' + (state.mode === 'light' ? '浅色' : '深色') + ' · ' + (state.style === 'outline' ? '纯线性' : '折纸双色') + ' · 线宽 ' + state.sw;
 }
 
 function triggerPlay(el) {
@@ -305,11 +375,15 @@ const palGroup = document.getElementById('palGroup');
 for (const [id, p] of Object.entries(PALETTES)) {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'pal-btn' + (id === state.palette ? ' active' : '');
-  b.title = p.name; b.dataset.pal = id;
-  b.innerHTML = '<span class="dot" style="background:' + p.dot + '"></span>';
+  b.setAttribute('role', 'radio');
+  b.setAttribute('aria-checked', id === state.palette ? 'true' : 'false');
+  b.title = p.name + ' · ' + p.en; b.dataset.pal = id;
+  const pt = p[state.mode];
+  b.innerHTML =
+    '<span class="sw-pair"><span class="dot-acc" style="background:' + pt.accent + '"></span><span class="dot-wash" style="background:' + pt.wash + '"></span></span>' +
+    '<span>' + p.name + '</span>';
   b.addEventListener('click', () => {
     state.palette = id;
-    palGroup.querySelectorAll('.pal-btn').forEach(x => x.classList.toggle('active', x.dataset.pal === id));
     applyTheme();
   });
   palGroup.appendChild(b);
