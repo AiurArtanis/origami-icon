@@ -99,7 +99,7 @@ function renderSheet(mode, style, outPng) {
   const prof = path.join(QA_TMP, `prof-${mode}-${style}`);
   execFileSync(browser, [
     '--headless=new', '--disable-gpu', '--hide-scrollbars',
-    '--window-size=1280,960', '--force-device-scale-factor=2',
+    '--window-size=1280,1060', '--force-device-scale-factor=2',
     `--user-data-dir=${prof}`,
     `--screenshot=${outPng}`,
     'file:///' + htmlPath.replace(/\\/g, '/'),
@@ -342,6 +342,136 @@ renderFilmstrip([
     'file:///' + r2Path.replace(/\\/g, '/'),
   ], { stdio: 'pipe' });
   console.log('Rendered v0.6.0-R2 writing modes QA:', r2Png);
+}
+
+// 6. Dedicated v0.6.1 & v0.6.2 QA (#92 Settings/Spotlight/Outline-Density, #124 UI-Language, #137 Dual-Icon Floating Toggle)
+renderFilmstrip([
+  { id: 'command-spotlight', label: '#95 Command Spotlight (Duo)', dur: 580, style: 'duotone' },
+  { id: 'command-spotlight', label: '#95 Command Spotlight (OUT)', dur: 580, style: 'outline' },
+  { id: 'settings-general', label: '#96 General Settings (OUT)', dur: 580, style: 'outline' },
+  { id: 'settings-editor', label: '#97 Editor Settings (OUT)', dur: 580, style: 'outline' },
+  { id: 'settings-files', label: '#98 Files & Recovery (OUT)', dur: 580, style: 'outline' },
+  { id: 'ui-language', label: '#99 Interface Language (Duo)', dur: 600, style: 'duotone' },
+], path.join(QA_TMP, 'v061-062-filmstrip.png'), 640);
+
+{
+  const palD = palettes['soft-ribbon'].dark;
+  const rSvg = (id, sz) => `<svg class="tx-icon" viewBox="0 0 24 24" width="${sz}" height="${sz}">${byId[id].innerSvg.replace(/__UID__/g, 'v61-' + (++qUid))}</svg>`;
+  const densityIds = ['explorer', 'workspace-folder', 'folder-open', 'folder-plus'];
+  const newPairIds = ['command-spotlight', 'search', 'command', 'settings-general', 'settings-editor', 'settings-files', 'restore-draft', 'ui-language', 'language-code'];
+
+  const densityRows = densityIds.map(id => {
+    const ic = byId[id];
+    const mkGroup = (themeCls, st, sel) => `<div class="dcell ${themeCls} ${sel ? 'sel' : ''}" data-style="${st}">
+      ${[14, 16, 18, 20].map(s => `<div class="sz"><span class="slot ${sel ? 'is-sel' : ''}">${rSvg(id, s)}</span><span>${s}</span></div>`).join('')}
+    </div>`;
+    return `<div class="drow">
+      <div class="sn">#${String(ic.index).padStart(2, '0')} ${ic.zh}<br><code>${ic.id}</code></div>
+      ${mkGroup('light', 'outline', false)}
+      ${mkGroup('light', 'outline', true)}
+      ${mkGroup('dark', 'outline', false)}
+      ${mkGroup('dark', 'outline', true)}
+    </div>`;
+  }).join('');
+
+  const newRows = newPairIds.map(id => {
+    const ic = byId[id];
+    const isNew = ic.index >= 95;
+    return `<div class="nrow ${isNew ? 'is-new' : 'is-ref'}">
+      <div class="sn">#${String(ic.index).padStart(2, '0')} ${ic.zh} ${isNew ? '<span class="tag">NEW</span>' : '<span class="tag ref">REF</span>'}<br><code>${ic.id}</code></div>
+      <div class="spair light" data-style="duotone">${[14, 16, 18, 20, 32].map(s => `<div class="sz">${rSvg(id, s)}<span>${s}</span></div>`).join('')}</div>
+      <div class="spair light" data-style="outline">${[14, 16, 18, 20, 32].map(s => `<div class="sz">${rSvg(id, s)}<span>${s}</span></div>`).join('')}</div>
+      <div class="spair dark" data-style="outline">${[14, 16, 18, 20].map(s => `<div class="sz">${rSvg(id, s)}<span>${s}</span></div>`).join('')}</div>
+    </div>`;
+  }).join('');
+
+  const mkPill = (themeCls, st, sz, activeSide) => `
+    <div class="pill-wrap ${themeCls}" data-style="${st}">
+      <div class="pill-lbl">${themeCls} · ${st} · ${sz} DIP</div>
+      <div class="float-pill">
+        <span class="fp-btn ${activeSide === 'rich' ? 'on' : ''}">${rSvg('rich-mode', sz)}</span>
+        <span class="fp-btn ${activeSide === 'source' ? 'on' : ''}">${rSvg('source-mode', sz)}</span>
+      </div>
+    </div>`;
+
+  const v61Html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", sans-serif; background: #F4F5FA; color: #181B25; }
+    h2 { margin: 0 0 4px; font-size: 14.5px; }
+    h3 { margin: 12px 0 6px; font-size: 12.5px; color: #343B52; }
+    .hdr4 { display: grid; grid-template-columns: 165px repeat(4, 1fr); gap: 8px; padding: 0 10px 4px; font-size: 10.5px; font-weight: 600; color: #596276; }
+    .drow { display: grid; grid-template-columns: 165px repeat(4, 1fr); align-items: center; gap: 8px; background: #fff; border: 1px solid #dfe3f0; border-radius: 8px; padding: 6px 10px; margin-bottom: 5px; }
+    .dcell { display: flex; align-items: flex-end; justify-content: space-around; gap: 6px; padding: 6px 8px; border-radius: 7px; }
+    .dcell.light { background: ${palL.paper}; border: 1px solid #e7eaf4; }
+    .dcell.dark { background: ${palD.paper}; border: 1px solid #262c3d; }
+    .dcell.dark .tx-icon { --ic-stroke: ${palD.stroke}; --ic-accent: ${palD.accent}; --ic-wash: ${palD.wash}; --ic-paper: ${palD.paper}; }
+    .slot { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; }
+    .dcell.light .slot.is-sel { background: ${palL.activeBg}; }
+    .dcell.light .slot.is-sel .tx-icon { --ic-stroke: ${palL.accent}; }
+    .dcell.dark .slot.is-sel { background: ${palD.activeBg}; }
+    .dcell.dark .slot.is-sel .tx-icon { --ic-stroke: ${palD.accent}; }
+    .hdrN { display: grid; grid-template-columns: 190px 1fr 1fr 195px; gap: 8px; padding: 0 10px 4px; font-size: 10.5px; font-weight: 600; color: #596276; }
+    .nrow { display: grid; grid-template-columns: 190px 1fr 1fr 195px; align-items: center; gap: 8px; background: #fff; border: 1px solid #dfe3f0; border-radius: 8px; padding: 6px 10px; margin-bottom: 5px; }
+    .nrow.is-ref { background: #F8F9FC; border-style: dashed; }
+    .sn { font-size: 11.5px; font-weight: 600; line-height: 1.3; }
+    .sn code { font-weight: 400; font-size: 10px; color: #667085; }
+    .tag { display: inline-block; font-size: 9px; padding: 0 5px; border-radius: 99px; background: #ECEAFF; color: #473CCB; margin-left: 3px; vertical-align: middle; }
+    .tag.ref { background: #E9EDF5; color: #596276; }
+    .spair { display: flex; align-items: flex-end; justify-content: space-around; gap: 6px; padding: 5px 8px; border-radius: 7px; }
+    .spair.light { background: ${palL.paper}; border: 1px solid #e7eaf4; }
+    .spair.dark { background: ${palD.paper}; border: 1px solid #262c3d; }
+    .spair.dark .tx-icon { --ic-stroke: ${palD.stroke}; --ic-accent: ${palD.accent}; --ic-wash: ${palD.wash}; --ic-paper: ${palD.paper}; }
+    .sz { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9px; color: #667085; }
+    .dark .sz { color: #9aa4b8; }
+    .pill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .pill-wrap { padding: 10px 12px; border-radius: 9px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .pill-wrap.light { background: ${palL.paper}; border: 1px solid #dfe3f0; }
+    .pill-wrap.dark { background: ${palD.paper}; border: 1px solid #2c344a; color: ${palD.ink1}; }
+    .pill-wrap.dark .tx-icon { --ic-stroke: ${palD.stroke}; --ic-accent: ${palD.accent}; --ic-wash: ${palD.wash}; --ic-paper: ${palD.paper}; }
+    .pill-lbl { font-size: 10px; color: #667085; font-weight: 600; }
+    .pill-wrap.dark .pill-lbl { color: #9aa4b8; }
+    .float-pill { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border-radius: 9px; background: rgba(120,130,160,0.12); border: 1px solid rgba(120,130,160,0.18); }
+    .fp-btn { width: 26px; height: 24px; border-radius: 6px; display: grid; place-items: center; }
+    .light .fp-btn.on { background: #fff; box-shadow: 0 1px 2px rgba(20,24,42,0.12); }
+    .light .fp-btn.on .tx-icon { --ic-stroke: ${palL.accent}; }
+    .dark .fp-btn.on { background: rgba(162,154,255,0.18); }
+    .dark .fp-btn.on .tx-icon { --ic-stroke: ${palD.accent}; }
+    ${motionCss}
+    .tx-icon { --ic-stroke: ${palL.stroke}; --ic-accent: ${palL.accent}; --ic-wash: ${palL.wash}; --ic-paper: ${palL.paper}; --ic-sw: 1.85; }
+  </style></head><body>
+    <h2>Texzi v0.6.1 &amp; v0.6.2 Origami Icon Audit QA (#92 · #124 · #137)</h2>
+
+    <h3>A. #92 纯色线性减密验收（#01 explorer / #18 workspace-folder / #24 folder-open / #25 folder-plus · 14/16/18/20 DIP · 浅深 × 未选/选中）</h3>
+    <div class="hdr4"><div>Icon</div><div>Light Outline · 默认</div><div>Light Outline · 选中</div><div>Dark Outline · 默认</div><div>Dark Outline · 选中</div></div>
+    ${densityRows}
+
+    <h3>B. #92 统一命令入口/设置分组 &amp; #124 界面语言 vs 现有参照对照（14 / 16 / 18 / 20 / 32 DIP）</h3>
+    <div class="hdrN"><div>Icon</div><div>Light Duotone</div><div>Light Outline</div><div>Dark Outline</div></div>
+    ${newRows}
+
+    <h3>C. #137 Markdown 富文本 / 纯文本双图标紧凑悬浮切换胶囊复核（#33 rich-mode + #34 source-mode · 14/16 DIP 无文字态）</h3>
+    <div class="pill-grid">
+      ${mkPill('light', 'duotone', 14, 'rich')}
+      ${mkPill('light', 'outline', 14, 'source')}
+      ${mkPill('light', 'duotone', 16, 'rich')}
+      ${mkPill('light', 'outline', 16, 'source')}
+      ${mkPill('dark', 'duotone', 14, 'rich')}
+      ${mkPill('dark', 'outline', 14, 'source')}
+      ${mkPill('dark', 'duotone', 16, 'rich')}
+      ${mkPill('dark', 'outline', 16, 'source')}
+    </div>
+  </body></html>`;
+  const v61Path = path.join(QA_TMP, 'v061-062-audit-qa.html');
+  const v61Png = path.join(QA_TMP, 'v061-062-audit-qa.png');
+  fs.writeFileSync(v61Path, v61Html, 'utf8');
+  execFileSync(browser, [
+    '--headless=new', '--disable-gpu', '--hide-scrollbars',
+    '--window-size=1160,1380', '--force-device-scale-factor=2',
+    `--user-data-dir=${path.join(QA_TMP, 'prof-v061-062')}`,
+    `--screenshot=${v61Png}`,
+    'file:///' + v61Path.replace(/\\/g, '/'),
+  ], { stdio: 'pipe' });
+  console.log('Rendered v0.6.1/v0.6.2 audit QA:', v61Png);
 }
 
 console.log('All QA checks & visual specimen renders passed!');

@@ -8,7 +8,7 @@
     "outline"
   ],
   "defaultStrokeWidth": 1.85,
-  "totalIcons": 94,
+  "totalIcons": 99,
   "categories": [
     {
       "id": "shell",
@@ -18,7 +18,7 @@
     {
       "id": "navigation",
       "zh": "导航与工作区",
-      "en": "Navigation & Workspace (14)"
+      "en": "Navigation & Workspace (15)"
     },
     {
       "id": "markdown",
@@ -38,7 +38,7 @@
     {
       "id": "settings-status",
       "zh": "设置、外观与状态",
-      "en": "Settings & Status (19)"
+      "en": "Settings & Status (23)"
     }
   ],
   "icons": [
@@ -52,9 +52,10 @@
       "prototypeRefs": [
         "FRAME: explorer (20x20 · 78x)",
         "活动栏按钮 / Default·选中",
-        "app_shell.rs::FILES_ICON"
+        "app_shell.rs::FILES_ICON",
+        "v0.6.1 #92 纯线性减密优化"
       ],
-      "motion": "悬停后层折纸页轻盈向右上方展开再回位（动态遮罩防纯线性透视）",
+      "motion": "悬停后层折纸页轻盈向右上方展开再回位（动态遮罩防纯线性透视，疏朗减密）",
       "toggleable": false,
       "files": {
         "animated": "dist/animated/explorer.svg",
@@ -378,9 +379,10 @@
       "prototypeRefs": [
         "FRAME: folder (18x18 · 258x)",
         "工作区槽位 / Default",
-        "03-6 · 切换工作区"
+        "03-6 · 切换工作区",
+        "v0.6.1 #92 纯线性减密与消除双描边"
       ],
-      "motion": "悬停折纸前片微掀、内部书页探头并顺滑落回（纯线性零透视），点击可切换展开 / 合拢态",
+      "motion": "悬停折纸前片微掀、内部书页探头并顺滑落回（动态遮罩消除双描边与纯线性透视），点击可切换展开 / 合拢态",
       "toggleable": true,
       "files": {
         "animated": "dist/animated/workspace-folder.svg",
@@ -498,7 +500,8 @@
       "prototypeRefs": [
         "03-6 · 打开文件夹…",
         "03-5 · 未打开文件夹",
-        "04-4 · 无文件夹"
+        "04-4 · 无文件夹",
+        "v0.6.1 #92 纯线性减密优化"
       ],
       "motion": "悬停敞开式折纸前盖向前轻倾展开再合拢，内衬柔光同步点亮",
       "toggleable": false,
@@ -669,13 +672,14 @@
       "category": "markdown",
       "zh": "富文本模式",
       "en": "Rich Text Mode",
-      "zone": "正文模式切换 · A≡",
+      "zone": "正文模式双图标悬浮切换 · A≡ · #137",
       "prototypeRefs": [
         "FRAME: richIco (17x17/15x15 · 8x)",
         "正文模式 / Default·窄窗",
-        "app_shell.rs::FORMAT_ICON"
+        "app_shell.rs::FORMAT_ICON",
+        "v0.6.2 #137 双图标悬浮切换配对优化"
       ],
-      "motion": "悬停右侧排版三行依次轻柔绘出，字母 A 稳驻清晰",
+      "motion": "悬停右侧排版三行依次轻柔绘出，字母 A 稳驻清晰（与 source-mode 光学齐平）",
       "toggleable": false,
       "files": {
         "animated": "dist/animated/rich-mode.svg",
@@ -689,13 +693,14 @@
       "category": "markdown",
       "zh": "纯文本源码",
       "en": "Source Code Mode",
-      "zone": "正文模式切换 · >_",
+      "zone": "正文模式双图标悬浮切换 · >_ · #137",
       "prototypeRefs": [
         "FRAME: srcIco (17x17/15x15 · 8x)",
         "正文模式 / 源码·窄窗",
-        "app_shell.rs::SOURCE_ICON"
+        "app_shell.rs::SOURCE_ICON",
+        "v0.6.2 #137 去框中框与 rich-mode 光学齐平"
       ],
-      "motion": "悬停提示符 > 轻推右移，下划线光标柔缓呼吸闪烁",
+      "motion": "悬停提示符 > 轻推右移，下划线光标柔缓呼吸闪烁（无外框 14–16 DIP 高清晰配对）",
       "toggleable": false,
       "files": {
         "animated": "dist/animated/source-mode.svg",
@@ -1304,14 +1309,14 @@
       "index": 67,
       "id": "search",
       "category": "search",
-      "zh": "统一搜索",
+      "zh": "搜索",
       "en": "Search",
-      "zone": "顶栏 Spotlight · Ctrl+K · #73/#76",
+      "zone": "独立搜索 · 侧栏搜索 / 文内查找 / 设置筛选 · Ctrl+F · #73",
       "prototypeRefs": [
         "FRAME: search (20x20/18x18/16x16/15x15)",
-        "03-7 · 统一命令",
         "06-1 · 侧栏搜索",
-        "03-8 · 设置搜索"
+        "03-8 · 设置搜索",
+        "v0.6.1 #92 专用于独立搜索（统一命令入口改用 #95 command-spotlight）"
       ],
       "motion": "悬停放大镜平滑放大再柔缓缩小回位（无顿挫缩放呼吸），镜面高光同步轻亮",
       "toggleable": false,
@@ -1841,6 +1846,100 @@
         "animated": "dist/animated/mobile-device.svg",
         "staticDuotone": "dist/static/duotone/mobile-device.svg",
         "staticOutline": "dist/static/outline/mobile-device.svg"
+      }
+    },
+    {
+      "index": 95,
+      "id": "command-spotlight",
+      "category": "navigation",
+      "zh": "统一命令入口",
+      "en": "Command Spotlight",
+      "zone": "顶栏 Spotlight 统一命令入口 · Ctrl+K · #76 / #92",
+      "prototypeRefs": [
+        "v0.6.1 #92 顶栏统一命令入口（改用 Spotlight 图标，与独立搜索 #67 search 明确区分）",
+        "03-7 · 统一命令面板"
+      ],
+      "motion": "悬停左侧 Spotlight 四芒星平滑轻旋点亮，右侧指令横线自左向右顺滑绘出",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/command-spotlight.svg",
+        "staticDuotone": "dist/static/duotone/command-spotlight.svg",
+        "staticOutline": "dist/static/outline/command-spotlight.svg"
+      }
+    },
+    {
+      "index": 96,
+      "id": "settings-general",
+      "category": "settings-status",
+      "zh": "常用设置",
+      "en": "General Settings",
+      "zone": "设置页左侧分组 · 常用 · #92",
+      "prototypeRefs": [
+        "v0.6.1 #92 设置页「常用」分组导航图标 (16 DIP)",
+        "03-8 · 设置"
+      ],
+      "motion": "悬停上下两枚折纸微调滑钮沿轨道相向轻滑再平滑归位（动态遮罩纯线性零穿透）",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/settings-general.svg",
+        "staticDuotone": "dist/static/duotone/settings-general.svg",
+        "staticOutline": "dist/static/outline/settings-general.svg"
+      }
+    },
+    {
+      "index": 97,
+      "id": "settings-editor",
+      "category": "settings-status",
+      "zh": "编辑器设置",
+      "en": "Editor Settings",
+      "zone": "设置页左侧分组 · 编辑器 · #92",
+      "prototypeRefs": [
+        "v0.6.1 #92 设置页「编辑器」分组导航图标 (16 DIP)",
+        "03-8 · 设置"
+      ],
+      "motion": "悬停 45° 折纸主色笔尖轻盈落笔书写再柔和抬回（动态遮罩防纸角透视）",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/settings-editor.svg",
+        "staticDuotone": "dist/static/duotone/settings-editor.svg",
+        "staticOutline": "dist/static/outline/settings-editor.svg"
+      }
+    },
+    {
+      "index": 98,
+      "id": "settings-files",
+      "category": "settings-status",
+      "zh": "文件与恢复设置",
+      "en": "Files & Recovery",
+      "zone": "设置页左侧分组 · 文件与恢复 · #92",
+      "prototypeRefs": [
+        "v0.6.1 #92 设置页「文件与恢复」分组导航图标 (16 DIP · 与页内恢复默认按钮 #84 restore-draft 区分)",
+        "03-8 · 设置"
+      ],
+      "motion": "悬停右下主色恢复环逆时针轻摆回溯，折纸文档主体稳驻清晰（遮罩隔离零透视）",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/settings-files.svg",
+        "staticDuotone": "dist/static/duotone/settings-files.svg",
+        "staticOutline": "dist/static/outline/settings-files.svg"
+      }
+    },
+    {
+      "index": 99,
+      "id": "ui-language",
+      "category": "settings-status",
+      "zh": "界面语言",
+      "en": "Interface Language",
+      "zone": "设置页 · 切换 Texzi 界面语言（简中 / EN） · #124",
+      "prototypeRefs": [
+        "v0.6.2 #124 支持切换 Texzi 界面语言（16 DIP · 与文档语法高亮 #85 language-code 区分）"
+      ],
+      "motion": "悬停中央主色经线优雅水平自转呼吸半拍，三笔极简地球轮廓在 14–16 DIP 依然清澈",
+      "toggleable": false,
+      "files": {
+        "animated": "dist/animated/ui-language.svg",
+        "staticDuotone": "dist/static/duotone/ui-language.svg",
+        "staticOutline": "dist/static/outline/ui-language.svg"
       }
     }
   ]

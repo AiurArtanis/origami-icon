@@ -8,8 +8,8 @@ export const NAVIGATION_ICONS = [
     zh: '工作区文件夹',
     en: 'Workspace Folder',
     zone: '单根工作区切换器 · #16/#75',
-    prototypeRefs: ['FRAME: folder (18x18 · 258x)', '工作区槽位 / Default', '03-6 · 切换工作区'],
-    motion: '悬停折纸前片微掀、内部书页探头并顺滑落回（纯线性零透视），点击可切换展开 / 合拢态',
+    prototypeRefs: ['FRAME: folder (18x18 · 258x)', '工作区槽位 / Default', '03-6 · 切换工作区', 'v0.6.1 #92 纯线性减密与消除双描边'],
+    motion: '悬停折纸前片微掀、内部书页探头并顺滑落回（动态遮罩消除双描边与纯线性透视），点击可切换展开 / 合拢态',
     toggleable: true,
     toggleLabel: '点击切换展开 / 合拢 ⇄',
     stateLabels: ['合拢', '已展开'],
@@ -18,24 +18,23 @@ export const NAVIGATION_ICONS = [
         <mask id="tx-folder-mask-__UID__" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
           <g class="tx-folder-flap">
-            <path d="M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" fill="#000000" stroke="#000000" stroke-width="1.4" stroke-linejoin="round" />
+            <path d="M3.0 13.6 L6.6 10.0 H19.0 C20.1 10.0 21.0 10.9 21.0 12.0 V17.4 C21.0 18.6 20.0 19.6 18.8 19.6 H5.2 C4.0 19.6 3.0 18.6 3.0 17.4 Z" fill="#000000" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
           </g>
         </mask>
       </defs>
       <g class="tx-hover-breathe">
-        <rect class="tx-accent-fill tx-folder-tab-mark" x="13.2" y="4.9" width="3.8" height="1.6" rx="0.8" />
-        <path class="tx-stroke tx-folder-back" d="M3 6.8 C3 5.5 4.0 4.5 5.3 4.5 H9.1 C9.7 4.5 10.3 4.8 10.7 5.3 L11.7 6.5 H18.7 C20.0 6.5 21.0 7.5 21.0 8.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
+        <path class="tx-stroke tx-folder-back" d="M3.0 14.8 V6.2 C3.0 5.0 4.0 4.0 5.2 4.0 H9.0 C9.7 4.0 10.3 4.3 10.7 4.9 L11.8 6.4 H18.8 C20.0 6.4 21.0 7.4 21.0 8.6 V13.4" />
         <g mask="url(#tx-folder-mask-__UID__)">
           <g class="tx-folder-sheet">
-            <rect class="tx-folder-sheet-body" x="8.4" y="10.4" width="9.8" height="5.2" rx="1.3" />
-            <line class="tx-folder-sheet-line" x1="10.4" y1="12.6" x2="16.2" y2="12.6" />
+            <rect class="tx-folder-sheet-body" x="8.6" y="11.2" width="9.6" height="5.0" rx="1.3" />
+            <line class="tx-folder-sheet-line" x1="10.6" y1="13.4" x2="16.2" y2="13.4" />
           </g>
         </g>
         <g class="tx-folder-flap">
-          <path class="tx-wash" d="M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
-          <path class="tx-paper-fill tx-dogear-fill" d="M3.2 13.0 L7.4 8.8 V11.8 C7.4 12.5 6.8 13.0 6.1 13.0 Z" />
-          <path class="tx-stroke" d="M3 13.0 L7.4 8.8 H19.0 C20.1 8.8 21.0 9.7 21.0 10.8 V17.2 C21.0 18.5 20.0 19.5 18.7 19.5 H5.3 C4.0 19.5 3 18.5 3 17.2 Z" />
-          <path class="tx-stroke tx-folder-crease" d="M3.2 13.0 H6.1 C6.8 13.0 7.4 12.5 7.4 11.8 V9.0" />
+          <path class="tx-wash" d="M3.0 13.6 L6.6 10.0 H19.0 C20.1 10.0 21.0 10.9 21.0 12.0 V17.4 C21.0 18.6 20.0 19.6 18.8 19.6 H5.2 C4.0 19.6 3.0 18.6 3.0 17.4 Z" />
+          <path class="tx-paper-fill tx-dogear-fill" d="M3.2 13.6 L6.6 10.0 V12.4 C6.6 13.1 6.1 13.6 5.4 13.6 Z" />
+          <path class="tx-stroke" d="M3.0 13.6 L6.6 10.0 H19.0 C20.1 10.0 21.0 10.9 21.0 12.0 V17.4 C21.0 18.6 20.0 19.6 18.8 19.6 H5.2 C4.0 19.6 3.0 18.6 3.0 17.4 Z" />
+          <path class="tx-stroke tx-folder-crease" d="M3.2 13.6 H5.4 C6.1 13.6 6.6 13.1 6.6 12.4 V10.2" />
         </g>
       </g>
     `,
@@ -135,14 +134,13 @@ export const NAVIGATION_ICONS = [
     zh: '打开文件夹',
     en: 'Folder Open',
     zone: '工作区下拉 / 展开目录 / 空状态',
-    prototypeRefs: ['03-6 · 打开文件夹…', '03-5 · 未打开文件夹', '04-4 · 无文件夹'],
+    prototypeRefs: ['03-6 · 打开文件夹…', '03-5 · 未打开文件夹', '04-4 · 无文件夹', 'v0.6.1 #92 纯线性减密优化'],
     motion: '悬停敞开式折纸前盖向前轻倾展开再合拢，内衬柔光同步点亮',
     innerSvg: `
-      <path class="tx-stroke" d="M3.4 17.4 V6.6 C3.4 5.5 4.3 4.6 5.4 4.6 H9.2 C9.8 4.6 10.4 4.9 10.8 5.4 L11.8 6.6 H17.8 C18.9 6.6 19.8 7.5 19.8 8.6 V10.4" />
+      <path class="tx-stroke" d="M3.4 17.6 V6.2 C3.4 5.1 4.3 4.2 5.4 4.2 H9.0 C9.6 4.2 10.2 4.5 10.6 5.0 L11.7 6.4 H17.8 C18.9 6.4 19.8 7.3 19.8 8.4 V10.4" />
       <g class="tx-fopen-flap">
-        <path class="tx-wash" d="M3.4 17.4 L5.4 11.0 C5.6 10.4 6.2 10.0 6.8 10.0 H19.6 C20.5 10.0 21.1 10.8 20.8 11.7 L19.1 17.6 C18.9 18.4 18.2 19.0 17.4 19.0 H4.8 C3.9 19.0 3.2 18.2 3.4 17.4 Z" />
-        <path class="tx-stroke" d="M3.4 17.4 L5.4 11.0 C5.6 10.4 6.2 10.0 6.8 10.0 H19.6 C20.5 10.0 21.1 10.8 20.8 11.7 L19.1 17.6 C18.9 18.4 18.2 19.0 17.4 19.0 H4.8 C3.9 19.0 3.2 18.2 3.4 17.4 Z" />
-        <line class="tx-accent-stroke" x1="8.2" y1="13.6" x2="12.8" y2="13.6" />
+        <path class="tx-wash" d="M3.4 17.6 L5.4 11.4 C5.6 10.8 6.2 10.4 6.8 10.4 H19.6 C20.5 10.4 21.1 11.2 20.8 12.1 L19.1 17.8 C18.9 18.6 18.2 19.2 17.4 19.2 H4.8 C3.9 19.2 3.2 18.4 3.4 17.6 Z" />
+        <path class="tx-stroke" d="M3.4 17.6 L5.4 11.4 C5.6 10.8 6.2 10.4 6.8 10.4 H19.6 C20.5 10.4 21.1 11.2 20.8 12.1 L19.1 17.8 C18.9 18.6 18.2 19.2 17.4 19.2 H4.8 C3.9 19.2 3.2 18.4 3.4 17.6 Z" />
       </g>
     `,
   },

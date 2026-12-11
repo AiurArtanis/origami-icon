@@ -26,16 +26,16 @@ export const MARKDOWN_ICONS = [
     category: 'markdown',
     zh: '富文本模式',
     en: 'Rich Text Mode',
-    zone: '正文模式切换 · A≡',
-    prototypeRefs: ['FRAME: richIco (17x17/15x15 · 8x)', '正文模式 / Default·窄窗', 'app_shell.rs::FORMAT_ICON'],
-    motion: '悬停右侧排版三行依次轻柔绘出，字母 A 稳驻清晰',
+    zone: '正文模式双图标悬浮切换 · A≡ · #137',
+    prototypeRefs: ['FRAME: richIco (17x17/15x15 · 8x)', '正文模式 / Default·窄窗', 'app_shell.rs::FORMAT_ICON', 'v0.6.2 #137 双图标悬浮切换配对优化'],
+    motion: '悬停右侧排版三行依次轻柔绘出，字母 A 稳驻清晰（与 source-mode 光学齐平）',
     innerSvg: `
-      <path class="tx-wash" d="M3.6 18.2 L7.8 6.4 L12.0 18.2 Z" opacity="0.85" />
-      <path class="tx-stroke" d="M3.6 18.2 L7.8 6.4 L12.0 18.2" />
-      <line class="tx-stroke" x1="5.2" y1="14.2" x2="10.4" y2="14.2" />
-      <line class="tx-accent-stroke tx-rm-l1" x1="14.6" y1="8.2" x2="20.4" y2="8.2" />
-      <line class="tx-stroke tx-rm-l2" x1="14.6" y1="12.4" x2="20.4" y2="12.4" />
-      <line class="tx-stroke tx-rm-l3" x1="14.6" y1="16.6" x2="18.8" y2="16.6" />
+      <path class="tx-wash" d="M3.4 18.2 L7.8 5.8 L12.2 18.2 Z" opacity="0.85" />
+      <path class="tx-stroke" d="M3.4 18.2 L7.8 5.8 L12.2 18.2" />
+      <line class="tx-stroke" x1="5.1" y1="14.2" x2="10.5" y2="14.2" />
+      <line class="tx-accent-stroke tx-rm-l1" x1="14.8" y1="7.4" x2="20.6" y2="7.4" />
+      <line class="tx-stroke tx-rm-l2" x1="14.8" y1="12.0" x2="20.6" y2="12.0" />
+      <line class="tx-stroke tx-rm-l3" x1="14.8" y1="16.6" x2="19.0" y2="16.6" />
     `,
   },
   {
@@ -43,14 +43,13 @@ export const MARKDOWN_ICONS = [
     category: 'markdown',
     zh: '纯文本源码',
     en: 'Source Code Mode',
-    zone: '正文模式切换 · >_',
-    prototypeRefs: ['FRAME: srcIco (17x17/15x15 · 8x)', '正文模式 / 源码·窄窗', 'app_shell.rs::SOURCE_ICON'],
-    motion: '悬停提示符 > 轻推右移，下划线光标柔缓呼吸闪烁',
+    zone: '正文模式双图标悬浮切换 · >_ · #137',
+    prototypeRefs: ['FRAME: srcIco (17x17/15x15 · 8x)', '正文模式 / 源码·窄窗', 'app_shell.rs::SOURCE_ICON', 'v0.6.2 #137 去框中框与 rich-mode 光学齐平'],
+    motion: '悬停提示符 > 轻推右移，下划线光标柔缓呼吸闪烁（无外框 14–16 DIP 高清晰配对）',
     innerSvg: `
-      <rect class="tx-wash" x="3.2" y="4.8" width="17.6" height="14.4" rx="2.8" />
-      <rect class="tx-stroke" x="3.2" y="4.8" width="17.6" height="14.4" rx="2.8" />
-      <path class="tx-stroke tx-src-chev" d="M7.2 9.2 L10.4 12.0 L7.2 14.8" />
-      <line class="tx-accent-stroke tx-src-cur" x1="12.6" y1="14.8" x2="17.0" y2="14.8" />
+      <rect class="tx-wash" x="3.6" y="5.8" width="16.8" height="12.4" rx="2.6" opacity="0.72" />
+      <path class="tx-stroke tx-src-chev" d="M4.8 7.0 L11.0 12.0 L4.8 17.0" />
+      <line class="tx-accent-stroke tx-src-cur" x1="12.8" y1="17.0" x2="19.8" y2="17.0" />
     `,
   },
   {

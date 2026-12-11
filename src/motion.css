@@ -65,6 +65,7 @@
 [data-style="outline"] .tx-icon .tx-wash,
 [data-style="outline"] .tx-icon .tx-wash-stroke,
 [data-style="outline"] .tx-icon .tx-dogear-fill,
+[data-style="outline"] .tx-icon .tx-folder-crease,
 [data-style="outline"] .tx-icon .tx-table-cell-bg { opacity: 0 !important; }
 [data-style="outline"] .tx-icon .tx-accent-stroke,
 [data-style="outline"] .tx-icon .tx-table-focus { stroke: var(--ic-stroke); }
@@ -1267,6 +1268,64 @@
 .tx-standalone:hover .tx-cmenu-hl { animation: tx-band-sweep calc(540ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
 .tx-trigger.is-playing .tx-cmenu-active,
 .tx-standalone:hover .tx-cmenu-active { animation: tx-nudge-right-sm calc(540ms * var(--ic-speed)) linear forwards; }
+
+/* ================= 09. TEXZI v0.6.1 & v0.6.2 ADDITIONS (#95-#99) ================= */
+
+/* #95 Command Spotlight — Left 4-Point Spark Rotates & Blooms, Right Query Line Draws */
+.tx-spot-spark { transform-origin: 8.8px 12.0px; will-change: transform; }
+.tx-spot-bar { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-spot-spark,
+.tx-standalone:hover .tx-spot-spark { animation: tx-spot-twinkle calc(580ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-spot-bar,
+.tx-standalone:hover .tx-spot-bar { animation: tx-paste-seq-1 calc(580ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-spot-twinkle {
+  0%   { transform: scale(1) rotate(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  46%  { transform: scale(1.16) rotate(45deg); animation-timing-function: cubic-bezier(0.34, 1.2, 0.64, 1); }
+  100% { transform: scale(1) rotate(90deg); }
+}
+
+/* #96 General Settings — Masked Sliders Glide Smoothly in Opposite Directions */
+.tx-sgen-k1, .tx-sgen-k2 { will-change: transform; }
+.tx-trigger.is-playing .tx-sgen-k1,
+.tx-standalone:hover .tx-sgen-k1 { animation: tx-sgen-slide-l calc(580ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-sgen-k2,
+.tx-standalone:hover .tx-sgen-k2 { animation: tx-sgen-slide-r calc(580ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-sgen-slide-l {
+  0%   { transform: translateX(0px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  46%  { transform: translateX(-3.2px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateX(0px); }
+}
+@keyframes tx-sgen-slide-r {
+  0%   { transform: translateX(0px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  46%  { transform: translateX(3.2px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateX(0px); }
+}
+
+/* #97 Editor Settings — Masked 45deg Origami Pencil Dips & Writes */
+.tx-sedit-pen { transform-origin: 12.2px 18.4px; will-change: transform; }
+.tx-trigger.is-playing .tx-sedit-pen,
+.tx-standalone:hover .tx-sedit-pen { animation: tx-sedit-write calc(580ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-sedit-write {
+  0%   { transform: translate(0px, 0px) rotate(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  36%  { transform: translate(-1.1px, 0.8px) rotate(-6deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  68%  { transform: translate(0.6px, -0.5px) rotate(3deg); animation-timing-function: ease-out; }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
+}
+
+/* #98 Files & Recovery Settings — Corner Recovery Arc Rocks Counter-Clockwise */
+.tx-sfiles-arc { transform-origin: 16.2px 16.4px; will-change: transform; }
+.tx-trigger.is-playing .tx-sfiles-arc,
+.tx-standalone:hover .tx-sfiles-arc { animation: tx-rock-ccw calc(580ms * var(--ic-speed)) linear forwards; }
+
+/* #99 Interface Language — Minimal Origami Globe Meridian Smooth Horizontal Spin Breath */
+.tx-uilang-meridian { transform-origin: 12px 12px; will-change: transform; }
+.tx-trigger.is-playing .tx-uilang-meridian,
+.tx-standalone:hover .tx-uilang-meridian { animation: tx-globe-turn calc(600ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-globe-turn {
+  0%   { transform: scaleX(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  46%  { transform: scaleX(0.42); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleX(1); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .tx-icon * { animation: none !important; transition-duration: 0.01ms !important; }

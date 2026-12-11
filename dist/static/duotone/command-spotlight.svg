@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="统一命令入口 (Command Spotlight)">
+  <title>统一命令入口 · Command Spotlight</title>
+  <style>
+    .tx-stroke { fill: none; stroke: var(--ic-stroke, #2B3042); stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot { fill: var(--ic-stroke, #2B3042); stroke: none; }
+    .tx-accent-stroke { fill: none; stroke: var(--ic-accent, #5B50E6); stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-wash { fill: var(--ic-wash, #D8D1FF); stroke: none; }
+    .tx-wash-stroke { fill: none; stroke: var(--ic-wash, #D8D1FF); stroke-width: 3.1; stroke-linecap: round; }
+    .tx-accent-fill { fill: var(--ic-accent, #5B50E6); stroke: none; }
+    .tx-paper-fill { fill: var(--ic-paper, #FCFCFE); stroke: none; }
+    .tx-paper-line { fill: none; stroke: var(--ic-paper, #FCFCFE); stroke-width: 1.3; stroke-linecap: round; }
+    .tx-table-cell-bg { fill: var(--ic-accent, #5B50E6); opacity: 0.16; }
+    .tx-table-focus { fill: none; stroke: var(--ic-accent, #5B50E6); stroke-width: 2.0; stroke-linejoin: round; }
+    .tx-folder-sheet-body { fill: var(--ic-accent, #5B50E6); }
+    .tx-folder-sheet-line { stroke: var(--ic-paper, #FCFCFE); stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <rect class="tx-wash" x="3.0" y="5.4" width="18.0" height="13.2" rx="3.4" />
+      <rect class="tx-stroke" x="3.0" y="5.4" width="18.0" height="13.2" rx="3.4" />
+      <path class="tx-accent-fill tx-spot-spark" d="M8.8 8.8 L9.85 10.95 L12.0 12.0 L9.85 13.05 L8.8 15.2 L7.75 13.05 L5.6 12.0 L7.75 10.95 Z" />
+      <line class="tx-stroke tx-spot-bar" pathLength="100" x1="14.0" y1="12.0" x2="18.0" y2="12.0" />
+</svg>

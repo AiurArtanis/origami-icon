@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="文件与恢复设置 (Files & Recovery)">
+  <title>文件与恢复设置 · Files & Recovery</title>
+  <style>
+    .tx-stroke { fill: none; stroke: var(--ic-stroke, #2B3042); stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot { fill: var(--ic-stroke, #2B3042); stroke: none; }
+    .tx-accent-stroke { fill: none; stroke: var(--ic-accent, #5B50E6); stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-wash { fill: var(--ic-wash, #D8D1FF); stroke: none; }
+    .tx-wash-stroke { fill: none; stroke: var(--ic-wash, #D8D1FF); stroke-width: 3.1; stroke-linecap: round; }
+    .tx-accent-fill { fill: var(--ic-accent, #5B50E6); stroke: none; }
+    .tx-paper-fill { fill: var(--ic-paper, #FCFCFE); stroke: none; }
+    .tx-paper-line { fill: none; stroke: var(--ic-paper, #FCFCFE); stroke-width: 1.3; stroke-linecap: round; }
+    .tx-table-cell-bg { fill: var(--ic-accent, #5B50E6); opacity: 0.16; }
+    .tx-table-focus { fill: none; stroke: var(--ic-accent, #5B50E6); stroke-width: 2.0; stroke-linejoin: round; }
+    .tx-folder-sheet-body { fill: var(--ic-accent, #5B50E6); }
+    .tx-folder-sheet-line { stroke: var(--ic-paper, #FCFCFE); stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <defs>
+        <mask id="tx-sfiles-mask-duo-settings-files" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
+          <circle cx="16.2" cy="16.4" r="5.2" fill="#000000" />
+        </mask>
+      </defs>
+      <g mask="url(#tx-sfiles-mask-duo-settings-files)">
+        <path class="tx-stroke" d="M6.0 3.0 H13.0 L18.2 8.2 V18.8 C18.2 19.9 17.3 20.8 16.2 20.8 H6.0 C4.9 20.8 4.0 19.9 4.0 18.8 V5.0 C4.0 3.9 4.9 3.0 6.0 3.0 Z" />
+        <path class="tx-wash" d="M13.0 3.0 V6.8 C13.0 7.6 13.6 8.2 14.4 8.2 H18.2 Z" />
+        <path class="tx-stroke" d="M13.0 3.0 V6.8 C13.0 7.6 13.6 8.2 14.4 8.2 H18.2" />
+        <line class="tx-stroke" x1="7.2" y1="11.2" x2="12.0" y2="11.2" />
+      </g>
+      <circle class="tx-wash" cx="16.2" cy="16.4" r="4.0" opacity="0.85" />
+      <g class="tx-sfiles-arc">
+        <path class="tx-accent-stroke" d="M12.3 15.4 A4.0 4.0 0 1 1 13.8 19.6" />
+        <path class="tx-accent-stroke" d="M12.3 13.0 V15.5 H14.8" />
+      </g>
+</svg>
