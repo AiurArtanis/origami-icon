@@ -5,7 +5,7 @@
 
 **Origami Icon** 是为原生 Windows Markdown 与文本工作台 **[Texzi](https://github.com/AiurArtanis/texzi)** 打造的「**折纸琉璃（Origami Glass）**」全量图标系统。
 
-全套覆盖 `Texzi-Review.free` 完整原型（7 页、87 屏画板、47 组件）与 `texzi-app` v0.6.0–v0.6.2 原生工作台的全部 **99 枚图标**（含 v0.6.0 闪写/三写作模式/自动更新/通知横幅、v0.6.1 统一命令入口 `command-spotlight` / 设置页「常用・编辑器・文件与恢复」三分组与文件夹/资源管理器纯线性减密、v0.6.2 界面语言 `ui-language` 与富文本/纯文本双图标悬浮配对优化；共 **20 枚统一丝滑弹簧曲线点击状态切换动画**及实景交互案例区），严格统一在 `24×24` 网格与 **折纸双色（`duotone`）/ 纯线性（`outline`）** 2 套定稿样式下，每枚均提供**零顿挫交互悬停动画**与静态导出资产。
+全套覆盖 `Texzi-Review.free` 完整原型（7 页、87 屏画板、47 组件）与 `texzi-app` v0.6.0–v0.6.2 原生工作台的全部 **99 枚图标**（含 v0.6.0 闪写/三写作模式/自动更新/通知横幅、v0.6.1 Spotlight/统一命令面板与独立搜索语义分离（采用 `#28 command`，保留 `#95 command-spotlight` 作备选）/ 设置页「常用・编辑器・文件与恢复」三分组与文件夹/资源管理器纯线性减密、v0.6.2 界面语言 `ui-language` 与富文本/纯文本双图标悬浮配对优化；共 **20 枚统一丝滑弹簧曲线点击状态切换动画**及实景交互案例区），严格统一在 `24×24` 网格与 **折纸双色（`duotone`）/ 纯线性（`outline`）** 2 套定稿样式下，每枚均提供**零顿挫交互悬停动画**与静态导出资产。
 
 [设计规范](#设计规范) · [全量图鉴](#全量-99-枚图标总览) · [快速使用](#快速使用) · [本地构建与质检](#本地构建与质检) · [原型映射表](docs/PROTOTYPE_MAPPING.md)
 
@@ -77,7 +77,7 @@
 | 分类 | 数量 | 覆盖范围与典型图标 | 原型对应 |
 | :--- | :-: | :--- | :--- |
 | **工作台与窗控** | 17 | `explorer` · `toolbox` · `outline` · `blitz-bolt`（闪写） · `zen-focus`（禅模式） · `spotlight-writing`（聚光灯模式） · `typewriter-mode`（打字机模式） · `sidebar-toggle` · `layout-switch` · `layout-modern` · `layout-bookshelf` · `split-view` · `split-vertical` · `window-minimize` · `window-maximize`（含窗口化还原态） · `window-close` · `context-menu` | 活动栏（含 v0.6.0 闪写入口）、三写作模式（`#48/#109/#110`）、布局与分屏切换、折纸窗控、边框右键菜单 |
-| **导航与工作区** | 15 | `workspace-folder` · `refresh` · `plus` · `close` · `chevron-down/right` · `folder-open/plus` · `file-plus` · `trash` · `command` · `command-spotlight`（统一命令入口） · `history` · `breadcrumb-path` · `open-docs` | 工作区文件夹、刷新同步、标签栏、面包屑、`#75` 回收站、`#76/#92` 顶栏 Spotlight 统一命令入口 |
+| **导航与工作区** | 15 | `workspace-folder` · `refresh` · `plus` · `close` · `chevron-down/right` · `folder-open/plus` · `file-plus` · `trash` · `command`（Spotlight / 统一命令面板） · `command-spotlight`（备选） · `history` · `breadcrumb-path` · `open-docs` | 工作区文件夹、刷新同步、标签栏、面包屑、`#75` 回收站、`#76/#92/#118` Spotlight / 统一命令面板（采用 `#28 command`，`#95` 保留作备选） |
 | **富文本与斜线块** | 19 | `markdown-doc` · `rich-mode` · `source-mode` · `bold` · `italic` · `strikethrough` · `inline-code` · `link` · `heading` · `list-ordered/unordered` · `task-checkbox` · `quote` · `code-block` · `divider-hr` · `image` · `formula-math` · `drag-handle` · `yaml-frontmatter` | P1 折纸文档、`#137` 富文本/纯文本双图标悬浮切换、富文本格式工具栏、`05-1` 斜线插入菜单、`#77` YAML 属性 |
 | **表格与文字工具箱** | 16 | `table-grid` · `undo` · `redo` · `cut` · `copy` · `paste` · `select-all` · `row-insert-above/below` · `row-delete` · `col-insert-left/right` · `col-delete` · `align-left/center/right` | `#74` 文字工具箱与表格焦点上下文操作 |
 | **搜索与替换** | 9 | `search` · `replace` · `match-case` · `whole-word` · `regex` · `selection-filter` · `arrow-up/down` · `goto-line` | `#73/#92` 独立搜索（侧栏搜索/文内查找/设置筛选）、跨文件替换、查找替换、转到行 |

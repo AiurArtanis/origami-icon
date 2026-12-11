@@ -574,11 +574,11 @@
       "category": "navigation",
       "zh": "统一命令",
       "en": "Command Palette",
-      "zone": "Ctrl+K 命令范围 · #76 · 03-7b",
+      "zone": "Spotlight / 统一命令面板入口与面板头 · Ctrl+K · #76/#92/#118",
       "prototypeRefs": [
-        "03-7 · 统一命令",
+        "03-7 · 统一命令（Spotlight 与命令面板为同一面板，顶栏入口与面板头统一使用本图标）",
         "03-7b · 命令 · 结果及键帽",
-        "统一命令 / Default"
+        "v0.6.1 #92 / #118 统一命令入口与面板头"
       ],
       "motion": "悬停命令键徽标柔和外扩呼吸，中心焦点格主色微亮",
       "toggleable": false,
@@ -1311,12 +1311,12 @@
       "category": "search",
       "zh": "搜索",
       "en": "Search",
-      "zone": "独立搜索 · 侧栏搜索 / 文内查找 / 设置筛选 · Ctrl+F · #73",
+      "zone": "独立搜索 · 侧栏跨文件搜索 / 文内查找 / 设置筛选 · Ctrl+F · #73",
       "prototypeRefs": [
         "FRAME: search (20x20/18x18/16x16/15x15)",
         "06-1 · 侧栏搜索",
         "03-8 · 设置搜索",
-        "v0.6.1 #92 专用于独立搜索（统一命令入口改用 #95 command-spotlight）"
+        "v0.6.1 #92 专用于独立搜索（Spotlight / 统一命令面板入口与面板头统一采用 #28 command）"
       ],
       "motion": "悬停放大镜平滑放大再柔缓缩小回位（无顿挫缩放呼吸），镜面高光同步轻亮",
       "toggleable": false,
@@ -1854,10 +1854,9 @@
       "category": "navigation",
       "zh": "统一命令入口",
       "en": "Command Spotlight",
-      "zone": "顶栏 Spotlight 统一命令入口 · Ctrl+K · #76 / #92",
+      "zone": "备选命令入口图标（当前 Spotlight / 统一命令面板采用 #28 command）",
       "prototypeRefs": [
-        "v0.6.1 #92 顶栏统一命令入口（改用 Spotlight 图标，与独立搜索 #67 search 明确区分）",
-        "03-7 · 统一命令面板"
+        "备选命令入口图标（保留于 99 枚库中，当前 Spotlight / 统一命令面板入口与面板头统一采用 #28 command）"
       ],
       "motion": "悬停左侧 Spotlight 四芒星平滑轻旋点亮，右侧指令横线自左向右顺滑绘出",
       "toggleable": false,

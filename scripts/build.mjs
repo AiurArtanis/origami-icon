@@ -156,7 +156,7 @@ const mappingMd = `# Texzi-Review.free 全量原型图标映射表（${ALL_ICONS
 - **定稿样式**：仅保留 **折纸双色（\`duotone\`）** 与 **纯线性（\`outline\`）** 2 套样式
 - **交付产物**：\`dist/animated/*.svg\`（交互动态）· \`dist/static/duotone/*.svg\`（静态双色）· \`dist/static/outline/*.svg\`（静态纯线性 \`currentColor\`）
 - **关键语义区分约定（v0.6.1 / v0.6.2）**：
-  - **统一命令入口 vs 独立搜索（\`#92\`）**：顶栏统一命令 / Spotlight 入口固定使用 \`#95 command-spotlight\`；独立搜索（侧栏搜索、文内查找 \`Ctrl+F\`、设置筛选）保持使用 \`#67 search\`；命令面板内「命令范围」子标签使用 \`#28 command\`。
+  - **Spotlight / 统一命令面板 vs 独立搜索（\`#92/#118\`）**：Spotlight 与命令面板为同一面板，其顶栏入口与面板头统一采用既有 \`#28 command\`（统一命令）；\`#95 command-spotlight\` 保留在 99 枚图标库中作为备选命令入口图标；独立搜索（侧栏跨文件搜索、文内查找 \`Ctrl+F\`、设置筛选）保持专用于 \`#67 search\`。
   - **设置页分组图标（\`#92\`）**：左侧导航「常用」使用 \`#96 settings-general\`、「编辑器」使用 \`#97 settings-editor\`、「文件与恢复」使用 \`#98 settings-files\`（与页内动作按钮「恢复默认」\`#84 restore-draft\` 清晰区分）。
   - **界面语言 vs 文档语法语言（\`#124\`）**：设置页切换 Texzi 界面语言使用 \`#99 ui-language\`；底栏文档代码语言/语法高亮保持使用 \`#85 language-code\`。
   - **富文本 / 纯文本双图标悬浮切换（\`#137\`）**：\`#33 rich-mode\` 与 \`#34 source-mode\` 均采用去外框、光学齐平设计，适配 14–16 DIP 紧凑无文字悬浮切换胶囊。
