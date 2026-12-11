@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="统一搜索 (Search)">
-  <title>统一搜索 · Search</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="搜索 (Search)">
+  <title>搜索 · Search</title>
   <style>
     .tx-stroke, .tx-accent-stroke, .tx-table-focus { fill: none; stroke: currentColor; stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
     .tx-stroke-dot, .tx-accent-fill { fill: currentColor; stroke: none; }

@@ -1,0 +1,1353 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" class="tx-icon tx-standalone" role="img" aria-label="文件与恢复设置 (Files & Recovery)">
+  <title>文件与恢复设置 · Files & Recovery</title>
+  <style>/* Origami Glass Motion & State-Transition Engine — 2 Official Styles (duotone | outline), Zero-Stutter Curves */
+.tx-icon {
+  display: inline-block;
+  vertical-align: middle;
+  overflow: visible;
+  --ic-stroke: #2B3042;
+  --ic-accent: #5B50E6;
+  --ic-wash: #D8D1FF;
+  --ic-paper: #FCFCFE;
+  --ic-danger: #E5484D;
+  --ic-danger-wash: rgba(229, 72, 77, 0.18);
+  --ic-sw: 1.85;
+  --ic-speed: 1;
+}
+.tx-icon .tx-stroke {
+  fill: none;
+  stroke: var(--ic-stroke);
+  stroke-width: var(--ic-sw);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 180ms ease;
+}
+.tx-icon .tx-stroke-dot {
+  fill: var(--ic-stroke);
+  stroke: none;
+  transition: fill 180ms ease;
+}
+.tx-icon .tx-accent-stroke {
+  fill: none;
+  stroke: var(--ic-accent);
+  stroke-width: var(--ic-sw);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 180ms ease, opacity 180ms ease;
+}
+.tx-icon .tx-wash {
+  fill: var(--ic-wash);
+  stroke: none;
+  transition: fill 200ms ease, opacity 200ms ease;
+}
+.tx-icon .tx-wash-stroke {
+  fill: none;
+  stroke: var(--ic-wash);
+  stroke-width: 3.1;
+  stroke-linecap: round;
+  transition: stroke 200ms ease, opacity 200ms ease;
+}
+.tx-icon .tx-accent-fill {
+  fill: var(--ic-accent);
+  stroke: none;
+  transition: fill 180ms ease, opacity 180ms ease;
+}
+.tx-icon .tx-paper-fill {
+  fill: var(--ic-paper);
+  stroke: none;
+}
+.tx-icon .tx-paper-line {
+  fill: none;
+  stroke: var(--ic-paper);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+/* Official Style #2: Pure Outline (纯线性) — monochrome crisp strokes, zero wash/opaque fills */
+[data-style="outline"] .tx-icon .tx-wash,
+[data-style="outline"] .tx-icon .tx-wash-stroke,
+[data-style="outline"] .tx-icon .tx-dogear-fill,
+[data-style="outline"] .tx-icon .tx-folder-crease,
+[data-style="outline"] .tx-icon .tx-table-cell-bg { opacity: 0 !important; }
+[data-style="outline"] .tx-icon .tx-accent-stroke,
+[data-style="outline"] .tx-icon .tx-table-focus { stroke: var(--ic-stroke); }
+[data-style="outline"] .tx-icon .tx-accent-fill { fill: var(--ic-stroke); }
+
+/* Decoupled Outer Hover Micro-Breath for Stateful Icons (Zero Collision with .is-active Transitions!) */
+.tx-hover-breathe,
+.tx-wmax-hover {
+  transform-origin: 12px 12px;
+  will-change: transform;
+}
+.tx-trigger.is-playing .tx-hover-breathe,
+.tx-trigger.is-playing .tx-wmax-hover {
+  animation: tx-stateful-hover-breathe calc(460ms * var(--ic-speed)) linear forwards;
+}
+@keyframes tx-stateful-hover-breathe {
+  0%   { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  42%  { transform: scale(1.065); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scale(1); }
+}
+
+/* ================= 01. CLASSICS (Refined + Unified Spring State Transitions) ================= */
+
+/* Bold (Decoupled Hover + Smooth Active Lock State Transition) */
+.tx-bold-group {
+  transform-origin: 12px 12px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.tx-bold-heavy {
+  fill: none;
+  stroke: var(--ic-accent);
+  stroke-width: calc(var(--ic-sw) + 1.25);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity calc(280ms * var(--ic-speed)) ease, stroke calc(240ms * var(--ic-speed)) ease;
+}
+[data-style="outline"] .tx-bold-heavy { stroke: var(--ic-stroke); }
+.tx-bold-glyph { transition: stroke calc(240ms * var(--ic-speed)) ease; }
+.tx-standalone:hover .tx-bold-group { animation: tx-bold-press calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-bold-heavy { animation: tx-bold-bloom calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-bold-glyph { animation: tx-bold-ink calc(560ms * var(--ic-speed)) ease-in-out forwards; }
+[data-style="outline"] .tx-standalone:hover .tx-bold-glyph { animation: none; }
+.tx-trigger.is-active .tx-bold-group { transform: scale(1.05); }
+.tx-trigger.is-active .tx-bold-heavy { opacity: 1; }
+.tx-trigger.is-active .tx-bold-glyph { stroke: var(--ic-accent); }
+[data-style="outline"] .tx-trigger.is-active .tx-bold-glyph { stroke: var(--ic-stroke); }
+@keyframes tx-bold-press {
+  0%   { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  46%  { transform: scale(1.065); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scale(1); }
+}
+@keyframes tx-bold-bloom {
+  0%   { opacity: 0; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  46%  { opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { opacity: 0; }
+}
+@keyframes tx-bold-ink {
+  0%   { stroke: var(--ic-stroke); }
+  46%  { stroke: var(--ic-accent); }
+  100% { stroke: var(--ic-stroke); }
+}
+
+/* Refresh — unbroken single-arc 360deg rotation */
+.tx-refresh-spin, .tx-refresh-dip { transform-origin: 12px 12px; will-change: transform; }
+.tx-trigger.is-playing .tx-refresh-spin,
+.tx-standalone:hover .tx-refresh-spin { animation: tx-refresh-rot calc(620ms * var(--ic-speed)) cubic-bezier(0.42, 0, 0.18, 1) forwards; }
+.tx-trigger.is-playing .tx-refresh-dip,
+.tx-standalone:hover .tx-refresh-dip { animation: tx-refresh-breath calc(620ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-refresh-head1,
+.tx-trigger.is-playing .tx-refresh-arc1,
+.tx-standalone:hover .tx-refresh-head1,
+.tx-standalone:hover .tx-refresh-arc1 { animation: tx-stroke-accent-flash calc(620ms * var(--ic-speed)) ease-in-out forwards; }
+[data-style="outline"] .tx-trigger.is-playing .tx-refresh-head1,
+[data-style="outline"] .tx-trigger.is-playing .tx-refresh-arc1 { animation: none; }
+@keyframes tx-refresh-rot { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes tx-refresh-breath {
+  0%   { transform: scale(1); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  48%  { transform: scale(0.935); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  100% { transform: scale(1); }
+}
+@keyframes tx-stroke-accent-flash {
+  0%   { stroke: var(--ic-stroke); }
+  42%  { stroke: var(--ic-accent); }
+  74%  { stroke: var(--ic-accent); }
+  100% { stroke: var(--ic-stroke); }
+}
+
+/* Search — smooth zoom in & out */
+.tx-search-rig { transform-origin: 11.5px 11.5px; will-change: transform; }
+.tx-search-glint { opacity: 0.48; }
+.tx-trigger.is-playing .tx-search-rig,
+.tx-standalone:hover .tx-search-rig { animation: tx-search-zoom calc(620ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-search-glint,
+.tx-standalone:hover .tx-search-glint { animation: tx-search-glint-bloom calc(620ms * var(--ic-speed)) ease-in-out forwards; }
+@keyframes tx-search-zoom {
+  0%   { transform: scale(1); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  38%  { transform: scale(1.13); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  74%  { transform: scale(0.94); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  100% { transform: scale(1); }
+}
+@keyframes tx-search-glint-bloom {
+  0%   { opacity: 0.48; }
+  42%  { opacity: 1; }
+  100% { opacity: 0.48; }
+}
+
+/* Workspace Folder — true masked flap occlusion + Unified Spring Open/Closed State Toggle */
+.tx-folder-flap {
+  transform-origin: 12px 19.5px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.tx-folder-sheet {
+  transform: translateY(0px);
+  will-change: transform;
+  transition: transform calc(400ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1);
+}
+.tx-folder-sheet-body { fill: var(--ic-accent); stroke: none; }
+.tx-folder-sheet-line { fill: none; stroke: var(--ic-paper); stroke-width: 1.3; stroke-linecap: round; }
+[data-style="outline"] .tx-folder-sheet-body { fill: none; stroke: var(--ic-stroke); stroke-width: calc(var(--ic-sw) * 0.88); stroke-linejoin: round; }
+[data-style="outline"] .tx-folder-sheet-line { stroke: var(--ic-stroke); stroke-width: calc(var(--ic-sw) * 0.72); }
+.tx-trigger.is-active .tx-folder-flap { transform: scaleY(0.84) skewX(-4deg); }
+.tx-trigger.is-active .tx-folder-sheet { transform: translateY(-4.1px); }
+.tx-standalone:hover .tx-folder-flap { animation: tx-flap-open calc(580ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-folder-sheet { animation: tx-sheet-peek calc(580ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-flap-open {
+  0%   { transform: scaleY(1) skewX(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scaleY(0.84) skewX(-4deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleY(1) skewX(0deg); }
+}
+@keyframes tx-sheet-peek {
+  0%   { transform: translateY(0px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateY(-4.1px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateY(0px); }
+}
+
+/* Split View (Unified Spring Left/Right Focus State Toggle) */
+.tx-split-wash, .tx-split-ribbon, .tx-split-seam {
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.tx-trigger.is-active .tx-split-wash, .tx-trigger.is-active .tx-split-ribbon { transform: translateX(-9px); }
+.tx-standalone:hover .tx-split-seam { animation: tx-split-seam-glide calc(540ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-split-ribbon,
+.tx-standalone:hover .tx-split-wash { animation: tx-split-rib-L calc(540ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-split-seam-glide {
+  0%   { transform: translateX(0px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  46%  { transform: translateX(-2.0px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateX(0px); }
+}
+@keyframes tx-split-rib-L {
+  0%   { transform: translateX(0px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  44%  { transform: translateX(-9px); animation-timing-function: linear; }
+  62%  { transform: translateX(-9px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateX(0px); }
+}
+
+/* Layout Switch (Unified Spring Modern <-> Bookshelf State Toggle) */
+.tx-lay-side-wash, .tx-lay-pill-side, .tx-lay-line-side {
+  opacity: 0;
+  transform: translateX(-4.2px);
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(260ms * var(--ic-speed)) ease;
+}
+.tx-lay-top-wash, .tx-lay-pill-top, .tx-lay-line-top {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(260ms * var(--ic-speed)) ease;
+}
+.tx-trigger.is-active .tx-lay-top-wash, .tx-trigger.is-active .tx-lay-pill-top, .tx-trigger.is-active .tx-lay-line-top { opacity: 0; transform: translateY(-3.6px); }
+.tx-trigger.is-active .tx-lay-side-wash, .tx-trigger.is-active .tx-lay-pill-side, .tx-trigger.is-active .tx-lay-line-side { opacity: 1; transform: translateX(0); }
+.tx-standalone:hover .tx-lay-top-wash,
+.tx-standalone:hover .tx-lay-pill-top,
+.tx-standalone:hover .tx-lay-line-top { animation: tx-lay-top-out calc(640ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-lay-side-wash,
+.tx-standalone:hover .tx-lay-pill-side,
+.tx-standalone:hover .tx-lay-line-side { animation: tx-lay-side-in calc(640ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-lay-top-out {
+  0%   { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  36%  { opacity: 0; transform: translateY(-3.5px); animation-timing-function: linear; }
+  66%  { opacity: 0; transform: translateY(-3.5px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes tx-lay-side-in {
+  0%   { opacity: 0; transform: translateX(-4px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  38%  { opacity: 1; transform: translateX(0); animation-timing-function: linear; }
+  66%  { opacity: 1; transform: translateX(0); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { opacity: 0; transform: translateX(-4px); }
+}
+
+/* Table Grid */
+.tx-table-cell-bg { fill: var(--ic-accent); opacity: 0.16; }
+.tx-table-focus { fill: none; stroke: var(--ic-accent); stroke-width: calc(var(--ic-sw) + 0.15); stroke-linejoin: round; }
+.tx-trigger.is-playing .tx-table-focus,
+.tx-trigger.is-playing .tx-table-cell-bg,
+.tx-standalone:hover .tx-table-focus,
+.tx-standalone:hover .tx-table-cell-bg { animation: tx-tbl-step calc(660ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-tbl-step {
+  0%   { transform: translate(0px, 0px); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  32%  { transform: translate(5.8px, 0px); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  64%  { transform: translate(5.8px, 6.1px); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  100% { transform: translate(0px, 0px); }
+}
+
+/* Origami Markdown Doc */
+.tx-doc-fold { transform-origin: 16.5px 5.5px; }
+.tx-doc-l1 { stroke-dasharray: 6; stroke-dashoffset: 0; }
+.tx-doc-l2 { stroke-dasharray: 9; stroke-dashoffset: 0; }
+.tx-doc-l3 { stroke-dasharray: 7; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-doc-fold,
+.tx-standalone:hover .tx-doc-fold { animation: tx-doc-crease calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-doc-l1, .tx-standalone:hover .tx-doc-l1 { animation: tx-draw-l1 calc(560ms * var(--ic-speed)) ease-out forwards; }
+.tx-trigger.is-playing .tx-doc-l2, .tx-standalone:hover .tx-doc-l2 { animation: tx-draw-l2 calc(560ms * var(--ic-speed)) ease-out forwards; }
+.tx-trigger.is-playing .tx-doc-l3, .tx-standalone:hover .tx-doc-l3 { animation: tx-draw-l3 calc(560ms * var(--ic-speed)) ease-out forwards; }
+@keyframes tx-doc-crease {
+  0%   { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  38%  { transform: scale(0.86) translate(0.6px, -0.6px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scale(1); }
+}
+@keyframes tx-draw-l1 { 0% { stroke-dashoffset: 6; } 36% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+@keyframes tx-draw-l2 { 0%, 16% { stroke-dashoffset: 9; } 62% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+@keyframes tx-draw-l3 { 0%, 34% { stroke-dashoffset: 7; } 84% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+
+/* Settings Gear */
+.tx-gear-spin, .tx-gear-hub { transform-origin: 12px 12px; will-change: transform; }
+.tx-trigger.is-playing .tx-gear-spin,
+.tx-standalone:hover .tx-gear-spin { animation: tx-gear-step calc(540ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1) forwards; }
+.tx-trigger.is-playing .tx-gear-hub,
+.tx-standalone:hover .tx-gear-hub { animation: tx-gear-bloom calc(540ms * var(--ic-speed)) ease-in-out forwards; }
+@keyframes tx-gear-step { 0% { transform: rotate(0deg); } 100% { transform: rotate(45deg); } }
+@keyframes tx-gear-bloom { 0% { transform: scale(1); } 48% { transform: scale(1.18); } 100% { transform: scale(1); } }
+
+/* ================= 02. WORKBENCH SHELL & WINDOW CONTROLS ================= */
+
+.tx-exp-back { transform-origin: 14px 10px; }
+.tx-trigger.is-playing .tx-exp-back, .tx-standalone:hover .tx-exp-back { animation: tx-fan-ur calc(540ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-fan-ur {
+  0%   { transform: translate(0, 0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translate(1.4px, -1.2px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translate(0, 0); }
+}
+
+.tx-tbx-lid { transform-origin: 12px 8px; }
+.tx-tbx-clasp { transform-origin: 12px 12.9px; }
+.tx-trigger.is-playing .tx-tbx-lid, .tx-standalone:hover .tx-tbx-lid { animation: tx-nudge-up-sm calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-tbx-clasp, .tx-standalone:hover .tx-tbx-clasp { animation: tx-gear-bloom calc(520ms * var(--ic-speed)) ease-in-out forwards; }
+@keyframes tx-nudge-up-sm {
+  0%   { transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateY(-1.5px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateY(0); }
+}
+
+.tx-out-l1, .tx-out-l2, .tx-out-l3 { stroke-dasharray: 14; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-out-l1, .tx-standalone:hover .tx-out-l1 { animation: tx-draw-14-a calc(540ms * var(--ic-speed)) ease-out forwards; }
+.tx-trigger.is-playing .tx-out-l2, .tx-standalone:hover .tx-out-l2 { animation: tx-draw-14-b calc(540ms * var(--ic-speed)) ease-out forwards; }
+.tx-trigger.is-playing .tx-out-l3, .tx-standalone:hover .tx-out-l3 { animation: tx-draw-14-c calc(540ms * var(--ic-speed)) ease-out forwards; }
+@keyframes tx-draw-14-a { 0% { stroke-dashoffset: 14; } 38% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+@keyframes tx-draw-14-b { 0%, 15% { stroke-dashoffset: 14; } 64% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+@keyframes tx-draw-14-c { 0%, 30% { stroke-dashoffset: 14; } 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+
+/* Zen Focus (Unified Spring Active Expanded State Toggle) */
+.tx-zen-dot {
+  transform-origin: 12px 12px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+.tx-zen-core {
+  transform-origin: 12px 12px;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(260ms * var(--ic-speed)) ease;
+}
+.tx-zen-tl, .tx-zen-tr, .tx-zen-bl, .tx-zen-br {
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), stroke calc(240ms * var(--ic-speed)) ease;
+}
+.tx-trigger.is-active .tx-zen-tl { transform: translate(-1.35px, -1.35px); stroke: var(--ic-accent); }
+.tx-trigger.is-active .tx-zen-tr { transform: translate(1.35px, -1.35px); stroke: var(--ic-accent); }
+.tx-trigger.is-active .tx-zen-bl { transform: translate(-1.35px, 1.35px); stroke: var(--ic-accent); }
+.tx-trigger.is-active .tx-zen-br { transform: translate(1.35px, 1.35px); stroke: var(--ic-accent); }
+.tx-trigger.is-active .tx-zen-core { transform: scale(1.14); }
+[data-style="outline"] .tx-trigger.is-active .tx-zen-tl,
+[data-style="outline"] .tx-trigger.is-active .tx-zen-tr,
+[data-style="outline"] .tx-trigger.is-active .tx-zen-bl,
+[data-style="outline"] .tx-trigger.is-active .tx-zen-br { stroke: var(--ic-stroke); }
+.tx-trigger.is-active .tx-zen-dot { transform: scale(1.28); }
+.tx-standalone:hover .tx-zen-tl { animation: tx-zen-tl calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-zen-tr { animation: tx-zen-tr calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-zen-bl { animation: tx-zen-bl calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-zen-br { animation: tx-zen-br calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-zen-dot { animation: tx-gear-bloom calc(560ms * var(--ic-speed)) ease-in-out forwards; }
+@keyframes tx-zen-tl { 0% { transform: translate(0,0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translate(-1.3px,-1.3px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translate(0,0); } }
+@keyframes tx-zen-tr { 0% { transform: translate(0,0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translate(1.3px,-1.3px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translate(0,0); } }
+@keyframes tx-zen-bl { 0% { transform: translate(0,0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translate(-1.3px,1.3px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translate(0,0); } }
+@keyframes tx-zen-br { 0% { transform: translate(0,0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translate(1.3px,1.3px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translate(0,0); } }
+
+/* Spotlight Writing (#109 — Unified Spring Active Focus Band + Left Iris Rail + Dimmed Context) */
+.tx-spot-rail {
+  transform-origin: 4.2px 12.0px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1), stroke calc(240ms * var(--ic-speed)) ease;
+}
+.tx-spot-band {
+  transform-origin: 6.2px 12.0px;
+  opacity: 0.72;
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(260ms * var(--ic-speed)) ease;
+}
+.tx-spot-mid {
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.tx-spot-top {
+  transform-origin: 7.8px 4.6px;
+  opacity: 0.42;
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(260ms * var(--ic-speed)) ease;
+}
+.tx-spot-bot {
+  transform-origin: 7.8px 19.4px;
+  opacity: 0.42;
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(260ms * var(--ic-speed)) ease;
+}
+.tx-trigger.is-active .tx-spot-rail { transform: scaleY(1.1); }
+.tx-trigger.is-active .tx-spot-band { transform: scaleX(1.03); opacity: 1; }
+.tx-trigger.is-active .tx-spot-mid { transform: translateX(0.45px); }
+.tx-trigger.is-active .tx-spot-m1 { stroke: var(--ic-accent); }
+[data-style="outline"] .tx-trigger.is-active .tx-spot-m1 { stroke: var(--ic-stroke); }
+.tx-trigger.is-active .tx-spot-top { transform: translateY(-0.55px) scaleX(0.84); opacity: 0.24; }
+.tx-trigger.is-active .tx-spot-bot { transform: translateY(0.55px) scaleX(0.84); opacity: 0.24; }
+.tx-standalone:hover .tx-spot-rail { animation: tx-spot-rail-glow calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-spot-band { animation: tx-spot-band-lit calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-spot-top { animation: tx-spot-top-dim calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-spot-bot { animation: tx-spot-bot-dim calc(560ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-spot-rail-glow {
+  0%   { transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scaleY(1.1); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleY(1); }
+}
+@keyframes tx-spot-band-lit {
+  0%   { transform: scaleX(1); opacity: 0.72; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scaleX(1.03); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleX(1); opacity: 0.72; }
+}
+@keyframes tx-spot-top-dim {
+  0%   { transform: translateY(0) scaleX(1); opacity: 0.42; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateY(-0.55px) scaleX(0.84); opacity: 0.24; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateY(0) scaleX(1); opacity: 0.42; }
+}
+@keyframes tx-spot-bot-dim {
+  0%   { transform: translateY(0) scaleX(1); opacity: 0.42; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateY(0.55px) scaleX(0.84); opacity: 0.24; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateY(0) scaleX(1); opacity: 0.42; }
+}
+
+/* Typewriter Mode (#48 — Unified Spring Active Center-Row Lock + Symmetrical Inward Chevrons) */
+.tx-tw-top, .tx-tw-bot {
+  opacity: 0.62;
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1), opacity calc(240ms * var(--ic-speed)) ease;
+}
+.tx-tw-chev-t, .tx-tw-chev-b {
+  transition: stroke calc(240ms * var(--ic-speed)) ease;
+}
+.tx-tw-band {
+  transform-origin: 12.0px 12.0px;
+  opacity: 0.74;
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(260ms * var(--ic-speed)) ease;
+}
+.tx-tw-line {
+  transition: stroke calc(240ms * var(--ic-speed)) ease;
+}
+.tx-tw-caret {
+  transform-origin: 18.6px 12.0px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.28, 0.64, 1);
+}
+.tx-trigger.is-active .tx-tw-top { transform: translateY(1.15px); opacity: 1; }
+.tx-trigger.is-active .tx-tw-bot { transform: translateY(-1.15px); opacity: 1; }
+.tx-trigger.is-active .tx-tw-chev-t,
+.tx-trigger.is-active .tx-tw-chev-b { stroke: var(--ic-accent); }
+.tx-trigger.is-active .tx-tw-line { stroke: var(--ic-accent); }
+[data-style="outline"] .tx-trigger.is-active .tx-tw-chev-t,
+[data-style="outline"] .tx-trigger.is-active .tx-tw-chev-b,
+[data-style="outline"] .tx-trigger.is-active .tx-tw-line { stroke: var(--ic-stroke); }
+.tx-trigger.is-active .tx-tw-band { transform: scaleX(1.04); opacity: 1; }
+.tx-trigger.is-active .tx-tw-caret { transform: scaleY(1.12); }
+.tx-standalone:hover .tx-tw-top { animation: tx-tw-in-t calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-tw-bot { animation: tx-tw-in-b calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-tw-band { animation: tx-tw-band-lock calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-tw-caret { animation: tx-tw-caret-pop calc(560ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-tw-in-t {
+  0%   { transform: translateY(0); opacity: 0.62; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateY(1.15px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateY(0); opacity: 0.62; }
+}
+@keyframes tx-tw-in-b {
+  0%   { transform: translateY(0); opacity: 0.62; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateY(-1.15px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateY(0); opacity: 0.62; }
+}
+@keyframes tx-tw-band-lock {
+  0%   { transform: scaleX(1); opacity: 0.74; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scaleX(1.04); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleX(1); opacity: 0.74; }
+}
+@keyframes tx-tw-caret-pop {
+  0%   { transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scaleY(1.12); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleY(1); }
+}
+
+/* Sidebar Toggle (Unified Spring Expanded <-> Collapsed State Transition) */
+.tx-sb-seam, .tx-sb-pane, .tx-sb-item {
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(240ms * var(--ic-speed)) ease;
+}
+.tx-trigger.is-active .tx-sb-seam,
+.tx-trigger.is-active .tx-sb-pane { transform: translateX(-4.6px); }
+.tx-trigger.is-active .tx-sb-item { transform: translateX(-4.6px); opacity: 0; }
+.tx-standalone:hover .tx-sb-seam, .tx-standalone:hover .tx-sb-pane, .tx-standalone:hover .tx-sb-item { animation: tx-nudge-left calc(540ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-nudge-left {
+  0%   { transform: translateX(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateX(-2.2px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateX(0); }
+}
+
+.tx-trigger.is-playing .tx-lm-tab, .tx-standalone:hover .tx-lm-tab { animation: tx-slide-r6 calc(560ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-slide-r6 {
+  0%   { transform: translateX(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  46%  { transform: translateX(7.8px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateX(0); }
+}
+
+.tx-trigger.is-playing .tx-lb-pill, .tx-standalone:hover .tx-lb-pill { animation: tx-slide-d5 calc(560ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-slide-d5 {
+  0%   { transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  46%  { transform: translateY(5.6px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateY(0); }
+}
+
+/* Split Vertical (Unified Spring Bottom <-> Top Focus State Toggle) */
+.tx-sv-wash, .tx-sv-ribbon, .tx-sv-seam {
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.tx-trigger.is-active .tx-sv-wash, .tx-trigger.is-active .tx-sv-ribbon { transform: translateY(-7.8px); }
+.tx-standalone:hover .tx-sv-wash, .tx-standalone:hover .tx-sv-ribbon { animation: tx-sv-up calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-sv-seam { animation: tx-nudge-up-sm calc(560ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-sv-up {
+  0%   { transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  44%  { transform: translateY(-7.8px); animation-timing-function: linear; }
+  62%  { transform: translateY(-7.8px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateY(0); }
+}
+
+/* 2.1 Window Minimize — Origami Folded Sheet Flattens Smoothly onto Horizontal Dock Bar */
+.tx-wmin-sheet { transform-origin: 12px 16.2px; will-change: transform; }
+.tx-wmin-bar { transform-origin: 12px 16.2px; }
+.tx-trigger.is-playing .tx-wmin-sheet, .tx-standalone:hover .tx-wmin-sheet { animation: tx-wmin-foldflat calc(620ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-wmin-bar, .tx-standalone:hover .tx-wmin-bar { animation: tx-wmin-bar-catch calc(620ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-wmin-foldflat {
+  0%   { transform: scaleY(1); opacity: 1; animation-timing-function: cubic-bezier(0.32, 0, 0.25, 1); }
+  46%  { transform: scaleY(0.08); opacity: 0.2; animation-timing-function: linear; }
+  58%  { transform: scaleY(0.08); opacity: 0.2; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+@keyframes tx-wmin-bar-catch {
+  0%   { transform: translateY(0); animation-timing-function: cubic-bezier(0.32, 0, 0.25, 1); }
+  48%  { transform: translateY(0.8px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  100% { transform: translateY(0); }
+}
+
+/* 2.2 Window Maximize <-> Exact #20 Windowed Restore (Unified Spring Morph + Zero-Bleed Mask) */
+.tx-wmax-front {
+  transform-origin: 4.8px 19.2px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.tx-wmax-front-wash {
+  opacity: 1;
+  transition: opacity calc(260ms * var(--ic-speed)) ease;
+}
+.tx-wmax-back {
+  opacity: 0;
+  transform: translate(-3.2px, 3.2px) scale(0.88);
+  transform-origin: 14px 10px;
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(240ms * var(--ic-speed)) ease;
+}
+.tx-wmax-corner {
+  transform-origin: 15.2px 8.8px;
+  opacity: 1;
+  transform: scale(1);
+  transition: transform calc(260ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1), opacity calc(200ms * var(--ic-speed)) ease;
+}
+.tx-wmax-restore-bar {
+  transform-origin: 10.1px 10.8px;
+  opacity: 0;
+  transform: scaleX(0.3);
+  transition: transform calc(300ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) 0ms, opacity calc(180ms * var(--ic-speed)) ease 0ms;
+}
+.tx-trigger.is-active .tx-wmax-front { transform: translate(-0.6px, 0.4px) scale(0.81944); }
+.tx-trigger.is-active .tx-wmax-front-wash { opacity: 0.55; }
+.tx-trigger.is-active .tx-wmax-back { opacity: 1; transform: translate(0px, 0px) scale(1); }
+.tx-trigger.is-active .tx-wmax-corner { opacity: 0; transform: scale(0.5); }
+.tx-trigger.is-active .tx-wmax-restore-bar {
+  opacity: 1;
+  transform: scaleX(1);
+  transition: transform calc(360ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1) calc(80ms * var(--ic-speed)), opacity calc(220ms * var(--ic-speed)) ease calc(80ms * var(--ic-speed));
+}
+.tx-standalone:hover .tx-wmax-hover { animation: tx-stateful-hover-breathe calc(480ms * var(--ic-speed)) linear forwards; }
+
+/* 2.3 Window Close — Turns Danger Red in BOTH Duotone & Outline, Draws Outward from Center to 4 Corners */
+.tx-wclose-arm { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-wclose-arm,
+.tx-standalone:hover .tx-wclose-arm,
+[data-style="outline"] .tx-trigger.is-playing .tx-wclose-arm,
+[data-style="outline"] .tx-standalone:hover .tx-wclose-arm {
+  animation: tx-wclose-radiate calc(580ms * var(--ic-speed)) linear forwards;
+}
+.tx-trigger.is-playing .tx-wclose-wash,
+.tx-standalone:hover .tx-wclose-wash {
+  animation: tx-wclose-wash-red calc(580ms * var(--ic-speed)) ease-in-out forwards;
+}
+@keyframes tx-wclose-radiate {
+  0%   { stroke-dashoffset: 96; stroke: var(--ic-danger); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  62%  { stroke-dashoffset: 0; stroke: var(--ic-danger); animation-timing-function: ease-in-out; }
+  84%  { stroke-dashoffset: 0; stroke: var(--ic-danger); animation-timing-function: ease-out; }
+  100% { stroke-dashoffset: 0; stroke: var(--ic-stroke); }
+}
+@keyframes tx-wclose-wash-red {
+  0%   { fill: var(--ic-wash); }
+  25%  { fill: var(--ic-danger-wash); }
+  82%  { fill: var(--ic-danger-wash); }
+  100% { fill: var(--ic-wash); }
+}
+
+@keyframes tx-nudge-down-sm {
+  0%   { transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateY(2.0px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateY(0); }
+}
+@keyframes tx-scale-up-sm {
+  0%   { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scale(1.09); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scale(1); }
+}
+@keyframes tx-scale-down-sm {
+  0%   { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scale(0.88); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scale(1); }
+}
+
+/* ================= 03. NAVIGATION & WORKSPACE ================= */
+
+.tx-plus-spin, .tx-close-spin { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-plus-spin, .tx-standalone:hover .tx-plus-spin { animation: tx-rot-90 calc(520ms * var(--ic-speed)) cubic-bezier(0.34, 1.22, 0.64, 1) forwards; }
+.tx-trigger.is-playing .tx-close-spin, .tx-standalone:hover .tx-close-spin { animation: tx-rot-90 calc(520ms * var(--ic-speed)) cubic-bezier(0.34, 1.18, 0.64, 1) forwards; }
+@keyframes tx-rot-90 { 0% { transform: rotate(0deg); } 100% { transform: rotate(90deg); } }
+
+/* Chevrons with Unified Spring State Flip Transitions (180deg Expand/Collapse & 90deg Fold/Unfold) */
+.tx-chev-d-flip, .tx-chev-r-flip {
+  transform-origin: 12px 12px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1);
+}
+.tx-trigger.is-active .tx-chev-d-flip { transform: rotate(180deg); }
+.tx-trigger.is-active .tx-chev-r-flip { transform: rotate(90deg); }
+.tx-trigger.is-playing .tx-chev-d, .tx-standalone:hover .tx-chev-d { animation: tx-nudge-down-sm calc(480ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-chev-r, .tx-standalone:hover .tx-chev-r { animation: tx-nudge-right-sm calc(480ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-nudge-right-sm {
+  0%   { transform: translateX(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateX(2.0px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateX(0); }
+}
+
+.tx-fopen-flap { transform-origin: 12px 19px; }
+.tx-trigger.is-playing .tx-fopen-flap, .tx-standalone:hover .tx-fopen-flap { animation: tx-fopen-tilt calc(560ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-fopen-tilt {
+  0%   { transform: scaleY(1) skewX(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scaleY(0.86) skewX(-5deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleY(1) skewX(0deg); }
+}
+
+.tx-lift-subtle { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-lift-subtle, .tx-standalone:hover .tx-lift-subtle { animation: tx-nudge-up-sm calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-fplus-badge { transform-origin: 12px 13.2px; }
+.tx-docplus-badge { transform-origin: 11.9px 14.2px; }
+.tx-trigger.is-playing .tx-fplus-badge, .tx-standalone:hover .tx-fplus-badge,
+.tx-trigger.is-playing .tx-docplus-badge, .tx-standalone:hover .tx-docplus-badge { animation: tx-rot-90 calc(520ms * var(--ic-speed)) cubic-bezier(0.34, 1.22, 0.64, 1) forwards; }
+
+.tx-trash-lid { transform-origin: 18px 6.6px; }
+.tx-trigger.is-playing .tx-trash-lid, .tx-standalone:hover .tx-trash-lid { animation: tx-lid-open calc(560ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-lid-open {
+  0%   { transform: rotate(0deg) translateY(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: rotate(14deg) translateY(-0.8px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: rotate(0deg) translateY(0); }
+}
+
+.tx-cmd-pulse { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-cmd-pulse, .tx-standalone:hover .tx-cmd-pulse { animation: tx-scale-up-sm calc(540ms * var(--ic-speed)) linear forwards; }
+
+.tx-hist-arc, .tx-hist-hand { transform-origin: 12.2px 12px; }
+.tx-trigger.is-playing .tx-hist-arc, .tx-standalone:hover .tx-hist-arc { animation: tx-rock-ccw calc(580ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-hist-hand, .tx-standalone:hover .tx-hist-hand { animation: tx-rock-cw calc(580ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-rock-ccw {
+  0%   { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: rotate(-28deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes tx-rock-cw {
+  0%   { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: rotate(22deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: rotate(0deg); }
+}
+
+.tx-trigger.is-playing .tx-bc-1, .tx-standalone:hover .tx-bc-1 { animation: tx-nudge-right-sm calc(500ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-bc-2, .tx-standalone:hover .tx-bc-2 { animation: tx-nudge-right-sm calc(500ms * var(--ic-speed)) linear 60ms forwards; }
+.tx-trigger.is-playing .tx-bc-3, .tx-standalone:hover .tx-bc-3 { animation: tx-nudge-right-sm calc(500ms * var(--ic-speed)) linear 120ms forwards; }
+
+.tx-odocs-back { transform-origin: 14px 9px; }
+.tx-trigger.is-playing .tx-odocs-back, .tx-standalone:hover .tx-odocs-back { animation: tx-fan-ur calc(540ms * var(--ic-speed)) linear forwards; }
+
+/* ================= 04. MARKDOWN & SLASH BLOCKS ================= */
+
+.tx-rm-l1, .tx-rm-l2, .tx-rm-l3 { stroke-dasharray: 12; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-rm-l1, .tx-standalone:hover .tx-rm-l1 { animation: tx-draw-14-a calc(540ms * var(--ic-speed)) ease-out forwards; }
+.tx-trigger.is-playing .tx-rm-l2, .tx-standalone:hover .tx-rm-l2 { animation: tx-draw-14-b calc(540ms * var(--ic-speed)) ease-out forwards; }
+.tx-trigger.is-playing .tx-rm-l3, .tx-standalone:hover .tx-rm-l3 { animation: tx-draw-14-c calc(540ms * var(--ic-speed)) ease-out forwards; }
+
+.tx-trigger.is-playing .tx-src-chev, .tx-standalone:hover .tx-src-chev { animation: tx-nudge-right-sm calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-src-cur, .tx-standalone:hover .tx-src-cur { animation: tx-blink-soft calc(520ms * var(--ic-speed)) ease-in-out forwards; }
+@keyframes tx-blink-soft { 0% { opacity: 1; } 35% { opacity: 0.25; } 70% { opacity: 1; } 100% { opacity: 1; } }
+
+/* Italic (Unified Spring Active Slant State Toggle) */
+.tx-italic-lean {
+  transform-origin: 12px 12px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.22, 0.64, 1);
+}
+.tx-italic-lean .tx-stroke { transition: stroke calc(240ms * var(--ic-speed)) ease; }
+.tx-trigger.is-active .tx-italic-lean { transform: skewX(-11deg) scale(1.04); }
+.tx-trigger.is-active .tx-italic-lean .tx-stroke { stroke: var(--ic-accent); }
+[data-style="outline"] .tx-trigger.is-active .tx-italic-lean .tx-stroke { stroke: var(--ic-stroke); }
+.tx-standalone:hover .tx-italic-lean { animation: tx-lean-r calc(520ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-lean-r {
+  0%   { transform: skewX(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: skewX(-10deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: skewX(0deg); }
+}
+
+/* Strikethrough (Unified Spring Sweep Off -> On State Toggle, Non-Inverted) */
+.tx-strike-s {
+  transform-origin: 12px 12px;
+  transition: transform calc(360ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(260ms * var(--ic-speed)) ease;
+}
+.tx-strike-base {
+  opacity: 0.72;
+  transition: opacity calc(240ms * var(--ic-speed)) ease;
+}
+.tx-strike-wash {
+  transform-origin: 4.0px 12.0px;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(240ms * var(--ic-speed)) ease;
+}
+.tx-strike-active {
+  transform-origin: 3.8px 12.0px;
+  transform: scaleX(0);
+  opacity: 0;
+  stroke-width: calc(var(--ic-sw) + 0.45);
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(220ms * var(--ic-speed)) ease;
+}
+.tx-trigger.is-active .tx-strike-s { opacity: 0.62; transform: scale(0.95); }
+.tx-trigger.is-active .tx-strike-base { opacity: 0; }
+.tx-trigger.is-active .tx-strike-wash { transform: scaleX(1); opacity: 1; }
+.tx-trigger.is-active .tx-strike-active { transform: scaleX(1); opacity: 1; }
+.tx-standalone:hover .tx-strike-active { animation: tx-strike-preview calc(560ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-strike-preview {
+  0%   { transform: scaleX(0); opacity: 0; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  48%  { transform: scaleX(1); opacity: 1; animation-timing-function: linear; }
+  66%  { transform: scaleX(1); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleX(0); opacity: 0; }
+}
+.tx-head-bar, .tx-hr-sweep { stroke-dasharray: 18; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-head-bar, .tx-standalone:hover .tx-head-bar,
+.tx-trigger.is-playing .tx-hr-sweep, .tx-standalone:hover .tx-hr-sweep { animation: tx-draw-18 calc(520ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes tx-draw-18 { 0% { stroke-dashoffset: 18; } 100% { stroke-dashoffset: 0; } }
+
+.tx-trigger.is-playing .tx-code-l, .tx-standalone:hover .tx-code-l { animation: tx-nudge-left-sm calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-code-r, .tx-standalone:hover .tx-code-r { animation: tx-nudge-right-sm calc(520ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-nudge-left-sm {
+  0%   { transform: translateX(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translateX(-1.5px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateX(0); }
+}
+
+.tx-trigger.is-playing .tx-link-a, .tx-standalone:hover .tx-link-a { animation: tx-diag-in-a calc(540ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-link-b, .tx-standalone:hover .tx-link-b { animation: tx-diag-in-b calc(540ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-diag-in-a { 0% { transform: translate(0,0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translate(-1.0px, 1.0px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translate(0,0); } }
+@keyframes tx-diag-in-b { 0% { transform: translate(0,0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translate(1.0px, -1.0px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translate(0,0); } }
+
+.tx-bul-1 { transform-origin: 5.4px 7.2px; }
+.tx-bul-2 { transform-origin: 5.4px 12.0px; }
+.tx-bul-3 { transform-origin: 5.4px 16.8px; }
+.tx-trigger.is-playing .tx-bul-1, .tx-standalone:hover .tx-bul-1 { animation: tx-gear-bloom calc(420ms * var(--ic-speed)) ease-in-out forwards; }
+.tx-trigger.is-playing .tx-bul-2, .tx-standalone:hover .tx-bul-2 { animation: tx-gear-bloom calc(420ms * var(--ic-speed)) ease-in-out 70ms forwards; }
+.tx-trigger.is-playing .tx-bul-3, .tx-standalone:hover .tx-bul-3 { animation: tx-gear-bloom calc(420ms * var(--ic-speed)) ease-in-out 140ms forwards; }
+
+/* 3. Task Checkbox (Unified Spring Toggle) & Check Confirm (Full-Stroke Checkmark Draw) */
+.tx-tchk-box {
+  transform-origin: 12px 12px;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.tx-tchk-wash {
+  transform-origin: 12px 12px;
+  transform: scale(1);
+  opacity: 1;
+  transition: transform calc(360ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(240ms * var(--ic-speed)) ease;
+}
+.tx-tchk-mark {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.15, 0.64, 1), opacity calc(100ms * var(--ic-speed)) ease 0ms;
+}
+.tx-trigger.is-active .tx-tchk-box { transform: scale(0.95); }
+.tx-trigger.is-active .tx-tchk-wash { transform: scale(0.55); opacity: 0; }
+.tx-trigger.is-active .tx-tchk-mark {
+  stroke-dashoffset: 100;
+  opacity: 0;
+  transition: stroke-dashoffset calc(320ms * var(--ic-speed)) cubic-bezier(0.4, 0, 0.2, 1), opacity calc(90ms * var(--ic-speed)) ease calc(230ms * var(--ic-speed));
+}
+.tx-standalone:hover .tx-tchk-mark { animation: tx-chk-full-write calc(620ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-tchk-box { animation: tx-chk-pop calc(620ms * var(--ic-speed)) linear forwards; }
+
+.tx-chk-box { transform-origin: 12px 12px; }
+.tx-chk-draw { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-chk-draw,
+.tx-standalone:hover .tx-chk-draw { animation: tx-chk-full-write calc(620ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-chk-box,
+.tx-standalone:hover .tx-chk-box { animation: tx-chk-pop calc(620ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-chk-full-write {
+  0%   { stroke-dashoffset: 100; opacity: 0; animation-timing-function: linear; }
+  8%   { stroke-dashoffset: 100; opacity: 1; animation-timing-function: cubic-bezier(0.35, 0, 0.45, 1); }
+  38%  { stroke-dashoffset: 66; opacity: 1; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  84%  { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes tx-chk-pop {
+  0%, 70% { transform: scale(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  84%     { transform: scale(1.05); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100%    { transform: scale(1); }
+}
+
+.tx-quote-bar { transform-origin: 4.8px 12px; }
+.tx-trigger.is-playing .tx-quote-bar, .tx-standalone:hover .tx-quote-bar { animation: tx-scale-y-up calc(520ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-scale-y-up {
+  0%   { transform: scaleY(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scaleY(1.12); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleY(1); }
+}
+
+/* 1. Image — Pure Unbroken Circular Solar Orbit (Sets West Behind Mountain -> Rises East) */
+.tx-img-sun-orbit {
+  transform-origin: 12px 16px;
+  will-change: transform;
+}
+.tx-trigger.is-playing .tx-img-sun-orbit,
+.tx-standalone:hover .tx-img-sun-orbit {
+  animation: tx-sun-west-east calc(1120ms * var(--ic-speed)) cubic-bezier(0.36, 0, 0.24, 1) forwards;
+}
+@keyframes tx-sun-west-east {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); }
+}
+
+.tx-math-sig { stroke-dasharray: 46; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-math-sig, .tx-standalone:hover .tx-math-sig { animation: tx-draw-46 calc(580ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes tx-draw-46 { 0% { stroke-dashoffset: 46; } 100% { stroke-dashoffset: 0; } }
+
+/* 5. Drag Handle — 6 Dots Symmetric Tapered Spread (3 Distinct Row Amplitudes, Left/Right Mirrored) */
+.tx-trigger.is-playing .tx-dh-l1, .tx-standalone:hover .tx-dh-l1 { animation: tx-dh-left-1 calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-dh-r1, .tx-standalone:hover .tx-dh-r1 { animation: tx-dh-right-1 calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-dh-l2, .tx-standalone:hover .tx-dh-l2 { animation: tx-dh-left-2 calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-dh-r2, .tx-standalone:hover .tx-dh-r2 { animation: tx-dh-right-2 calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-dh-l3, .tx-standalone:hover .tx-dh-l3 { animation: tx-dh-left-3 calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-dh-r3, .tx-standalone:hover .tx-dh-r3 { animation: tx-dh-right-3 calc(560ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-dh-left-1  { 0% { transform: translateX(0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translateX(-2.2px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translateX(0); } }
+@keyframes tx-dh-right-1 { 0% { transform: translateX(0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translateX(2.2px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translateX(0); } }
+@keyframes tx-dh-left-2  { 0% { transform: translateX(0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translateX(-1.35px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translateX(0); } }
+@keyframes tx-dh-right-2 { 0% { transform: translateX(0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translateX(1.35px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translateX(0); } }
+@keyframes tx-dh-left-3  { 0% { transform: translateX(0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translateX(-0.6px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translateX(0); } }
+@keyframes tx-dh-right-3 { 0% { transform: translateX(0); animation-timing-function: cubic-bezier(0.25,1,0.5,1); } 45% { transform: translateX(0.6px); animation-timing-function: cubic-bezier(0.45,0,0.55,1); } 100% { transform: translateX(0); } }
+
+/* ================= 05. TABLES & TEXT TOOLBOX ================= */
+
+.tx-undo-rock, .tx-redo-rock { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-undo-rock, .tx-standalone:hover .tx-undo-rock { animation: tx-rock-ccw-sm calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-redo-rock, .tx-standalone:hover .tx-redo-rock { animation: tx-rock-cw-sm calc(520ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-rock-ccw-sm {
+  0%   { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: rotate(-14deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes tx-rock-cw-sm {
+  0%   { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: rotate(14deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: rotate(0deg); }
+}
+
+.tx-cut-top, .tx-cut-bot { transform-origin: 13.8px 12.0px; }
+.tx-trigger.is-playing .tx-cut-top, .tx-standalone:hover .tx-cut-top { animation: tx-snip-top calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-cut-bot, .tx-standalone:hover .tx-cut-bot { animation: tx-snip-bot calc(520ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-snip-top {
+  0%   { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: rotate(-12deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes tx-snip-bot {
+  0%   { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: rotate(12deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: rotate(0deg); }
+}
+
+.tx-trigger.is-playing .tx-copy-front, .tx-standalone:hover .tx-copy-front { animation: tx-copy-shift calc(540ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-copy-shift {
+  0%   { transform: translate(0, 0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: translate(1.3px, 1.3px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translate(0, 0); }
+}
+
+/* 4. Paste — Sequential Line-by-Line Drawing inside Card */
+.tx-paste-l1, .tx-paste-l2 { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-paste-l1, .tx-standalone:hover .tx-paste-l1 { animation: tx-paste-seq-1 calc(660ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-paste-l2, .tx-standalone:hover .tx-paste-l2 { animation: tx-paste-seq-2 calc(660ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-paste-seq-1 {
+  0%   { stroke-dashoffset: 100; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  44%  { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes tx-paste-seq-2 {
+  0%, 42% { stroke-dashoffset: 100; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  88%     { stroke-dashoffset: 0; }
+  100%    { stroke-dashoffset: 0; }
+}
+
+.tx-sel-frame, .tx-sel-inner { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-sel-frame, .tx-standalone:hover .tx-sel-frame { animation: tx-scale-down-sm calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-sel-inner, .tx-standalone:hover .tx-sel-inner { animation: tx-scale-up-sm calc(520ms * var(--ic-speed)) linear forwards; }
+
+/* 6 & 7. Row/Col Insert (Draw L->R / T->B) & Delete (Erase L->R / T->B) via Crisp <mask> Wipe */
+.tx-wipe-lr { transform-origin: 2.0px 12px; }
+.tx-wipe-tb { transform-origin: 12px 2.0px; }
+.tx-erase-lr { transform-origin: 22.0px 12px; }
+.tx-erase-tb { transform-origin: 12px 22.0px; }
+.tx-trigger.is-playing .tx-wipe-lr, .tx-standalone:hover .tx-wipe-lr { animation: tx-mask-wipe-x calc(620ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-wipe-tb, .tx-standalone:hover .tx-wipe-tb { animation: tx-mask-wipe-y calc(620ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-erase-lr, .tx-standalone:hover .tx-erase-lr { animation: tx-mask-erase-x calc(700ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-erase-tb, .tx-standalone:hover .tx-erase-tb { animation: tx-mask-erase-y calc(700ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-mask-wipe-x {
+  0%   { transform: scaleX(0); }
+  78%  { transform: scaleX(1); }
+  100% { transform: scaleX(1); }
+}
+@keyframes tx-mask-wipe-y {
+  0%   { transform: scaleY(0); }
+  78%  { transform: scaleY(1); }
+  100% { transform: scaleY(1); }
+}
+@keyframes tx-mask-erase-x {
+  0%   { transform: scaleX(1); opacity: 1; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  58%  { transform: scaleX(0); opacity: 1; animation-timing-function: linear; }
+  72%  { transform: scaleX(0); opacity: 0; animation-timing-function: ease-out; }
+  74%  { transform: scaleX(1); opacity: 0; animation-timing-function: ease-out; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+@keyframes tx-mask-erase-y {
+  0%   { transform: scaleY(1); opacity: 1; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  58%  { transform: scaleY(0); opacity: 1; animation-timing-function: linear; }
+  72%  { transform: scaleY(0); opacity: 0; animation-timing-function: ease-out; }
+  74%  { transform: scaleY(1); opacity: 0; animation-timing-function: ease-out; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+
+.tx-trigger.is-playing .tx-al-2, .tx-standalone:hover .tx-al-2 { animation: tx-nudge-left-sm calc(500ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-al-4, .tx-standalone:hover .tx-al-4 { animation: tx-nudge-left-sm calc(500ms * var(--ic-speed)) linear 60ms forwards; }
+.tx-ac-2, .tx-ac-4 { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-ac-2, .tx-standalone:hover .tx-ac-2 { animation: tx-scale-up-sm calc(500ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-ac-4, .tx-standalone:hover .tx-ac-4 { animation: tx-scale-up-sm calc(500ms * var(--ic-speed)) linear 60ms forwards; }
+.tx-trigger.is-playing .tx-ar-2, .tx-standalone:hover .tx-ar-2 { animation: tx-nudge-right-sm calc(500ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-ar-4, .tx-standalone:hover .tx-ar-4 { animation: tx-nudge-right-sm calc(500ms * var(--ic-speed)) linear 60ms forwards; }
+
+/* ================= 06. SEARCH & REPLACE ================= */
+
+.tx-trigger.is-playing .tx-rep-top, .tx-standalone:hover .tx-rep-top { animation: tx-nudge-right-sm calc(540ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-rep-bot, .tx-standalone:hover .tx-rep-bot { animation: tx-nudge-left-sm calc(540ms * var(--ic-speed)) linear forwards; }
+.tx-case-upper {
+  transform-origin: 7.6px 12px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1);
+}
+.tx-trigger.is-active .tx-case-upper { transform: translateY(-1.5px) scale(1.06); }
+.tx-standalone:hover .tx-case-upper { animation: tx-nudge-up-sm calc(500ms * var(--ic-speed)) linear forwards; }
+.tx-ww-bracket {
+  transform-origin: 12px 17px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1);
+}
+.tx-trigger.is-active .tx-ww-bracket { transform: scaleX(0.82) translateY(-0.5px); }
+.tx-standalone:hover .tx-ww-bracket { animation: tx-squash-x calc(520ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-squash-x {
+  0%   { transform: scaleX(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { transform: scaleX(0.74); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleX(1); }
+}
+.tx-regex-spin {
+  transform-origin: 15.2px 10.0px;
+  will-change: transform;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1);
+}
+.tx-regex-dot {
+  transform-origin: 6.2px 16.8px;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+.tx-regex-spin .tx-stroke { transition: stroke calc(240ms * var(--ic-speed)) ease; }
+.tx-trigger.is-active .tx-regex-spin { transform: rotate(30deg) scale(1.05); }
+.tx-trigger.is-active .tx-regex-dot { transform: scale(1.22); }
+.tx-trigger.is-active .tx-regex-spin .tx-stroke { stroke: var(--ic-accent); }
+[data-style="outline"] .tx-trigger.is-active .tx-regex-spin .tx-stroke { stroke: var(--ic-stroke); }
+.tx-standalone:hover .tx-regex-spin { animation: tx-rot-60 calc(540ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1) forwards; }
+@keyframes tx-rot-60 { 0% { transform: rotate(0deg); } 100% { transform: rotate(60deg); } }
+.tx-selfilt-band { transform-origin: 3.6px 12px; }
+.tx-trigger.is-playing .tx-selfilt-band, .tx-standalone:hover .tx-selfilt-band { animation: tx-band-sweep calc(540ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes tx-band-sweep { 0% { transform: scaleX(0.35); } 100% { transform: scaleX(1); } }
+.tx-trigger.is-playing .tx-arr-up, .tx-standalone:hover .tx-arr-up { animation: tx-nudge-up-sm calc(480ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-arr-down, .tx-standalone:hover .tx-arr-down { animation: tx-nudge-down-sm calc(480ms * var(--ic-speed)) linear forwards; }
+
+/* 8. Go to Line — Arrow Scans Up -> Down -> Locks onto Target Middle Line */
+.tx-goto-scan { will-change: transform; }
+.tx-trigger.is-playing .tx-goto-scan, .tx-standalone:hover .tx-goto-scan { animation: tx-goto-vertical-lock calc(760ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-goto-target, .tx-standalone:hover .tx-goto-target { animation: tx-goto-band-lock calc(760ms * var(--ic-speed)) ease-out forwards; }
+@keyframes tx-goto-vertical-lock {
+  0%   { transform: translate(0px, 0px); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  24%  { transform: translate(0px, -5.4px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  56%  { transform: translate(0px, 5.4px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  82%  { transform: translate(0.9px, 0px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translate(0px, 0px); }
+}
+@keyframes tx-goto-band-lock {
+  0%, 72% { opacity: 0.45; }
+  86%     { opacity: 1; }
+  100%    { opacity: 1; }
+}
+
+/* ================= 07. SETTINGS, APPEARANCE & STATUS ================= */
+
+.tx-sun-spin { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-sun-spin, .tx-standalone:hover .tx-sun-spin { animation: tx-gear-step calc(580ms * var(--ic-speed)) cubic-bezier(0.34, 1.18, 0.64, 1) forwards; }
+
+/* 9. Moon Dark — Single-Path Razor-Clean Cubic Bezier Lunar Phase (Half-Moon -> Crescent + Star) */
+.tx-moon-path {
+  d: path("M10.4 4.8 A7.4 7.4 0 1 0 19.2 14.4 C14.0 15.6 9.4 10.6 10.4 4.8 Z");
+}
+.tx-moon-star { transform-origin: 17.6px 6.6px; will-change: transform, opacity; }
+.tx-trigger.is-playing .tx-moon-path,
+.tx-standalone:hover .tx-moon-path { animation: tx-lunar-bezier calc(760ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.38, 1) forwards; }
+.tx-trigger.is-playing .tx-moon-star,
+.tx-standalone:hover .tx-moon-star { animation: tx-star-emerge calc(760ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-lunar-bezier {
+  0% {
+    d: path("M10.4 4.8 A7.4 7.4 0 1 0 19.2 14.4 C16.4 11.3 13.4 8.0 10.4 4.8 Z");
+  }
+  78%, 100% {
+    d: path("M10.4 4.8 A7.4 7.4 0 1 0 19.2 14.4 C14.0 15.6 9.4 10.6 10.4 4.8 Z");
+  }
+}
+@keyframes tx-star-emerge {
+  0%, 26% { transform: scale(0); opacity: 0; animation-timing-function: cubic-bezier(0.34, 1.35, 0.64, 1); }
+  76%     { transform: scale(1.16); opacity: 1; animation-timing-function: ease-out; }
+  100%    { transform: scale(1); opacity: 1; }
+}
+
+/* Theme Mode Toggle — Smooth Sun (Light) <-> Crescent Moon + Star (Dark) State Transition */
+.tx-tm-sun, .tx-tm-moon, .tx-tm-rays, .tx-tm-moon-inner {
+  transform-origin: 12px 12px;
+  will-change: transform, opacity;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(260ms * var(--ic-speed)) ease;
+}
+.tx-tm-star {
+  transform-origin: 17.6px 6.6px;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.35, 0.64, 1) calc(80ms * var(--ic-speed)), opacity calc(240ms * var(--ic-speed)) ease calc(80ms * var(--ic-speed));
+}
+.tx-tm-sun { opacity: 1; transform: scale(1) rotate(0deg); }
+.tx-tm-moon { opacity: 0; transform: scale(0.55) rotate(45deg); }
+.tx-tm-moon .tx-tm-star { opacity: 0; transform: scale(0); }
+.tx-trigger.is-active .tx-tm-sun { opacity: 0; transform: scale(0.5) rotate(-45deg); }
+.tx-trigger.is-active .tx-tm-moon { opacity: 1; transform: scale(1) rotate(0deg); }
+.tx-trigger.is-active .tx-tm-moon .tx-tm-star { opacity: 1; transform: scale(1); }
+.tx-trigger.is-playing:not(.is-active) .tx-tm-rays,
+.tx-standalone:hover .tx-tm-rays { animation: tx-gear-step calc(580ms * var(--ic-speed)) cubic-bezier(0.34, 1.18, 0.64, 1) forwards; }
+.tx-trigger.is-playing.is-active .tx-tm-moon-inner { animation: tx-rock-ccw-sm calc(560ms * var(--ic-speed)) linear forwards; }
+
+/* 10. Theme Palette — 3 Paint Dots Appear Sequentially on Steady Board */
+.tx-pal-d1 { transform-origin: 8.6px 9.6px; }
+.tx-pal-d2 { transform-origin: 12.6px 7.8px; }
+.tx-pal-d3 { transform-origin: 16.2px 10.4px; }
+.tx-trigger.is-playing .tx-pal-d1, .tx-standalone:hover .tx-pal-d1 { animation: tx-dot-pop-1 calc(720ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-pal-d2, .tx-standalone:hover .tx-pal-d2 { animation: tx-dot-pop-2 calc(720ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-pal-d3, .tx-standalone:hover .tx-pal-d3 { animation: tx-dot-pop-3 calc(720ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-dot-pop-1 {
+  0%      { transform: scale(0); opacity: 0; animation-timing-function: cubic-bezier(0.34, 1.35, 0.64, 1); }
+  30%     { transform: scale(1.18); opacity: 1; animation-timing-function: ease-out; }
+  44%,100%{ transform: scale(1); opacity: 1; }
+}
+@keyframes tx-dot-pop-2 {
+  0%, 24% { transform: scale(0); opacity: 0; animation-timing-function: cubic-bezier(0.34, 1.35, 0.64, 1); }
+  54%     { transform: scale(1.18); opacity: 1; animation-timing-function: ease-out; }
+  68%,100%{ transform: scale(1); opacity: 1; }
+}
+@keyframes tx-dot-pop-3 {
+  0%, 48% { transform: scale(0); opacity: 0; animation-timing-function: cubic-bezier(0.34, 1.35, 0.64, 1); }
+  80%     { transform: scale(1.18); opacity: 1; animation-timing-function: ease-out; }
+  96%,100%{ transform: scale(1); opacity: 1; }
+}
+
+/* 11. Keyboard — 3 Key Dots Appear Sequentially While Spacebar Shortens & Extends Symmetrically */
+.tx-kb-d1 { transform-origin: 7.4px 9.8px; }
+.tx-kb-d2 { transform-origin: 12.0px 9.8px; }
+.tx-kb-d3 { transform-origin: 16.6px 9.8px; }
+.tx-kb-bar { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-kb-d1, .tx-standalone:hover .tx-kb-d1 { animation: tx-dot-pop-1 calc(720ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-kb-d2, .tx-standalone:hover .tx-kb-d2 { animation: tx-dot-pop-2 calc(720ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-kb-d3, .tx-standalone:hover .tx-kb-d3 { animation: tx-dot-pop-3 calc(720ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-kb-bar, .tx-standalone:hover .tx-kb-bar { animation: tx-kb-space-shrink calc(720ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-kb-space-shrink {
+  0%   { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  46%  { stroke-dashoffset: 62; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  100% { stroke-dashoffset: 0; }
+}
+
+.tx-trigger.is-playing .tx-save-slot, .tx-standalone:hover .tx-save-slot { animation: tx-nudge-down-sm calc(500ms * var(--ic-speed)) linear forwards; }
+
+/* Lock Read-Only (Unified Spring Locked <-> Unlocked State Transition, Anchored Masked Shackle) */
+.tx-lock-shackle {
+  transform-origin: 16.0px 10.6px;
+  will-change: transform;
+  transition: transform calc(400ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1);
+}
+.tx-lock-body {
+  transform-origin: 12px 15.4px;
+  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.tx-lock-key {
+  transform-origin: 12px 15.2px;
+  transition: transform calc(360ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1), opacity calc(240ms * var(--ic-speed)) ease;
+}
+.tx-trigger.is-active .tx-lock-shackle { transform: translateY(-2.0px) rotate(22deg); }
+.tx-trigger.is-active .tx-lock-body { transform: translateY(0.45px); }
+.tx-trigger.is-active .tx-lock-key { transform: scale(0.84); opacity: 0.55; }
+.tx-standalone:hover .tx-lock-shackle { animation: tx-nudge-down-sm calc(500ms * var(--ic-speed)) linear forwards; }
+
+/* Info Help — Top Dot Bounces Up While Bottom Stem Shortens & Restores Cleanly */
+.tx-info-dot { transform-origin: 12px 8px; }
+.tx-info-stem { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-info-dot, .tx-standalone:hover .tx-info-dot { animation: tx-nudge-up-sm calc(520ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-info-stem, .tx-standalone:hover .tx-info-stem { animation: tx-info-stem-shorten calc(520ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-info-stem-shorten {
+  0%   { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  45%  { stroke-dashoffset: 48; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { stroke-dashoffset: 0; }
+}
+.tx-warn-pulse { transform-origin: 12px 14px; }
+.tx-trigger.is-playing .tx-warn-pulse, .tx-standalone:hover .tx-warn-pulse { animation: tx-scale-up-sm calc(520ms * var(--ic-speed)) linear forwards; }
+
+/* ================= 08. TEXZI v0.6.0 ADDITIONS ================= */
+
+/* Blitz (闪写) — Left & Right Equal-Length Polylines Draw Synchronously Top -> Bottom, Then Pen Stroke Dashes */
+.tx-blitz-l, .tx-blitz-r, .tx-blitz-pen { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.tx-blitz-wash { opacity: 1; }
+.tx-trigger.is-playing .tx-blitz-l,
+.tx-trigger.is-playing .tx-blitz-r,
+.tx-standalone:hover .tx-blitz-l,
+.tx-standalone:hover .tx-blitz-r { animation: tx-blitz-dual-draw calc(640ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-blitz-wash,
+.tx-standalone:hover .tx-blitz-wash { animation: tx-blitz-wash-in calc(640ms * var(--ic-speed)) ease-out forwards; }
+.tx-trigger.is-playing .tx-blitz-pen,
+.tx-standalone:hover .tx-blitz-pen { animation: tx-blitz-draw calc(640ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-blitz-dual-draw {
+  0%   { stroke-dashoffset: 100; opacity: 0; animation-timing-function: linear; }
+  4%   { stroke-dashoffset: 100; opacity: 1; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  74%  { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes tx-blitz-wash-in {
+  0%, 28% { opacity: 0; }
+  76%     { opacity: 1; }
+  100%    { opacity: 1; }
+}
+@keyframes tx-blitz-draw {
+  0%, 52% { stroke-dashoffset: 100; opacity: 0; animation-timing-function: linear; }
+  56%     { stroke-dashoffset: 100; opacity: 1; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  92%     { stroke-dashoffset: 0; opacity: 1; }
+  100%    { stroke-dashoffset: 0; opacity: 1; }
+}
+
+/* #87 Check & Download Update — Arrow Settles Smoothly into Origami Tray */
+.tx-updl-arrow, .tx-updl-tray { transform-origin: 12px 16px; will-change: transform; }
+.tx-trigger.is-playing .tx-updl-arrow,
+.tx-standalone:hover .tx-updl-arrow { animation: tx-updl-drop calc(580ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-updl-tray,
+.tx-standalone:hover .tx-updl-tray { animation: tx-updl-catch calc(580ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-updl-drop {
+  0%   { transform: translateY(0px); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  46%  { transform: translateY(2.2px); animation-timing-function: cubic-bezier(0.34, 1.2, 0.64, 1); }
+  100% { transform: translateY(0px); }
+}
+@keyframes tx-updl-catch {
+  0%, 28% { transform: translateY(0px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  52%     { transform: translateY(0.85px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100%    { transform: translateY(0px); }
+}
+
+/* #88 Restart to Update — Unbroken Clockwise 360deg Arc + Center Origami Diamond Bloom */
+.tx-upres-arc, .tx-upres-star { transform-origin: 12px 12px; will-change: transform; }
+.tx-trigger.is-playing .tx-upres-arc,
+.tx-standalone:hover .tx-upres-arc { animation: tx-refresh-rot calc(620ms * var(--ic-speed)) cubic-bezier(0.42, 0, 0.18, 1) forwards; }
+.tx-trigger.is-playing .tx-upres-star,
+.tx-standalone:hover .tx-upres-star { animation: tx-upres-spark calc(620ms * var(--ic-speed)) ease-in-out forwards; }
+@keyframes tx-upres-spark {
+  0%   { transform: scale(1) rotate(0deg); }
+  48%  { transform: scale(1.22) rotate(45deg); }
+  100% { transform: scale(1) rotate(90deg); }
+}
+
+/* #89 Bell Notice — Damped Pendulum Ring + Unread Dot Pop */
+.tx-bell-swing { transform-origin: 11.4px 5.0px; will-change: transform; }
+.tx-bell-dot { transform-origin: 17.8px 6.2px; will-change: transform; }
+.tx-trigger.is-playing .tx-bell-swing,
+.tx-standalone:hover .tx-bell-swing { animation: tx-bell-ring calc(640ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-bell-dot,
+.tx-standalone:hover .tx-bell-dot { animation: tx-gear-bloom calc(540ms * var(--ic-speed)) ease-in-out forwards; }
+@keyframes tx-bell-ring {
+  0%   { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  26%  { transform: rotate(12deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  56%  { transform: rotate(-9deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  80%  { transform: rotate(4deg); animation-timing-function: ease-out; }
+  100% { transform: rotate(0deg); }
+}
+
+/* #90 Error Octagon — Subtle Alert Shake + Danger Red Flash */
+.tx-err-shake, .tx-err-x { transform-origin: 12px 12px; will-change: transform; }
+.tx-trigger.is-playing .tx-err-shake,
+.tx-standalone:hover .tx-err-shake { animation: tx-err-jolt calc(560ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-err-arm,
+.tx-standalone:hover .tx-err-arm { animation: tx-err-red calc(560ms * var(--ic-speed)) ease-in-out forwards; }
+[data-style="outline"] .tx-trigger.is-playing .tx-err-arm,
+[data-style="outline"] .tx-standalone:hover .tx-err-arm { animation: tx-err-red-out calc(560ms * var(--ic-speed)) ease-in-out forwards; }
+.tx-trigger.is-playing .tx-err-wash,
+.tx-standalone:hover .tx-err-wash { animation: tx-wclose-wash-red calc(560ms * var(--ic-speed)) ease-in-out forwards; }
+@keyframes tx-err-jolt {
+  0%   { transform: translateX(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  22%  { transform: translateX(-1.3px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  48%  { transform: translateX(1.3px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  74%  { transform: translateX(-0.6px); animation-timing-function: ease-out; }
+  100% { transform: translateX(0); }
+}
+@keyframes tx-err-red {
+  0%   { stroke: var(--ic-accent); }
+  24%  { stroke: var(--ic-danger); }
+  78%  { stroke: var(--ic-danger); }
+  100% { stroke: var(--ic-accent); }
+}
+@keyframes tx-err-red-out {
+  0%   { stroke: var(--ic-stroke); }
+  24%  { stroke: var(--ic-danger); }
+  78%  { stroke: var(--ic-danger); }
+  100% { stroke: var(--ic-stroke); }
+}
+
+/* #91 Mobile Workbench — Gentle Lift + Sequential Direct-Write Lines */
+.tx-mob-lift { transform-origin: 12px 12px; will-change: transform; }
+.tx-mob-l1, .tx-mob-l2 { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-mob-lift,
+.tx-standalone:hover .tx-mob-lift { animation: tx-nudge-up-sm calc(580ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-mob-l1,
+.tx-standalone:hover .tx-mob-l1 { animation: tx-paste-seq-1 calc(620ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-mob-l2,
+.tx-standalone:hover .tx-mob-l2 { animation: tx-paste-seq-2 calc(620ms * var(--ic-speed)) linear forwards; }
+
+/* #92 Frame Context Menu — Active Highlight Band Sweep + Item Focus Nudge */
+.tx-cmenu-hl { transform-origin: 4.0px 12.0px; }
+.tx-cmenu-active { will-change: transform; }
+.tx-trigger.is-playing .tx-cmenu-hl,
+.tx-standalone:hover .tx-cmenu-hl { animation: tx-band-sweep calc(540ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-cmenu-active,
+.tx-standalone:hover .tx-cmenu-active { animation: tx-nudge-right-sm calc(540ms * var(--ic-speed)) linear forwards; }
+
+/* ================= 09. TEXZI v0.6.1 & v0.6.2 ADDITIONS (#95-#99) ================= */
+
+/* #95 Command Spotlight — Left 4-Point Spark Rotates & Blooms, Right Query Line Draws */
+.tx-spot-spark { transform-origin: 8.8px 12.0px; will-change: transform; }
+.tx-spot-bar { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-spot-spark,
+.tx-standalone:hover .tx-spot-spark { animation: tx-spot-twinkle calc(580ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-spot-bar,
+.tx-standalone:hover .tx-spot-bar { animation: tx-paste-seq-1 calc(580ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-spot-twinkle {
+  0%   { transform: scale(1) rotate(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  46%  { transform: scale(1.16) rotate(45deg); animation-timing-function: cubic-bezier(0.34, 1.2, 0.64, 1); }
+  100% { transform: scale(1) rotate(90deg); }
+}
+
+/* #96 General Settings — Masked Sliders Glide Smoothly in Opposite Directions */
+.tx-sgen-k1, .tx-sgen-k2 { will-change: transform; }
+.tx-trigger.is-playing .tx-sgen-k1,
+.tx-standalone:hover .tx-sgen-k1 { animation: tx-sgen-slide-l calc(580ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-sgen-k2,
+.tx-standalone:hover .tx-sgen-k2 { animation: tx-sgen-slide-r calc(580ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-sgen-slide-l {
+  0%   { transform: translateX(0px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  46%  { transform: translateX(-3.2px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateX(0px); }
+}
+@keyframes tx-sgen-slide-r {
+  0%   { transform: translateX(0px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  46%  { transform: translateX(3.2px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: translateX(0px); }
+}
+
+/* #97 Editor Settings — Masked 45deg Origami Pencil Dips & Writes */
+.tx-sedit-pen { transform-origin: 12.2px 18.4px; will-change: transform; }
+.tx-trigger.is-playing .tx-sedit-pen,
+.tx-standalone:hover .tx-sedit-pen { animation: tx-sedit-write calc(580ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-sedit-write {
+  0%   { transform: translate(0px, 0px) rotate(0deg); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  36%  { transform: translate(-1.1px, 0.8px) rotate(-6deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  68%  { transform: translate(0.6px, -0.5px) rotate(3deg); animation-timing-function: ease-out; }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
+}
+
+/* #98 Files & Recovery Settings — Corner Recovery Arc Rocks Counter-Clockwise */
+.tx-sfiles-arc { transform-origin: 16.2px 16.4px; will-change: transform; }
+.tx-trigger.is-playing .tx-sfiles-arc,
+.tx-standalone:hover .tx-sfiles-arc { animation: tx-rock-ccw calc(580ms * var(--ic-speed)) linear forwards; }
+
+/* #99 Interface Language — Minimal Origami Globe Meridian Smooth Horizontal Spin Breath */
+.tx-uilang-meridian { transform-origin: 12px 12px; will-change: transform; }
+.tx-trigger.is-playing .tx-uilang-meridian,
+.tx-standalone:hover .tx-uilang-meridian { animation: tx-globe-turn calc(600ms * var(--ic-speed)) linear forwards; }
+@keyframes tx-globe-turn {
+  0%   { transform: scaleX(1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  46%  { transform: scaleX(0.42); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-icon * { animation: none !important; transition-duration: 0.01ms !important; }
+}
+</style>
+  <defs>
+        <mask id="tx-sfiles-mask-anim-settings-files" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
+          <circle cx="16.2" cy="16.4" r="5.2" fill="#000000" />
+        </mask>
+      </defs>
+      <g mask="url(#tx-sfiles-mask-anim-settings-files)">
+        <path class="tx-stroke" d="M6.0 3.0 H13.0 L18.2 8.2 V18.8 C18.2 19.9 17.3 20.8 16.2 20.8 H6.0 C4.9 20.8 4.0 19.9 4.0 18.8 V5.0 C4.0 3.9 4.9 3.0 6.0 3.0 Z" />
+        <path class="tx-wash" d="M13.0 3.0 V6.8 C13.0 7.6 13.6 8.2 14.4 8.2 H18.2 Z" />
+        <path class="tx-stroke" d="M13.0 3.0 V6.8 C13.0 7.6 13.6 8.2 14.4 8.2 H18.2" />
+        <line class="tx-stroke" x1="7.2" y1="11.2" x2="12.0" y2="11.2" />
+      </g>
+      <circle class="tx-wash" cx="16.2" cy="16.4" r="4.0" opacity="0.85" />
+      <g class="tx-sfiles-arc">
+        <path class="tx-accent-stroke" d="M12.3 15.4 A4.0 4.0 0 1 1 13.8 19.6" />
+        <path class="tx-accent-stroke" d="M12.3 13.0 V15.5 H14.8" />
+      </g>
+</svg>

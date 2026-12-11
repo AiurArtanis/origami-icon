@@ -2,12 +2,12 @@
 /**
  * Origami Icon Build Pipeline
  * Generates:
- *   1. dist/animated/*.svg         (94 standalone hover-animated SVGs)
- *   2. dist/static/duotone/*.svg   (94 clean static Origami Duotone SVGs)
- *   3. dist/static/outline/*.svg   (94 clean static Pure Outline SVGs using currentColor)
+ *   1. dist/animated/*.svg         (99 standalone hover-animated SVGs)
+ *   2. dist/static/duotone/*.svg   (99 clean static Origami Duotone SVGs)
+ *   3. dist/static/outline/*.svg   (99 clean static Pure Outline SVGs using currentColor)
  *   4. dist/manifest.json          (full machine-readable icon manifest)
- *   5. dist/index.html             (interactive 94-icon Origami Glass Studio)
- *   6. docs/PROTOTYPE_MAPPING.md   (94-icon traceability table -> Texzi-Review.free + v0.6.0)
+ *   5. dist/index.html             (interactive 99-icon Origami Glass Studio)
+ *   6. docs/PROTOTYPE_MAPPING.md   (99-icon traceability table -> Texzi-Review.free + v0.6.0/v0.6.1/v0.6.2)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -77,7 +77,7 @@ function toStaticOutline(icon) {
   inner = inner.replace(/<[^>]*class="[^"]*\btx-wmax-restore-bar\b[^"]*"[^>]*\/>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\btx-strike-base\b[^"]*"[^>]*\/>/g, '');
   inner = inner.replace(/<g class="tx-tm-moon">[\s\S]*?<\/g>/g, '');
-  inner = inner.replace(/<[^>]*class="[^"]*\b(tx-wash|tx-wash-stroke|tx-dogear-fill|tx-table-cell-bg)\b[^"]*"[^>]*\/>/g, '');
+  inner = inner.replace(/<[^>]*class="[^"]*\b(tx-wash|tx-wash-stroke|tx-dogear-fill|tx-folder-crease|tx-table-cell-bg)\b[^"]*"[^>]*\/>/g, '');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="${icon.zh} (${icon.en})">
   <title>${icon.zh} · ${icon.en}</title>
   <style>
@@ -138,8 +138,8 @@ fs.writeFileSync(path.join(DIST, 'index.html'), showcaseHtml, 'utf8');
 const orcaScratch = process.env.ORCA_CHAT_SCRATCH_DIR || 'C:\\Users\\eehyk\\AppData\\Roaming\\orca\\chat-scratch\\8f88e4c43576b575f9d753497951c04b';
 if (fs.existsSync(orcaScratch)) {
   const inlineHtml = buildShowcaseHtml({ icons: ALL_ICONS, categories: CATEGORIES, palettes, motionCss, isInline: true });
-  fs.writeFileSync(path.join(orcaScratch, 'origami-icon-full-94-v6r2.html'), inlineHtml, 'utf8');
-  console.log('Wrote Orca inline visual:', path.join(orcaScratch, 'origami-icon-full-94-v6r2.html'), 'bytes:', Buffer.byteLength(inlineHtml, 'utf8'));
+  fs.writeFileSync(path.join(orcaScratch, 'origami-icon-full-99-v7.html'), inlineHtml, 'utf8');
+  console.log('Wrote Orca inline visual:', path.join(orcaScratch, 'origami-icon-full-99-v7.html'), 'bytes:', Buffer.byteLength(inlineHtml, 'utf8'));
 }
 
 // 5. Write docs/PROTOTYPE_MAPPING.md
@@ -150,11 +150,16 @@ const mdRows = ALL_ICONS.map(ic =>
 
 const mappingMd = `# Texzi-Review.free 全量原型图标映射表（${ALL_ICONS.length} 枚）
 
-> 本表由 \`scripts/build.mjs\` 自动生成，逐一追踪 \`Texzi-Review.free\`（7 页、87 屏画板、47 组件）与 \`texzi-app\` 原生工作台的全部图标槽位。
+> 本表由 \`scripts/build.mjs\` 自动生成，逐一追踪 \`Texzi-Review.free\`（7 页、87 屏画板、47 组件）与 \`texzi-app\`（含 v0.6.0 / v0.6.1 / v0.6.2）原生工作台的全部图标槽位。
 
 - **网格与规范**：\`24×24\` 网格 · 80% 活性区 · 圆头圆角 · 折纸微折角 + 低权重柔光衬层
 - **定稿样式**：仅保留 **折纸双色（\`duotone\`）** 与 **纯线性（\`outline\`）** 2 套样式
 - **交付产物**：\`dist/animated/*.svg\`（交互动态）· \`dist/static/duotone/*.svg\`（静态双色）· \`dist/static/outline/*.svg\`（静态纯线性 \`currentColor\`）
+- **关键语义区分约定（v0.6.1 / v0.6.2）**：
+  - **统一命令入口 vs 独立搜索（\`#92\`）**：顶栏统一命令 / Spotlight 入口固定使用 \`#95 command-spotlight\`；独立搜索（侧栏搜索、文内查找 \`Ctrl+F\`、设置筛选）保持使用 \`#67 search\`；命令面板内「命令范围」子标签使用 \`#28 command\`。
+  - **设置页分组图标（\`#92\`）**：左侧导航「常用」使用 \`#96 settings-general\`、「编辑器」使用 \`#97 settings-editor\`、「文件与恢复」使用 \`#98 settings-files\`（与页内动作按钮「恢复默认」\`#84 restore-draft\` 清晰区分）。
+  - **界面语言 vs 文档语法语言（\`#124\`）**：设置页切换 Texzi 界面语言使用 \`#99 ui-language\`；底栏文档代码语言/语法高亮保持使用 \`#85 language-code\`。
+  - **富文本 / 纯文本双图标悬浮切换（\`#137\`）**：\`#33 rich-mode\` 与 \`#34 source-mode\` 均采用去外框、光学齐平设计，适配 14–16 DIP 紧凑无文字悬浮切换胶囊。
 
 | # | Icon ID | 中文名 | 分类 | 位置 / 语义 | 原型出处（Texzi-Review.free / 实码） |
 | :-: | :--- | :--- | :--- | :--- | :--- |
