@@ -111,6 +111,98 @@ renderSheet('light', 'duotone', path.join(ROOT, 'assets', 'readme', 'gallery-duo
 renderSheet('light', 'outline', path.join(ROOT, 'assets', 'readme', 'gallery-outline-light.png'));
 renderSheet('dark', 'duotone', path.join(ROOT, 'assets', 'readme', 'gallery-duotone-dark.png'));
 
+// 2b. Render Texzi 5 Official Palettes Duotone Comparison Sheets (Light & Dark) for README
+const PALETTE_SAMPLE_IDS = [
+  'explorer', 'blitz-bolt', 'zen-focus',
+  'workspace-folder', 'command-spotlight',
+  'markdown-doc', 'image',
+  'table-grid', 'search',
+  'settings-general', 'ui-language', 'bell-notice',
+];
+
+function renderPaletteCompare(mode, outPng) {
+  const byIconId = Object.fromEntries(ALL_ICONS.map(ic => [ic.id, ic]));
+  const isDark = mode === 'dark';
+  const pageBg = isDark ? '#0D1117' : '#F4F5FA';
+  const cardBg = isDark ? '#141923' : '#FFFFFF';
+  const cardBorder = isDark ? '#2A3142' : '#DFE3F0';
+  const ink = isDark ? '#ECEFF7' : '#181B25';
+  const muted = isDark ? '#9AA5BA' : '#596276';
+  let pUid = 0;
+
+  const bands = Object.entries(palettes).map(([palId, pal]) => {
+    const t = pal[mode];
+    const cells = PALETTE_SAMPLE_IDS.map(id => {
+      const ic = byIconId[id];
+      const inner = ic.innerSvg.replace(/__UID__/g, `pc-${mode}-${palId}-${++pUid}`);
+      return `<div class="tile" style="background:${t.paperSubtle};border-color:${t.hairline}">
+        <svg class="tx-icon" viewBox="0 0 24 24" width="30" height="30" style="--ic-stroke:${t.stroke};--ic-accent:${t.accent};--ic-wash:${t.wash};--ic-paper:${t.paper};--ic-sw:1.85">${inner}</svg>
+        <span style="color:${t.ink2}">${ic.zh}</span>
+      </div>`;
+    }).join('');
+    return `<div class="band" style="background:linear-gradient(132deg,${t.washStart} 0%,${t.washMid} 55%,${t.washEnd} 100%);border-color:${t.hairline}">
+      <div class="band-in" style="background:${t.paper};border-color:${t.hairline}">
+        <div class="ribbon" style="background:linear-gradient(120deg,${t.ribbonStart} 0%,${t.ribbonMid} 50%,${t.ribbonEnd} 100%)"></div>
+        <div class="band-body">
+          <div class="meta">
+            <div class="pname" style="color:${t.ink1}">${pal.name} <span style="color:${t.muted}">${pal.en}</span></div>
+            <div class="toks">
+              <span class="tk" style="background:${t.paperSubtle};border-color:${t.hairline};color:${t.ink2}"><i style="background:${t.stroke}"></i>${t.stroke}</span>
+              <span class="tk" style="background:${t.paperSubtle};border-color:${t.hairline};color:${t.accent}"><i style="background:${t.accent}"></i>${t.accent}</span>
+              <span class="tk" style="background:${t.paperSubtle};border-color:${t.hairline};color:${t.ink2}"><i style="background:${t.wash}"></i>${t.wash}</span>
+            </div>
+          </div>
+          <div class="tiles">${cells}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 18px; font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", sans-serif; background: ${pageBg}; color: ${ink}; }
+    .outer { background: ${cardBg}; border: 1px solid ${cardBorder}; border-radius: 16px; padding: 18px; }
+    .hd { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+    h1 { margin: 0; font-size: 17px; font-weight: 700; }
+    .sub { font-size: 11.5px; color: ${muted}; }
+    .band { border-radius: 12px; padding: 7px; border: 1px solid; margin-bottom: 10px; }
+    .band:last-child { margin-bottom: 0; }
+    .band-in { border-radius: 9px; border: 1px solid; overflow: hidden; }
+    .ribbon { height: 3px; width: 100%; }
+    .band-body { display: grid; grid-template-columns: 236px 1fr; gap: 12px; align-items: center; padding: 10px 12px; }
+    .pname { font-size: 14px; font-weight: 700; margin-bottom: 7px; }
+    .pname span { font-size: 11px; font-weight: 500; margin-left: 4px; }
+    .toks { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tk { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 5px; border: 1px solid; font-family: "Cascadia Mono", Consolas, monospace; font-size: 9.5px; }
+    .tk i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; border: 1px solid rgba(128,128,128,0.25); }
+    .tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; }
+    .tile { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 3px 6px; border-radius: 7px; border: 1px solid; }
+    .tile span { font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    ${motionCss}
+  </style></head><body data-style="duotone">
+    <div class="outer">
+      <div class="hd">
+        <h1>Origami Icon — Texzi 五套官方配色折纸双色对比（5×2 Duotone · ${isDark ? '深色 Dark' : '浅色 Light'}）</h1>
+        <span class="sub">12 枚跨分类代表图标 · 严格对齐 DESIGN.md 5×2 主题令牌（--ic-stroke / --ic-accent / --ic-wash）</span>
+      </div>
+      ${bands}
+    </div>
+  </body></html>`;
+  const htmlPath = path.join(QA_TMP, `palette-compare-${mode}.html`);
+  fs.writeFileSync(htmlPath, html, 'utf8');
+  execFileSync(browser, [
+    '--headless=new', '--disable-gpu', '--hide-scrollbars',
+    '--window-size=1280,695', '--force-device-scale-factor=2',
+    `--user-data-dir=${path.join(QA_TMP, `prof-pal-cmp-${mode}`)}`,
+    `--screenshot=${outPng}`,
+    'file:///' + htmlPath.replace(/\\/g, '/'),
+  ], { stdio: 'pipe' });
+  console.log('Rendered 5-palette comparison:', outPng);
+}
+
+renderPaletteCompare('light', path.join(ROOT, 'assets', 'readme', 'palette-compare-light.png'));
+renderPaletteCompare('dark', path.join(ROOT, 'assets', 'readme', 'palette-compare-dark.png'));
+
 // 3. Render dedicated Multi-Frame Animation & State-Toggle QA Filmstrip for all 12 optimizations
 const byId = Object.fromEntries(ALL_ICONS.map(ic => [ic.id, ic]));
 const palL = palettes['soft-ribbon'].light;
@@ -176,15 +268,24 @@ renderFilmstrip([
   { id: 'theme-mode-toggle', label: '03. Theme Toggle (OUTLINE)', activeOnly: true, restLabel: 'Light Sun', actLabel: 'Dark Moon', style: 'outline' },
 ], path.join(QA_TMP, 'opt3-zoom-qa.png'), 560);
 
-// Also capture top of dist/index.html showing the new live state-transition demo bar
+// Also capture top of dist/index.html showing the 5-palette switcher & live state-transition demo bar
 execFileSync(browser, [
   '--headless=new', '--disable-gpu', '--hide-scrollbars',
-  '--window-size=1180,740', '--force-device-scale-factor=2',
+  '--window-size=1180,780', '--force-device-scale-factor=2',
   `--user-data-dir=${path.join(QA_TMP, 'prof-showcase-demo')}`,
   `--screenshot=${path.join(QA_TMP, 'showcase-state-demo.png')}`,
   'file:///' + path.join(DIST, 'index.html').replace(/\\/g, '/'),
 ], { stdio: 'pipe' });
 console.log('Rendered showcase state demo:', path.join(QA_TMP, 'showcase-state-demo.png'));
+
+execFileSync(browser, [
+  '--headless=new', '--disable-gpu', '--hide-scrollbars',
+  '--window-size=1180,780', '--force-device-scale-factor=2',
+  `--user-data-dir=${path.join(QA_TMP, 'prof-showcase-burgundy')}`,
+  `--screenshot=${path.join(QA_TMP, 'showcase-burgundy-dark.png')}`,
+  'file:///' + path.join(DIST, 'index.html').replace(/\\/g, '/') + '?palette=burgundy-amber&mode=dark',
+], { stdio: 'pipe' });
+console.log('Rendered showcase burgundy dark check:', path.join(QA_TMP, 'showcase-burgundy-dark.png'));
 
 renderFilmstrip([
   { id: 'row-insert-above', label: '06a. Row Insert (L->R Wipe)', dur: 620 },

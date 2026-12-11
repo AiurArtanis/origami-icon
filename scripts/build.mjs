@@ -138,8 +138,8 @@ fs.writeFileSync(path.join(DIST, 'index.html'), showcaseHtml, 'utf8');
 const orcaScratch = process.env.ORCA_CHAT_SCRATCH_DIR || 'C:\\Users\\eehyk\\AppData\\Roaming\\orca\\chat-scratch\\8f88e4c43576b575f9d753497951c04b';
 if (fs.existsSync(orcaScratch)) {
   const inlineHtml = buildShowcaseHtml({ icons: ALL_ICONS, categories: CATEGORIES, palettes, motionCss, isInline: true });
-  fs.writeFileSync(path.join(orcaScratch, 'origami-icon-full-99-v7.html'), inlineHtml, 'utf8');
-  console.log('Wrote Orca inline visual:', path.join(orcaScratch, 'origami-icon-full-99-v7.html'), 'bytes:', Buffer.byteLength(inlineHtml, 'utf8'));
+  fs.writeFileSync(path.join(orcaScratch, 'origami-icon-full-99-v8.html'), inlineHtml, 'utf8');
+  console.log('Wrote Orca inline visual:', path.join(orcaScratch, 'origami-icon-full-99-v8.html'), 'bytes:', Buffer.byteLength(inlineHtml, 'utf8'));
 }
 
 // 5. Write docs/PROTOTYPE_MAPPING.md
