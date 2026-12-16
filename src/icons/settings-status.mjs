@@ -1,6 +1,22 @@
-// Category 06: Settings, Appearance, Updates, Notifications & Status (19 icons)
-// Directly traced to Texzi-Review.free 03-8*, 06-6/06-7/06-8, 03-2, 03-10c/d, tab_actions.rs & v0.6.0 (#19/#20/#94).
+// Category 06: Settings, Appearance, Updates, Notifications & Status (24 icons with incremental additions)
+// Directly traced to Texzi-Review.free 03-8*, 06-6/06-7/06-8, 03-2, 03-10c/d, tab_actions.rs & v0.6.0-v0.6.3 (#19/#20/#94/#158).
 const GEAR_PATH = 'M9.87 5.25 Q10.4 5.03 10.49 4.5 L10.67 3.36 Q10.76 2.83 11.36 2.83 L12.64 2.83 Q13.24 2.83 13.33 3.36 L13.51 4.5 Q13.6 5.03 14.13 5.25 L15.27 5.72 Q15.8 5.94 16.23 5.63 L17.17 4.95 Q17.6 4.64 18.02 5.06 L18.94 5.98 Q19.36 6.4 19.05 6.83 L18.37 7.77 Q18.06 8.2 18.28 8.73 L18.75 9.87 Q18.97 10.4 19.5 10.49 L20.64 10.67 Q21.17 10.76 21.17 11.36 L21.17 12.64 Q21.17 13.24 20.64 13.33 L19.5 13.51 Q18.97 13.6 18.75 14.13 L18.28 15.27 Q18.06 15.8 18.37 16.23 L19.05 17.17 Q19.36 17.6 18.94 18.02 L18.02 18.94 Q17.6 19.36 17.17 19.05 L16.23 18.37 Q15.8 18.06 15.27 18.28 L14.13 18.75 Q13.6 18.97 13.51 19.5 L13.33 20.64 Q13.24 21.17 12.64 21.17 L11.36 21.17 Q10.76 21.17 10.67 20.64 L10.49 19.5 Q10.4 18.97 9.87 18.75 L8.73 18.28 Q8.2 18.06 7.77 18.37 L6.83 19.05 Q6.4 19.36 5.98 18.94 L5.06 18.02 Q4.64 17.6 4.95 17.17 L5.63 16.23 Q5.94 15.8 5.72 15.27 L5.25 14.13 Q5.03 13.6 4.5 13.51 L3.36 13.33 Q2.83 13.24 2.83 12.64 L2.83 11.36 Q2.83 10.76 3.36 10.67 L4.5 10.49 Q5.03 10.4 5.25 9.87 L5.72 8.73 Q5.94 8.2 5.63 7.77 L4.95 6.83 Q4.64 6.4 5.06 5.98 L5.98 5.06 Q6.4 4.64 6.83 4.95 L7.77 5.63 Q8.2 5.94 8.73 5.72 Z';
+
+// Explicit rest artwork so static Duotone/Outline exports never strip nested groups via regex.
+const THEME_MODE_SUN = `<g class="tx-tm-sun">
+        <circle class="tx-wash" cx="12" cy="12" r="4.1" />
+        <circle class="tx-stroke" cx="12" cy="12" r="3.9" />
+        <g class="tx-tm-rays">
+          <line class="tx-accent-stroke" x1="12" y1="3.4" x2="12" y2="5.1" />
+          <line class="tx-accent-stroke" x1="12" y1="18.9" x2="12" y2="20.6" />
+          <line class="tx-accent-stroke" x1="3.4" y1="12" x2="5.1" y2="12" />
+          <line class="tx-accent-stroke" x1="18.9" y1="12" x2="20.6" y2="12" />
+          <line class="tx-stroke" x1="5.9" y1="5.9" x2="7.1" y2="7.1" />
+          <line class="tx-stroke" x1="16.9" y1="16.9" x2="18.1" y2="18.1" />
+          <line class="tx-stroke" x1="18.1" y1="5.9" x2="16.9" y2="7.1" />
+          <line class="tx-stroke" x1="7.1" y1="16.9" x2="5.9" y2="18.1" />
+        </g>
+      </g>`;
 
 export const SETTINGS_STATUS_ICONS = [
   {
@@ -61,6 +77,7 @@ export const SETTINGS_STATUS_ICONS = [
   },
   {
     id: 'theme-mode-toggle',
+    staticInnerSvg: THEME_MODE_SUN,
     category: 'settings-status',
     zh: '浅色 ↔ 深色切换',
     en: 'Theme Mode Toggle',
@@ -71,20 +88,7 @@ export const SETTINGS_STATUS_ICONS = [
     toggleLabel: '点击切换浅色 / 深色 ⇄',
     stateLabels: ['浅色 ☀', '深色 🌙'],
     innerSvg: `
-      <g class="tx-tm-sun">
-        <circle class="tx-wash" cx="12" cy="12" r="4.1" />
-        <circle class="tx-stroke" cx="12" cy="12" r="3.9" />
-        <g class="tx-tm-rays">
-          <line class="tx-accent-stroke" x1="12" y1="3.4" x2="12" y2="5.1" />
-          <line class="tx-accent-stroke" x1="12" y1="18.9" x2="12" y2="20.6" />
-          <line class="tx-accent-stroke" x1="3.4" y1="12" x2="5.1" y2="12" />
-          <line class="tx-accent-stroke" x1="18.9" y1="12" x2="20.6" y2="12" />
-          <line class="tx-stroke" x1="5.9" y1="5.9" x2="7.1" y2="7.1" />
-          <line class="tx-stroke" x1="16.9" y1="16.9" x2="18.1" y2="18.1" />
-          <line class="tx-stroke" x1="18.1" y1="5.9" x2="16.9" y2="7.1" />
-          <line class="tx-stroke" x1="7.1" y1="16.9" x2="5.9" y2="18.1" />
-        </g>
-      </g>
+      ${THEME_MODE_SUN}
       <g class="tx-tm-moon">
         <g class="tx-tm-moon-inner">
           <path class="tx-wash" d="M10.4 4.8 A7.4 7.4 0 1 0 19.2 14.4 C14.0 15.6 9.4 10.6 10.4 4.8 Z" />

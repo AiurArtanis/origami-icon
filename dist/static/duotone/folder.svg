@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="普通文件夹 (Folder)">
+  <title>普通文件夹 · Folder</title>
+  <style>
+    .tx-stroke { fill: none; stroke: var(--ic-stroke, #2B3042); stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot { fill: var(--ic-stroke, #2B3042); stroke: none; }
+    .tx-accent-stroke { fill: none; stroke: var(--ic-accent, #5B50E6); stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-wash { fill: var(--ic-wash, #D8D1FF); stroke: none; }
+    .tx-wash-stroke { fill: none; stroke: var(--ic-wash, #D8D1FF); stroke-width: 3.1; stroke-linecap: round; }
+    .tx-accent-fill { fill: var(--ic-accent, #5B50E6); stroke: none; }
+    .tx-paper-fill { fill: var(--ic-paper, #FCFCFE); stroke: none; }
+    .tx-paper-line { fill: none; stroke: var(--ic-paper, #FCFCFE); stroke-width: 1.3; stroke-linecap: round; }
+    .tx-table-cell-bg { fill: var(--ic-accent, #5B50E6); opacity: 0.16; }
+    .tx-table-focus { fill: none; stroke: var(--ic-accent, #5B50E6); stroke-width: 2.0; stroke-linejoin: round; }
+    .tx-folder-sheet-body { fill: var(--ic-accent, #5B50E6); }
+    .tx-folder-sheet-line { stroke: var(--ic-paper, #FCFCFE); stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <g class="tx-fld-wrap">
+        <path class="tx-stroke" d="M2.75 17.65 V6.5 Q2.75 4.0 5.25 4.0 H9.0 Q9.7 4.0 10.35 4.65 L12.0 6.3 H18.25 Q20.65 6.3 20.65 8.7 V17.0 Q20.65 19.0 18.65 19.0 H5.0 Q2.75 19.0 2.75 17.65 Z" />
+        <g class="tx-fld-front">
+          <path class="tx-wash" d="M2.75 8.77 Q2.75 6.8 4.72 6.8 H18.8 Q20.8 6.8 20.8 8.8 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z" />
+          <path class="tx-stroke" d="M2.75 8.77 Q2.75 6.8 4.72 6.8 H18.8 Q20.8 6.8 20.8 8.8 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z" />
+        </g>
+      </g>
+</svg>

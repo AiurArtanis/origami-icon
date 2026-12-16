@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Origami Icon · Texzi 全量 99 枚折纸琉璃图标库</title>
+<title>Origami Icon v2 · Texzi 全量 101 枚折纸琉璃图标库（glass / duotone / outline）</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html, body {
@@ -13,7 +13,7 @@
     color: var(--tx-ink1, #181B25);
     -webkit-font-smoothing: antialiased;
   }
-  .studio { max-width: 1180px; margin: 0 auto; padding: 22px 26px 40px; }
+  .studio { max-width: 1220px; margin: 0 auto; padding: 20px 24px 38px; }
   .shell-frame {
     border-radius: 14px; padding: 14px;
     background: linear-gradient(132deg, var(--tx-wash-start) 0%, var(--tx-wash-mid) 55%, var(--tx-wash-end) 100%);
@@ -22,27 +22,50 @@
   }
   .studio-hd {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 10px 14px; margin-bottom: 12px;
+    gap: 10px 14px; margin-bottom: 11px;
   }
   .brand-title { display: flex; align-items: center; gap: 10px; }
   .z-badge {
-    width: 28px; height: 28px; border-radius: 8px;
+    width: 30px; height: 30px; border-radius: 8px;
     background: linear-gradient(120deg, var(--tx-ribbon-start) 0%, var(--tx-ribbon-mid) 48%, var(--tx-ribbon-end) 100%);
     color: #fff; font-weight: 700; font-size: 13px;
     display: grid; place-items: center; box-shadow: 0 2px 6px rgba(24,28,48,0.14);
   }
-  .brand-title h1 { margin: 0; font-size: 15.5px; font-weight: 600; color: var(--tx-ink1); }
-  .brand-title p { margin: 2px 0 0; font-size: 12px; color: var(--tx-muted); }
-  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .brand-title h1 { margin: 0; font-size: 15.5px; font-weight: 650; color: var(--tx-ink1); }
+  .brand-title p { margin: 2px 0 0; font-size: 11.5px; color: var(--tx-muted); }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .ctrl-group {
     display: inline-flex; align-items: center; gap: 2px;
     padding: 3px; border-radius: 8px; background: var(--tx-recessed);
   }
+  .chip-btn {
+    border: 0; border-radius: 6px; background: transparent; color: var(--tx-ink2);
+    font: inherit; font-size: 11.5px; font-weight: 500; height: 24px; padding: 0 8px;
+    cursor: pointer; transition: background 140ms ease, color 140ms ease; white-space: nowrap;
+  }
+  .chip-btn:hover { background: var(--tx-hover-bg); color: var(--tx-ink1); }
+  .chip-btn.active {
+    background: var(--tx-paper); color: var(--tx-accent); font-weight: 650;
+    box-shadow: 0 1px 2px rgba(20,24,42,0.08);
+  }
+  .chip-btn:focus-visible, .pal-btn:focus-visible, .action-btn:focus-visible, .cat-tab:focus-visible, .wb-row:focus-visible, .card:focus-visible {
+    outline: 2px solid var(--tx-accent); outline-offset: 1px;
+  }
+  .action-btn {
+    border: 0; border-radius: 7px; background: var(--tx-accent); color: var(--tx-on-primary, #fff);
+    font: inherit; font-size: 11.5px; font-weight: 600; height: 28px; padding: 0 10px;
+    cursor: pointer; transition: background 140ms ease; white-space: nowrap;
+  }
+  .action-btn:hover { background: var(--tx-accent-hover); }
+  .action-btn.ghost {
+    background: var(--tx-paper); color: var(--tx-ink1); border: 1px solid var(--tx-hairline);
+  }
+  .action-btn.ghost.active { background: var(--tx-active-bg); color: var(--tx-accent); border-color: var(--tx-accent); }
+
   .pal-bar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 8px 12px; padding: 7px 10px; border-radius: 10px; margin-bottom: 10px;
     background: var(--tx-paper); border: 1px solid var(--tx-hairline);
-    transition: background 200ms ease, border-color 200ms ease;
   }
   .pal-bar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .pal-bar-lbl { font-size: 11.5px; font-weight: 600; color: var(--tx-ink2); margin-right: 2px; white-space: nowrap; }
@@ -52,93 +75,88 @@
     height: 27px; padding: 0 9px 0 7px; border-radius: 7px;
     border: 1px solid transparent; background: var(--tx-recessed);
     color: var(--tx-ink2); font: inherit; font-size: 11.5px; font-weight: 500;
-    cursor: pointer; transition: background 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    cursor: pointer; transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
     white-space: nowrap;
   }
   .pal-btn:hover { background: var(--tx-hover-bg); color: var(--tx-ink1); }
   .pal-btn.active {
-    background: var(--tx-paper); color: var(--tx-accent); font-weight: 600;
+    background: var(--tx-paper); color: var(--tx-accent); font-weight: 650;
     border-color: var(--tx-accent); box-shadow: 0 1px 3px rgba(20,24,42,0.08);
   }
-  .pal-btn .sw-pair {
-    display: inline-flex; align-items: center;
-  }
-  .pal-btn .dot-acc {
-    width: 11px; height: 11px; border-radius: 99px; border: 1px solid rgba(0,0,0,0.08);
-    transition: transform 150ms ease, background 180ms ease;
-  }
-  .pal-btn .dot-wash {
-    width: 9px; height: 9px; border-radius: 99px; margin-left: -3px;
-    border: 1px solid rgba(0,0,0,0.08); transition: background 180ms ease;
-  }
-  .pal-btn:hover .dot-acc { transform: scale(1.12); }
+  .pal-btn .sw-pair { display: inline-flex; align-items: center; }
+  .pal-btn .dot-acc { width: 11px; height: 11px; border-radius: 99px; border: 1px solid rgba(0,0,0,0.08); }
+  .pal-btn .dot-wash { width: 9px; height: 9px; border-radius: 99px; margin-left: -3px; border: 1px solid rgba(0,0,0,0.08); }
   .token-chips {
-    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px;
-    font-family: "Cascadia Mono", Consolas, monospace; font-size: 10.5px; color: var(--tx-muted);
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px;
+    font-family: "Cascadia Mono", Consolas, monospace; font-size: 10px; color: var(--tx-muted);
   }
   .tok-chip {
     display: inline-flex; align-items: center; gap: 4px;
-    padding: 2px 7px; border-radius: 6px; background: var(--tx-paper-subtle);
+    padding: 2px 6px; border-radius: 6px; background: var(--tx-paper-subtle);
     border: 1px solid var(--tx-hairline);
   }
-  .tok-sw { width: 9px; height: 9px; border-radius: 3px; border: 1px solid rgba(128,128,128,0.28); }
-  .tok-ribbon {
-    width: 28px; height: 8px; border-radius: 99px;
-    background: linear-gradient(120deg, var(--tx-ribbon-start) 0%, var(--tx-ribbon-mid) 50%, var(--tx-ribbon-end) 100%);
-  }
-  .chip-btn {
-    border: 0; border-radius: 6px; background: transparent; color: var(--tx-ink2);
-    font: inherit; font-size: 12px; font-weight: 500; height: 24px; padding: 0 8px;
-    cursor: pointer; transition: background 140ms ease, color 140ms ease; white-space: nowrap;
-  }
-  .chip-btn:hover { background: var(--tx-hover-bg); color: var(--tx-ink1); }
-  .chip-btn.active {
-    background: var(--tx-paper); color: var(--tx-accent); font-weight: 600;
-    box-shadow: 0 1px 2px rgba(20,24,42,0.08);
-  }
-  .action-btn {
-    border: 0; border-radius: 7px; background: var(--tx-accent); color: var(--tx-on-primary, #fff);
-    font: inherit; font-size: 12px; font-weight: 600; height: 28px; padding: 0 11px;
-    cursor: pointer; transition: background 140ms ease;
-  }
-  .action-btn:hover { background: var(--tx-accent-hover); }
-  .action-btn.ghost {
-    background: var(--tx-paper); color: var(--tx-ink1); border: 1px solid var(--tx-hairline);
-  }
-  .action-btn.ghost.active { background: var(--tx-active-bg); color: var(--tx-accent); border-color: var(--tx-accent); }
+  .tok-sw { width: 8px; height: 8px; border-radius: 2px; border: 1px solid rgba(128,128,128,0.28); }
 
-  .state-demo-panel {
-    border-radius: 11px; padding: 10px 12px; margin-bottom: 10px;
+  /* v2 Reversible Workbench Panel */
+  .v2-workbench {
+    border-radius: 12px; padding: 11px 12px; margin-bottom: 10px;
     background: var(--tx-paper); border: 1px solid var(--tx-hairline);
-    display: flex; flex-direction: column; gap: 8px;
   }
-  .demo-head {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  .wb-hd {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px;
   }
-  .demo-title { font-size: 12px; font-weight: 600; color: var(--tx-ink1); }
-  .demo-sub { font-size: 11px; color: var(--tx-muted); }
-  .demo-sample-text {
-    font-size: 12px; padding: 3px 9px; border-radius: 6px;
-    background: var(--tx-paper-subtle); border: 1px solid var(--tx-hairline);
-    color: var(--tx-ink1); transition: all 180ms ease;
+  .wb-title { font-size: 12.5px; font-weight: 650; color: var(--tx-ink1); }
+  .wb-sub { font-size: 11px; color: var(--tx-muted); margin-left: 6px; }
+  .wb-grid {
+    display: grid; grid-template-columns: minmax(250px, 1fr) minmax(250px, 1fr) minmax(260px, 1.15fr); gap: 10px;
   }
-  .demo-sample-text.is-b { font-weight: 700; }
-  .demo-sample-text.is-i { font-style: italic; }
-  .demo-sample-text.is-s { text-decoration: line-through; opacity: 0.72; }
-  .demo-strip {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  @media (max-width: 920px) { .wb-grid { grid-template-columns: 1fr; } }
+  .wb-col {
+    border-radius: 9px; padding: 8px; background: var(--tx-paper-subtle); border: 1px solid var(--tx-hairline);
+    display: flex; flex-direction: column; gap: 3px;
   }
-  .demo-sep { width: 1px; height: 20px; background: var(--tx-hairline); margin: 0 2px; }
-  .demo-btn {
-    display: inline-flex; align-items: center; gap: 5px;
-    height: 30px; padding: 0 9px 0 7px; border-radius: 7px;
-    border: 1px solid var(--tx-hairline); background: var(--tx-paper-subtle);
-    color: var(--tx-ink1); font: inherit; font-size: 11.5px; font-weight: 500;
-    cursor: pointer; transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  .wb-col-hd {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 10.5px; font-weight: 650; color: var(--tx-muted); padding: 0 4px 4px;
+    border-bottom: 1px solid var(--tx-hairline); margin-bottom: 3px;
   }
-  .demo-btn:hover { background: var(--tx-hover-bg); border-color: var(--tx-accent); }
-  .demo-btn.is-active { background: var(--tx-active-bg); border-color: var(--tx-accent); color: var(--tx-accent); font-weight: 600; }
-  .demo-btn .d-lbl { white-space: nowrap; }
+  .wb-row {
+    width: 100%; border: 0; border-radius: 7px; padding: 0 8px; height: 29px;
+    background: transparent; color: var(--tx-ink1); font: inherit; font-size: 12px;
+    display: flex; align-items: center; gap: 7px; cursor: pointer; text-align: left;
+    position: relative; transition: background 110ms ease;
+  }
+  .wb-row:hover { background: var(--tx-hover-bg); }
+  .wb-row.is-selected { background: var(--tx-active-bg); color: var(--tx-accent); font-weight: 600; }
+  .wb-row.is-selected::before {
+    content: ""; position: absolute; left: 0; top: 5px; bottom: 5px; width: 3px; border-radius: 99px; background: var(--tx-accent);
+  }
+  .wb-row.indent { padding-left: 20px; }
+  .wb-row .wb-slot { display: inline-grid; place-items: center; flex-shrink: 0; pointer-events: none; }
+  .wb-row .wb-chev { font-size: 10px; color: var(--tx-muted); width: 10px; text-align: center; pointer-events: none; }
+  .wb-row .wb-tag {
+    margin-left: auto; font-size: 10px; padding: 1px 6px; border-radius: 99px;
+    background: var(--tx-recessed); color: var(--tx-muted); font-weight: 500; pointer-events: none;
+  }
+  .wb-row.is-selected .wb-tag { background: var(--tx-paper); color: var(--tx-accent); }
+  .wb-insp {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  }
+  .wb-insp-top { display: flex; align-items: center; gap: 12px; }
+  .wb-loupe {
+    width: 68px; height: 68px; border-radius: 10px; background: var(--tx-paper);
+    border: 1px solid var(--tx-hairline); display: grid; place-items: center; flex-shrink: 0;
+  }
+  .wb-insp-meta h3 { margin: 0; font-size: 13px; color: var(--tx-ink1); }
+  .wb-insp-meta p { margin: 3px 0 0; font-size: 11px; color: var(--tx-ink2); line-height: 1.4; }
+  .wb-sizes {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 6px;
+    padding: 6px 10px; border-radius: 8px; background: var(--tx-paper); border: 1px solid var(--tx-hairline);
+  }
+  .wb-sz { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9.5px; color: var(--tx-muted); font-family: "Cascadia Mono", Consolas, monospace; }
+  .wb-scrub { display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: var(--tx-muted); }
+  .wb-scrub input[type="range"] { flex: 1; accent-color: var(--tx-accent); }
 
   .filter-bar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -154,7 +172,7 @@
   .cat-tab:hover { background: var(--tx-hover-bg); color: var(--tx-ink1); }
   .cat-tab.active { background: var(--tx-active-bg); color: var(--tx-accent); font-weight: 600; }
   .search-input {
-    height: 26px; width: 188px; padding: 0 10px; border-radius: 6px;
+    height: 26px; width: 196px; padding: 0 10px; border-radius: 6px;
     border: 1px solid var(--tx-hairline); background: var(--tx-paper-subtle);
     color: var(--tx-ink1); font: inherit; font-size: 12px; outline: none;
   }
@@ -165,33 +183,40 @@
     padding: 12px;
   }
   .icon-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 9px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(182px, 1fr)); gap: 9px;
   }
   .card {
     position: relative; border-radius: 10px; padding: 10px 10px 9px;
     background: var(--tx-paper-subtle); border: 1px solid var(--tx-hairline);
-    cursor: pointer; transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
-    display: flex; flex-direction: column; gap: 6px;
+    cursor: pointer; transition: background 140ms ease, border-color 140ms ease;
+    display: flex; flex-direction: column; gap: 6px; text-align: left; font: inherit; color: inherit;
   }
-  .card:hover { background: var(--tx-paper); border-color: var(--tx-accent); transform: translateY(-1px); }
-  .card-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--tx-muted); }
-  .card-idx { font-family: "Cascadia Mono", Consolas, monospace; font-weight: 600; }
+  .card:hover { background: var(--tx-paper); border-color: var(--tx-accent); }
+  .card.is-active { border-color: var(--tx-accent); background: var(--tx-paper); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: 10px; color: var(--tx-muted); width: 100%; }
+  .card-idx { font-family: "Cascadia Mono", Consolas, monospace; font-weight: 650; }
+  .badge-v2 {
+    font-size: 9.5px; font-weight: 650; padding: 1px 6px; border-radius: 99px;
+    background: var(--tx-active-bg); color: var(--tx-accent);
+  }
+  .badge-fb {
+    font-size: 9.5px; font-weight: 500; padding: 1px 6px; border-radius: 99px;
+    background: var(--tx-recessed); color: var(--tx-muted);
+  }
   .hero-well {
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between; width: 100%;
     padding: 8px 10px; border-radius: 8px; background: var(--tx-paper); border: 1px solid var(--tx-hairline);
   }
   .size-ladder { display: flex; align-items: flex-end; gap: 6px; }
-  .sz-item { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9px; color: var(--tx-muted); }
-  .card-name { font-size: 12.5px; font-weight: 600; color: var(--tx-ink1); }
+  .sz-item { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9px; color: var(--tx-muted); font-family: "Cascadia Mono", Consolas, monospace; }
+  .card-name { font-size: 12.5px; font-weight: 650; color: var(--tx-ink1); }
   .card-id { font-size: 10.5px; font-family: "Cascadia Mono", Consolas, monospace; color: var(--tx-muted); }
   .card-motion { margin: 0; font-size: 10.5px; line-height: 1.4; color: var(--tx-ink2); min-height: 29px; }
-  .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 10px; color: var(--tx-accent); }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 10px; color: var(--tx-accent); width: 100%; }
   .state-pill {
     font-size: 9.5px; font-weight: 600; padding: 1px 6px; border-radius: 99px;
     background: var(--tx-recessed); color: var(--tx-ink2); white-space: nowrap;
-    transition: background 180ms ease, color 180ms ease;
   }
-  .card.is-active { border-color: var(--tx-accent); background: var(--tx-paper); }
   .card.is-active .state-pill { background: var(--tx-active-bg); color: var(--tx-accent); }
   .spec-bar {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
@@ -199,11 +224,13 @@
   }
   .spec-bar code { font-family: "Cascadia Mono", Consolas, monospace; color: var(--tx-ink1); }
 
-  /* Origami Glass Motion & State-Transition Engine — 2 Official Styles (duotone | outline), Zero-Stutter Curves */
+  /* Origami Glass Motion & State-Transition Engine — Styles: glass (v2) | duotone | outline */
 .tx-icon {
   display: inline-block;
   vertical-align: middle;
   overflow: visible;
+}
+.tx-icon.tx-standalone {
   --ic-stroke: #2B3042;
   --ic-accent: #5B50E6;
   --ic-wash: #D8D1FF;
@@ -215,49 +242,49 @@
 }
 .tx-icon .tx-stroke {
   fill: none;
-  stroke: var(--ic-stroke);
-  stroke-width: var(--ic-sw);
+  stroke: var(--ic-stroke, #2B3042);
+  stroke-width: var(--ic-sw, 1.85);
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: stroke 180ms ease;
 }
 .tx-icon .tx-stroke-dot {
-  fill: var(--ic-stroke);
+  fill: var(--ic-stroke, #2B3042);
   stroke: none;
   transition: fill 180ms ease;
 }
 .tx-icon .tx-accent-stroke {
   fill: none;
-  stroke: var(--ic-accent);
-  stroke-width: var(--ic-sw);
+  stroke: var(--ic-accent, #5B50E6);
+  stroke-width: var(--ic-sw, 1.85);
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: stroke 180ms ease, opacity 180ms ease;
 }
 .tx-icon .tx-wash {
-  fill: var(--ic-wash);
+  fill: var(--ic-wash, #D8D1FF);
   stroke: none;
   transition: fill 200ms ease, opacity 200ms ease;
 }
 .tx-icon .tx-wash-stroke {
   fill: none;
-  stroke: var(--ic-wash);
+  stroke: var(--ic-wash, #D8D1FF);
   stroke-width: 3.1;
   stroke-linecap: round;
   transition: stroke 200ms ease, opacity 200ms ease;
 }
 .tx-icon .tx-accent-fill {
-  fill: var(--ic-accent);
+  fill: var(--ic-accent, #5B50E6);
   stroke: none;
   transition: fill 180ms ease, opacity 180ms ease;
 }
 .tx-icon .tx-paper-fill {
-  fill: var(--ic-paper);
+  fill: var(--ic-paper, #FCFCFE);
   stroke: none;
 }
 .tx-icon .tx-paper-line {
   fill: none;
-  stroke: var(--ic-paper);
+  stroke: var(--ic-paper, #FCFCFE);
   stroke-width: 1.3;
   stroke-linecap: round;
 }
@@ -1528,6 +1555,41 @@
   100% { transform: scaleX(1); }
 }
 
+/* #100 Plain Folder — Empty-Pocket Hinged Front Flap (Bottom Fixed, Zero Paper/Dog-Ear) */
+.tx-fld-front {
+  transform-origin: 11.8px 20.1px;
+  transition: transform calc(260ms * var(--ic-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.tx-trigger.is-playing:not(.is-active) .tx-fld-front,
+.tx-standalone:hover .tx-fld-front {
+  animation: tx-fld-open-preview calc(460ms * var(--ic-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.tx-trigger.is-active .tx-fld-front {
+  transform: skewX(-10deg) scaleY(0.68);
+}
+@keyframes tx-fld-open-preview {
+  0%   { transform: skewX(0deg) scaleY(1); }
+  52%  { transform: skewX(-8deg) scaleY(0.74); }
+  100% { transform: skewX(0deg) scaleY(1); }
+}
+
+/* #101 App Logs — Sequential 3-Row Timeline Entry Draw */
+.tx-slog-d1, .tx-slog-d2, .tx-slog-d3 { transform-box: fill-box; transform-origin: center; }
+.tx-slog-l1, .tx-slog-l2, .tx-slog-l3 { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-slog-d1, .tx-standalone:hover .tx-slog-d1 { animation: tx-slog-dot calc(580ms * var(--ic-speed, 1)) ease-out forwards; }
+.tx-trigger.is-playing .tx-slog-l1, .tx-standalone:hover .tx-slog-l1 { animation: tx-slog-line1 calc(580ms * var(--ic-speed, 1)) ease-out forwards; }
+.tx-trigger.is-playing .tx-slog-d2, .tx-standalone:hover .tx-slog-d2 { animation: tx-slog-dot2 calc(580ms * var(--ic-speed, 1)) ease-out forwards; }
+.tx-trigger.is-playing .tx-slog-l2, .tx-standalone:hover .tx-slog-l2 { animation: tx-slog-line2 calc(580ms * var(--ic-speed, 1)) ease-out forwards; }
+.tx-trigger.is-playing .tx-slog-d3, .tx-standalone:hover .tx-slog-d3 { animation: tx-slog-dot3 calc(580ms * var(--ic-speed, 1)) ease-out forwards; }
+.tx-trigger.is-playing .tx-slog-l3, .tx-standalone:hover .tx-slog-l3 { animation: tx-slog-line3 calc(580ms * var(--ic-speed, 1)) ease-out forwards; }
+@keyframes tx-slog-dot   { 0%, 6% { transform: scale(0.7); } 28% { transform: scale(1.22); } 48%, 100% { transform: scale(1); } }
+@keyframes tx-slog-dot2  { 0%, 22% { transform: scale(0.8); } 46% { transform: scale(1.18); } 68%, 100% { transform: scale(1); } }
+@keyframes tx-slog-dot3  { 0%, 40% { transform: scale(0.8); } 64% { transform: scale(1.18); } 86%, 100% { transform: scale(1); } }
+@keyframes tx-slog-line1 { 0% { stroke-dashoffset: 100; } 34%, 100% { stroke-dashoffset: 0; } }
+@keyframes tx-slog-line2 { 0%, 18% { stroke-dashoffset: 100; } 56%, 100% { stroke-dashoffset: 0; } }
+@keyframes tx-slog-line3 { 0%, 36% { stroke-dashoffset: 100; } 78%, 100% { stroke-dashoffset: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   .tx-icon * { animation: none !important; transition-duration: 0.01ms !important; }
 }
@@ -1535,14 +1597,14 @@
 </style>
 </head>
 <body>
-<div class="studio" id="studio" data-style="duotone">
+<div class="studio" id="studio" data-style="glass">
   <div class="shell-frame">
     <div class="studio-hd">
       <div class="brand-title">
         <div class="z-badge">Z</div>
         <div>
-          <h1>Origami Icon · Texzi 全量 99 枚折纸琉璃动态图标库</h1>
-          <p>覆盖 Texzi-Review.free 全量 87 屏与 v0.6.x 原型 · 5×2 官方主题配色实时联动 · 折纸双色 &amp; 纯线性 2 套定稿样式</p>
+          <h1>Origami Icon v2 · Texzi 全量 101 枚折纸琉璃图标库</h1>
+          <p>首批 21 枚 v2 琉璃折面试点（含 #100 普通目录 / #101 应用日志）· 保留 duotone &amp; outline 全量兼容 · 可逆进度动效与 15–48 DIP 光学线宽分级</p>
         </div>
       </div>
       <div class="controls">
@@ -1551,20 +1613,23 @@
           <button type="button" class="chip-btn" data-mode="dark">深色</button>
         </div>
         <div class="ctrl-group" id="styleGroup">
-          <button type="button" class="chip-btn active" data-style="duotone">折纸双色</button>
+          <button type="button" class="chip-btn active" data-style="glass">琉璃折面 v2</button>
+          <button type="button" class="chip-btn" data-style="duotone">折纸双色</button>
           <button type="button" class="chip-btn" data-style="outline">纯线性</button>
         </div>
-        <div class="ctrl-group" id="swGroup">
-          <button type="button" class="chip-btn" data-sw="1.5">1.5</button>
-          <button type="button" class="chip-btn active" data-sw="1.85">1.85</button>
-          <button type="button" class="chip-btn" data-sw="2.2">2.2</button>
+        <div class="ctrl-group" id="sizeGroup" title="切换实尺预览与光学线宽档位">
+          <button type="button" class="chip-btn" data-size="15">15</button>
+          <button type="button" class="chip-btn" data-size="18">18</button>
+          <button type="button" class="chip-btn" data-size="20">20</button>
+          <button type="button" class="chip-btn active" data-size="24">24</button>
+          <button type="button" class="chip-btn" data-size="48">48</button>
         </div>
-        <button type="button" class="action-btn ghost" id="slowBtn">慢速 0.4×</button>
-        <button type="button" class="action-btn" id="playAllBtn">演示本组动效</button>
+        <button type="button" class="action-btn ghost" id="flatBtn" title="关闭渐变与细高光，验证 NSH 原生实色回退">实色 Flat</button>
+        <button type="button" class="action-btn ghost" id="slowBtn">慢放 0.25×</button>
+        <button type="button" class="action-btn ghost" id="reduceBtn">减少动效</button>
       </div>
     </div>
 
-    <!-- Texzi 5x2 Official Theme Palette Switcher (Live Duotone Preview) -->
     <div class="pal-bar">
       <div class="pal-bar-left">
         <span class="pal-bar-lbl">官方配色 (5×2)：</span>
@@ -1573,21 +1638,47 @@
       <div class="token-chips" id="tokenChips"></div>
     </div>
 
-    <!-- Interactive Live State-Transition Workbench Demo -->
-    <div class="state-demo-panel">
-      <div class="demo-head">
+    <!-- v2 Reversible Motion & Modern/Bookshelf Live Workbench -->
+    <div class="v2-workbench">
+      <div class="wb-hd">
         <div>
-          <span class="demo-title">状态切换实景案例（点击真实联动）</span>
-          <span class="demo-sub"> · 点击下方工具栏图标可现场体验粗体/斜体/删除线、太阳↔眉月切主题、最大化↔窗口化、展开↔收起、锁定↔解锁等状态动画</span>
+          <span class="wb-title">v2 工作台实时联调（现代侧栏 &amp; 书架面板 · 可逆悬停 / 快扫立即折返 / 点击真实提交）</span>
+          <span class="wb-sub">快速划过各行验证 0 ms 起动与中途折返不排队；点击工作区/目录/任务/只读锁独立切换真实业务态</span>
         </div>
-        <span class="demo-sample-text" id="demoSampleText">Texzi 折纸琉璃 · 实时格式预览</span>
+        <button type="button" class="action-btn" id="sweepDemoBtn">模拟快速连扫</button>
       </div>
-      <div class="demo-strip" id="stateDemoStrip"></div>
+      <div class="wb-grid">
+        <div class="wb-col">
+          <div class="wb-col-hd"><span>现代布局 · Modern 侧栏</span><span>工作区 18 / 目录 15 DIP</span></div>
+          <div id="modernRail"></div>
+        </div>
+        <div class="wb-col">
+          <div class="wb-col-hd"><span>设置 &amp; 书架试点行</span><span>16 / 18 / 20 DIP 齐平</span></div>
+          <div id="settingsRail"></div>
+        </div>
+        <div class="wb-col wb-insp">
+          <div class="wb-col-hd"><span>当前焦点逐帧校样（可拖动进度 h）</span><span id="inspTierLbl">24 DIP · 1.16u</span></div>
+          <div class="wb-insp-top">
+            <div class="wb-loupe" id="inspLoupe"></div>
+            <div class="wb-insp-meta">
+              <h3 id="inspTitle">工作区 · workspace-folder</h3>
+              <p id="inspDesc">底边和页签固定。前片让开，亮纸从夹层露出。展开后，纸张进一步升起。</p>
+            </div>
+          </div>
+          <div class="wb-sizes" id="inspSizes"></div>
+          <div class="wb-scrub">
+            <span>悬停 h</span>
+            <input type="range" id="inspRange" min="0" max="100" value="0" />
+            <span id="inspPct">0%</span>
+            <button type="button" class="chip-btn" id="inspCommitBtn">切换业务态</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="filter-bar">
       <div class="cat-tabs" id="catTabs"></div>
-      <input type="search" class="search-input" id="searchInput" placeholder="筛选图标名 / 功能…" />
+      <input type="search" class="search-input" id="searchInput" placeholder="筛选图标 ID / 中文名 / 槽位…" />
     </div>
 
     <div class="paper-stage">
@@ -1595,16 +1686,359 @@
     </div>
 
     <div class="spec-bar">
-      <span>规范：<code>24×24</code> 网格 · <code>折纸双色 / 纯线性</code> 双样式 · 动态 SVG <code>&lt;mask&gt;</code> 真遮挡 · 零顿挫曲线</span>
+      <span>规范：<code>24×24</code> 网格 · <code>glass / duotone / outline</code> · 光学线宽 <code>1.58 / 1.16 / 0.88</code> · 零 <code>&lt;mask&gt;</code>/滤镜原生路径 · 可逆进度控制器</span>
       <span id="themeReadout"></span>
     </div>
   </div>
 </div>
 
 <script>
+const V2Art = (function(){
+// Origami Icon v2 Parametric Engine — 21 Batch-1 Pilot Icons (20 Design-Pack Pilots + #101 settings-logs)
+// h is a reversible hover track coordinate (0..1), a is committed business state (0..1).
+// Zero <mask>, zero <filter>, optical stroke tiering (1.58u compact / 1.16u workbench / 0.88u display),
+// painter's order occlusion (back -> inner sheet -> opaque front flap) for browser + native NSH parity.
+
+const icons = [
+ ['workspace-folder','工作区','先开夹口，再见纸页','底边和页签固定。前片让开，亮纸从夹层露出。展开后，纸张进一步升起。',320,250,'展开','合拢'],
+ ['folder','普通文件夹','空夹口外翻','底部固定，整个夹口向右下翻。没有内页和折角，是否展开仍由目录树决定。',260,200,'展开','合拢'],
+ ['explorer','资源管理器','斜抽后页','前页稳住，后页一边上移一边略微转出。离开沿同一路径归叠。',255,188],
+ ['layout-bookshelf','书架','斜册扶正','书脚落在原处，斜册扶正后，书脊上的短签才随之抬高。',270,205],
+ ['search','搜索','镜片探查','握柄末端不动。先探出镜圈，再让短弧沿着镜缘转过一段。',215,170],
+ ['command','统一命令','收拢再松开','四环内侧向心轻扣一次，自行回松。打开面板由入口选中条确认。',310,145],
+ ['blitz-bolt','闪写','折腰落笔','闪电先收腰，右下角从一点带出短横。离开时先收笔迹。',250,178],
+ ['toolbox','工具箱','提把带盖','箱体固定。上盖带着提把提起，内沿被揭开，锁扣仍扣在上盖。',285,205],
+ ['markdown-doc','折纸文档','展角露行','右上折角收小，短行随折角展开。文字基线和纸张底部对齐。',240,175],
+ ['split-view','左右分屏','两栏让位','中缝先让出空间，右页跟随。只有确认分屏后才等宽并加实分隔线。',225,175,'分屏','合并'],
+ ['copy','复制','前后页分离','前页不动，后页从左上展开。复制成功要等应用回执。',220,166],
+ ['task-checkbox','任务列表','沿笔顺打勾','悬停只翻起角尖。确认后才从短边起笔，沿长边写完。',210,154,'勾选','取消勾选'],
+ ['lock-readonly','只读锁','锁芯应手','悬停只让锁芯轻沉。解锁获准后锁梁才抬起，锁体固定。',238,174,'解锁','锁定'],
+ ['bell-notice','通知','铃舌晚半拍','吊点不动，铃身轻摆后停稳，铃舌稍后跟上。移出时不再响一次。',410,140],
+ ['settings','设置','齿圈转位','齿圈向前转过一个齿距，内轴不动。停住后不再循环。',312,235],
+ ['theme-palette','主题配色','逐张展开','三张色样共用一个铆钉。背片打开后中片跟随，最前片保持竖直。',300,225],
+ ['settings-editor','编辑器设置','落笔留下短线','笔尖先触纸，再从接触点向右带出短线。移开时先收线再抬笔。',276,200],
+ ['quote','引用块','双引号交错','外框固定。两枚引号前后起落一次，停留时已对齐。移开时波动顺序反转。',330,250],
+ ['image','插入图片','山后升日','画框保持稳定，日轮从远山后升起，远峰稍向左移，前景山脊不动。',284,202],
+ ['keyboard','快捷键','键帽接力','上排键帽依次轻压，最后空格沉入槽中。移开倒序松开。',388,275],
+ ['settings-logs','应用日志','归档微探与日志舒展','日志本外框与时间轴固定。后页日志卡微探出，首末条日志线轻展，不冒充未读红点。',270,195]
+].map(([id,name,title,detail,enter,exit,on,off],i)=>({id,name,title,detail,enter,exit,on,off,
+ type:['command','bell-notice'].includes(id)?'pulse':['quote','keyboard'].includes(id)?'sequence':'hold',
+ old:[[280,170],[190,130],[220,150],[245,165],[185,130],[170,120],[155,115],[230,160],[220,145],[210,145],[205,140],[200,145],[235,155],[255,175],[210,150],[280,175]][i]}));
+
+const V2_PILOT_IDS = new Set(icons.map(x => x.id));
+
+const clamp = x => Math.min(1, Math.max(0, x));
+
+// Exact time-domain law shared by the studio, exports and side-by-side tests.
+function curve(x, t, out = false) {
+ t = clamp(t);
+ if (x.type === 'sequence') return t;
+ if (out) return 1 - (1 - t) ** 2.35;
+ if (x.id === 'workspace-folder') return (1 - Math.exp(-4.25 * t)) / (1 - Math.exp(-4.25));
+ return 1 - (1 - t) ** 3;
+}
+
+function impulse(x, t) {
+ t = clamp(t);
+ const k = x.id === 'command' ? 0.31 : 0.25;
+ return t <= k ? 1 - (1 - t / k) ** 2 : 1 - (t - k) / (1 - k);
+}
+
+function sample(id, elapsedMs, leaveAtMs = Infinity, version = 2) {
+ const x = icons.find(g => g.id === id), old = version === 1;
+ if (!x || (old && !x.old)) return 0;
+ const gate = old ? 52 : 0, [enter, exit] = old ? x.old : [x.enter, x.exit];
+ if (elapsedMs <= gate || leaveAtMs <= gate) return 0;
+ if (!old && x.type === 'pulse') return impulse(x, elapsedMs / enter);
+ const t = clamp((Math.min(elapsedMs, leaveAtMs) - gate) / enter);
+ const h = old ? 1 - (1 - t) ** 3 : curve(x, t);
+ if (elapsedMs <= leaveAtMs || h === 0) return h;
+ const u = clamp((elapsedMs - leaveAtMs) / (exit * Math.sqrt(h)));
+ return h * (old ? (1 - u) ** 3 : 1 - curve(x, u, true));
+}
+
+function rgb(h) { return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); }
+function mix(a, b, t) {
+ const y = rgb(b);
+ return '#' + rgb(a).map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+const lum = h => rgb(h).map(v => v / 255).reduce((s, c, i) => s + [0.2126, 0.7152, 0.0722][i] * (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4), 0);
+function contrast(a, b) { const x = lum(a) + 0.05, y = lum(b) + 0.05; return Math.max(x, y) / Math.min(x, y); }
+
+function resolve(base, seed = null) {
+ const b = { ...base }, dark = lum(b.paper) < 0.25;
+ const grounds = [b.paper, b.paperSubtle, b.recessed, b.washStart, b.washMid, b.washEnd];
+ const norm = (c, targets, min) => {
+  for (let i = 0; i <= 100; i++) {
+   const w = mix(c, b.stroke, i / 100);
+   if (targets.every(x => contrast(w, x) >= min)) return w;
+  }
+  return b.stroke;
+ };
+ if (seed) {
+  b.accent = norm(seed, grounds, 4.5); b.accentHover = mix(b.accent, b.stroke, 0.20);
+  b.wash = mix(b.paper, b.accent, dark ? 0.21 : 0.16); b.washStrong = mix(b.paper, b.accent, dark ? 0.34 : 0.28);
+  b.ribbonMid = mix(seed, b.accent, 0.46); b.ribbonStart = mix(b.ribbonStart, seed, 0.23); b.ribbonEnd = mix(b.ribbonEnd, seed, 0.25);
+  b.activeBg = mix(b.paper, b.accent, dark ? 0.15 : 0.11);
+ }
+ const paneA = mix(b.paper, b.ribbonEnd, dark ? 0.30 : 0.27);
+ const paneB = mix(b.paper, b.ribbonMid, dark ? 0.42 : 0.48);
+ const paneC = mix(b.paper, b.accent, dark ? 0.38 : 0.34);
+ const edge = norm(mix(mix(b.stroke, b.accent, 0.34), b.paper, 0.17), [...grounds, paneA, paneB, paneC], 3.2);
+ const signal = norm(b.accent, [...grounds, paneA, paneB, paneC], 3.1);
+ return {
+  ...b, dark, paneA, paneB, paneC, edge, signal,
+  back: mix(mix(b.accent, b.ribbonMid, 0.36), b.ink2, 0.19),
+  fold: mix(b.ribbonStart, b.secondary, 0.06),
+  glint: mix(b.paper, '#FFFFFF', dark ? 0.74 : 1),
+  tint: mix(b.ribbonEnd, b.secondary, 0.26)
+ };
+}
+
+const round = v => +v.toFixed(3);
+const smooth = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+const late = p => smooth((p - 0.27) / 0.73);
+const bump = t => (t > 0 && t < 1 ? Math.sin(t * Math.PI) ** 2 : 0);
+
+function render(id, c, { uid = 'oi', size = 24, progress = 0, value = 0, style = 'glass', flat = false, display = false, sw, compact = size < 20, tiny = size < 16, raw = false } = {}) {
+ if (!/^[a-zA-Z][\w-]*$/.test(uid)) throw new Error('Invalid uid');
+ const item = icons.find(x => x.id === id);
+ if (!item) throw new Error(id);
+ const h = clamp(progress), a = clamp(value);
+ const p = item.on ? a + (1 - a) * h * (id === 'workspace-folder' ? 0.82 : id === 'folder' ? 0.76 : 0.54) : h;
+ const f = late(p);
+ const line = style === 'outline', glass = style === 'glass', rich = glass && !compact, grad = rich && !flat;
+ const lux = display && grad && size >= 32;
+ const S = line ? c.stroke : lux ? c.stroke : glass ? c.signal : c.accent, N = 'none';
+ const W = sw ?? (compact ? (glass ? 1.58 : 1.85) : lux ? 0.88 : glass ? 1.16 : 1.85);
+ // Back surfaces are opaque in the native-safe profile. Highlights are geometry.
+ let defs = '', body = '';
+ const G = (tag, colors, fallback) => {
+  if (!grad) return fallback;
+  defs += '<linearGradient id="' + uid + tag + '" x1="0" y1="0" x2=".9004" y2="1">' + colors.map((v, i) => '<stop offset="' + i / (colors.length - 1) + '" stop-color="' + v + '"/>').join('') + '</linearGradient>';
+  return 'url(#' + uid + tag + ')';
+ };
+ const E = lux ? G('e', [c.signal, mix(c.signal, c.edge, 0.45), c.edge], c.edge) : glass ? c.edge : c.stroke;
+ const icy = mix(c.paper, c.tint, c.dark ? 0.38 : 0.35);
+ const satin = mix(c.paper, c.ribbonMid, c.dark ? 0.42 : 0.66);
+ const deep = mix(c.paper, c.accent, c.dark ? 0.46 : 0.50);
+ const face = lux ? G('a', [mix(icy, c.glint, 0.36), icy, satin, deep], satin) : line ? c.paper : glass ? G('a', [mix(c.paneA, c.glint, 0.2), c.paneB, c.paneC], c.paneB) : c.wash;
+ const rear = lux ? G('b', [c.tint, c.accent, c.edge], c.back) : line ? c.paper : glass ? G('b', [c.tint, c.back, c.accent], c.back) : c.washStrong;
+ const warm = lux ? G('c', [mix(c.paper, c.ribbonStart, 0.38), c.ribbonStart, mix(c.ribbonStart, c.secondary, 0.25)], c.fold) : line ? c.paper : glass ? G('c', [mix(c.fold, c.paper, 0.45), c.fold], c.fold) : c.wash;
+ const paper = line ? c.paper : glass ? G('d', [c.paper, mix(c.paper, c.ribbonEnd, 0.14)], c.paper) : c.paper;
+ const ink = lux ? c.edge : line ? E : glass ? c.edge : c.stroke;
+ const attrs = (fill, stroke, w) => ' fill="' + fill + '"' + (stroke === N ? '' : ' stroke="' + stroke + '" stroke-width="' + w + '"');
+ const path = (d, fill = N, stroke = E, w = W) => { body += '<path d="' + d + '"' + attrs(fill, stroke, w) + '/>'; };
+ const rect = (x, y, w, l, r, fill = face, s = E, swv = W) => { body += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + l + '" rx="' + r + '"' + attrs(fill, s, swv) + '/>'; };
+ const circle = (x, y, r, fill = face, s = E, swv = W) => { body += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"' + attrs(fill, s, swv) + '/>'; };
+ const group = (tr, draw) => { body += '<g transform="' + tr + '">'; draw(); body += '</g>'; };
+ const rot = (v, x, y, draw) => group('rotate(' + v + ' ' + x + ' ' + y + ')', draw);
+ const shine = (d, w = 0.65) => { if (rich) path(d, N, c.glint, w); };
+ const facet = (d, col = warm) => { if (rich) path(d, col, N); };
+ const stroke = (d, s = S, w = W) => path(d, N, s, w);
+
+ switch (id) {
+ case 'workspace-folder':
+ case 'folder': {
+  const work = id === 'workspace-folder', corner = work;
+  const y = 6.8 + (work ? 6.82 : 6.25) * p, shift = p * 1.52;
+  const L = 2.75 + shift, R = 20.8 + shift * 0.94;
+  const back = 'M2.75 17V6.5Q2.75 4 5.25 4H9Q9.7 4 10.35 4.65L12 6.3H18.25Q20.65 6.3 20.65 8.7V17Q20.65 19 18.65 19H5Q2.75 19 2.75 17Z';
+  path(back, work ? rear : glass ? G('k', [c.fold, c.back], c.back) : rear);
+  if (work && !tiny && p > 0.4) {
+   const Y = (compact ? 11.45 : 11.96) - 3.15 * f - 1.94 * a;
+   rot(-1 - 2.4 * f, 12.6, 14, () => {
+    rect(5.68, Y, 13.32, 6.8, 1.12, glass && c.dark ? c.glint : paper, glass ? N : E, 0.89);
+    if (!compact && a > 0) stroke('M8.5 ' + (Y + 3.6) + 'h5.65', glass && c.dark ? c.paper : S, 0.94);
+   });
+  }
+  const q = corner ? (compact ? 3.65 : 3.38) : 1.97;
+  const d = 'M' + L + ' ' + (y + q) + (corner ? 'L' : 'Q' + L + ' ' + y + ' ') + (L + q) + ' ' + y + 'H' + (R - 2) + 'Q' + R + ' ' + y + ' ' + R + ' ' + (y + 2) + 'L20.8 17.8Q20.65 20.1 18.6 20.1H5.25Q2.75 20.1 2.75 17.65Z';
+  path(d, face, N);
+  facet('M3.6 17.95L' + (R - 1.2) + ' ' + (y + 0.32) + 'L19.98 17.4Q20.2 19.45 18.2 19.45H5Q4 19.45 3.6 17.95Z', lux ? G('x', [mix(c.tint, c.paper, 0.21), mix(c.accent, c.ribbonEnd, 0.41), deep], deep) : mix(c.paneC, c.tint, 0.36));
+  if (grad) {
+   const ray = G('r', [mix(c.paneA, c.glint, 0.58), mix(c.paneB, c.glint, 0.15), c.paneB], c.paneB);
+   const start = L + q + 0.55 + f * 1.25, stop = start + 3.25;
+   facet('M' + start + ' ' + (y + 0.73) + 'H' + stop + 'L' + (stop - 3.55) + ' ' + (y + 4.28) + 'L' + (start - 2.08) + ' ' + (y + 2.81) + 'Z', ray);
+  }
+  shine('M' + (L + q + 1.08) + ' ' + (y + 1.24) + 'H' + (R - 2.5 - 1.4 * f), 0.48);
+  if (lux) {
+   const x = L + q + 6.5 + f * 0.65;
+   facet('M' + x + ' ' + (y + 0.52) + 'h1.4l-3.25 3.25h-1.4Z', mix(icy, c.glint, 0.51));
+   shine('M4.15 17.4Q4.15 18.75 5.6 18.75H9', 0.35);
+  }
+  if (corner && !tiny) path('M' + L + ' ' + (y + q) + 'H' + (L + q - 0.9) + 'Q' + (L + q) + ' ' + (y + q) + ' ' + (L + q) + ' ' + (y + q - 0.9) + 'V' + y + 'Z', warm, E, compact ? 1.08 : 0.82);
+  path(d, N);
+  break;
+ }
+ case 'explorer':
+  group('translate(' + (p * 1.2) + ' ' + (-p * 1.62) + ') rotate(' + (5 * f) + ' 14 12)', () => { rect(7.35, 4.42, 12.55, 14.05, 2.35, rear); shine('M10 5.6H17.4'); });
+  path('M5.2 7H12.5L16.55 11.05V19Q16.55 21.1 14.45 21.1H5.25Q3.2 21.1 3.2 19V9.15Q3.2 7 5.2 7Z', face);
+  path('M12.5 7V10Q12.5 11.05 13.55 11.05H16.55Z', warm, E, 1.22);
+  shine('M5.2 8.5H10.5'); stroke('M6.65 15.25H12.5'); break;
+ case 'layout-bookshelf':
+  rect(2.75, 4, 5.45, 15.9, 1.35, face); rect(8.2, 6, 5.1, 13.9, 1.25, rear);
+  if (!tiny) { stroke('M4.55 8H6.45', ink, 1.2); shine('M10.1 16.6H11.5', 1.15); }
+  rot(-13.2 * (1 - p), 19.85, 19.55, () => { rect(16.15, 4.65, 5.25, 15.25, 1.4, warm); if (!tiny) stroke('M17.9 ' + (15.8 - 1.32 * f) + 'H19.65', ink, 1.2); shine('M17.5 6.8v5.55'); }); break;
+ case 'search': {
+  const x = 10.15 - 1.14 * p, r = 6.55 + 0.52 * p;
+  stroke('M' + (x + 4.1) + ' ' + (x + 4.1) + 'L20.7 20.7', ink, compact ? 2.4 : 2.15);
+  if (rich) stroke('M17.25 17.25L20.3 20.3', c.back, 1.09);
+  circle(x, x, r, face, E, W + 0.22);
+  if (rich) path('M' + (x - r + 0.75) + ' ' + x + 'a' + (r - 0.75) + ' ' + (r - 0.75) + ' 0 0 0 ' + (r - 0.75) + ' ' + (r - 0.75) + 'Z', warm, N);
+  rot(46 * f, x, x, () => { stroke('M' + (x - 3.45) + ' ' + (x - 0.6) + 'q.6 -2.45 3.12 -2.85', S, 1.5); shine('M' + (x + 1.65) + ' ' + (x - 3.15) + 'l.32 .21', 1.03); }); break;
+ }
+ case 'command': {
+  const u = 8.7 + 1.46 * p, v = 24 - u, r = (u - 3.25) / 2;
+  rect(u, u, v - u, v - u, 0.3, face, N);
+  facet('M' + u + ' ' + v + 'L' + v + ' ' + u + 'V' + v + 'Z');
+  const arc = 'a' + r + ' ' + r + ' 0 1 0 ';
+  stroke('M' + u + ' ' + u + 'V' + (u - r) + arc + (-r) + ' ' + r + 'H' + (v + r) + arc + (-r) + ' ' + (-r) + 'V' + (v + r) + arc + r + ' ' + (-r) + 'H' + (u - r) + arc + r + ' ' + r + 'Z', E, lux ? 1.85 : W + 0.27);
+  if (glass && !tiny) stroke('M' + u + ' ' + u + 'H' + v, S, lux ? 1.85 : W + 0.27); break;
+ }
+ case 'blitz-bolt': {
+  const y = 12.93 - 1.18 * p, z = 10.8 + 0.56 * p;
+  const d = 'M13.85 2.7L4.45 ' + y + 'H10.65L9.65 21.3L19.05 ' + z + 'H12.75Z';
+  path(d, face, N);
+  if (glass) { path('M13.85 2.7L4.45 ' + y + 'L12.75 ' + z + 'Z', warm, N); path('M10.65 ' + y + 'L9.65 21.3L19.05 ' + z + 'Z', rear, N); }
+  path(d, N); if (!tiny) stroke('M15.9 19.9H' + (16.8 + 4.4 * f), S, 1.6); break;
+ }
+ case 'toolbox': {
+  rect(3, 8.5, 18, 11.6, 2.45, face);
+  const y = 8.3 - 2.72 * p;
+  if (glass) rect(4.16, 9.45, 15.68, 3.65, 1.3, c.back, N);
+  path('M8.5 ' + y + 'v-1.6q0 -2 2 -2h3q2 0 2 2v1.6', N);
+  path('M3 ' + (y + 5) + 'v-2.85q0 -2.15 2.15 -2.15h13.7q2.15 0 2.15 2.15v2.85Z', rear);
+  shine('M5.25 ' + (y + 1.4) + 'H18.5'); rect(10, y + 3.6 + 0.35 * (p - f), 4, 3.48, 0.88, warm, E, 1.22); break;
+ }
+ case 'markdown-doc': {
+  const x = 12.7 + 3.12 * p, y = 22 - x;
+  path('M6.8 2.8H' + x + 'L19.2 ' + y + 'V18.9Q19.2 21.2 16.9 21.2H6.8Q4.5 21.2 4.5 18.9V5.1Q4.5 2.8 6.8 2.8Z', face);
+  path('M' + x + ' 2.8V' + (y - 1.4) + 'q0 1.4 1.4 1.4H19.2Z', warm, E, W * 0.85);
+  shine('M6.3 5.5V16'); stroke('M8.4 12.25H15.35', S, 1.64); if (!tiny) stroke('M8.4 16.1H' + (11.2 + 3.84 * f), ink, 1.45); break;
+ }
+ case 'split-view': {
+  const x = 9.25 + 2.75 * a + (1 - a) * h * 1.87;
+  rect(2.85, 4.35, 18.3, 15.3, 2.6, paper);
+  path('M' + x + ' 4.35H5.45Q2.85 4.35 2.85 6.95V17.05Q2.85 19.65 5.45 19.65H' + x + 'Z', face);
+  if (!tiny) rect(x + 1.4, 5.8, 18.35 - x, 12.4, 1.15, glass ? mix(c.paper, c.fold, 0.18 + 0.28 * f + 0.25 * a) : line ? c.paper : c.wash, N);
+  stroke('M' + x + ' 4.65V19.3', S, W + 0.38 * a); shine('M4.45 8V15.5'); break;
+ }
+ case 'copy':
+  rect(5.25 - p * 2.76, 5.45 - p * 2.84, 12.15, 12.65, 2.25, rear);
+  rect(8, 7.85, 12.75, 13.1, 2.15, face); facet('M15 20.16L20 15.16V18.6Q20 20.16 18.45 20.16Z');
+  shine('M10.6 9.5H17.5'); if (!tiny) stroke('M11.85 13H16.85', S, 1.45); break;
+ case 'task-checkbox': {
+  rect(3.5, 3.5, 17, 17, 3.9, face);
+  const l = 3.5 + 2.95 * h;
+  if (glass && !tiny) path('M' + (19.7 - l) + ' 19.7L19.7 ' + (19.7 - l) + 'V16.5Q19.7 19.7 16.5 19.7Z', warm, N);
+  shine('M7 5H16');
+  if (a > 0.0001) stroke(a < 0.34 ? 'M7.7 12.2l' + (2.9 * a / 0.34) + ' ' + (2.9 * a / 0.34) : 'M7.7 12.2l2.9 2.9L' + (10.6 + 5.85 * (a - 0.34) / 0.66) + ' ' + (15.1 - 6.3 * (a - 0.34) / 0.66), S, 2.18);
+  break;
+ }
+ case 'lock-readonly':
+  path('M7.65 11.8V7.95a4.35 4.35 0 0 1 8.7 0V' + (11.2 - a * 4.3), N, E, W + 0.23);
+  rect(4.15, 10.45, 15.7, 10.45, 2.6, face);
+  facet('M5.15 17.4L10.8 11.25H6.8Q4.95 11.25 4.95 13Z'); shine('M8 12H16');
+  circle(12, 14.42 + 1.36 * h, 1.54 + 0.21 * h, S, N); stroke('M12 ' + (15.15 + 1.18 * h) + 'V17.75', S, 1.65); break;
+ case 'bell-notice':
+  rot(14 * p, 12, 4, () => {
+   rot(-19 * p * p, 12, 9, () => circle(12, 18.45, 2.45, warm, E, 1.45));
+   stroke('M12 3v2', ink, 2.3);
+   path('M4.4 15.45C8 12.5 3.2 5 12 5C20.8 5 16 12.5 19.6 15.45Q21 17.35 18.2 17.35H5.8Q3 17.35 4.4 15.45Z', face);
+   shine('M8.55 11Q8.6 8.6 10.8 7.55', 0.95); if (!tiny) stroke('M7.2 14.8H16.8', S, 1.1);
+  }); break;
+ case 'settings': {
+  const n = compact ? 6 : 8, pts = [];
+  for (let i = 0; i < n; i++) for (const [t, r] of [[-0.5, 7.29], [-0.3, 7.37], [-0.2, 9.22], [0.2, 9.22], [0.3, 7.37]]) {
+   const v = (i + t) * Math.PI * 2 / n; pts.push([12 + Math.cos(v) * r, 12 + Math.sin(v) * r]);
+  }
+  const avg = (x, y) => x.map((e, i) => (e + y[i]) / 2).join(' ');
+  let d = 'M' + avg(pts[0], pts[pts.length - 1]);
+  pts.forEach((pt, i) => { d += 'Q' + pt.join(' ') + ' ' + avg(pt, pts[(i + 1) % pts.length]); });
+  rot(360 / n * p, 12, 12, () => path(d + 'Z', face)); facet('M12 12L18.85 12Q18.3 17.65 12 18.85Z', rear);
+  circle(12, 12, 3.6, paper, E, W); if (!compact) circle(12, 12, 1.68, warm, N); break;
+ }
+ case 'settings-editor': {
+  const lift = 1.95 * (1 - smooth(h / 0.47)), q = smooth((h - 0.38) / 0.62);
+  if (q > 0) stroke('M4.24 20.5H' + (4.24 + 12.18 * q), S, compact ? 1.9 : 1.48);
+  group('translate(' + (lift * 0.62) + ' ' + (-lift) + ')', () => {
+   path('M4.2 20.2L5.75 14.28L15.55 4.48Q17.12 2.92 18.75 4.55L20.03 5.83Q21.64 7.44 20.02 9.02L10.08 18.78Z', face);
+   path('M4.2 20.2L5.75 14.28L10.08 18.78Z', warm, E, W * 0.82);
+   path('M13.84 6.21L15.55 4.48Q17.12 2.92 18.75 4.55L20.03 5.83Q21.64 7.44 20.02 9.02L18.36 10.67Z', rear, E, W * 0.82);
+   shine('M8 14.14L13.27 8.87', 0.82);
+  }); break;
+ }
+ case 'quote': {
+  rect(2.95, 3.9, 18.1, 16.2, 3, face);
+  facet('M5.8 19.35L20.28 5.95V17.15Q20.28 19.35 18 19.35Z', c.paneC);
+  const wave = i => bump((h - 0.15 * i) / 0.51);
+  for (let i = 0; i < 2; i++) {
+   const y = 14.52 - 3.18 * wave(i), x = 8.42 + i * 6.7;
+   path('M' + (x - 1.95) + ' ' + y + 'q0 -4.37 3.9 -5.92l.69 1.49q-2.24 1.12 -2.27 2.59a1.99 1.99 0 1 1 -2.32 1.84Z', S, N);
+  } break;
+ }
+ case 'image': {
+  rect(2.55, 4.25, 18.9, 15.5, 2.52, face);
+  circle(15.74 + 0.39 * f, 11.42 - 3.12 * p, 2.06, warm, E, compact ? 1.05 : 0.74);
+  path('M3.15 15.34L' + (8.86 - 1.38 * f) + ' 10.42L18.5 18.9H5.9Q3.15 18.9 3.15 16.78Z', glass ? c.tint : c.wash, N);
+  path('M6.65 19.64L14.78 12.57Q15.96 11.45 17.22 12.51L21.45 15.97V17.23Q21.45 19.75 18.93 19.75Z', rear, E, W * 0.81);
+  shine('M4.36 7.52Q4.36 5.97 5.97 5.97H11.25');
+  break;
+ }
+ case 'keyboard': {
+  rect(1.95, 5.06, 20.1, 13.88, 2.85, face);
+  for (let i = 0; i < 3; i++) {
+   const kick = bump((h - i * 0.135) / 0.36), z = 5.35 + 4.97 * i;
+   rect(z, 8.12 + 1.31 * kick, 3.36, 2.36 - 0.4 * kick, 0.65, glass ? mix(c.edge, c.fold, kick) : S, N);
+  }
+  const down = smooth((h - 0.19) / 0.36);
+  if (glass && !tiny) rect(6.8, 12.98, 10.4, 3.48, 0.93, c.paneC, N);
+  rect(7.06 + 0.73 * down, 12.86 + 1.25 * down, 9.88 - 1.46 * down, 2.3, 0.78, glass ? mix(c.back, c.edge, down) : S, N);
+  break;
+ }
+ case 'theme-palette':
+  for (const [angle, color] of [[51 + 37 * p, warm], [24 + 22 * f, rear], [0, face]]) {
+   rot(angle, 6.45, 17.45, () => { rect(3.1, 3.25, 6.7, 17.55, 2.05, color, E, compact ? 1.65 : 1.4); shine('M4.6 5.45V10.8'); });
+  }
+  circle(6.45, 17.45, 1.18, S, N); if (!tiny) stroke('M3.55 9.6H9.45', E, 1.19); break;
+ case 'settings-logs': {
+  // #158 App Logs (v2 Origami Glass): back archive log sheet peeks upward behind fixed logbook;
+  // left vertical timeline rail + 3 chronological entries; zero <mask>/<filter>, native NSH safe.
+  if (!tiny && p > 0.01) {
+   rect(6.2, 4.15 - 1.55 * p, 11.6, 4.2, 1.4, rear, E, compact ? 1.25 : 0.95);
+  }
+  rect(4.15, 4.15, 15.7, 16.7, 2.55, face);
+  if (glass && !tiny) {
+   path('M6.65 4.85H9.15V20.15H6.65Q4.85 20.15 4.85 18.35V6.65Q4.85 4.85 6.65 4.85Z', lux ? G('x', [mix(c.tint, c.paper, 0.25), mix(c.accent, c.ribbonEnd, 0.35)], c.paneC) : mix(c.paneC, c.tint, 0.32), N);
+  }
+  if (rich) {
+   facet('M14.6 20.15L19.15 15.6V18.35Q19.15 20.15 17.35 20.15Z', warm);
+   shine('M6.55 5.65H17.2', 0.52);
+  }
+  if (!compact) stroke('M7.45 10.05V10.95 M7.45 14.05V14.95', E, 0.78);
+  circle(7.45, 8.4, compact ? 1.18 : 1.12 + 0.16 * p, S, N);
+  stroke('M10.5 8.4H' + (15.1 + 1.85 * f), S, compact ? 1.62 : 1.46);
+  circle(7.45, 12.5, compact ? 1.12 : 1.04, ink, N);
+  stroke('M10.5 12.5H' + (16.85 - 0.85 * p), ink, compact ? 1.54 : 1.40);
+  circle(7.45, 16.6, compact ? 1.12 : 1.04, ink, N);
+  stroke('M10.5 16.6H' + (14.5 + 1.9 * f), ink, compact ? 1.54 : 1.40);
+  break;
+ }
+ }
+ const used = defs.split('</linearGradient>').filter(d => d && body.includes('#' + d.split('"')[1] + ')')).map(d => d + '</linearGradient>').join('');
+ const inner = ((used ? '<defs>' + used + '</defs>' : '') + body).replace(/-?\d+\.\d{4,}/g, x => round(+x));
+ if (raw) return inner;
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="' + item.name + '">' + inner + '</svg>';
+}
+
+return { icons, V2_PILOT_IDS, clamp, curve, impulse, sample, rgb, mix, contrast, resolve, render };
+})();
+
+const THEMES = {"soft-ribbon":{"name":"柔光缎带","en":"Soft Ribbon","dot":"#5B50E6","light":{"washStart":"#FCF0EF","washMid":"#EFEFFF","washEnd":"#EAF8F6","paper":"#FCFCFE","paperSubtle":"#F6F7FB","recessed":"#EEF0F7","ink1":"#181B25","ink2":"#52596B","muted":"#596276","stroke":"#2B3042","accent":"#5B50E6","accentHover":"#4C41D6","wash":"#D8D1FF","washStrong":"#C5BBFF","ribbonStart":"#E6B09D","ribbonMid":"#8E84EB","ribbonEnd":"#8EB2EC","hairline":"rgba(26, 32, 52, 0.08)","hoverBg":"rgba(30, 36, 58, 0.055)","activeBg":"rgba(91, 80, 230, 0.11)","secondary":"#1C8B6E","danger":"#A32C3A","ok":"#12624F","warning":"#8C431B","onPrimary":"#FFFFFF"},"dark":{"washStart":"#211925","washMid":"#171936","washEnd":"#14232A","paper":"#151923","paperSubtle":"#1B202D","recessed":"#212737","ink1":"#E9EDF6","ink2":"#A4AEBF","muted":"#A4AEBF","stroke":"#E4E9F4","accent":"#9B92FF","accentHover":"#AEA6FF","wash":"#322D54","washStrong":"#433C70","ribbonStart":"#F2C2B0","ribbonMid":"#AAA0FF","ribbonEnd":"#A6C5FA","hairline":"rgba(255, 255, 255, 0.075)","hoverBg":"rgba(255, 255, 255, 0.065)","activeBg":"rgba(155, 146, 255, 0.16)","secondary":"#5AD8B4","danger":"#FF9CA6","ok":"#70E0BE","warning":"#FFC49A","onPrimary":"#171927"}},"indigo-sea":{"name":"靛蓝夜海","en":"Indigo Sea","dot":"#2552B8","light":{"washStart":"#E8F0FC","washMid":"#E7EEFA","washEnd":"#E2F4F4","paper":"#F9FBFE","paperSubtle":"#EFF4FB","recessed":"#E5EDF8","ink1":"#101B30","ink2":"#42526F","muted":"#4B5D7A","stroke":"#1E2D4A","accent":"#2552B8","accentHover":"#1C439E","wash":"#C5DCFC","washStrong":"#ACCFF9","ribbonStart":"#384C96","ribbonMid":"#528AE6","ribbonEnd":"#339C9B","hairline":"rgba(16, 35, 72, 0.08)","hoverBg":"rgba(16, 35, 72, 0.055)","activeBg":"rgba(37, 82, 184, 0.11)","secondary":"#12747B","danger":"#A82A3E","ok":"#0F686E","warning":"#8A4918","onPrimary":"#FFFFFF"},"dark":{"washStart":"#131B32","washMid":"#101A34","washEnd":"#0E2329","paper":"#0E1524","paperSubtle":"#141E33","recessed":"#1B2842","ink1":"#E6EFFB","ink2":"#9AB0CE","muted":"#9AB0CE","stroke":"#DFEAF9","accent":"#74A9FF","accentHover":"#8FBCFF","wash":"#1C345E","washStrong":"#27467B","ribbonStart":"#6E8AF2","ribbonMid":"#7BB8FF","ribbonEnd":"#4CD4CE","hairline":"rgba(170, 212, 255, 0.08)","hoverBg":"rgba(170, 212, 255, 0.07)","activeBg":"rgba(116, 169, 255, 0.16)","secondary":"#4ED6D0","danger":"#FF99A8","ok":"#56DBD2","warning":"#F8BE8B","onPrimary":"#0C1527"}},"autumn-glow":{"name":"秋日暖照","en":"Autumn Glow","dot":"#356B52","light":{"washStart":"#FAF1DF","washMid":"#F2F2E6","washEnd":"#E6F2EC","paper":"#FCFBF7","paperSubtle":"#F4F2EA","recessed":"#ECEAE0","ink1":"#20261F","ink2":"#525C50","muted":"#586356","stroke":"#2C352B","accent":"#356B52","accentHover":"#285741","wash":"#C9E2D2","washStrong":"#B2D6BF","ribbonStart":"#E3B368","ribbonMid":"#94B295","ribbonEnd":"#6EA893","hairline":"rgba(36, 48, 36, 0.08)","hoverBg":"rgba(36, 48, 36, 0.055)","activeBg":"rgba(53, 107, 82, 0.11)","secondary":"#A66A22","danger":"#A6333A","ok":"#266B4E","warning":"#8C5314","onPrimary":"#FFFFFF"},"dark":{"washStart":"#221D15","washMid":"#181E18","washEnd":"#13211C","paper":"#151815","paperSubtle":"#1C201B","recessed":"#242A23","ink1":"#ECECE4","ink2":"#ACB4A6","muted":"#ACB4A6","stroke":"#E6E8DF","accent":"#8CC9AC","accentHover":"#A3D6BD","wash":"#26382E","washStrong":"#324B3D","ribbonStart":"#F0C886","ribbonMid":"#ADC8A6","ribbonEnd":"#88C9B0","hairline":"rgba(232, 236, 224, 0.08)","hoverBg":"rgba(232, 236, 224, 0.07)","activeBg":"rgba(140, 201, 172, 0.16)","secondary":"#EAC482","danger":"#F59CA0","ok":"#82D1AE","warning":"#F0C67E","onPrimary":"#141C17"}},"burgundy-amber":{"name":"酒红琥珀","en":"Burgundy Amber","dot":"#8F1D48","light":{"washStart":"#FCEFE3","washMid":"#F9ECF0","washEnd":"#FBF0E6","paper":"#FDFBFA","paperSubtle":"#F8F2F0","recessed":"#F1E7E4","ink1":"#26171C","ink2":"#614950","muted":"#695058","stroke":"#3A232B","accent":"#8F1D48","accentHover":"#78153B","wash":"#EFCAD6","washStrong":"#E4B1C2","ribbonStart":"#E59624","ribbonMid":"#8E1F4E","ribbonEnd":"#D96E24","hairline":"rgba(68, 24, 38, 0.085)","hoverBg":"rgba(68, 24, 38, 0.055)","activeBg":"rgba(143, 29, 72, 0.11)","secondary":"#C9721A","danger":"#A82234","ok":"#1F6B54","warning":"#8E4312","onPrimary":"#FFFFFF"},"dark":{"washStart":"#261B14","washMid":"#23131C","washEnd":"#241813","paper":"#181216","paperSubtle":"#21181E","recessed":"#2B1F27","ink1":"#F4EAEF","ink2":"#BCA6B0","muted":"#BCA6B0","stroke":"#F0E4EA","accent":"#EC7D9E","accentHover":"#F594B1","wash":"#452132","washStrong":"#5B2D43","ribbonStart":"#F8C454","ribbonMid":"#D95F8E","ribbonEnd":"#F29C50","hairline":"rgba(255, 224, 232, 0.085)","hoverBg":"rgba(255, 224, 232, 0.07)","activeBg":"rgba(236, 125, 158, 0.16)","secondary":"#F2B950","danger":"#FF929E","ok":"#70D6B2","warning":"#F8BF6C","onPrimary":"#1F1117"}},"mist-white":{"name":"素白微岚","en":"Mist White","dot":"#394B61","light":{"washStart":"#F7F5F2","washMid":"#EFF3F8","washEnd":"#EEF2F6","paper":"#FFFFFF","paperSubtle":"#F5F6F8","recessed":"#ECEFF3","ink1":"#1D222B","ink2":"#505866","muted":"#586170","stroke":"#27303D","accent":"#394B61","accentHover":"#2A3A4E","wash":"#D2DCE8","washStrong":"#BDCBD9","ribbonStart":"#D9D5D0","ribbonMid":"#9EB0C5","ribbonEnd":"#C4CFD9","hairline":"rgba(29, 34, 43, 0.07)","hoverBg":"rgba(29, 34, 43, 0.055)","activeBg":"rgba(57, 75, 97, 0.11)","secondary":"#4B6E75","danger":"#A1343F","ok":"#216657","warning":"#854C20","onPrimary":"#FFFFFF"},"dark":{"washStart":"#1A1B1F","washMid":"#151921","washEnd":"#161A20","paper":"#14161A","paperSubtle":"#1B1E24","recessed":"#23272F","ink1":"#ECEFF4","ink2":"#A6AEB9","muted":"#A6AEB9","stroke":"#E4E9F1","accent":"#B8CBE0","accentHover":"#CADAEA","wash":"#2A323D","washStrong":"#384352","ribbonStart":"#C9CDD6","ribbonMid":"#8EA4BD","ribbonEnd":"#B2C2D2","hairline":"rgba(236, 239, 244, 0.07)","hoverBg":"rgba(236, 239, 244, 0.07)","activeBg":"rgba(184, 203, 224, 0.16)","secondary":"#8EC4C8","danger":"#F29EA6","ok":"#82CFB9","warning":"#E8BC8E","onPrimary":"#14171D"}}};
 const PALETTES = {"soft-ribbon":{"name":"柔光缎带","en":"Soft Ribbon","dot":"#5B50E6","light":{"washStart":"#FCF0EF","washMid":"#EFEFFF","washEnd":"#EAF8F6","paper":"#FCFCFE","paperSubtle":"#F6F7FB","recessed":"#EEF0F7","ink1":"#181B25","ink2":"#52596B","muted":"#596276","stroke":"#2B3042","accent":"#5B50E6","accentHover":"#4C41D6","wash":"#D8D1FF","washStrong":"#C5BBFF","ribbonStart":"#E6B09D","ribbonMid":"#8E84EB","ribbonEnd":"#8EB2EC","hairline":"rgba(26, 32, 52, 0.08)","hoverBg":"rgba(30, 36, 58, 0.055)","activeBg":"rgba(91, 80, 230, 0.11)"},"dark":{"washStart":"#211925","washMid":"#171936","washEnd":"#14232A","paper":"#151923","paperSubtle":"#1B202D","recessed":"#212737","ink1":"#E9EDF6","ink2":"#A4AEBF","muted":"#A4AEBF","stroke":"#E4E9F4","accent":"#9B92FF","accentHover":"#AEA6FF","wash":"#322D54","washStrong":"#433C70","ribbonStart":"#F2C2B0","ribbonMid":"#AAA0FF","ribbonEnd":"#A6C5FA","hairline":"rgba(255, 255, 255, 0.075)","hoverBg":"rgba(255, 255, 255, 0.065)","activeBg":"rgba(155, 146, 255, 0.16)"}},"indigo-sea":{"name":"靛蓝夜海","en":"Indigo Sea","dot":"#2552B8","light":{"washStart":"#E8F0FC","washMid":"#E7EEFA","washEnd":"#E2F4F4","paper":"#F9FBFE","paperSubtle":"#EFF4FB","recessed":"#E5EDF8","ink1":"#101B30","ink2":"#42526F","muted":"#4B5D7A","stroke":"#1E2D4A","accent":"#2552B8","accentHover":"#1C439E","wash":"#C5DCFC","washStrong":"#ACCFF9","ribbonStart":"#384C96","ribbonMid":"#528AE6","ribbonEnd":"#339C9B","hairline":"rgba(16, 35, 72, 0.08)","hoverBg":"rgba(16, 35, 72, 0.055)","activeBg":"rgba(37, 82, 184, 0.11)"},"dark":{"washStart":"#131B32","washMid":"#101A34","washEnd":"#0E2329","paper":"#0E1524","paperSubtle":"#141E33","recessed":"#1B2842","ink1":"#E6EFFB","ink2":"#9AB0CE","muted":"#9AB0CE","stroke":"#DFEAF9","accent":"#74A9FF","accentHover":"#8FBCFF","wash":"#1C345E","washStrong":"#27467B","ribbonStart":"#6E8AF2","ribbonMid":"#7BB8FF","ribbonEnd":"#4CD4CE","hairline":"rgba(170, 212, 255, 0.08)","hoverBg":"rgba(170, 212, 255, 0.07)","activeBg":"rgba(116, 169, 255, 0.16)"}},"autumn-glow":{"name":"秋日暖照","en":"Autumn Glow","dot":"#356B52","light":{"washStart":"#FAF1DF","washMid":"#F2F2E6","washEnd":"#E6F2EC","paper":"#FCFBF7","paperSubtle":"#F4F2EA","recessed":"#ECEAE0","ink1":"#20261F","ink2":"#525C50","muted":"#586356","stroke":"#2C352B","accent":"#356B52","accentHover":"#285741","wash":"#C9E2D2","washStrong":"#B2D6BF","ribbonStart":"#E3B368","ribbonMid":"#94B295","ribbonEnd":"#6EA893","hairline":"rgba(36, 48, 36, 0.08)","hoverBg":"rgba(36, 48, 36, 0.055)","activeBg":"rgba(53, 107, 82, 0.11)"},"dark":{"washStart":"#221D15","washMid":"#181E18","washEnd":"#13211C","paper":"#151815","paperSubtle":"#1C201B","recessed":"#242A23","ink1":"#ECECE4","ink2":"#ACB4A6","muted":"#ACB4A6","stroke":"#E6E8DF","accent":"#8CC9AC","accentHover":"#A3D6BD","wash":"#26382E","washStrong":"#324B3D","ribbonStart":"#F0C886","ribbonMid":"#ADC8A6","ribbonEnd":"#88C9B0","hairline":"rgba(232, 236, 224, 0.08)","hoverBg":"rgba(232, 236, 224, 0.07)","activeBg":"rgba(140, 201, 172, 0.16)"}},"burgundy-amber":{"name":"酒红琥珀","en":"Burgundy Amber","dot":"#8F1D48","light":{"washStart":"#FCEFE3","washMid":"#F9ECF0","washEnd":"#FBF0E6","paper":"#FDFBFA","paperSubtle":"#F8F2F0","recessed":"#F1E7E4","ink1":"#26171C","ink2":"#614950","muted":"#695058","stroke":"#3A232B","accent":"#8F1D48","accentHover":"#78153B","wash":"#EFCAD6","washStrong":"#E4B1C2","ribbonStart":"#E59624","ribbonMid":"#8E1F4E","ribbonEnd":"#D96E24","hairline":"rgba(68, 24, 38, 0.085)","hoverBg":"rgba(68, 24, 38, 0.055)","activeBg":"rgba(143, 29, 72, 0.11)"},"dark":{"washStart":"#261B14","washMid":"#23131C","washEnd":"#241813","paper":"#181216","paperSubtle":"#21181E","recessed":"#2B1F27","ink1":"#F4EAEF","ink2":"#BCA6B0","muted":"#BCA6B0","stroke":"#F0E4EA","accent":"#EC7D9E","accentHover":"#F594B1","wash":"#452132","washStrong":"#5B2D43","ribbonStart":"#F8C454","ribbonMid":"#D95F8E","ribbonEnd":"#F29C50","hairline":"rgba(255, 224, 232, 0.085)","hoverBg":"rgba(255, 224, 232, 0.07)","activeBg":"rgba(236, 125, 158, 0.16)"}},"mist-white":{"name":"素白微岚","en":"Mist White","dot":"#394B61","light":{"washStart":"#F7F5F2","washMid":"#EFF3F8","washEnd":"#EEF2F6","paper":"#FFFFFF","paperSubtle":"#F5F6F8","recessed":"#ECEFF3","ink1":"#1D222B","ink2":"#505866","muted":"#586170","stroke":"#27303D","accent":"#394B61","accentHover":"#2A3A4E","wash":"#D2DCE8","washStrong":"#BDCBD9","ribbonStart":"#D9D5D0","ribbonMid":"#9EB0C5","ribbonEnd":"#C4CFD9","hairline":"rgba(29, 34, 43, 0.07)","hoverBg":"rgba(29, 34, 43, 0.055)","activeBg":"rgba(57, 75, 97, 0.11)"},"dark":{"washStart":"#1A1B1F","washMid":"#151921","washEnd":"#161A20","paper":"#14161A","paperSubtle":"#1B1E24","recessed":"#23272F","ink1":"#ECEFF4","ink2":"#A6AEB9","muted":"#A6AEB9","stroke":"#E4E9F1","accent":"#B8CBE0","accentHover":"#CADAEA","wash":"#2A323D","washStrong":"#384352","ribbonStart":"#C9CDD6","ribbonMid":"#8EA4BD","ribbonEnd":"#B2C2D2","hairline":"rgba(236, 239, 244, 0.07)","hoverBg":"rgba(236, 239, 244, 0.07)","activeBg":"rgba(184, 203, 224, 0.16)"}}};
-const CATEGORIES = [{"id":"shell","zh":"工作台与窗控","en":"Workbench Shell (17)"},{"id":"navigation","zh":"导航与工作区","en":"Navigation & Workspace (15)"},{"id":"markdown","zh":"富文本与斜线块","en":"Markdown & Blocks (19)"},{"id":"table-toolbox","zh":"表格与文字工具箱","en":"Tables & Toolbox (16)"},{"id":"search","zh":"搜索与替换","en":"Search & Replace (9)"},{"id":"settings-status","zh":"设置、外观与状态","en":"Settings & Status (23)"}];
-const ICONS = [{"index":1,"id":"explorer","file":"01-explorer.svg","category":"shell","zh":"资源管理器","en":"Explorer","zone":"活动栏 · 文件树","prototypeRefs":["FRAME: explorer (20x20 · 78x)","活动栏按钮 / Default·选中","app_shell.rs::FILES_ICON","v0.6.1 #92 纯线性减密优化"],"motion":"悬停后层折纸页轻盈向右上方展开再回位（动态遮罩防纯线性透视，疏朗减密）","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":2,"id":"toolbox","file":"02-toolbox.svg","category":"shell","zh":"文字工具箱","en":"Text Toolbox","zone":"活动栏 · #74 / 06-3","prototypeRefs":["FRAME: toolbox (20x20 · 75x)","06-3 · 文字工具箱","05-3 · 表格焦点与侧栏工具箱","app_shell.rs::TOOLBOX_ICON"],"motion":"悬停箱盖与提手轻盈向上开启微弹，锁扣主色同步点亮","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":3,"id":"outline","file":"03-outline.svg","category":"shell","zh":"文档大纲","en":"Document Outline","zone":"活动栏 · 标题层级树","prototypeRefs":["FRAME: docs (20x20)","活动栏按钮 / 文档徽章","app_shell.rs::OUTLINE_ICON"],"motion":"悬停三级缩进标题线自上而下顺次轻滑入位，主色标记随动点亮","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":4,"id":"blitz-bolt","file":"04-blitz-bolt.svg","category":"shell","zh":"闪写","en":"Blitz","zone":"活动栏第 4 位常驻入口 · 20 DIP · Win+B · #69 / #91","prototypeRefs":["v0.6.0 #69 闪写（活动栏 20 DIP / 独立窗顶栏 16 DIP）","v0.6.0 #91 边框右键菜单 (16 DIP)"],"motion":"悬停闪电左右两条等长折线同步自顶点向下疾速绘成汇合，右下主色速写笔迹顺势一笔划出","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":5,"id":"zen-focus","file":"05-zen-focus.svg","category":"shell","zh":"禅模式","en":"Zen Mode","zone":"模式菜单 / 边框右键 / 活动栏 · F11 / Esc · 03-9","prototypeRefs":["FRAME: zen (20x20 · 68x)","03-9 · 禅模式","#110 禅模式平滑全屏过渡"],"motion":"悬停四角微息，点击顺滑展开四角并点亮中心焦点切换禅模式全屏态","toggleable":true,"toggleLabel":"点击切换禅模式展开态 ⇄","stateLabels":["常规视窗","禅模式已开启"]},{"index":6,"id":"spotlight-writing","file":"06-spotlight-writing.svg","category":"shell","zh":"聚光灯模式","en":"Spotlight Writing","zone":"模式菜单 / 边框右键 / 设置 · #109 · 写作模式卡 · 命令面板","prototypeRefs":["v0.6.0 #109 聚光灯模式重做（模式菜单 16 DIP / 边框右键 16 DIP / 设置写作模式卡 18 DIP / 命令面板 16 DIP）"],"motion":"悬停轻柔微息，点击左侧鸢尾紫细竖条与中段柔光平稳亮起，上下上下文线柔和微收","toggleable":true,"toggleLabel":"点击切换聚光灯聚焦态 ⇄","stateLabels":["常规上下文","聚光灯已开启"]},{"index":7,"id":"typewriter-mode","file":"07-typewriter-mode.svg","category":"shell","zh":"打字机模式","en":"Typewriter Mode","zone":"模式菜单 / 边框右键 / 设置 · #48 · 写作模式卡 · 命令面板","prototypeRefs":["v0.6.0 #48 打字机模式（活动行恒定居中锁定 · 模式菜单 16 DIP / 边框右键 16 DIP / 设置写作模式卡 18 DIP / 命令面板 16 DIP）"],"motion":"悬停轻柔微息，点击居中活动编辑行与主色光标稳锁高亮、上下对称折角标记向中心轻收对齐","toggleable":true,"toggleLabel":"点击切换居中锁定态 ⇄","stateLabels":["自由滚动","居中已锁定"]},{"index":8,"id":"sidebar-toggle","file":"08-sidebar-toggle.svg","category":"shell","zh":"展开 / 收起侧栏","en":"Sidebar Toggle","zone":"工作区槽位 · 03-4 / 03-10b","prototypeRefs":["FRAME: sidebar (20x20/18x18 · 20x)","工作区槽位 / Default·收起","03-4 · 收起侧栏","03-10b · 抽屉"],"motion":"悬停整体轻息，点击左侧栏面板与分隔线顺滑收拢 / 展开切换","toggleable":true,"toggleLabel":"点击切换展开 / 收起 ⇄","stateLabels":["侧栏展开","侧栏收起"]},{"index":9,"id":"layout-switch","file":"09-layout-switch.svg","category":"shell","zh":"现代 ↔ 书架","en":"Layout Switch","zone":"右上角快速切布局 · workbench.layout","prototypeRefs":["FRAME: layoutModern (18x18)","FRAME: layoutBookshelf (18x18)"],"motion":"悬停整体微息，点击顶部标签条与左侧书架栏顺滑互换常驻形态","toggleable":true,"toggleLabel":"点击切换现代 / 书架态 ⇄","stateLabels":["现代布局","书架布局"]},{"index":10,"id":"layout-modern","file":"10-layout-modern.svg","category":"shell","zh":"现代布局","en":"Modern Layout","zone":"顶栏布局切换 · 03-* 默认态","prototypeRefs":["FRAME: layoutModern (18x18 · 59x)","03-1 · 现代 · 默认富文本"],"motion":"悬停顶部标签激活条沿标签栏柔滑右移再归位","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":11,"id":"layout-bookshelf","file":"11-layout-bookshelf.svg","category":"shell","zh":"书架布局","en":"Bookshelf Layout","zone":"顶栏布局切换 · 04-* 书架态","prototypeRefs":["FRAME: layoutBookshelf (18x18 · 8x)","04-1 · 默认与文件夹悬停","04-2 · 双组文档"],"motion":"悬停左侧书脊高亮条顺滑下移浏览文档再回位","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":12,"id":"split-view","file":"12-split-view.svg","category":"shell","zh":"左右分屏","en":"Split View","zone":"路径导航 / 顶栏 · Ctrl+\\ · #78","prototypeRefs":["FRAME: split (18x18/17x17 · 64x)","03-3 · 左右分屏","04-2 · 双组文档"],"motion":"悬停整体轻息，点击 #78 顶部 2px 焦点彩条与柔光衬底顺滑切向另一窗格","toggleable":true,"toggleLabel":"点击切换左右焦点窗格 ⇄","stateLabels":["右窗格焦点","左窗格焦点"]},{"index":13,"id":"split-vertical","file":"13-split-vertical.svg","category":"shell","zh":"垂直上下分屏","en":"Split Vertical","zone":"顶栏拆分方向菜单 · #78 · 04-2e","prototypeRefs":["04-2e · 书架垂直分屏 · 底焦点","workbench_chrome.rs::SPLIT_DOWN_ICON"],"motion":"悬停水平中缝柔和微调，点击可切换下窗格 / 上窗格焦点态","toggleable":true,"toggleLabel":"点击切换上下焦点窗格 ⇄","stateLabels":["下窗格焦点","上窗格焦点"]},{"index":14,"id":"window-minimize","file":"14-window-minimize.svg","category":"shell","zh":"窗口最小化","en":"Window Minimize","zone":"原生标题栏右上窗控 · 折纸平折收拢","prototypeRefs":["FRAME: winMin (15x15 · 73x)"],"motion":"折纸辨识造型：底部水平落位基准线配上方 45° 微折纸页，悬停时纸页顺滑折平贴合底线再展开","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":15,"id":"window-maximize","file":"15-window-maximize.svg","category":"shell","zh":"最大化 ↔ 窗口化","en":"Maximize / Restore","zone":"原生标题栏右上窗控 · 双态合一","prototypeRefs":["FRAME: winMax (15x15 · 73x · 最大化 / 窗口化还原双态)"],"motion":"合并最大化与窗口化还原：点击顺滑变形为叠窗还原态（带标题栏主色条，纯线性零透视）","toggleable":true,"toggleLabel":"点击切换最大化 / 窗口化 ⇄","stateLabels":["最大化","窗口化"]},{"index":16,"id":"window-close","file":"16-window-close.svg","category":"shell","zh":"窗口关闭","en":"Window Close","zone":"原生标题栏右上窗控 · 双模式变红","prototypeRefs":["FRAME: winClose (15x15 · 73x)"],"motion":"双色与纯线性模式下均变警示红，四条射线自中心点同步向四角射出绘成","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":17,"id":"context-menu","file":"17-context-menu.svg","category":"shell","zh":"边框右键菜单","en":"Frame Context Menu","zone":"窗口边框右键常用命令菜单 · #91","prototypeRefs":["v0.6.0 #91 窗口边框右键常用命令菜单 (16·20 DIP)"],"motion":"悬停菜单中段高亮选区柔光扫亮，当前主色选中项轻盈微移聚焦","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":18,"id":"workspace-folder","file":"18-workspace-folder.svg","category":"navigation","zh":"工作区文件夹","en":"Workspace Folder","zone":"单根工作区切换器 · #16/#75","prototypeRefs":["FRAME: folder (18x18 · 258x)","工作区槽位 / Default","03-6 · 切换工作区","v0.6.1 #92 纯线性减密与消除双描边"],"motion":"悬停折纸前片微掀、内部书页探头并顺滑落回（动态遮罩消除双描边与纯线性透视），点击可切换展开 / 合拢态","toggleable":true,"toggleLabel":"点击切换展开 / 合拢 ⇄","stateLabels":["合拢","已展开"]},{"index":19,"id":"refresh","file":"19-refresh.svg","category":"navigation","zh":"刷新 / 同步","en":"Refresh","zone":"工作区与文件树 · F5","prototypeRefs":["03-1 · 资源管理器","03-6 · 切换工作区"],"motion":"悬停顺时针一气呵成平滑旋转 360°（独立内层微缩护边防裁切，零顿挫回位）","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":20,"id":"plus","file":"20-plus.svg","category":"navigation","zh":"新建文档 / 标签","en":"Plus / New","zone":"标签栏 / 书架新建 · Ctrl+N","prototypeRefs":["FRAME: plus (18x18 · 67x)","app_shell.rs::ADD_ICON"],"motion":"悬停十字单弧顺时针平稳旋转 90°（完全对称零跳帧）","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":21,"id":"close","file":"21-close.svg","category":"navigation","zh":"关闭 / 清除","en":"Close / Clear","zone":"标签关闭 / 搜索清除 / 抽屉关闭","prototypeRefs":["FRAME: close (17x17/13x13)","FRAME: 关闭当前标签 (24x24 · 56x)","查找替换 ×","app_shell.rs::CLOSE_ICON"],"motion":"悬停平稳旋转 90° 并轻柔缩放呼吸","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":22,"id":"chevron-down","file":"22-chevron-down.svg","category":"navigation","zh":"下拉展开 / 收起","en":"Chevron Down","zone":"工作区菜单 / 树展开 / 对齐下拉","prototypeRefs":["FRAME: chevD (13x13/12x12/11x11/8x8 · 416x)","06-2 展开替换 ▾","app_shell.rs::CHEVRON_DOWN_ICON"],"motion":"悬停折角轻柔下探，点击顺滑旋转 180° 切换展开 / 收起态","toggleable":true,"toggleLabel":"点击切换展开 / 收起 ⇄","stateLabels":["已展开 ▾","已收起 ▴"]},{"index":23,"id":"chevron-right","file":"23-chevron-right.svg","category":"navigation","zh":"折叠 / 展开箭头","en":"Chevron Right","zone":"路径导航面包屑 / 子菜单 / 折叠树","prototypeRefs":["breadcrumbs.rs::CHEVRON_RIGHT","workspace_menu.rs","03-6 切换工作区 ›","06-1 展开替换 ▸"],"motion":"悬停折角向右轻推，点击顺滑旋转 90° 切换折叠 / 展开态","toggleable":true,"toggleLabel":"点击切换折叠 / 展开 ⇄","stateLabels":["已折叠 ▸","已展开 ▾"]},{"index":24,"id":"folder-open","file":"24-folder-open.svg","category":"navigation","zh":"打开文件夹","en":"Folder Open","zone":"工作区下拉 / 展开目录 / 空状态","prototypeRefs":["03-6 · 打开文件夹…","03-5 · 未打开文件夹","04-4 · 无文件夹","v0.6.1 #92 纯线性减密优化"],"motion":"悬停敞开式折纸前盖向前轻倾展开再合拢，内衬柔光同步点亮","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":25,"id":"folder-plus","file":"25-folder-plus.svg","category":"navigation","zh":"新建文件夹","en":"New Folder","zone":"书架文件夹行悬停新建","prototypeRefs":["书架行 / 悬停新建","04-1 · 默认与文件夹悬停"],"motion":"悬停内置加号平稳顺时针旋过 90°，文件夹轻盈微抬","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":26,"id":"file-plus","file":"26-file-plus.svg","category":"navigation","zh":"新建文件","en":"New File","zone":"资源管理器 / 书架悬停新建","prototypeRefs":["书架行 / 悬停新建","04-1 · 默认与文件夹悬停"],"motion":"悬停折纸文档微抬，中央主色加号平滑旋转 90°","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":27,"id":"trash","file":"27-trash.svg","category":"navigation","zh":"移入回收站","en":"Trash / Delete","zone":"工作区删除确认 · #75 · 03-6b","prototypeRefs":["03-6 · 删除文件夹","03-6b · 删除文件夹 · 移入回收站确认"],"motion":"悬停回收站顶盖绕右侧支点轻盈掀开 14° 再平稳合拢","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":28,"id":"command","file":"28-command.svg","category":"navigation","zh":"统一命令","en":"Command Palette","zone":"Spotlight / 统一命令面板入口与面板头 · Ctrl+K · #76/#92/#118","prototypeRefs":["03-7 · 统一命令（Spotlight 与命令面板为同一面板，顶栏入口与面板头统一使用本图标）","03-7b · 命令 · 结果及键帽","v0.6.1 #92 / #118 统一命令入口与面板头"],"motion":"悬停命令键徽标柔和外扩呼吸，中心焦点格主色微亮","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":29,"id":"history","file":"29-history.svg","category":"navigation","zh":"历史记录","en":"History","zone":"Ctrl+K 历史范围 · #76 · 03-7d","prototypeRefs":["03-7d · 历史 · 完整路径","统一命令 / Default"],"motion":"悬停外圈时间弧逆时针柔缓轻摆，分针平稳步进回位","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":30,"id":"breadcrumb-path","file":"30-breadcrumb-path.svg","category":"navigation","zh":"路径导航","en":"Breadcrumb Path","zone":"编辑器顶栏分段路径 · #78","prototypeRefs":["路径导航 / Default","路径导航 / 目录菜单","04-2 · 顶栏焦点路径"],"motion":"悬停三段路径节点自左向右顺次点亮轻滑","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":31,"id":"open-docs","file":"31-open-docs.svg","category":"navigation","zh":"已打开文档","en":"Open Documents","zone":"书架顶部打开文档组 · 04-1 / 04-3","prototypeRefs":["04-1 · 打开的文档 4","04-3 · 收起侧栏 · 打开文档"],"motion":"悬停纸叠后两层向左上柔缓错开舒展再轻合（动态遮罩零透视）","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":32,"id":"markdown-doc","file":"32-markdown-doc.svg","category":"markdown","zh":"折纸文档","en":"Origami Paper","zone":"P1 纸面 / 富文本正文 · 05-1 文本","prototypeRefs":["03-1 · 默认富文本","05-1 · 斜线插入菜单（文本）","书架行 / Default"],"motion":"悬停右上 45° 折纸角轻盈回折，随后标题与正文三行依次自左向右落笔绘出","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":33,"id":"rich-mode","file":"33-rich-mode.svg","category":"markdown","zh":"富文本模式","en":"Rich Text Mode","zone":"正文模式双图标悬浮切换 · A≡ · #137","prototypeRefs":["FRAME: richIco (17x17/15x15 · 8x)","正文模式 / Default·窄窗","app_shell.rs::FORMAT_ICON","v0.6.2 #137 双图标悬浮切换配对优化"],"motion":"悬停右侧排版三行依次轻柔绘出，字母 A 稳驻清晰（与 source-mode 光学齐平）","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":34,"id":"source-mode","file":"34-source-mode.svg","category":"markdown","zh":"纯文本源码","en":"Source Code Mode","zone":"正文模式双图标悬浮切换 · >_ · #137","prototypeRefs":["FRAME: srcIco (17x17/15x15 · 8x)","正文模式 / 源码·窄窗","app_shell.rs::SOURCE_ICON","v0.6.2 #137 去框中框与 rich-mode 光学齐平"],"motion":"悬停提示符 > 轻推右移，下划线光标柔缓呼吸闪烁（无外框 14–16 DIP 高清晰配对）","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":35,"id":"bold","file":"35-bold.svg","category":"markdown","zh":"粗体","en":"Bold","zone":"富文本工具栏 · Ctrl+B","prototypeRefs":["rich_toolbar.rs::bold","03-1 · 现代 · 默认富文本","05-1 · 斜线插入菜单"],"motion":"悬停整体微息，点击重墨描边顺滑浮现并锁定加粗激活态","toggleable":true,"toggleLabel":"点击切换激活态 ⇄","stateLabels":["常规","已加粗"]},{"index":36,"id":"italic","file":"36-italic.svg","category":"markdown","zh":"斜体","en":"Italic","zone":"富文本工具栏 · Ctrl+I","prototypeRefs":["rich_toolbar.rs::italic"],"motion":"悬停字干顺滑右倾倾斜强调，点击可切换斜体激活锁定态","toggleable":true,"toggleLabel":"点击切换斜体态 ⇄","stateLabels":["常规","已斜体"]},{"index":37,"id":"strikethrough","file":"37-strikethrough.svg","category":"markdown","zh":"删除线","en":"Strikethrough","zone":"富文本工具栏 · 删除线","prototypeRefs":["rich_toolbar.rs::strikethrough"],"motion":"悬停整体微息，点击主色删除线与衬底自左向右顺滑划过切换开关态","toggleable":true,"toggleLabel":"点击切换删除线 ⇄","stateLabels":["常规","已划线"]},{"index":38,"id":"inline-code","file":"38-inline-code.svg","category":"markdown","zh":"行内代码","en":"Inline Code","zone":"富文本工具栏 · `code`","prototypeRefs":["rich_toolbar.rs::inlineCode"],"motion":"悬停左右尖括号 < > 向两侧柔缓张开再平滑合拢","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":39,"id":"link","file":"39-link.svg","category":"markdown","zh":"链接 / Wiki 跳转","en":"Link","zone":"富文本 / 斜线菜单 / 05-6 URL 与 Wiki","prototypeRefs":["rich_toolbar.rs::LINK_GLYPH","05-1 · 斜线插入菜单（链接）","05-6 · URL 与 Wiki 跳转"],"motion":"悬停双链环沿对角轴轻盈拉近咬合再柔和松回","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":40,"id":"heading","file":"40-heading.svg","category":"markdown","zh":"标题块","en":"Heading","zone":"斜线插入菜单 · # 标题","prototypeRefs":["05-1 · 斜线插入菜单（标题）"],"motion":"悬停横梁自左向右平稳绘出，整体轻盈上提强调","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":41,"id":"list-ordered","file":"41-list-ordered.svg","category":"markdown","zh":"有序列表","en":"Ordered List","zone":"斜线插入菜单 · 1. 有序列表","prototypeRefs":["05-1 · 斜线插入菜单（有序列表）"],"motion":"悬停三条列表行自上而下顺次轻描显现","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":42,"id":"list-unordered","file":"42-list-unordered.svg","category":"markdown","zh":"无序列表","en":"Unordered List","zone":"斜线插入菜单 · 无序列表","prototypeRefs":["05-1 · 斜线插入菜单（无序列表）"],"motion":"悬停三个项目圆点依次轻弹，正文横线顺次轻描","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":43,"id":"task-checkbox","file":"43-task-checkbox.svg","category":"markdown","zh":"任务列表","en":"Task Checkbox","zone":"斜线菜单 / 03-1d 任务 / 06-2 勾选","prototypeRefs":["03-1d · 任务 · 已取消完成","05-1 · 斜线插入菜单（任务）","06-2 · 复选框·选中"],"motion":"悬停从零完整一笔绘出对勾（先落短笔再扫长笔），点击可切换已完成 / 待办态","toggleable":true,"toggleLabel":"点击切换勾选 / 未选 ⇄","stateLabels":["已完成 ☑","待办 ☐"]},{"index":44,"id":"quote","file":"44-quote.svg","category":"markdown","zh":"引用块","en":"Blockquote","zone":"斜线插入菜单 · > 引用","prototypeRefs":["05-1 · 斜线插入菜单（引用）","03-1 · 引用块正文"],"motion":"悬停左侧主色引线轻柔舒展，右侧引文横线平稳右滑入位","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":45,"id":"code-block","file":"45-code-block.svg","category":"markdown","zh":"代码围栏","en":"Code Block","zone":"斜线菜单 / 05-4 代码围栏","prototypeRefs":["05-1 · 斜线插入菜单（代码块）","05-4 · 块手柄与公式、代码围栏"],"motion":"悬停框内 < > 代码符号柔缓张开呼吸再合拢","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":46,"id":"divider-hr","file":"46-divider-hr.svg","category":"markdown","zh":"分隔线","en":"Horizontal Rule","zone":"斜线插入菜单 · --- 分隔线","prototypeRefs":["05-1 · 斜线插入菜单（分隔线）"],"motion":"悬停中央主色分隔线从中心向左右柔缓伸展再微收","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":47,"id":"image","file":"47-image.svg","category":"markdown","zh":"插入图片","en":"Image","zone":"斜线菜单 / 05-5 图片宽度","prototypeRefs":["05-1 · 斜线插入菜单（图片）","05-5 · 图片宽度与未命名草稿"],"motion":"悬停太阳沿纯圆弧轨道平滑向西落下山后，再自东山脊缓缓升起归位（山体清障遮罩零重叠）","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":48,"id":"formula-math","file":"48-formula-math.svg","category":"markdown","zh":"数学公式","en":"Formula / Math","zone":"05-4 公式编辑 · Σ","prototypeRefs":["05-4 · 块手柄与公式、代码围栏","05-4b · 公式 · 已收起编辑","05-4c · 公式 · 已提交修改"],"motion":"悬停 Σ 折线顺畅重描一遍并微微缩放强调","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":49,"id":"drag-handle","file":"49-drag-handle.svg","category":"markdown","zh":"块拖拽手柄","en":"Block Drag Handle","zone":"05-4 块级悬停手柄 · ⋮⋮","prototypeRefs":["05-4 · 块手柄与公式、代码围栏 (⋮⋮)"],"motion":"悬停六枚圆点分三排按不同幅度向两侧左右对称微扩散再柔和收回","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":50,"id":"yaml-frontmatter","file":"50-yaml-frontmatter.svg","category":"markdown","zh":"笔记属性 YAML","en":"YAML Frontmatter","zone":"笔记属性切换 · #77 · {} YAML","prototypeRefs":["03-1c · 笔记属性 · 折叠","03-1e · 笔记属性 · 单列","03-1f · 笔记属性 · YAML 原文"],"motion":"悬停左右花括号 { } 轻盈外展，内部属性条目顺势浮现","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":51,"id":"table-grid","file":"51-table-grid.svg","category":"table-toolbox","zh":"表格操作","en":"Table Grid","zone":"文字工具箱上下文 · #74","prototypeRefs":["05-2 · 表格命令","05-3 · 表格焦点与侧栏工具箱","表格工具 / Default"],"motion":"悬停主色焦点格在表格单元格间轻盈跳步巡航，呼应 [R·C] 焦点操作","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":52,"id":"undo","file":"52-undo.svg","category":"table-toolbox","zh":"撤销","en":"Undo","zone":"文字工具箱 · Ctrl+Z","prototypeRefs":["06-3 · 文字工具箱（撤销）","05-3 · 表格操作撤销"],"motion":"悬停折返弧线沿逆时针方向柔缓回摆再归位","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":53,"id":"redo","file":"53-redo.svg","category":"table-toolbox","zh":"重做","en":"Redo","zone":"文字工具箱 · Ctrl+Y","prototypeRefs":["06-3 · 文字工具箱（重做）"],"motion":"悬停折返弧线沿顺时针方向柔缓前摆再归位","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":54,"id":"cut","file":"54-cut.svg","category":"table-toolbox","zh":"剪切","en":"Cut","zone":"文字工具箱 · Ctrl+X","prototypeRefs":["06-3 · 文字工具箱（剪切）"],"motion":"悬停剪刃绕中枢轴轻巧开合剪裁一次","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":55,"id":"copy","file":"55-copy.svg","category":"table-toolbox","zh":"复制","en":"Copy","zone":"文字工具箱 / 代码围栏 · Ctrl+C","prototypeRefs":["06-3 · 文字工具箱（复制）","05-4 · 代码围栏（复制）"],"motion":"悬停前层折纸片向右下方轻盈错位复刻再回位（动态遮罩防纯线性透视）","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":56,"id":"paste","file":"56-paste.svg","category":"table-toolbox","zh":"粘贴","en":"Paste","zone":"文字工具箱 · Ctrl+V","prototypeRefs":["06-3 · 文字工具箱（粘贴）"],"motion":"悬停卡片内两行内容线自左向右逐条依次绘出","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":57,"id":"select-all","file":"57-select-all.svg","category":"table-toolbox","zh":"全选","en":"Select All","zone":"文字工具箱 · Ctrl+A","prototypeRefs":["06-3 · 文字工具箱（全选）"],"motion":"悬停四角选区框微微向内收拢包覆，中间内容块柔光微亮","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":58,"id":"row-insert-above","file":"58-row-insert-above.svg","category":"table-toolbox","zh":"前插一行","en":"Insert Row Above","zone":"表格上下文 · ＋行 / 前插一行 · #74","prototypeRefs":["05-3 · 表格焦点与侧栏工具箱（前插一行）","表格工具 / Default (＋行)"],"motion":"悬停上方新增行自左向右顺滑绘出成型","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":59,"id":"row-insert-below","file":"59-row-insert-below.svg","category":"table-toolbox","zh":"后插一行","en":"Insert Row Below","zone":"表格上下文 · 后插一行 · #74","prototypeRefs":["05-3 · 表格焦点与侧栏工具箱（后插一行）"],"motion":"悬停下方新增行自左向右顺滑绘出成型","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":60,"id":"row-delete","file":"60-row-delete.svg","category":"table-toolbox","zh":"删除当前行","en":"Delete Row","zone":"表格上下文 · −行 / 删除当前行 · #74","prototypeRefs":["05-3 · 表格焦点与侧栏工具箱（删除当前行）","表格工具 / Default (−行)"],"motion":"悬停中段目标行自左向右顺滑擦除删去再复现","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":61,"id":"col-insert-left","file":"61-col-insert-left.svg","category":"table-toolbox","zh":"前插一列","en":"Insert Column Left","zone":"表格上下文 · ＋列 / 前插一列 · #74","prototypeRefs":["05-3 · 表格焦点与侧栏工具箱（前插一列）","表格工具 / Default (＋列)"],"motion":"悬停左侧新增列自上向下顺滑绘出成型","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":62,"id":"col-insert-right","file":"62-col-insert-right.svg","category":"table-toolbox","zh":"后插一列","en":"Insert Column Right","zone":"表格上下文 · 后插一列 · #74","prototypeRefs":["05-3 · 表格焦点与侧栏工具箱（后插一列）"],"motion":"悬停右侧新增列自上向下顺滑绘出成型","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":63,"id":"col-delete","file":"63-col-delete.svg","category":"table-toolbox","zh":"删除当前列","en":"Delete Column","zone":"表格上下文 · −列 / 删除当前列 · #74","prototypeRefs":["05-3 · 表格焦点与侧栏工具箱（删除当前列）","表格工具 / Default (−列)"],"motion":"悬停中段目标列自上向下顺滑擦除删去再复现","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":64,"id":"align-left","file":"64-align-left.svg","category":"table-toolbox","zh":"左对齐","en":"Align Left","zone":"表格列对齐 · 对齐 ▾","prototypeRefs":["表格工具 / 列对齐"],"motion":"悬停长短文本行柔和向左贴齐基准线再归位","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":65,"id":"align-center","file":"65-align-center.svg","category":"table-toolbox","zh":"居中对齐","en":"Align Center","zone":"表格列对齐 · 对齐 ▾","prototypeRefs":["表格工具 / 列对齐"],"motion":"悬停四行水平居中线轻盈向中轴聚拢呼吸再复原","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":66,"id":"align-right","file":"66-align-right.svg","category":"table-toolbox","zh":"右对齐","en":"Align Right","zone":"表格列对齐 · 对齐 ▾","prototypeRefs":["表格工具 / 列对齐"],"motion":"悬停长短文本行柔和向右贴齐基准线再归位","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":67,"id":"search","file":"67-search.svg","category":"search","zh":"搜索","en":"Search","zone":"独立搜索 · 侧栏跨文件搜索 / 文内查找 / 设置筛选 · Ctrl+F · #73","prototypeRefs":["FRAME: search (20x20/18x18/16x16/15x15)","06-1 · 侧栏搜索","03-8 · 设置搜索","v0.6.1 #92 专用于独立搜索（Spotlight / 统一命令面板入口与面板头统一采用 #28 command）"],"motion":"悬停放大镜平滑放大再柔缓缩小回位（无顿挫缩放呼吸），镜面高光同步轻亮","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":68,"id":"replace","file":"68-replace.svg","category":"search","zh":"查找替换","en":"Replace","zone":"侧栏跨文件替换 / 文内替换 · Ctrl+H · #73","prototypeRefs":["06-2 · 侧栏搜索 · 文件夹与替换","06-3 · 替换 Ctrl+H","查找替换 / 替换"],"motion":"悬停上下反向替换箭头错身轻滑交换再平稳回位","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":69,"id":"match-case","file":"69-match-case.svg","category":"search","zh":"区分大小写","en":"Match Case","zone":"搜索选项 · Aa","prototypeRefs":["06-1 · 侧栏搜索 (Aa)","06-2 · 文件夹与替换 (Aa)","查找替换 / Default (Aa)"],"motion":"悬停大写 A 轻盈上提强调，点击可切换大小写锁定启用态","toggleable":true,"toggleLabel":"点击切换启用态 ⇄","stateLabels":["未启用","已启用 Aa"]},{"index":70,"id":"whole-word","file":"70-whole-word.svg","category":"search","zh":"全词匹配","en":"Whole Word","zone":"搜索选项 · ab","prototypeRefs":["06-1 · 侧栏搜索 (ab)","06-2 · 文件夹与替换 (ab)","查找替换 / Default (ab)"],"motion":"悬停底部边界托架轻柔贴合词尾，点击可切换全词启用态","toggleable":true,"toggleLabel":"点击切换启用态 ⇄","stateLabels":["未启用","已启用 ab"]},{"index":71,"id":"regex","file":"71-regex.svg","category":"search","zh":"正则表达式","en":"Regular Expression","zone":"搜索选项 · .*","prototypeRefs":["06-1 · 侧栏搜索 (.*)","06-2 · 文件夹与替换 (.*)","查找替换 / Default (.*)"],"motion":"悬停星号单弧平稳旋转 60°，点击可切换正则启用态","toggleable":true,"toggleLabel":"点击切换启用态 ⇄","stateLabels":["未启用","已启用 .*"]},{"index":72,"id":"selection-filter","file":"72-selection-filter.svg","category":"search","zh":"在选区中查找","en":"Find in Selection","zone":"当前文件搜索过滤 · 06-1 选区","prototypeRefs":["06-1 · 侧栏搜索 · 当前文件（选区）"],"motion":"悬停中间选区高亮带自左向右平滑扫亮","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":73,"id":"arrow-up","file":"73-arrow-up.svg","category":"search","zh":"上一个匹配","en":"Previous Match","zone":"查找替换导航 · ↑","prototypeRefs":["查找替换 / Default (↑)","06-1 · ↑↓ 切换命中"],"motion":"悬停箭头轻盈向上轻推再柔和回落","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":74,"id":"arrow-down","file":"74-arrow-down.svg","category":"search","zh":"下一个匹配","en":"Next Match","zone":"查找替换导航 · ↓","prototypeRefs":["查找替换 / Default (↓)","06-1 · ↑↓ 切换命中"],"motion":"悬停箭头轻盈向下轻推再柔和回升","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":75,"id":"goto-line","file":"75-goto-line.svg","category":"search","zh":"转到行 / 列","en":"Go to Line","zone":"转到行浮层 · Ctrl+G · 06-5b","prototypeRefs":["转到行 / Default·输入","06-5b · 转到行与列"],"motion":"悬停定位箭头先上移至首行、再下扫至末行，最后精准定格至目标高亮行","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":76,"id":"settings","file":"76-settings.svg","category":"settings-status","zh":"设置与主题","en":"Settings","zone":"活动栏底端 · Ctrl+, · 5×2 主题","prototypeRefs":["FRAME: gear (20x20 · 68x)","FRAME: gearSm (15x15/16x16 · 60x)","03-8 · 设置"],"motion":"悬停齿轮单弧平滑步进 +45°（恰好一齿距无跳帧），中心主色圆点柔和呼吸点亮","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":77,"id":"sun-light","file":"77-sun-light.svg","category":"settings-status","zh":"浅色外观","en":"Light Mode","zone":"设置 · 外观模式 · 浅色","prototypeRefs":["03-8 · 设置（浅色）","03-8f · 外观 · 用户","07 · 5×2 主题对照墙"],"motion":"悬停八道光芒单弧平稳旋转 45°（完全对称零跳帧），日芯柔光微亮","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":78,"id":"moon-dark","file":"78-moon-dark.svg","category":"settings-status","zh":"深色外观","en":"Dark Mode","zone":"设置 · 外观模式 · 深色","prototypeRefs":["03-8 · 设置（深色）","03-8f · 外观 · 用户","07 · 5×2 主题对照墙"],"motion":"悬停单路径圆润月相从半月顺滑演变为眉月，同时星点于月弯浮现（零拼缝洁净线条）","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":79,"id":"theme-mode-toggle","file":"79-theme-mode-toggle.svg","category":"settings-status","zh":"浅色 ↔ 深色切换","en":"Theme Mode Toggle","zone":"设置 / 顶栏快捷外观切换 · 太阳 ↔ 眉月","prototypeRefs":["03-8 · 外观模式（浅色 / 深色切换）","07 · 5×2 主题对照墙"],"motion":"点击顺滑切换太阳（浅色）↔ 眉月与星点（深色），悬停播放当前态呼吸动效","toggleable":true,"toggleLabel":"点击切换浅色 / 深色 ⇄","stateLabels":["浅色 ☀","深色 🌙"]},{"index":80,"id":"theme-palette","file":"80-theme-palette.svg","category":"settings-status","zh":"主题配色","en":"Theme Palette","zone":"设置 · 5×2 主题色板","prototypeRefs":["01-1 · 五套主题与材质","03-8 · 主题配色","主题预览 / 5套"],"motion":"悬停画板稳驻，三枚色点自左向右依次柔和浮现","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":81,"id":"keyboard","file":"81-keyboard.svg","category":"settings-status","zh":"快捷键","en":"Keyboard Shortcuts","zone":"设置分类 · 快捷键 · 03-8j","prototypeRefs":["03-8 · 设置分类（快捷键）","03-8j · 快捷键 · 用户范围"],"motion":"悬停上方三枚键位圆点依次浮现，同时底部空格长条对称缩短再伸长","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":82,"id":"save","file":"82-save.svg","category":"settings-status","zh":"保存文档","en":"Save Document","zone":"文档保存 / 另存为 · Ctrl+S","prototypeRefs":["05-5b · 保存文档…","06-6 · 另存为…","03-8j · Ctrl+S"],"motion":"悬停上方折纸存盘卡轻柔下压落槽再平缓回弹","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":83,"id":"lock-readonly","file":"83-lock-readonly.svg","category":"settings-status","zh":"只读 / 锁定","en":"Read-Only Lock","zone":"只读分页预览 / 锁定标签 · 06-6","prototypeRefs":["06-6 · 只读分页与恢复","tab_actions.rs::lock"],"motion":"悬停锁梁轻扣微压，点击可顺滑抬起锁梁切换锁定 / 解锁态","toggleable":true,"toggleLabel":"点击切换锁定 / 解锁 ⇄","stateLabels":["已锁定 🔒","已解锁 🔓"]},{"index":84,"id":"restore-draft","file":"84-restore-draft.svg","category":"settings-status","zh":"恢复草稿 / 默认","en":"Restore Draft","zone":"文件与恢复 / 恢复默认 · 06-6 / 03-8","prototypeRefs":["06-6 · 恢复上次会话的草稿","06-7b · 已保留恢复草稿","03-8 · 恢复默认"],"motion":"悬停逆时针恢复弧单弧轻摆，中心书页微抬唤回","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":85,"id":"language-code","file":"85-language-code.svg","category":"settings-status","zh":"语言模式","en":"Language Selector","zone":"底栏语言选择器 · 03-10c / 06-8","prototypeRefs":["语言选择器 / Default·无结果","03-10c/d · 最小窗口语言筛选","06-8a/b · 语言模式"],"motion":"悬停折纸标签内 < > 轻盈张合呼应语法高亮切换","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":86,"id":"check-confirm","file":"86-check-confirm.svg","category":"settings-status","zh":"确认 / 回执","en":"Confirm / Done","zone":"替换回执 / 当前选中 · ✓","prototypeRefs":["06-2b · 替换完成回执 (✓)","03-6 · 当前勾选 (✓)","03-8 · 柔光缎带 (✓)"],"motion":"悬停圆环柔光轻呼吸，主色对勾从零完整一笔绘成","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":87,"id":"info-help","file":"87-info-help.svg","category":"settings-status","zh":"信息提示与帮助","en":"Info / Help","zone":"信息通知横幅（#94 复用） / 侧栏搜索说明 · ? / ℹ","prototypeRefs":["06-1 / 06-2 · 帮助图标 (?)","02 · Component Library (info circle)","v0.6.0 #94 信息严重度通知横幅 (16 DIP · 复用去重原拟 info-circle)"],"motion":"悬停信息圆点轻盈上弹，同时下方竖线同步柔缓缩短再恢复（圆头端点零畸变）","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":88,"id":"warning-draft","file":"88-warning-draft.svg","category":"settings-status","zh":"未保存提醒","en":"Unsaved Warning","zone":"关闭未保存草稿 / 回收站确认 · 06-7","prototypeRefs":["草稿确认 / Default·保存前","06-7 · 关闭未保存草稿","03-6b · 移入回收站确认"],"motion":"悬停折纸三角警示框轻柔微震提醒，惊叹号圆点同步点亮","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":89,"id":"file-code","file":"89-file-code.svg","category":"settings-status","zh":"代码源码文件","en":"Source File","zone":"文件树 RS/代码文档 · 03-2","prototypeRefs":["03-2 · 代码源码与多选","03-1 · highlight.rs (RS)"],"motion":"悬停右上折纸角微折回弹，页内 < > 代码尖括号轻盈张合","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":90,"id":"error-octagon","file":"90-error-octagon.svg","category":"settings-status","zh":"错误告警","en":"Error Notice","zone":"错误持久通知横幅 / 校验失败 · #94 / #20","prototypeRefs":["v0.6.0 #94 错误持久通知横幅 (16 DIP)","v0.6.0 #20 SHA-256 校验失败 / #19 权限丢失错误卡 (16·20 DIP)"],"motion":"45° 折纸正八边形与中心叉号形成色盲友好几何区分，悬停轻柔微震并闪亮警示红","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":91,"id":"bell-notice","file":"91-bell-notice.svg","category":"settings-status","zh":"通知队列","en":"Notification Stack","zone":"右下角通知栈折叠胶囊 · 14 / 16 DIP · #94","prototypeRefs":["v0.6.0 #94 通知横幅（右下角通知栈折叠胶囊 14·16 DIP）"],"motion":"悬停铃铛绕顶挂点阻尼轻摇，右上主色未读点同步轻弹呼吸（遮罩防 14 DIP 粘连）","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":92,"id":"update-download","file":"92-update-download.svg","category":"settings-status","zh":"检查与下载更新","en":"Check Update","zone":"设置 · 关于与更新 · 发现新版本 · #20","prototypeRefs":["v0.6.0 #20 自动更新（设置侧栏导航 16 DIP / 发现新版本卡片头与下载按钮 16·20 DIP）"],"motion":"悬停主色下载箭头轻盈落入折纸托盘再平缓回升，托盘底座柔缓承接","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":93,"id":"update-restart","file":"93-update-restart.svg","category":"settings-status","zh":"重启并完成更新","en":"Restart to Update","zone":"更新就绪通知横幅 / P3 重启弹窗 · #20","prototypeRefs":["v0.6.0 #20 自动更新（更新已就绪横幅 16 DIP / P3 重启确认弹窗 20·24 DIP）"],"motion":"悬停单向顺时针重启环一气呵成平滑旋转 360°，中心折纸菱星同步柔和点亮","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":94,"id":"mobile-device","file":"94-mobile-device.svg","category":"settings-status","zh":"移动版与原件同步","en":"Mobile Workbench","zone":"移动版探索原型 / 原件直写标识 · #19","prototypeRefs":["v0.6.0 #19 移动版探索原型与原件直写标识 (16·20·24 DIP)"],"motion":"悬停折纸机身轻盈微抬，屏内主副两行原件书写笔迹自左向右依次绘出","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":95,"id":"command-spotlight","file":"95-command-spotlight.svg","category":"navigation","zh":"统一命令入口","en":"Command Spotlight","zone":"备选命令入口图标（当前 Spotlight / 统一命令面板采用 #28 command）","prototypeRefs":["备选命令入口图标（保留于 99 枚库中，当前 Spotlight / 统一命令面板入口与面板头统一采用 #28 command）"],"motion":"悬停左侧 Spotlight 四芒星平滑轻旋点亮，右侧指令横线自左向右顺滑绘出","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":96,"id":"settings-general","file":"96-settings-general.svg","category":"settings-status","zh":"常用设置","en":"General Settings","zone":"设置页左侧分组 · 常用 · #92","prototypeRefs":["v0.6.1 #92 设置页「常用」分组导航图标 (16 DIP)","03-8 · 设置"],"motion":"悬停上下两枚折纸微调滑钮沿轨道相向轻滑再平滑归位（动态遮罩纯线性零穿透）","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":97,"id":"settings-editor","file":"97-settings-editor.svg","category":"settings-status","zh":"编辑器设置","en":"Editor Settings","zone":"设置页左侧分组 · 编辑器 · #92","prototypeRefs":["v0.6.1 #92 设置页「编辑器」分组导航图标 (16 DIP)","03-8 · 设置"],"motion":"悬停 45° 折纸主色笔尖轻盈落笔书写再柔和抬回（动态遮罩防纸角透视）","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":98,"id":"settings-files","file":"98-settings-files.svg","category":"settings-status","zh":"文件与恢复设置","en":"Files & Recovery","zone":"设置页左侧分组 · 文件与恢复 · #92","prototypeRefs":["v0.6.1 #92 设置页「文件与恢复」分组导航图标 (16 DIP · 与页内恢复默认按钮 #84 restore-draft 区分)","03-8 · 设置"],"motion":"悬停右下主色恢复环逆时针轻摆回溯，折纸文档主体稳驻清晰（遮罩隔离零透视）","toggleable":false,"toggleLabel":"","stateLabels":null},{"index":99,"id":"ui-language","file":"99-ui-language.svg","category":"settings-status","zh":"界面语言","en":"Interface Language","zone":"设置页 · 切换 Texzi 界面语言（简中 / EN） · #124","prototypeRefs":["v0.6.2 #124 支持切换 Texzi 界面语言（16 DIP · 与文档语法高亮 #85 language-code 区分）"],"motion":"悬停中央主色经线优雅水平自转呼吸半拍，三笔极简地球轮廓在 14–16 DIP 依然清澈","toggleable":false,"toggleLabel":"","stateLabels":null}];
+const CATEGORIES = [{"id":"shell","zh":"工作台与窗控","en":"Workbench Shell (17)"},{"id":"navigation","zh":"导航与工作区","en":"Navigation & Workspace (16)"},{"id":"markdown","zh":"富文本与斜线块","en":"Markdown & Blocks (19)"},{"id":"table-toolbox","zh":"表格与文字工具箱","en":"Tables & Toolbox (16)"},{"id":"search","zh":"搜索与替换","en":"Search & Replace (9)"},{"id":"settings-status","zh":"设置、外观与状态","en":"Settings & Status (24)"}];
+const ICONS = [{"index":1,"id":"explorer","file":"01-explorer.svg","category":"shell","zh":"资源管理器","en":"Explorer","zone":"活动栏 · 文件树","prototypeRefs":["FRAME: explorer (20x20 · 78x)","活动栏按钮 / Default·选中","app_shell.rs::FILES_ICON","v0.6.1 #92 纯线性减密优化"],"motion":"悬停后层折纸页轻盈向右上方展开再回位（动态遮罩防纯线性透视，疏朗减密）","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":true,"recommendedStyle":"glass","fallbackStyle":"glass","motionType":"hold","migrationBatch":"1 · 原型"},{"index":2,"id":"toolbox","file":"02-toolbox.svg","category":"shell","zh":"文字工具箱","en":"Text Toolbox","zone":"活动栏 · #74 / 06-3","prototypeRefs":["FRAME: toolbox (20x20 · 75x)","06-3 · 文字工具箱","05-3 · 表格焦点与侧栏工具箱","app_shell.rs::TOOLBOX_ICON"],"motion":"悬停箱盖与提手轻盈向上开启微弹，锁扣主色同步点亮","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":true,"recommendedStyle":"glass","fallbackStyle":"glass","motionType":"hold","migrationBatch":"1 · 原型"},{"index":3,"id":"outline","file":"03-outline.svg","category":"shell","zh":"文档大纲","en":"Document Outline","zone":"活动栏 · 标题层级树","prototypeRefs":["FRAME: docs (20x20)","活动栏按钮 / 文档徽章","app_shell.rs::OUTLINE_ICON"],"motion":"悬停三级缩进标题线自上而下顺次轻滑入位，主色标记随动点亮","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"glass","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":4,"id":"blitz-bolt","file":"04-blitz-bolt.svg","category":"shell","zh":"闪写","en":"Blitz","zone":"活动栏第 4 位常驻入口 · 20 DIP · Win+B · #69 / #91","prototypeRefs":["v0.6.0 #69 闪写（活动栏 20 DIP / 独立窗顶栏 16 DIP）","v0.6.0 #91 边框右键菜单 (16 DIP)"],"motion":"悬停闪电左右两条等长折线同步自顶点向下疾速绘成汇合，右下主色速写笔迹顺势一笔划出","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":true,"recommendedStyle":"glass","fallbackStyle":"glass","motionType":"hold","migrationBatch":"1 · 原型"},{"index":5,"id":"zen-focus","file":"05-zen-focus.svg","category":"shell","zh":"禅模式","en":"Zen Mode","zone":"模式菜单 / 边框右键 / 活动栏 · F11 / Esc · 03-9","prototypeRefs":["FRAME: zen (20x20 · 68x)","03-9 · 禅模式","#110 禅模式平滑全屏过渡"],"motion":"悬停四角微息，点击顺滑展开四角并点亮中心焦点切换禅模式全屏态","toggleable":true,"toggleLabel":"点击切换禅模式展开态 ⇄","stateLabels":["常规视窗","禅模式已开启"],"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":6,"id":"spotlight-writing","file":"06-spotlight-writing.svg","category":"shell","zh":"聚光灯模式","en":"Spotlight Writing","zone":"模式菜单 / 边框右键 / 设置 · #109 · 写作模式卡 · 命令面板","prototypeRefs":["v0.6.0 #109 聚光灯模式重做（模式菜单 16 DIP / 边框右键 16 DIP / 设置写作模式卡 18 DIP / 命令面板 16 DIP）"],"motion":"悬停轻柔微息，点击左侧鸢尾紫细竖条与中段柔光平稳亮起，上下上下文线柔和微收","toggleable":true,"toggleLabel":"点击切换聚光灯聚焦态 ⇄","stateLabels":["常规上下文","聚光灯已开启"],"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":7,"id":"typewriter-mode","file":"07-typewriter-mode.svg","category":"shell","zh":"打字机模式","en":"Typewriter Mode","zone":"模式菜单 / 边框右键 / 设置 · #48 · 写作模式卡 · 命令面板","prototypeRefs":["v0.6.0 #48 打字机模式（活动行恒定居中锁定 · 模式菜单 16 DIP / 边框右键 16 DIP / 设置写作模式卡 18 DIP / 命令面板 16 DIP）"],"motion":"悬停轻柔微息，点击居中活动编辑行与主色光标稳锁高亮、上下对称折角标记向中心轻收对齐","toggleable":true,"toggleLabel":"点击切换居中锁定态 ⇄","stateLabels":["自由滚动","居中已锁定"],"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":8,"id":"sidebar-toggle","file":"08-sidebar-toggle.svg","category":"shell","zh":"展开 / 收起侧栏","en":"Sidebar Toggle","zone":"工作区槽位 · 03-4 / 03-10b","prototypeRefs":["FRAME: sidebar (20x20/18x18 · 20x)","工作区槽位 / Default·收起","03-4 · 收起侧栏","03-10b · 抽屉"],"motion":"悬停整体轻息，点击左侧栏面板与分隔线顺滑收拢 / 展开切换","toggleable":true,"toggleLabel":"点击切换展开 / 收起 ⇄","stateLabels":["侧栏展开","侧栏收起"],"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":9,"id":"layout-switch","file":"09-layout-switch.svg","category":"shell","zh":"现代 ↔ 书架","en":"Layout Switch","zone":"右上角快速切布局 · workbench.layout","prototypeRefs":["FRAME: layoutModern (18x18)","FRAME: layoutBookshelf (18x18)"],"motion":"悬停整体微息，点击顶部标签条与左侧书架栏顺滑互换常驻形态","toggleable":true,"toggleLabel":"点击切换现代 / 书架态 ⇄","stateLabels":["现代布局","书架布局"],"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":10,"id":"layout-modern","file":"10-layout-modern.svg","category":"shell","zh":"现代布局","en":"Modern Layout","zone":"顶栏布局切换 · 03-* 默认态","prototypeRefs":["FRAME: layoutModern (18x18 · 59x)","03-1 · 现代 · 默认富文本"],"motion":"悬停顶部标签激活条沿标签栏柔滑右移再归位","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":11,"id":"layout-bookshelf","file":"11-layout-bookshelf.svg","category":"shell","zh":"书架布局","en":"Bookshelf Layout","zone":"顶栏布局切换 · 04-* 书架态","prototypeRefs":["FRAME: layoutBookshelf (18x18 · 8x)","04-1 · 默认与文件夹悬停","04-2 · 双组文档"],"motion":"悬停左侧书脊高亮条顺滑下移浏览文档再回位","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":true,"recommendedStyle":"glass","fallbackStyle":"glass","motionType":"hold","migrationBatch":"1 · 原型"},{"index":12,"id":"split-view","file":"12-split-view.svg","category":"shell","zh":"左右分屏","en":"Split View","zone":"路径导航 / 顶栏 · Ctrl+\\ · #78","prototypeRefs":["FRAME: split (18x18/17x17 · 64x)","03-3 · 左右分屏","04-2 · 双组文档"],"motion":"悬停整体轻息，点击 #78 顶部 2px 焦点彩条与柔光衬底顺滑切向另一窗格","toggleable":true,"toggleLabel":"点击切换左右焦点窗格 ⇄","stateLabels":["右窗格焦点","左窗格焦点"],"v2Pilot":true,"recommendedStyle":"glass","fallbackStyle":"glass","motionType":"hold","migrationBatch":"1 · 原型"},{"index":13,"id":"split-vertical","file":"13-split-vertical.svg","category":"shell","zh":"垂直上下分屏","en":"Split Vertical","zone":"顶栏拆分方向菜单 · #78 · 04-2e","prototypeRefs":["04-2e · 书架垂直分屏 · 底焦点","workbench_chrome.rs::SPLIT_DOWN_ICON"],"motion":"悬停水平中缝柔和微调，点击可切换下窗格 / 上窗格焦点态","toggleable":true,"toggleLabel":"点击切换上下焦点窗格 ⇄","stateLabels":["下窗格焦点","上窗格焦点"],"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":14,"id":"window-minimize","file":"14-window-minimize.svg","category":"shell","zh":"窗口最小化","en":"Window Minimize","zone":"原生标题栏右上窗控 · 折纸平折收拢","prototypeRefs":["FRAME: winMin (15x15 · 73x)"],"motion":"折纸辨识造型：底部水平落位基准线配上方 45° 微折纸页，悬停时纸页顺滑折平贴合底线再展开","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":15,"id":"window-maximize","file":"15-window-maximize.svg","category":"shell","zh":"最大化 ↔ 窗口化","en":"Maximize / Restore","zone":"原生标题栏右上窗控 · 双态合一","prototypeRefs":["FRAME: winMax (15x15 · 73x · 最大化 / 窗口化还原双态)"],"motion":"合并最大化与窗口化还原：点击顺滑变形为叠窗还原态（带标题栏主色条，纯线性零透视）","toggleable":true,"toggleLabel":"点击切换最大化 / 窗口化 ⇄","stateLabels":["最大化","窗口化"],"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":16,"id":"window-close","file":"16-window-close.svg","category":"shell","zh":"窗口关闭","en":"Window Close","zone":"原生标题栏右上窗控 · 双模式变红","prototypeRefs":["FRAME: winClose (15x15 · 73x)"],"motion":"双色与纯线性模式下均变警示红，四条射线自中心点同步向四角射出绘成","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":17,"id":"context-menu","file":"17-context-menu.svg","category":"shell","zh":"边框右键菜单","en":"Frame Context Menu","zone":"窗口边框右键常用命令菜单 · #91","prototypeRefs":["v0.6.0 #91 窗口边框右键常用命令菜单 (16·20 DIP)"],"motion":"悬停菜单中段高亮选区柔光扫亮，当前主色选中项轻盈微移聚焦","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":18,"id":"workspace-folder","file":"18-workspace-folder.svg","category":"navigation","zh":"工作区文件夹","en":"Workspace Folder","zone":"单根工作区切换器（独占折角与内页，区别于 #100 普通文件夹）· #16/#75/#157","prototypeRefs":["FRAME: folder (18x18 · 258x)","工作区槽位 / Default","03-6 · 切换工作区","v0.6.4 #157 v2 重构：工作区独占 45° 折角与亮纸内页，18 DIP 悬停前片下翻露纸"],"motion":"v2 先开夹口再见纸页（320/250 ms 可逆驻留）：底边与页签固定，前片下翻让出约 30% 图形宽度并露出亮纸，点击展开后纸再抬高且移出保留","toggleable":true,"toggleLabel":"点击切换展开 / 合拢 ⇄","stateLabels":["合拢","已展开"],"v2Pilot":true,"recommendedStyle":"glass","fallbackStyle":"glass","motionType":"hold","migrationBatch":"1 · 原型"},{"index":19,"id":"refresh","file":"19-refresh.svg","category":"navigation","zh":"刷新 / 同步","en":"Refresh","zone":"工作区与文件树 · F5","prototypeRefs":["03-1 · 资源管理器","03-6 · 切换工作区"],"motion":"悬停顺时针一气呵成平滑旋转 360°（独立内层微缩护边防裁切，零顿挫回位）","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":20,"id":"plus","file":"20-plus.svg","category":"navigation","zh":"新建文档 / 标签","en":"Plus / New","zone":"标签栏 / 书架新建 · Ctrl+N","prototypeRefs":["FRAME: plus (18x18 · 67x)","app_shell.rs::ADD_ICON"],"motion":"悬停十字单弧顺时针平稳旋转 90°（完全对称零跳帧）","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":21,"id":"close","file":"21-close.svg","category":"navigation","zh":"关闭 / 清除","en":"Close / Clear","zone":"标签关闭 / 搜索清除 / 抽屉关闭","prototypeRefs":["FRAME: close (17x17/13x13)","FRAME: 关闭当前标签 (24x24 · 56x)","查找替换 ×","app_shell.rs::CLOSE_ICON"],"motion":"悬停平稳旋转 90° 并轻柔缩放呼吸","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":22,"id":"chevron-down","file":"22-chevron-down.svg","category":"navigation","zh":"下拉展开 / 收起","en":"Chevron Down","zone":"工作区菜单 / 树展开 / 对齐下拉","prototypeRefs":["FRAME: chevD (13x13/12x12/11x11/8x8 · 416x)","06-2 展开替换 ▾","app_shell.rs::CHEVRON_DOWN_ICON"],"motion":"悬停折角轻柔下探，点击顺滑旋转 180° 切换展开 / 收起态","toggleable":true,"toggleLabel":"点击切换展开 / 收起 ⇄","stateLabels":["已展开 ▾","已收起 ▴"],"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":23,"id":"chevron-right","file":"23-chevron-right.svg","category":"navigation","zh":"折叠 / 展开箭头","en":"Chevron Right","zone":"路径导航面包屑 / 子菜单 / 折叠树","prototypeRefs":["breadcrumbs.rs::CHEVRON_RIGHT","workspace_menu.rs","03-6 切换工作区 ›","06-1 展开替换 ▸"],"motion":"悬停折角向右轻推，点击顺滑旋转 90° 切换折叠 / 展开态","toggleable":true,"toggleLabel":"点击切换折叠 / 展开 ⇄","stateLabels":["已折叠 ▸","已展开 ▾"],"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":24,"id":"folder-open","file":"24-folder-open.svg","category":"navigation","zh":"打开文件夹","en":"Folder Open","zone":"打开文件夹命令 / 普通文件夹展开态（与 #100 共用背板、页签与底边基线）· #157","prototypeRefs":["03-6 · 打开文件夹…","03-5 · 未打开文件夹","04-4 · 无文件夹","v0.6.4 #157 与 #100 folder 共用页签与底边基线，空夹口无内页无折角"],"motion":"敞口前盖向外略倾（底边与后片页签固定），离开仍保留敞口姿态，不退回闭合态","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":25,"id":"folder-plus","file":"25-folder-plus.svg","category":"navigation","zh":"新建文件夹","en":"New Folder","zone":"书架与目录树新建文件夹（与 #100/#24 共用页签、背板与底边基线）· #157","prototypeRefs":["书架行 / 悬停新建","04-1 · 默认与文件夹悬停","v0.6.4 #157 与 #100 folder 共用页签、背板与底边基线"],"motion":"加号从夹面底色中加强并轻柔聚焦，文件夹外框边界稳驻不动","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":26,"id":"file-plus","file":"26-file-plus.svg","category":"navigation","zh":"新建文件","en":"New File","zone":"资源管理器 / 书架悬停新建","prototypeRefs":["书架行 / 悬停新建","04-1 · 默认与文件夹悬停"],"motion":"悬停折纸文档微抬，中央主色加号平滑旋转 90°","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":27,"id":"trash","file":"27-trash.svg","category":"navigation","zh":"移入回收站","en":"Trash / Delete","zone":"工作区删除确认 · #75 · 03-6b","prototypeRefs":["03-6 · 删除文件夹","03-6b · 删除文件夹 · 移入回收站确认"],"motion":"悬停回收站顶盖绕右侧支点轻盈掀开 14° 再平稳合拢","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":28,"id":"command","file":"28-command.svg","category":"navigation","zh":"统一命令","en":"Command Palette","zone":"Spotlight / 统一命令面板入口与面板头 · Ctrl+K · #76/#92/#118","prototypeRefs":["03-7 · 统一命令（Spotlight 与命令面板为同一面板，顶栏入口与面板头统一使用本图标）","03-7b · 命令 · 结果及键帽","v0.6.1 #92 / #118 统一命令入口与面板头"],"motion":"悬停命令键徽标柔和外扩呼吸，中心焦点格主色微亮","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":true,"recommendedStyle":"glass","fallbackStyle":"glass","motionType":"pulse","migrationBatch":"1 · 原型"},{"index":29,"id":"history","file":"29-history.svg","category":"navigation","zh":"历史记录","en":"History","zone":"Ctrl+K 历史范围 · #76 · 03-7d","prototypeRefs":["03-7d · 历史 · 完整路径","统一命令 / Default"],"motion":"悬停外圈时间弧逆时针柔缓轻摆，分针平稳步进回位","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":30,"id":"breadcrumb-path","file":"30-breadcrumb-path.svg","category":"navigation","zh":"路径导航","en":"Breadcrumb Path","zone":"编辑器顶栏分段路径 · #78","prototypeRefs":["路径导航 / Default","路径导航 / 目录菜单","04-2 · 顶栏焦点路径"],"motion":"悬停三段路径节点自左向右顺次点亮轻滑","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":31,"id":"open-docs","file":"31-open-docs.svg","category":"navigation","zh":"已打开文档","en":"Open Documents","zone":"书架顶部打开文档组 · 04-1 / 04-3","prototypeRefs":["04-1 · 打开的文档 4","04-3 · 收起侧栏 · 打开文档"],"motion":"悬停纸叠后两层向左上柔缓错开舒展再轻合（动态遮罩零透视）","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"glass","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":32,"id":"markdown-doc","file":"32-markdown-doc.svg","category":"markdown","zh":"折纸文档","en":"Origami Paper","zone":"P1 纸面 / 富文本正文 · 05-1 文本","prototypeRefs":["03-1 · 默认富文本","05-1 · 斜线插入菜单（文本）","书架行 / Default"],"motion":"悬停右上 45° 折纸角轻盈回折，随后标题与正文三行依次自左向右落笔绘出","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":true,"recommendedStyle":"glass","fallbackStyle":"glass","motionType":"hold","migrationBatch":"1 · 原型"},{"index":33,"id":"rich-mode","file":"33-rich-mode.svg","category":"markdown","zh":"富文本模式","en":"Rich Text Mode","zone":"正文模式双图标悬浮切换 · A≡ · #137","prototypeRefs":["FRAME: richIco (17x17/15x15 · 8x)","正文模式 / Default·窄窗","app_shell.rs::FORMAT_ICON","v0.6.2 #137 双图标悬浮切换配对优化"],"motion":"悬停右侧排版三行依次轻柔绘出，字母 A 稳驻清晰（与 source-mode 光学齐平）","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":34,"id":"source-mode","file":"34-source-mode.svg","category":"markdown","zh":"纯文本源码","en":"Source Code Mode","zone":"正文模式双图标悬浮切换 · >_ · #137","prototypeRefs":["FRAME: srcIco (17x17/15x15 · 8x)","正文模式 / 源码·窄窗","app_shell.rs::SOURCE_ICON","v0.6.2 #137 去框中框与 rich-mode 光学齐平"],"motion":"悬停提示符 > 轻推右移，下划线光标柔缓呼吸闪烁（无外框 14–16 DIP 高清晰配对）","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":35,"id":"bold","file":"35-bold.svg","category":"markdown","zh":"粗体","en":"Bold","zone":"富文本工具栏 · Ctrl+B","prototypeRefs":["rich_toolbar.rs::bold","03-1 · 现代 · 默认富文本","05-1 · 斜线插入菜单"],"motion":"悬停整体微息，点击重墨描边顺滑浮现并锁定加粗激活态","toggleable":true,"toggleLabel":"点击切换激活态 ⇄","stateLabels":["常规","已加粗"],"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":36,"id":"italic","file":"36-italic.svg","category":"markdown","zh":"斜体","en":"Italic","zone":"富文本工具栏 · Ctrl+I","prototypeRefs":["rich_toolbar.rs::italic"],"motion":"悬停字干顺滑右倾倾斜强调，点击可切换斜体激活锁定态","toggleable":true,"toggleLabel":"点击切换斜体态 ⇄","stateLabels":["常规","已斜体"],"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":37,"id":"strikethrough","file":"37-strikethrough.svg","category":"markdown","zh":"删除线","en":"Strikethrough","zone":"富文本工具栏 · 删除线","prototypeRefs":["rich_toolbar.rs::strikethrough"],"motion":"悬停整体微息，点击主色删除线与衬底自左向右顺滑划过切换开关态","toggleable":true,"toggleLabel":"点击切换删除线 ⇄","stateLabels":["常规","已划线"],"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":38,"id":"inline-code","file":"38-inline-code.svg","category":"markdown","zh":"行内代码","en":"Inline Code","zone":"富文本工具栏 · `code`","prototypeRefs":["rich_toolbar.rs::inlineCode"],"motion":"悬停左右尖括号 < > 向两侧柔缓张开再平滑合拢","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":39,"id":"link","file":"39-link.svg","category":"markdown","zh":"链接 / Wiki 跳转","en":"Link","zone":"富文本 / 斜线菜单 / 05-6 URL 与 Wiki","prototypeRefs":["rich_toolbar.rs::LINK_GLYPH","05-1 · 斜线插入菜单（链接）","05-6 · URL 与 Wiki 跳转"],"motion":"悬停双链环沿对角轴轻盈拉近咬合再柔和松回","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":40,"id":"heading","file":"40-heading.svg","category":"markdown","zh":"标题块","en":"Heading","zone":"斜线插入菜单 · # 标题","prototypeRefs":["05-1 · 斜线插入菜单（标题）"],"motion":"悬停横梁自左向右平稳绘出，整体轻盈上提强调","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":41,"id":"list-ordered","file":"41-list-ordered.svg","category":"markdown","zh":"有序列表","en":"Ordered List","zone":"斜线插入菜单 · 1. 有序列表","prototypeRefs":["05-1 · 斜线插入菜单（有序列表）"],"motion":"悬停三条列表行自上而下顺次轻描显现","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":42,"id":"list-unordered","file":"42-list-unordered.svg","category":"markdown","zh":"无序列表","en":"Unordered List","zone":"斜线插入菜单 · 无序列表","prototypeRefs":["05-1 · 斜线插入菜单（无序列表）"],"motion":"悬停三个项目圆点依次轻弹，正文横线顺次轻描","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":43,"id":"task-checkbox","file":"43-task-checkbox.svg","category":"markdown","zh":"任务列表","en":"Task Checkbox","zone":"斜线菜单 / 03-1d 任务 / 06-2 勾选","prototypeRefs":["03-1d · 任务 · 已取消完成","05-1 · 斜线插入菜单（任务）","06-2 · 复选框·选中"],"motion":"悬停从零完整一笔绘出对勾（先落短笔再扫长笔），点击可切换已完成 / 待办态","toggleable":true,"toggleLabel":"点击切换勾选 / 未选 ⇄","stateLabels":["已完成 ☑","待办 ☐"],"v2Pilot":true,"recommendedStyle":"glass","fallbackStyle":"glass","motionType":"hold","migrationBatch":"1 · 原型"},{"index":44,"id":"quote","file":"44-quote.svg","category":"markdown","zh":"引用块","en":"Blockquote","zone":"斜线插入菜单 · > 引用","prototypeRefs":["05-1 · 斜线插入菜单（引用）","03-1 · 引用块正文"],"motion":"悬停左侧主色引线轻柔舒展，右侧引文横线平稳右滑入位","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":true,"recommendedStyle":"outline","fallbackStyle":"glass","motionType":"sequence","migrationBatch":"1 · v2 新增"},{"index":45,"id":"code-block","file":"45-code-block.svg","category":"markdown","zh":"代码围栏","en":"Code Block","zone":"斜线菜单 / 05-4 代码围栏","prototypeRefs":["05-1 · 斜线插入菜单（代码块）","05-4 · 块手柄与公式、代码围栏"],"motion":"悬停框内 < > 代码符号柔缓张开呼吸再合拢","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":46,"id":"divider-hr","file":"46-divider-hr.svg","category":"markdown","zh":"分隔线","en":"Horizontal Rule","zone":"斜线插入菜单 · --- 分隔线","prototypeRefs":["05-1 · 斜线插入菜单（分隔线）"],"motion":"悬停中央主色分隔线从中心向左右柔缓伸展再微收","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":47,"id":"image","file":"47-image.svg","category":"markdown","zh":"插入图片","en":"Image","zone":"斜线菜单 / 05-5 图片宽度","prototypeRefs":["05-1 · 斜线插入菜单（图片）","05-5 · 图片宽度与未命名草稿"],"motion":"悬停太阳沿纯圆弧轨道平滑向西落下山后，再自东山脊缓缓升起归位（山体清障遮罩零重叠）","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":true,"recommendedStyle":"duotone","fallbackStyle":"glass","motionType":"hold","migrationBatch":"1 · v2 新增"},{"index":48,"id":"formula-math","file":"48-formula-math.svg","category":"markdown","zh":"数学公式","en":"Formula / Math","zone":"05-4 公式编辑 · Σ","prototypeRefs":["05-4 · 块手柄与公式、代码围栏","05-4b · 公式 · 已收起编辑","05-4c · 公式 · 已提交修改"],"motion":"悬停 Σ 折线顺畅重描一遍并微微缩放强调","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":49,"id":"drag-handle","file":"49-drag-handle.svg","category":"markdown","zh":"块拖拽手柄","en":"Block Drag Handle","zone":"05-4 块级悬停手柄 · ⋮⋮","prototypeRefs":["05-4 · 块手柄与公式、代码围栏 (⋮⋮)"],"motion":"悬停六枚圆点分三排按不同幅度向两侧左右对称微扩散再柔和收回","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":50,"id":"yaml-frontmatter","file":"50-yaml-frontmatter.svg","category":"markdown","zh":"笔记属性 YAML","en":"YAML Frontmatter","zone":"笔记属性切换 · #77 · {} YAML","prototypeRefs":["03-1c · 笔记属性 · 折叠","03-1e · 笔记属性 · 单列","03-1f · 笔记属性 · YAML 原文"],"motion":"悬停左右花括号 { } 轻盈外展，内部属性条目顺势浮现","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":51,"id":"table-grid","file":"51-table-grid.svg","category":"table-toolbox","zh":"表格操作","en":"Table Grid","zone":"文字工具箱上下文 · #74","prototypeRefs":["05-2 · 表格命令","05-3 · 表格焦点与侧栏工具箱","表格工具 / Default"],"motion":"悬停主色焦点格在表格单元格间轻盈跳步巡航，呼应 [R·C] 焦点操作","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":52,"id":"undo","file":"52-undo.svg","category":"table-toolbox","zh":"撤销","en":"Undo","zone":"文字工具箱 · Ctrl+Z","prototypeRefs":["06-3 · 文字工具箱（撤销）","05-3 · 表格操作撤销"],"motion":"悬停折返弧线沿逆时针方向柔缓回摆再归位","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":53,"id":"redo","file":"53-redo.svg","category":"table-toolbox","zh":"重做","en":"Redo","zone":"文字工具箱 · Ctrl+Y","prototypeRefs":["06-3 · 文字工具箱（重做）"],"motion":"悬停折返弧线沿顺时针方向柔缓前摆再归位","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":54,"id":"cut","file":"54-cut.svg","category":"table-toolbox","zh":"剪切","en":"Cut","zone":"文字工具箱 · Ctrl+X","prototypeRefs":["06-3 · 文字工具箱（剪切）"],"motion":"悬停剪刃绕中枢轴轻巧开合剪裁一次","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":55,"id":"copy","file":"55-copy.svg","category":"table-toolbox","zh":"复制","en":"Copy","zone":"文字工具箱 / 代码围栏 · Ctrl+C","prototypeRefs":["06-3 · 文字工具箱（复制）","05-4 · 代码围栏（复制）"],"motion":"悬停前层折纸片向右下方轻盈错位复刻再回位（动态遮罩防纯线性透视）","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":true,"recommendedStyle":"glass","fallbackStyle":"glass","motionType":"hold","migrationBatch":"1 · 原型"},{"index":56,"id":"paste","file":"56-paste.svg","category":"table-toolbox","zh":"粘贴","en":"Paste","zone":"文字工具箱 · Ctrl+V","prototypeRefs":["06-3 · 文字工具箱（粘贴）"],"motion":"悬停卡片内两行内容线自左向右逐条依次绘出","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":57,"id":"select-all","file":"57-select-all.svg","category":"table-toolbox","zh":"全选","en":"Select All","zone":"文字工具箱 · Ctrl+A","prototypeRefs":["06-3 · 文字工具箱（全选）"],"motion":"悬停四角选区框微微向内收拢包覆，中间内容块柔光微亮","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":58,"id":"row-insert-above","file":"58-row-insert-above.svg","category":"table-toolbox","zh":"前插一行","en":"Insert Row Above","zone":"表格上下文 · ＋行 / 前插一行 · #74","prototypeRefs":["05-3 · 表格焦点与侧栏工具箱（前插一行）","表格工具 / Default (＋行)"],"motion":"悬停上方新增行自左向右顺滑绘出成型","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":59,"id":"row-insert-below","file":"59-row-insert-below.svg","category":"table-toolbox","zh":"后插一行","en":"Insert Row Below","zone":"表格上下文 · 后插一行 · #74","prototypeRefs":["05-3 · 表格焦点与侧栏工具箱（后插一行）"],"motion":"悬停下方新增行自左向右顺滑绘出成型","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":60,"id":"row-delete","file":"60-row-delete.svg","category":"table-toolbox","zh":"删除当前行","en":"Delete Row","zone":"表格上下文 · −行 / 删除当前行 · #74","prototypeRefs":["05-3 · 表格焦点与侧栏工具箱（删除当前行）","表格工具 / Default (−行)"],"motion":"悬停中段目标行自左向右顺滑擦除删去再复现","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":61,"id":"col-insert-left","file":"61-col-insert-left.svg","category":"table-toolbox","zh":"前插一列","en":"Insert Column Left","zone":"表格上下文 · ＋列 / 前插一列 · #74","prototypeRefs":["05-3 · 表格焦点与侧栏工具箱（前插一列）","表格工具 / Default (＋列)"],"motion":"悬停左侧新增列自上向下顺滑绘出成型","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":62,"id":"col-insert-right","file":"62-col-insert-right.svg","category":"table-toolbox","zh":"后插一列","en":"Insert Column Right","zone":"表格上下文 · 后插一列 · #74","prototypeRefs":["05-3 · 表格焦点与侧栏工具箱（后插一列）"],"motion":"悬停右侧新增列自上向下顺滑绘出成型","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":63,"id":"col-delete","file":"63-col-delete.svg","category":"table-toolbox","zh":"删除当前列","en":"Delete Column","zone":"表格上下文 · −列 / 删除当前列 · #74","prototypeRefs":["05-3 · 表格焦点与侧栏工具箱（删除当前列）","表格工具 / Default (−列)"],"motion":"悬停中段目标列自上向下顺滑擦除删去再复现","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":64,"id":"align-left","file":"64-align-left.svg","category":"table-toolbox","zh":"左对齐","en":"Align Left","zone":"表格列对齐 · 对齐 ▾","prototypeRefs":["表格工具 / 列对齐"],"motion":"悬停长短文本行柔和向左贴齐基准线再归位","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":65,"id":"align-center","file":"65-align-center.svg","category":"table-toolbox","zh":"居中对齐","en":"Align Center","zone":"表格列对齐 · 对齐 ▾","prototypeRefs":["表格工具 / 列对齐"],"motion":"悬停四行水平居中线轻盈向中轴聚拢呼吸再复原","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":66,"id":"align-right","file":"66-align-right.svg","category":"table-toolbox","zh":"右对齐","en":"Align Right","zone":"表格列对齐 · 对齐 ▾","prototypeRefs":["表格工具 / 列对齐"],"motion":"悬停长短文本行柔和向右贴齐基准线再归位","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":67,"id":"search","file":"67-search.svg","category":"search","zh":"搜索","en":"Search","zone":"独立搜索 · 侧栏跨文件搜索 / 文内查找 / 设置筛选 · Ctrl+F · #73","prototypeRefs":["FRAME: search (20x20/18x18/16x16/15x15)","06-1 · 侧栏搜索","03-8 · 设置搜索","v0.6.1 #92 专用于独立搜索（Spotlight / 统一命令面板入口与面板头统一采用 #28 command）"],"motion":"悬停放大镜平滑放大再柔缓缩小回位（无顿挫缩放呼吸），镜面高光同步轻亮","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":true,"recommendedStyle":"glass","fallbackStyle":"glass","motionType":"hold","migrationBatch":"1 · 原型"},{"index":68,"id":"replace","file":"68-replace.svg","category":"search","zh":"查找替换","en":"Replace","zone":"侧栏跨文件替换 / 文内替换 · Ctrl+H · #73","prototypeRefs":["06-2 · 侧栏搜索 · 文件夹与替换","06-3 · 替换 Ctrl+H","查找替换 / 替换"],"motion":"悬停上下反向替换箭头错身轻滑交换再平稳回位","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":69,"id":"match-case","file":"69-match-case.svg","category":"search","zh":"区分大小写","en":"Match Case","zone":"搜索选项 · Aa","prototypeRefs":["06-1 · 侧栏搜索 (Aa)","06-2 · 文件夹与替换 (Aa)","查找替换 / Default (Aa)"],"motion":"悬停大写 A 轻盈上提强调，点击可切换大小写锁定启用态","toggleable":true,"toggleLabel":"点击切换启用态 ⇄","stateLabels":["未启用","已启用 Aa"],"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":70,"id":"whole-word","file":"70-whole-word.svg","category":"search","zh":"全词匹配","en":"Whole Word","zone":"搜索选项 · ab","prototypeRefs":["06-1 · 侧栏搜索 (ab)","06-2 · 文件夹与替换 (ab)","查找替换 / Default (ab)"],"motion":"悬停底部边界托架轻柔贴合词尾，点击可切换全词启用态","toggleable":true,"toggleLabel":"点击切换启用态 ⇄","stateLabels":["未启用","已启用 ab"],"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":71,"id":"regex","file":"71-regex.svg","category":"search","zh":"正则表达式","en":"Regular Expression","zone":"搜索选项 · .*","prototypeRefs":["06-1 · 侧栏搜索 (.*)","06-2 · 文件夹与替换 (.*)","查找替换 / Default (.*)"],"motion":"悬停星号单弧平稳旋转 60°，点击可切换正则启用态","toggleable":true,"toggleLabel":"点击切换启用态 ⇄","stateLabels":["未启用","已启用 .*"],"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":72,"id":"selection-filter","file":"72-selection-filter.svg","category":"search","zh":"在选区中查找","en":"Find in Selection","zone":"当前文件搜索过滤 · 06-1 选区","prototypeRefs":["06-1 · 侧栏搜索 · 当前文件（选区）"],"motion":"悬停中间选区高亮带自左向右平滑扫亮","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":73,"id":"arrow-up","file":"73-arrow-up.svg","category":"search","zh":"上一个匹配","en":"Previous Match","zone":"查找替换导航 · ↑","prototypeRefs":["查找替换 / Default (↑)","06-1 · ↑↓ 切换命中"],"motion":"悬停箭头轻盈向上轻推再柔和回落","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":74,"id":"arrow-down","file":"74-arrow-down.svg","category":"search","zh":"下一个匹配","en":"Next Match","zone":"查找替换导航 · ↓","prototypeRefs":["查找替换 / Default (↓)","06-1 · ↑↓ 切换命中"],"motion":"悬停箭头轻盈向下轻推再柔和回升","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":75,"id":"goto-line","file":"75-goto-line.svg","category":"search","zh":"转到行 / 列","en":"Go to Line","zone":"转到行浮层 · Ctrl+G · 06-5b","prototypeRefs":["转到行 / Default·输入","06-5b · 转到行与列"],"motion":"悬停定位箭头先上移至首行、再下扫至末行，最后精准定格至目标高亮行","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":76,"id":"settings","file":"76-settings.svg","category":"settings-status","zh":"设置与主题","en":"Settings","zone":"活动栏底端 · Ctrl+, · 5×2 主题","prototypeRefs":["FRAME: gear (20x20 · 68x)","FRAME: gearSm (15x15/16x16 · 60x)","03-8 · 设置"],"motion":"悬停齿轮单弧平滑步进 +45°（恰好一齿距无跳帧），中心主色圆点柔和呼吸点亮","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":true,"recommendedStyle":"glass","fallbackStyle":"glass","motionType":"hold","migrationBatch":"1 · 原型"},{"index":77,"id":"sun-light","file":"77-sun-light.svg","category":"settings-status","zh":"浅色外观","en":"Light Mode","zone":"设置 · 外观模式 · 浅色","prototypeRefs":["03-8 · 设置（浅色）","03-8f · 外观 · 用户","07 · 5×2 主题对照墙"],"motion":"悬停八道光芒单弧平稳旋转 45°（完全对称零跳帧），日芯柔光微亮","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"glass","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":78,"id":"moon-dark","file":"78-moon-dark.svg","category":"settings-status","zh":"深色外观","en":"Dark Mode","zone":"设置 · 外观模式 · 深色","prototypeRefs":["03-8 · 设置（深色）","03-8f · 外观 · 用户","07 · 5×2 主题对照墙"],"motion":"悬停单路径圆润月相从半月顺滑演变为眉月，同时星点于月弯浮现（零拼缝洁净线条）","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"glass","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":79,"id":"theme-mode-toggle","file":"79-theme-mode-toggle.svg","category":"settings-status","zh":"浅色 ↔ 深色切换","en":"Theme Mode Toggle","zone":"设置 / 顶栏快捷外观切换 · 太阳 ↔ 眉月","prototypeRefs":["03-8 · 外观模式（浅色 / 深色切换）","07 · 5×2 主题对照墙"],"motion":"点击顺滑切换太阳（浅色）↔ 眉月与星点（深色），悬停播放当前态呼吸动效","toggleable":true,"toggleLabel":"点击切换浅色 / 深色 ⇄","stateLabels":["浅色 ☀","深色 🌙"],"v2Pilot":false,"recommendedStyle":"glass","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":80,"id":"theme-palette","file":"80-theme-palette.svg","category":"settings-status","zh":"主题配色","en":"Theme Palette","zone":"设置 · 5×2 主题色板","prototypeRefs":["01-1 · 五套主题与材质","03-8 · 主题配色","主题预览 / 5套"],"motion":"悬停画板稳驻，三枚色点自左向右依次柔和浮现","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":true,"recommendedStyle":"glass","fallbackStyle":"glass","motionType":"hold","migrationBatch":"1 · 原型"},{"index":81,"id":"keyboard","file":"81-keyboard.svg","category":"settings-status","zh":"快捷键","en":"Keyboard Shortcuts","zone":"设置分类 · 快捷键 · 03-8j","prototypeRefs":["03-8 · 设置分类（快捷键）","03-8j · 快捷键 · 用户范围"],"motion":"悬停上方三枚键位圆点依次浮现，同时底部空格长条对称缩短再伸长","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":true,"recommendedStyle":"glass","fallbackStyle":"glass","motionType":"sequence","migrationBatch":"1 · v2 新增"},{"index":82,"id":"save","file":"82-save.svg","category":"settings-status","zh":"保存文档","en":"Save Document","zone":"文档保存 / 另存为 · Ctrl+S","prototypeRefs":["05-5b · 保存文档…","06-6 · 另存为…","03-8j · Ctrl+S"],"motion":"悬停上方折纸存盘卡轻柔下压落槽再平缓回弹","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":83,"id":"lock-readonly","file":"83-lock-readonly.svg","category":"settings-status","zh":"只读 / 锁定","en":"Read-Only Lock","zone":"只读分页预览 / 锁定标签 · 06-6","prototypeRefs":["06-6 · 只读分页与恢复","tab_actions.rs::lock"],"motion":"悬停锁梁轻扣微压，点击可顺滑抬起锁梁切换锁定 / 解锁态","toggleable":true,"toggleLabel":"点击切换锁定 / 解锁 ⇄","stateLabels":["已锁定 🔒","已解锁 🔓"],"v2Pilot":true,"recommendedStyle":"glass","fallbackStyle":"glass","motionType":"hold","migrationBatch":"1 · 原型"},{"index":84,"id":"restore-draft","file":"84-restore-draft.svg","category":"settings-status","zh":"恢复草稿 / 默认","en":"Restore Draft","zone":"文件与恢复 / 恢复默认 · 06-6 / 03-8","prototypeRefs":["06-6 · 恢复上次会话的草稿","06-7b · 已保留恢复草稿","03-8 · 恢复默认"],"motion":"悬停逆时针恢复弧单弧轻摆，中心书页微抬唤回","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":85,"id":"language-code","file":"85-language-code.svg","category":"settings-status","zh":"语言模式","en":"Language Selector","zone":"底栏语言选择器 · 03-10c / 06-8","prototypeRefs":["语言选择器 / Default·无结果","03-10c/d · 最小窗口语言筛选","06-8a/b · 语言模式"],"motion":"悬停折纸标签内 < > 轻盈张合呼应语法高亮切换","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"outline","fallbackStyle":"outline","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":86,"id":"check-confirm","file":"86-check-confirm.svg","category":"settings-status","zh":"确认 / 回执","en":"Confirm / Done","zone":"替换回执 / 当前选中 · ✓","prototypeRefs":["06-2b · 替换完成回执 (✓)","03-6 · 当前勾选 (✓)","03-8 · 柔光缎带 (✓)"],"motion":"悬停圆环柔光轻呼吸，主色对勾从零完整一笔绘成","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":87,"id":"info-help","file":"87-info-help.svg","category":"settings-status","zh":"信息提示与帮助","en":"Info / Help","zone":"信息通知横幅（#94 复用） / 侧栏搜索说明 · ? / ℹ","prototypeRefs":["06-1 / 06-2 · 帮助图标 (?)","02 · Component Library (info circle)","v0.6.0 #94 信息严重度通知横幅 (16 DIP · 复用去重原拟 info-circle)"],"motion":"悬停信息圆点轻盈上弹，同时下方竖线同步柔缓缩短再恢复（圆头端点零畸变）","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":88,"id":"warning-draft","file":"88-warning-draft.svg","category":"settings-status","zh":"未保存提醒","en":"Unsaved Warning","zone":"关闭未保存草稿 / 回收站确认 · 06-7","prototypeRefs":["草稿确认 / Default·保存前","06-7 · 关闭未保存草稿","03-6b · 移入回收站确认"],"motion":"悬停折纸三角警示框轻柔微震提醒，惊叹号圆点同步点亮","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":89,"id":"file-code","file":"89-file-code.svg","category":"settings-status","zh":"代码源码文件","en":"Source File","zone":"文件树 RS/代码文档 · 03-2","prototypeRefs":["03-2 · 代码源码与多选","03-1 · highlight.rs (RS)"],"motion":"悬停右上折纸角微折回弹，页内 < > 代码尖括号轻盈张合","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":90,"id":"error-octagon","file":"90-error-octagon.svg","category":"settings-status","zh":"错误告警","en":"Error Notice","zone":"错误持久通知横幅 / 校验失败 · #94 / #20","prototypeRefs":["v0.6.0 #94 错误持久通知横幅 (16 DIP)","v0.6.0 #20 SHA-256 校验失败 / #19 权限丢失错误卡 (16·20 DIP)"],"motion":"45° 折纸正八边形与中心叉号形成色盲友好几何区分，悬停轻柔微震并闪亮警示红","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":91,"id":"bell-notice","file":"91-bell-notice.svg","category":"settings-status","zh":"通知队列","en":"Notification Stack","zone":"右下角通知栈折叠胶囊 · 14 / 16 DIP · #94","prototypeRefs":["v0.6.0 #94 通知横幅（右下角通知栈折叠胶囊 14·16 DIP）"],"motion":"悬停铃铛绕顶挂点阻尼轻摇，右上主色未读点同步轻弹呼吸（遮罩防 14 DIP 粘连）","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":true,"recommendedStyle":"glass","fallbackStyle":"glass","motionType":"pulse","migrationBatch":"1 · 原型"},{"index":92,"id":"update-download","file":"92-update-download.svg","category":"settings-status","zh":"检查与下载更新","en":"Check Update","zone":"设置 · 关于与更新 · 发现新版本 · #20","prototypeRefs":["v0.6.0 #20 自动更新（设置侧栏导航 16 DIP / 发现新版本卡片头与下载按钮 16·20 DIP）"],"motion":"悬停主色下载箭头轻盈落入折纸托盘再平缓回升，托盘底座柔缓承接","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":93,"id":"update-restart","file":"93-update-restart.svg","category":"settings-status","zh":"重启并完成更新","en":"Restart to Update","zone":"更新就绪通知横幅 / P3 重启弹窗 · #20","prototypeRefs":["v0.6.0 #20 自动更新（更新已就绪横幅 16 DIP / P3 重启确认弹窗 20·24 DIP）"],"motion":"悬停单向顺时针重启环一气呵成平滑旋转 360°，中心折纸菱星同步柔和点亮","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":94,"id":"mobile-device","file":"94-mobile-device.svg","category":"settings-status","zh":"移动版与原件同步","en":"Mobile Workbench","zone":"移动版探索原型 / 原件直写标识 · #19","prototypeRefs":["v0.6.0 #19 移动版探索原型与原件直写标识 (16·20·24 DIP)"],"motion":"悬停折纸机身轻盈微抬，屏内主副两行原件书写笔迹自左向右依次绘出","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"glass","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":95,"id":"command-spotlight","file":"95-command-spotlight.svg","category":"navigation","zh":"统一命令入口","en":"Command Spotlight","zone":"备选命令入口图标（当前 Spotlight / 统一命令面板采用 #28 command）","prototypeRefs":["备选命令入口图标（保留于 99 枚库中，当前 Spotlight / 统一命令面板入口与面板头统一采用 #28 command）"],"motion":"悬停左侧 Spotlight 四芒星平滑轻旋点亮，右侧指令横线自左向右顺滑绘出","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"duotone","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"3 · 其余场景"},{"index":96,"id":"settings-general","file":"96-settings-general.svg","category":"settings-status","zh":"常用设置","en":"General Settings","zone":"设置页左侧分组 · 常用 · #92","prototypeRefs":["v0.6.1 #92 设置页「常用」分组导航图标 (16 DIP)","03-8 · 设置"],"motion":"悬停上下两枚折纸微调滑钮沿轨道相向轻滑再平滑归位（动态遮罩纯线性零穿透）","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"glass","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":97,"id":"settings-editor","file":"97-settings-editor.svg","category":"settings-status","zh":"编辑器设置","en":"Editor Settings","zone":"设置页左侧分组 · 编辑器 · #92","prototypeRefs":["v0.6.1 #92 设置页「编辑器」分组导航图标 (16 DIP)","03-8 · 设置"],"motion":"悬停 45° 折纸主色笔尖轻盈落笔书写再柔和抬回（动态遮罩防纸角透视）","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":true,"recommendedStyle":"glass","fallbackStyle":"glass","motionType":"hold","migrationBatch":"1 · v2 新增"},{"index":98,"id":"settings-files","file":"98-settings-files.svg","category":"settings-status","zh":"文件与恢复设置","en":"Files & Recovery","zone":"设置页左侧分组 · 文件与恢复 · #92","prototypeRefs":["v0.6.1 #92 设置页「文件与恢复」分组导航图标 (16 DIP · 与页内恢复默认按钮 #84 restore-draft 区分)","03-8 · 设置"],"motion":"悬停右下主色恢复环逆时针轻摆回溯，折纸文档主体稳驻清晰（遮罩隔离零透视）","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"glass","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":99,"id":"ui-language","file":"99-ui-language.svg","category":"settings-status","zh":"界面语言","en":"Interface Language","zone":"设置页 · 切换 Texzi 界面语言（简中 / EN） · #124","prototypeRefs":["v0.6.2 #124 支持切换 Texzi 界面语言（16 DIP · 与文档语法高亮 #85 language-code 区分）"],"motion":"悬停中央主色经线优雅水平自转呼吸半拍，三笔极简地球轮廓在 14–16 DIP 依然清澈","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":false,"recommendedStyle":"glass","fallbackStyle":"duotone","motionType":"css-legacy","migrationBatch":"2 · 主流程"},{"index":100,"id":"folder","file":"100-folder.svg","category":"navigation","zh":"普通文件夹","en":"Folder","zone":"目录树 / 书架普通文件夹（折叠态 / 展开态可逆切换）· #157","prototypeRefs":["v0.6.4 #157 普通目录与工作区入口分离（15 DIP 现代文件树 & 书架目录行，空夹口不带纸不带折角）"],"motion":"v2 空夹口外翻（260/200 ms 可逆驻留）：底边与背板页签固定，前片向右下翻，无内页无折角；是否展开由目录树状态决定","toggleable":true,"toggleLabel":"点击切换展开 / 合拢 ⇄","stateLabels":["合拢","已展开"],"v2Pilot":true,"recommendedStyle":"duotone","fallbackStyle":"glass","motionType":"hold","migrationBatch":"1 · 原型"},{"index":101,"id":"settings-logs","file":"101-settings-logs.svg","category":"settings-status","zh":"应用日志","en":"App Logs","zone":"设置页左侧分组 · 应用日志（报错 / 更新 / 应用内提示）· #158","prototypeRefs":["v0.6.3 #158 设置页新增「应用日志」分组导航与日志面板标题（16 DIP · 与 #96/#97/#98/#99 齐平，区别于 #91 实时通知）"],"motion":"v2 归档微探与日志舒展（270/195 ms 可逆驻留）：日志本外框与时间轴固定，后页归档卡微探出、首末日志线轻展","toggleable":false,"toggleLabel":"","stateLabels":null,"v2Pilot":true,"recommendedStyle":"glass","fallbackStyle":"glass","motionType":"hold","migrationBatch":"1 · v2 新增"}];
 const SVG_MAP = {
   "explorer": "\n      <defs>\n        <mask id=\"tx-exp-mask-__UID__\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\">\n          <rect x=\"0\" y=\"0\" width=\"24\" height=\"24\" fill=\"#ffffff\" />\n          <path d=\"M5.2 6.8 H12.4 L16.4 10.8 V19.0 C16.4 20.1 15.5 21.0 14.4 21.0 H5.2 C4.1 21.0 3.2 20.1 3.2 19.0 V8.8 C3.2 7.7 4.1 6.8 5.2 6.8 Z\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"2.2\" stroke-linejoin=\"round\" />\n        </mask>\n      </defs>\n      <g mask=\"url(#tx-exp-mask-__UID__)\">\n        <g class=\"tx-exp-back\">\n          <path class=\"tx-wash\" d=\"M9.0 3.2 H17.4 C18.6 3.2 19.6 4.2 19.6 5.4 V15.4 C19.6 16.5 18.7 17.4 17.6 17.4 H9.0 C7.9 17.4 7.0 16.5 7.0 15.4 V5.2 C7.0 4.1 7.9 3.2 9.0 3.2 Z\" />\n          <path class=\"tx-stroke\" d=\"M9.0 3.2 H17.4 C18.6 3.2 19.6 4.2 19.6 5.4 V15.4 C19.6 16.5 18.7 17.4 17.6 17.4 H9.0 C7.9 17.4 7.0 16.5 7.0 15.4 V5.2 C7.0 4.1 7.9 3.2 9.0 3.2 Z\" />\n        </g>\n      </g>\n      <g class=\"tx-exp-front\">\n        <path class=\"tx-wash\" d=\"M5.2 6.8 H12.4 L16.4 10.8 V19.0 C16.4 20.1 15.5 21.0 14.4 21.0 H5.2 C4.1 21.0 3.2 20.1 3.2 19.0 V8.8 C3.2 7.7 4.1 6.8 5.2 6.8 Z\" opacity=\"0.55\" />\n        <path class=\"tx-stroke\" d=\"M5.2 6.8 H12.4 L16.4 10.8 V19.0 C16.4 20.1 15.5 21.0 14.4 21.0 H5.2 C4.1 21.0 3.2 20.1 3.2 19.0 V8.8 C3.2 7.7 4.1 6.8 5.2 6.8 Z\" />\n        <path class=\"tx-stroke\" d=\"M12.4 6.8 V9.8 C12.4 10.4 12.8 10.8 13.4 10.8 H16.4\" />\n        <line class=\"tx-accent-stroke\" x1=\"6.6\" y1=\"15.2\" x2=\"12.6\" y2=\"15.2\" />\n      </g>\n    ",
   "toolbox": "\n      <clipPath id=\"tx-tbx-clip-__UID__\"><rect x=\"3.2\" y=\"7.6\" width=\"17.6\" height=\"12.6\" rx=\"2.6\" /></clipPath>\n      <g clip-path=\"url(#tx-tbx-clip-__UID__)\">\n        <rect class=\"tx-wash\" x=\"3.2\" y=\"7.6\" width=\"17.6\" height=\"5.4\" />\n      </g>\n      <g class=\"tx-tbx-lid\">\n        <path class=\"tx-stroke\" d=\"M8.6 7.6 V5.6 C8.6 4.7 9.3 4.0 10.2 4.0 H13.8 C14.7 4.0 15.4 4.7 15.4 5.6 V7.6\" />\n        <line class=\"tx-stroke\" x1=\"3.6\" y1=\"13.0\" x2=\"20.4\" y2=\"13.0\" />\n      </g>\n      <rect class=\"tx-stroke\" x=\"3.2\" y=\"7.6\" width=\"17.6\" height=\"12.6\" rx=\"2.6\" />\n      <rect class=\"tx-accent-fill tx-tbx-clasp\" x=\"10.0\" y=\"11.3\" width=\"4.0\" height=\"3.2\" rx=\"1.0\" />\n    ",
@@ -1623,14 +2057,14 @@ const SVG_MAP = {
   "window-maximize": "\n      <defs>\n        <mask id=\"tx-wmax-mask-__UID__\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\">\n          <rect x=\"0\" y=\"0\" width=\"24\" height=\"24\" fill=\"#ffffff\" />\n          <g class=\"tx-wmax-front\">\n            <rect x=\"4.8\" y=\"4.8\" width=\"14.4\" height=\"14.4\" rx=\"2.6\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"2.2\" />\n          </g>\n        </mask>\n      </defs>\n      <g class=\"tx-wmax-hover\">\n        <g mask=\"url(#tx-wmax-mask-__UID__)\">\n          <g class=\"tx-wmax-back\">\n            <rect class=\"tx-wash\" x=\"8.0\" y=\"4.2\" width=\"11.8\" height=\"11.8\" rx=\"2.3\" />\n            <rect class=\"tx-stroke\" x=\"8.0\" y=\"4.2\" width=\"11.8\" height=\"11.8\" rx=\"2.3\" />\n          </g>\n        </g>\n        <g class=\"tx-wmax-front\">\n          <rect class=\"tx-wash tx-wmax-front-wash\" x=\"4.8\" y=\"4.8\" width=\"14.4\" height=\"14.4\" rx=\"2.6\" />\n          <rect class=\"tx-stroke\" vector-effect=\"non-scaling-stroke\" x=\"4.8\" y=\"4.8\" width=\"14.4\" height=\"14.4\" rx=\"2.6\" />\n          <path class=\"tx-accent-stroke tx-wmax-corner\" d=\"M13.6 7.8 H16.2 V10.4\" />\n        </g>\n        <line class=\"tx-accent-stroke tx-wmax-restore-bar\" x1=\"7.0\" y1=\"10.8\" x2=\"13.2\" y2=\"10.8\" />\n      </g>\n    ",
   "window-close": "\n      <circle class=\"tx-wash tx-wclose-wash\" cx=\"12\" cy=\"12\" r=\"7.6\" opacity=\"0.65\" />\n      <path class=\"tx-stroke tx-wclose-arm\" pathLength=\"100\" d=\"M12 12 L6.6 6.6\" />\n      <path class=\"tx-stroke tx-wclose-arm\" pathLength=\"100\" d=\"M12 12 L17.4 6.6\" />\n      <path class=\"tx-stroke tx-wclose-arm\" pathLength=\"100\" d=\"M12 12 L6.6 17.4\" />\n      <path class=\"tx-stroke tx-wclose-arm\" pathLength=\"100\" d=\"M12 12 L17.4 17.4\" />\n    ",
   "context-menu": "\n      <clipPath id=\"tx-cmenu-clip-__UID__\"><rect x=\"4.0\" y=\"3.6\" width=\"16.0\" height=\"16.8\" rx=\"2.8\" /></clipPath>\n      <g clip-path=\"url(#tx-cmenu-clip-__UID__)\">\n        <rect class=\"tx-wash tx-cmenu-hl\" x=\"4.0\" y=\"9.6\" width=\"16.0\" height=\"4.8\" />\n      </g>\n      <rect class=\"tx-stroke\" x=\"4.0\" y=\"3.6\" width=\"16.0\" height=\"16.8\" rx=\"2.8\" />\n      <line class=\"tx-stroke\" x1=\"7.2\" y1=\"7.4\" x2=\"14.2\" y2=\"7.4\" />\n      <g class=\"tx-cmenu-active\">\n        <circle class=\"tx-accent-fill\" cx=\"7.4\" cy=\"12.0\" r=\"1.25\" />\n        <line class=\"tx-accent-stroke\" x1=\"10.4\" y1=\"12.0\" x2=\"16.8\" y2=\"12.0\" />\n      </g>\n      <line class=\"tx-stroke\" x1=\"7.2\" y1=\"16.6\" x2=\"13.2\" y2=\"16.6\" />\n    ",
-  "workspace-folder": "\n      <defs>\n        <mask id=\"tx-folder-mask-__UID__\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\">\n          <rect x=\"0\" y=\"0\" width=\"24\" height=\"24\" fill=\"#ffffff\" />\n          <g class=\"tx-folder-flap\">\n            <path d=\"M3.0 13.6 L6.6 10.0 H19.0 C20.1 10.0 21.0 10.9 21.0 12.0 V17.4 C21.0 18.6 20.0 19.6 18.8 19.6 H5.2 C4.0 19.6 3.0 18.6 3.0 17.4 Z\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"1.8\" stroke-linejoin=\"round\" />\n          </g>\n        </mask>\n      </defs>\n      <g class=\"tx-hover-breathe\">\n        <path class=\"tx-stroke tx-folder-back\" d=\"M3.0 14.8 V6.2 C3.0 5.0 4.0 4.0 5.2 4.0 H9.0 C9.7 4.0 10.3 4.3 10.7 4.9 L11.8 6.4 H18.8 C20.0 6.4 21.0 7.4 21.0 8.6 V13.4\" />\n        <g mask=\"url(#tx-folder-mask-__UID__)\">\n          <g class=\"tx-folder-sheet\">\n            <rect class=\"tx-folder-sheet-body\" x=\"8.6\" y=\"11.2\" width=\"9.6\" height=\"5.0\" rx=\"1.3\" />\n            <line class=\"tx-folder-sheet-line\" x1=\"10.6\" y1=\"13.4\" x2=\"16.2\" y2=\"13.4\" />\n          </g>\n        </g>\n        <g class=\"tx-folder-flap\">\n          <path class=\"tx-wash\" d=\"M3.0 13.6 L6.6 10.0 H19.0 C20.1 10.0 21.0 10.9 21.0 12.0 V17.4 C21.0 18.6 20.0 19.6 18.8 19.6 H5.2 C4.0 19.6 3.0 18.6 3.0 17.4 Z\" />\n          <path class=\"tx-paper-fill tx-dogear-fill\" d=\"M3.2 13.6 L6.6 10.0 V12.4 C6.6 13.1 6.1 13.6 5.4 13.6 Z\" />\n          <path class=\"tx-stroke\" d=\"M3.0 13.6 L6.6 10.0 H19.0 C20.1 10.0 21.0 10.9 21.0 12.0 V17.4 C21.0 18.6 20.0 19.6 18.8 19.6 H5.2 C4.0 19.6 3.0 18.6 3.0 17.4 Z\" />\n          <path class=\"tx-stroke tx-folder-crease\" d=\"M3.2 13.6 H5.4 C6.1 13.6 6.6 13.1 6.6 12.4 V10.2\" />\n        </g>\n      </g>\n    ",
+  "workspace-folder": "\n      <defs>\n        <mask id=\"tx-folder-mask-__UID__\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\">\n          <rect x=\"0\" y=\"0\" width=\"24\" height=\"24\" fill=\"#ffffff\" />\n          <g class=\"tx-folder-flap\">\n            <path d=\"M2.75 10.45 L6.4 6.8 H18.8 Q20.8 6.8 20.8 8.8 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"1.8\" stroke-linejoin=\"round\" />\n          </g>\n        </mask>\n      </defs>\n      <g class=\"tx-hover-breathe\">\n        <path class=\"tx-stroke tx-folder-back\" d=\"M2.75 17.0 V6.5 Q2.75 4.0 5.25 4.0 H9.0 Q9.7 4.0 10.35 4.65 L12.0 6.3 H18.25 Q20.65 6.3 20.65 8.7 V17.0\" />\n        <g mask=\"url(#tx-folder-mask-__UID__)\">\n          <g class=\"tx-folder-sheet\">\n            <rect class=\"tx-folder-sheet-body\" x=\"5.68\" y=\"10.4\" width=\"13.32\" height=\"6.4\" rx=\"1.15\" />\n            <line class=\"tx-folder-sheet-line\" x1=\"8.5\" y1=\"13.6\" x2=\"14.15\" y2=\"13.6\" />\n          </g>\n        </g>\n        <g class=\"tx-folder-flap\">\n          <path class=\"tx-wash\" d=\"M2.75 10.45 L6.4 6.8 H18.8 Q20.8 6.8 20.8 8.8 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z\" />\n          <path class=\"tx-paper-fill tx-dogear-fill\" d=\"M2.75 10.45 H5.5 Q6.4 10.45 6.4 9.55 V6.8 Z\" />\n          <path class=\"tx-stroke\" d=\"M2.75 10.45 L6.4 6.8 H18.8 Q20.8 6.8 20.8 8.8 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z\" />\n          <path class=\"tx-accent-stroke\" d=\"M2.95 10.45 H5.5 Q6.4 10.45 6.4 9.55 V7.0\" />\n        </g>\n      </g>\n    ",
   "refresh": "\n      <g class=\"tx-refresh-spin\">\n        <g class=\"tx-refresh-dip\">\n          <path class=\"tx-wash-stroke tx-refresh-trail1\" d=\"M7.6 5.6 A8.2 8.2 0 0 1 16.4 5.6\" />\n          <path class=\"tx-wash-stroke tx-refresh-trail2\" d=\"M16.4 18.4 A8.2 8.2 0 0 1 7.6 18.4\" />\n          <path class=\"tx-stroke tx-refresh-arc1\" d=\"M5.11 8.79 A7.6 7.6 0 0 1 18.71 8.43\" />\n          <path class=\"tx-stroke tx-refresh-head1\" d=\"M15.88 7.17 L18.71 8.43 L19.25 5.38\" />\n          <path class=\"tx-stroke tx-refresh-arc2\" d=\"M18.89 15.21 A7.6 7.6 0 0 1 5.29 15.57\" />\n          <path class=\"tx-stroke tx-refresh-head2\" d=\"M8.12 16.83 L5.29 15.57 L4.75 18.62\" />\n        </g>\n      </g>\n    ",
   "plus": "\n      <circle class=\"tx-wash\" cx=\"12\" cy=\"12\" r=\"7.4\" opacity=\"0.7\" />\n      <g class=\"tx-plus-spin\">\n        <line class=\"tx-stroke\" x1=\"12\" y1=\"5.6\" x2=\"12\" y2=\"18.4\" />\n        <line class=\"tx-stroke\" x1=\"5.6\" y1=\"12\" x2=\"18.4\" y2=\"12\" />\n      </g>\n    ",
   "close": "\n      <circle class=\"tx-wash\" cx=\"12\" cy=\"12\" r=\"6.8\" opacity=\"0.6\" />\n      <g class=\"tx-close-spin\">\n        <line class=\"tx-stroke\" x1=\"7.4\" y1=\"7.4\" x2=\"16.6\" y2=\"16.6\" />\n        <line class=\"tx-stroke\" x1=\"16.6\" y1=\"7.4\" x2=\"7.4\" y2=\"16.6\" />\n      </g>\n    ",
   "chevron-down": "\n      <g class=\"tx-chev-d-flip\">\n        <path class=\"tx-wash\" d=\"M6.2 9.2 L12.0 15.2 L17.8 9.2 Z\" opacity=\"0.7\" />\n        <path class=\"tx-stroke tx-chev-d\" d=\"M6.2 9.2 L12.0 15.2 L17.8 9.2\" />\n      </g>\n    ",
   "chevron-right": "\n      <g class=\"tx-chev-r-flip\">\n        <path class=\"tx-wash\" d=\"M9.2 6.2 L15.2 12.0 L9.2 17.8 Z\" opacity=\"0.7\" />\n        <path class=\"tx-stroke tx-chev-r\" d=\"M9.2 6.2 L15.2 12.0 L9.2 17.8\" />\n      </g>\n    ",
-  "folder-open": "\n      <path class=\"tx-stroke\" d=\"M3.4 17.6 V6.2 C3.4 5.1 4.3 4.2 5.4 4.2 H9.0 C9.6 4.2 10.2 4.5 10.6 5.0 L11.7 6.4 H17.8 C18.9 6.4 19.8 7.3 19.8 8.4 V10.4\" />\n      <g class=\"tx-fopen-flap\">\n        <path class=\"tx-wash\" d=\"M3.4 17.6 L5.4 11.4 C5.6 10.8 6.2 10.4 6.8 10.4 H19.6 C20.5 10.4 21.1 11.2 20.8 12.1 L19.1 17.8 C18.9 18.6 18.2 19.2 17.4 19.2 H4.8 C3.9 19.2 3.2 18.4 3.4 17.6 Z\" />\n        <path class=\"tx-stroke\" d=\"M3.4 17.6 L5.4 11.4 C5.6 10.8 6.2 10.4 6.8 10.4 H19.6 C20.5 10.4 21.1 11.2 20.8 12.1 L19.1 17.8 C18.9 18.6 18.2 19.2 17.4 19.2 H4.8 C3.9 19.2 3.2 18.4 3.4 17.6 Z\" />\n      </g>\n    ",
-  "folder-plus": "\n      <g class=\"tx-lift-subtle\">\n        <path class=\"tx-wash\" d=\"M3.2 10.2 H20.8 V17.2 C20.8 18.4 19.8 19.4 18.6 19.4 H5.4 C4.2 19.4 3.2 18.4 3.2 17.2 Z\" />\n        <path class=\"tx-stroke\" d=\"M3.2 6.8 C3.2 5.6 4.2 4.6 5.4 4.6 H9.1 C9.7 4.6 10.3 4.9 10.7 5.4 L11.7 6.6 H18.6 C19.8 6.6 20.8 7.6 20.8 8.8 V17.2 C20.8 18.4 19.8 19.4 18.6 19.4 H5.4 C4.2 19.4 3.2 18.4 3.2 17.2 Z\" />\n        <g class=\"tx-fplus-badge\">\n          <line class=\"tx-accent-stroke\" x1=\"12\" y1=\"10.4\" x2=\"12\" y2=\"16.0\" />\n          <line class=\"tx-accent-stroke\" x1=\"9.2\" y1=\"13.2\" x2=\"14.8\" y2=\"13.2\" />\n        </g>\n      </g>\n    ",
+  "folder-open": "\n      <path class=\"tx-stroke\" d=\"M2.75 17.65 V6.5 Q2.75 4.0 5.25 4.0 H9.0 Q9.7 4.0 10.35 4.65 L12.0 6.3 H18.25 Q20.65 6.3 20.65 8.7 V11.9\" />\n      <g class=\"tx-fopen-flap\">\n        <path class=\"tx-wash\" d=\"M4.27 14.42 Q4.27 12.45 6.24 12.45 H19.8 Q21.8 12.45 21.6 14.45 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z\" />\n        <path class=\"tx-stroke\" d=\"M4.27 14.42 Q4.27 12.45 6.24 12.45 H19.8 Q21.8 12.45 21.6 14.45 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z\" />\n      </g>\n    ",
+  "folder-plus": "\n      <g class=\"tx-lift-subtle\">\n        <path class=\"tx-stroke\" d=\"M2.75 17.65 V6.5 Q2.75 4.0 5.25 4.0 H9.0 Q9.7 4.0 10.35 4.65 L12.0 6.3 H18.25 Q20.65 6.3 20.65 8.7 V17.0\" />\n        <path class=\"tx-wash\" d=\"M2.75 8.77 Q2.75 6.8 4.72 6.8 H18.8 Q20.8 6.8 20.8 8.8 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z\" />\n        <path class=\"tx-stroke\" d=\"M2.75 8.77 Q2.75 6.8 4.72 6.8 H18.8 Q20.8 6.8 20.8 8.8 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z\" />\n        <g class=\"tx-fplus-badge\">\n          <line class=\"tx-accent-stroke\" x1=\"11.8\" y1=\"10.6\" x2=\"11.8\" y2=\"16.4\" />\n          <line class=\"tx-accent-stroke\" x1=\"8.9\" y1=\"13.5\" x2=\"14.7\" y2=\"13.5\" />\n        </g>\n      </g>\n    ",
   "file-plus": "\n      <g class=\"tx-lift-subtle\">\n        <path class=\"tx-stroke\" d=\"M6.8 2.8 H13.8 L19.2 8.2 V19.0 C19.2 20.2 18.2 21.2 17.0 21.2 H6.8 C5.6 21.2 4.6 20.2 4.6 19.0 V5.0 C4.6 3.8 5.6 2.8 6.8 2.8 Z\" />\n        <path class=\"tx-wash\" d=\"M13.8 2.8 V6.8 C13.8 7.6 14.4 8.2 15.2 8.2 H19.2 Z\" />\n        <path class=\"tx-stroke\" d=\"M13.8 2.8 V6.8 C13.8 7.6 14.4 8.2 15.2 8.2 H19.2\" />\n        <g class=\"tx-docplus-badge\">\n          <line class=\"tx-accent-stroke\" x1=\"11.9\" y1=\"11.2\" x2=\"11.9\" y2=\"17.2\" />\n          <line class=\"tx-accent-stroke\" x1=\"8.9\" y1=\"14.2\" x2=\"14.9\" y2=\"14.2\" />\n        </g>\n      </g>\n    ",
   "trash": "\n      <g class=\"tx-trash-lid\">\n        <path class=\"tx-stroke\" d=\"M9.0 6.6 V4.8 C9.0 4.0 9.6 3.4 10.4 3.4 H13.6 C14.4 3.4 15.0 4.0 15.0 4.8 V6.6\" />\n        <line class=\"tx-stroke\" x1=\"4.4\" y1=\"6.6\" x2=\"19.6\" y2=\"6.6\" />\n      </g>\n      <path class=\"tx-wash\" d=\"M6.4 7.0 H17.6 L16.8 18.8 C16.7 19.9 15.8 20.8 14.6 20.8 H9.4 C8.2 20.8 7.3 19.9 7.2 18.8 Z\" />\n      <path class=\"tx-stroke\" d=\"M6.4 6.6 L7.2 18.8 C7.3 19.9 8.2 20.8 9.4 20.8 H14.6 C15.8 20.8 16.7 19.9 16.8 18.8 L17.6 6.6\" />\n      <line class=\"tx-accent-stroke\" x1=\"10.0\" y1=\"10.8\" x2=\"10.2\" y2=\"16.8\" />\n      <line class=\"tx-accent-stroke\" x1=\"14.0\" y1=\"10.8\" x2=\"13.8\" y2=\"16.8\" />\n    ",
   "command": "\n      <g class=\"tx-cmd-pulse\">\n        <rect class=\"tx-wash\" x=\"9.0\" y=\"9.0\" width=\"6.0\" height=\"6.0\" />\n        <path class=\"tx-stroke\" d=\"M9.0 9.0 V6.5 A2.5 2.5 0 1 0 6.5 9.0 H17.5 A2.5 2.5 0 1 0 15.0 6.5 V17.5 A2.5 2.5 0 1 0 17.5 15.0 H6.5 A2.5 2.5 0 1 0 9.0 17.5 Z\" />\n        <circle class=\"tx-accent-fill\" cx=\"12\" cy=\"12\" r=\"1.4\" />\n      </g>\n    ",
@@ -1704,31 +2138,260 @@ const SVG_MAP = {
   "settings-general": "\n      <defs>\n        <mask id=\"tx-sgen-mask-__UID__\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\">\n          <rect x=\"0\" y=\"0\" width=\"24\" height=\"24\" fill=\"#ffffff\" />\n          <g class=\"tx-sgen-k1\"><circle cx=\"15.0\" cy=\"8.0\" r=\"3.1\" fill=\"#000000\" /></g>\n          <g class=\"tx-sgen-k2\"><circle cx=\"9.0\" cy=\"16.0\" r=\"3.1\" fill=\"#000000\" /></g>\n        </mask>\n      </defs>\n      <g mask=\"url(#tx-sgen-mask-__UID__)\">\n        <line class=\"tx-stroke\" x1=\"3.8\" y1=\"8.0\" x2=\"20.2\" y2=\"8.0\" />\n        <line class=\"tx-stroke\" x1=\"3.8\" y1=\"16.0\" x2=\"20.2\" y2=\"16.0\" />\n      </g>\n      <g class=\"tx-sgen-k1\">\n        <circle class=\"tx-wash\" cx=\"15.0\" cy=\"8.0\" r=\"2.6\" />\n        <circle class=\"tx-accent-stroke\" cx=\"15.0\" cy=\"8.0\" r=\"2.6\" />\n      </g>\n      <g class=\"tx-sgen-k2\">\n        <circle class=\"tx-wash\" cx=\"9.0\" cy=\"16.0\" r=\"2.6\" opacity=\"0.55\" />\n        <circle class=\"tx-stroke\" cx=\"9.0\" cy=\"16.0\" r=\"2.6\" />\n      </g>\n    ",
   "settings-editor": "\n      <defs>\n        <mask id=\"tx-sedit-mask-__UID__\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\">\n          <rect x=\"0\" y=\"0\" width=\"24\" height=\"24\" fill=\"#ffffff\" />\n          <g class=\"tx-sedit-pen\">\n            <path d=\"M18.6 9.8 L20.8 12.0 L14.4 18.4 L11.4 19.2 L12.2 16.2 Z\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"2.4\" stroke-linejoin=\"round\" />\n          </g>\n        </mask>\n      </defs>\n      <g mask=\"url(#tx-sedit-mask-__UID__)\">\n        <rect class=\"tx-wash\" x=\"4.0\" y=\"3.4\" width=\"13.2\" height=\"16.4\" rx=\"2.6\" opacity=\"0.65\" />\n        <rect class=\"tx-stroke\" x=\"4.0\" y=\"3.4\" width=\"13.2\" height=\"16.4\" rx=\"2.6\" />\n        <line class=\"tx-stroke\" x1=\"7.2\" y1=\"8.2\" x2=\"13.6\" y2=\"8.2\" />\n        <line class=\"tx-stroke\" x1=\"7.2\" y1=\"12.0\" x2=\"11.6\" y2=\"12.0\" />\n      </g>\n      <g class=\"tx-sedit-pen\">\n        <path class=\"tx-wash\" d=\"M18.6 9.8 L20.8 12.0 L14.4 18.4 L11.4 19.2 L12.2 16.2 Z\" />\n        <path class=\"tx-accent-stroke\" d=\"M18.6 9.8 L20.8 12.0 L14.4 18.4 L11.4 19.2 L12.2 16.2 Z\" />\n      </g>\n    ",
   "settings-files": "\n      <defs>\n        <mask id=\"tx-sfiles-mask-__UID__\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\">\n          <rect x=\"0\" y=\"0\" width=\"24\" height=\"24\" fill=\"#ffffff\" />\n          <circle cx=\"16.2\" cy=\"16.4\" r=\"5.2\" fill=\"#000000\" />\n        </mask>\n      </defs>\n      <g mask=\"url(#tx-sfiles-mask-__UID__)\">\n        <path class=\"tx-stroke\" d=\"M6.0 3.0 H13.0 L18.2 8.2 V18.8 C18.2 19.9 17.3 20.8 16.2 20.8 H6.0 C4.9 20.8 4.0 19.9 4.0 18.8 V5.0 C4.0 3.9 4.9 3.0 6.0 3.0 Z\" />\n        <path class=\"tx-wash\" d=\"M13.0 3.0 V6.8 C13.0 7.6 13.6 8.2 14.4 8.2 H18.2 Z\" />\n        <path class=\"tx-stroke\" d=\"M13.0 3.0 V6.8 C13.0 7.6 13.6 8.2 14.4 8.2 H18.2\" />\n        <line class=\"tx-stroke\" x1=\"7.2\" y1=\"11.2\" x2=\"12.0\" y2=\"11.2\" />\n      </g>\n      <circle class=\"tx-wash\" cx=\"16.2\" cy=\"16.4\" r=\"4.0\" opacity=\"0.85\" />\n      <g class=\"tx-sfiles-arc\">\n        <path class=\"tx-accent-stroke\" d=\"M12.3 15.4 A4.0 4.0 0 1 1 13.8 19.6\" />\n        <path class=\"tx-accent-stroke\" d=\"M12.3 13.0 V15.5 H14.8\" />\n      </g>\n    ",
-  "ui-language": "\n      <path class=\"tx-wash\" d=\"M12.0 3.8 A8.2 8.2 0 0 1 12.0 20.2 Z\" opacity=\"0.75\" />\n      <circle class=\"tx-stroke\" cx=\"12\" cy=\"12\" r=\"8.2\" />\n      <line class=\"tx-stroke\" x1=\"3.9\" y1=\"12.0\" x2=\"20.1\" y2=\"12.0\" />\n      <ellipse class=\"tx-accent-stroke tx-uilang-meridian\" cx=\"12\" cy=\"12\" rx=\"3.7\" ry=\"8.2\" />\n    "
+  "ui-language": "\n      <path class=\"tx-wash\" d=\"M12.0 3.8 A8.2 8.2 0 0 1 12.0 20.2 Z\" opacity=\"0.75\" />\n      <circle class=\"tx-stroke\" cx=\"12\" cy=\"12\" r=\"8.2\" />\n      <line class=\"tx-stroke\" x1=\"3.9\" y1=\"12.0\" x2=\"20.1\" y2=\"12.0\" />\n      <ellipse class=\"tx-accent-stroke tx-uilang-meridian\" cx=\"12\" cy=\"12\" rx=\"3.7\" ry=\"8.2\" />\n    ",
+  "folder": "\n      <g class=\"tx-fld-wrap\">\n        <path class=\"tx-stroke\" d=\"M2.75 17.65 V6.5 Q2.75 4.0 5.25 4.0 H9.0 Q9.7 4.0 10.35 4.65 L12.0 6.3 H18.25 Q20.65 6.3 20.65 8.7 V17.0 Q20.65 19.0 18.65 19.0 H5.0 Q2.75 19.0 2.75 17.65 Z\" />\n        <g class=\"tx-fld-front\">\n          <path class=\"tx-wash\" d=\"M2.75 8.77 Q2.75 6.8 4.72 6.8 H18.8 Q20.8 6.8 20.8 8.8 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z\" />\n          <path class=\"tx-stroke\" d=\"M2.75 8.77 Q2.75 6.8 4.72 6.8 H18.8 Q20.8 6.8 20.8 8.8 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z\" />\n        </g>\n      </g>\n    ",
+  "settings-logs": "\n      <rect class=\"tx-wash\" x=\"4.15\" y=\"4.15\" width=\"5.0\" height=\"16.7\" rx=\"2.2\" />\n      <rect class=\"tx-stroke\" x=\"4.15\" y=\"4.15\" width=\"15.7\" height=\"16.7\" rx=\"2.55\" />\n      <circle class=\"tx-accent-fill tx-slog-d1\" cx=\"7.45\" cy=\"8.4\" r=\"1.2\" />\n      <line class=\"tx-accent-stroke tx-slog-l1\" pathLength=\"100\" x1=\"10.5\" y1=\"8.4\" x2=\"16.6\" y2=\"8.4\" />\n      <circle class=\"tx-stroke-dot tx-slog-d2\" cx=\"7.45\" cy=\"12.5\" r=\"1.15\" />\n      <line class=\"tx-stroke tx-slog-l2\" pathLength=\"100\" x1=\"10.5\" y1=\"12.5\" x2=\"16.85\" y2=\"12.5\" />\n      <circle class=\"tx-stroke-dot tx-slog-d3\" cx=\"7.45\" cy=\"16.6\" r=\"1.15\" />\n      <line class=\"tx-stroke tx-slog-l3\" pathLength=\"100\" x1=\"10.5\" y1=\"16.6\" x2=\"15.2\" y2=\"16.6\" />\n    "
 };
 
 const qs = new URLSearchParams(location.search);
 let state = {
-  palette: qs.get('palette') || 'soft-ribbon',
+  palette: THEMES[qs.get('palette')] ? qs.get('palette') : 'soft-ribbon',
   mode: qs.get('mode') === 'dark' ? 'dark' : 'light',
-  style: qs.get('style') === 'outline' ? 'outline' : 'duotone',
-  sw: parseFloat(qs.get('sw') || '1.85') || 1.85,
+  style: ['glass', 'duotone', 'outline'].includes(qs.get('style')) ? qs.get('style') : 'glass',
+  size: [15, 18, 20, 24, 48].includes(Number(qs.get('size'))) ? Number(qs.get('size')) : 24,
+  flat: qs.get('flat') === '1',
   slow: false,
+  reduced: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   category: qs.get('cat') || 'all',
   query: '',
+  inspId: 'workspace-folder',
+  inspH: 0,
 };
 
-let uid = 0;
-function makeSvg(id, size) {
-  const u = (++uid) + '-' + id;
-  return '<svg class="tx-icon" viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true">' + SVG_MAP[id].replace(/__UID__/g, u) + '</svg>';
+let uidCounter = 0;
+const committedValues = Object.create(null); // Persists true business state a (0 or 1) by icon id across filter/theme changes
+const activeControllers = new Set();
+let rafId = 0;
+
+function resolvedColor() {
+  return V2Art.resolve(THEMES[state.palette][state.mode]);
+}
+
+function opticalTierLabel(sz, style) {
+  if (style !== 'glass') return sz + ' DIP · 1.85u (' + style + ')';
+  if (sz < 20) return sz + ' DIP · 1.58u 紧凑实色';
+  if (sz >= 32) return sz + ' DIP · 0.88u 展示母版';
+  return sz + ' DIP · 1.16u 工作台';
+}
+
+function renderV2Html(id, size, h, a, uidPrefix, overrideStyle) {
+  const st = overrideStyle || state.style;
+  const c = resolvedColor();
+  const isDisplay = st === 'glass' && size >= 32 && !state.flat;
+  return V2Art.render(id, c, {
+    uid: uidPrefix + '-' + (++uidCounter),
+    size,
+    progress: h,
+    value: a,
+    style: st,
+    flat: state.flat || size < 20,
+    display: isDisplay,
+  });
+}
+
+function renderLegacyHtml(id, size, fallbackStyle) {
+  const u = 'lg-' + (++uidCounter) + '-' + id;
+  return '<span data-style="' + fallbackStyle + '" style="display:inline-grid;place-items:center">' +
+    '<svg class="tx-icon" viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true">' +
+    SVG_MAP[id].replace(/__UID__/g, u) + '</svg></span>';
+}
+
+// Reversible RAF Controller (gateMs=0, immediate mid-flight reversal with D*sqrt(|h1-h0|), stops when settled)
+function createV2Controller(id, drawFn) {
+  const meta = V2Art.icons.find(x => x.id === id);
+  const ctrl = {
+    id, meta,
+    h: 0, a: committedValues[id] || 0,
+    h0: 0, h1: 0, hStart: 0, hDur: 0,
+    a0: committedValues[id] || 0, a1: committedValues[id] || 0, aStart: 0, aDur: 0,
+    pulseStart: -1,
+    draw() { drawFn(this.h, this.a); },
+    hover(enter) {
+      const now = performance.now();
+      const speed = state.slow ? 4 : 1;
+      if (state.reduced) {
+        this.h = 0; this.h0 = 0; this.h1 = 0; this.hDur = 0; this.pulseStart = -1;
+        this.draw(); return;
+      }
+      if (meta.type === 'pulse') {
+        if (enter && this.pulseStart < 0) {
+          this.pulseStart = now;
+          this.hDur = meta.enter * speed;
+          scheduleTick(this);
+        }
+        return;
+      }
+      const target = enter ? 1 : 0;
+      if (target === this.h1 && this.hDur > 0) return;
+      const dist = Math.abs(target - this.h);
+      if (dist < 0.001) { this.h = target; this.hDur = 0; this.draw(); return; }
+      this.h0 = this.h;
+      this.h1 = target;
+      this.hStart = now;
+      const baseDur = (enter ? meta.enter : meta.exit) * speed;
+      this.hDur = Math.max(16, baseDur * Math.sqrt(dist));
+      scheduleTick(this);
+    },
+    commit(nextVal) {
+      const target = nextVal ? 1 : 0;
+      committedValues[id] = target;
+      const now = performance.now();
+      const speed = state.slow ? 4 : 1;
+      if (state.reduced) {
+        this.a = target; this.a0 = target; this.a1 = target; this.aDur = 0;
+        if (target === 1) { this.h = 0; this.h1 = 0; this.hDur = 0; }
+        this.draw(); return;
+      }
+      const dist = Math.abs(target - this.a);
+      this.a0 = this.a; this.a1 = target; this.aStart = now;
+      this.aDur = Math.max(16, (target ? meta.enter : meta.exit) * speed * Math.sqrt(Math.max(dist, 0.25)));
+      if (target === 0 && this.h > 0) {
+        this.h0 = this.h; this.h1 = 0; this.hStart = now;
+        this.hDur = Math.max(16, meta.exit * speed * Math.sqrt(this.h));
+      }
+      scheduleTick(this);
+    },
+    step(now) {
+      let running = false;
+      if (this.pulseStart >= 0) {
+        const t = (now - this.pulseStart) / this.hDur;
+        if (t >= 1) { this.h = 0; this.pulseStart = -1; }
+        else { this.h = V2Art.impulse(meta, t); running = true; }
+      } else if (this.hDur > 0) {
+        const t = Math.min(1, (now - this.hStart) / this.hDur);
+        const eased = V2Art.curve(meta, t, this.h1 < this.h0);
+        this.h = this.h0 + (this.h1 - this.h0) * eased;
+        if (t >= 1) { this.h = this.h1; this.hDur = 0; } else running = true;
+      }
+      if (this.aDur > 0) {
+        const t = Math.min(1, (now - this.aStart) / this.aDur);
+        const eased = V2Art.curve(meta, t, this.a1 < this.a0);
+        this.a = this.a0 + (this.a1 - this.a0) * eased;
+        if (t >= 1) {
+          this.a = this.a1; this.aDur = 0;
+          if (this.a === 1 && this.h1 === 1) { this.h = 0; this.h1 = 0; this.hDur = 0; }
+        } else running = true;
+      }
+      this.draw();
+      return running;
+    }
+  };
+  ctrl.draw();
+  return ctrl;
+}
+
+function scheduleTick(ctrl) {
+  activeControllers.add(ctrl);
+  if (!rafId) rafId = requestAnimationFrame(tickAll);
+}
+function tickAll(now) {
+  rafId = 0;
+  for (const ctrl of Array.from(activeControllers)) {
+    if (!ctrl.step(now)) activeControllers.delete(ctrl);
+  }
+  if (activeControllers.size > 0) rafId = requestAnimationFrame(tickAll);
+}
+
+// Track all live v2 redraw callbacks for theme/style/size sync
+const v2RedrawHooks = [];
+
+function updateInspector(id) {
+  state.inspId = id;
+  const meta = V2Art.icons.find(x => x.id === id) || V2Art.icons[0];
+  const a = committedValues[meta.id] || 0;
+  const h = state.inspH;
+  document.getElementById('inspTitle').textContent = meta.name + ' · ' + meta.id + ' (' + meta.type + ' · ' + meta.enter + '/' + meta.exit + 'ms)';
+  document.getElementById('inspDesc').textContent = meta.detail;
+  document.getElementById('inspTierLbl').textContent = opticalTierLabel(state.size, state.style);
+  document.getElementById('inspLoupe').innerHTML = renderV2Html(meta.id, 52, h, a, 'insp-lg');
+  const szWrap = document.getElementById('inspSizes');
+  szWrap.innerHTML = [15, 18, 20, 24, 32].map(sz =>
+    '<div class="wb-sz">' + renderV2Html(meta.id, sz, h, a, 'insp-' + sz) + '<span>' + sz + '</span></div>'
+  ).join('');
+  const cBtn = document.getElementById('inspCommitBtn');
+  cBtn.style.display = meta.on ? '' : 'none';
+  if (meta.on) cBtn.textContent = a ? ('当前：' + meta.on + ' → ' + meta.off) : ('当前：' + meta.off + ' → ' + meta.on);
+}
+
+// Build Workbench interactive rails
+const wbRows = [];
+function buildWorkbench() {
+  const modernDefs = [
+    { id: 'workspace-folder', label: 'Texzi-Notes', tag: '工作区 · 18', size: 18, toggle: true },
+    { id: 'folder', label: '项目笔记', tag: '目录 · 15', size: 15, toggle: true, indent: true },
+    { id: 'markdown-doc', label: 'v0.6.4 路线图.md', tag: '文档 · 15', size: 15, indent: true },
+    { id: 'task-checkbox', label: '任务开关（悬停不勾选）', tag: '确认提交', size: 18, toggle: true },
+    { id: 'lock-readonly', label: '只读锁（悬停不抬梁）', tag: '确认解锁', size: 18, toggle: true },
+    { id: 'split-view', label: '左右分屏', tag: '确认等宽', size: 18, toggle: true },
+  ];
+  const settingsDefs = [
+    { id: 'settings', label: '设置与主题', tag: '20 DIP', size: 20, selected: true },
+    { id: 'settings-editor', label: '编辑器设置', tag: '16 DIP', size: 16 },
+    { id: 'settings-logs', label: '应用日志 (#158 NEW)', tag: '16 DIP', size: 16 },
+    { id: 'quote', label: '引用块（双引号接力）', tag: 'sequence', size: 18 },
+    { id: 'keyboard', label: '快捷键（键帽接力）', tag: 'sequence', size: 18 },
+    { id: 'layout-bookshelf', label: '书架布局', tag: '20 DIP', size: 20 },
+  ];
+
+  let selectedBtn = null;
+  function mountList(containerId, defs) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = '';
+    defs.forEach(def => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wb-row' + (def.indent ? ' indent' : '') + (def.selected ? ' is-selected' : '');
+      if (def.selected) selectedBtn = btn;
+      const slot = document.createElement('span');
+      slot.className = 'wb-slot';
+      slot.style.width = Math.max(20, def.size) + 'px';
+      slot.style.height = Math.max(20, def.size) + 'px';
+      const chev = def.id === 'folder' ? '<span class="wb-chev">▸</span>' : '';
+      btn.innerHTML = chev;
+      btn.appendChild(slot);
+      const lbl = document.createElement('span'); lbl.textContent = def.label; btn.appendChild(lbl);
+      const tag = document.createElement('span'); tag.className = 'wb-tag'; tag.textContent = def.tag; btn.appendChild(tag);
+
+      const ctrl = createV2Controller(def.id, (h, a) => {
+        slot.innerHTML = renderV2Html(def.id, def.size, h, a, 'wb-' + def.id);
+        const ch = btn.querySelector('.wb-chev');
+        if (ch) ch.textContent = a > 0.5 ? '▾' : '▸';
+      });
+      v2RedrawHooks.push(() => { ctrl.a = committedValues[def.id] || 0; ctrl.draw(); });
+
+      btn.addEventListener('pointerenter', () => {
+        ctrl.hover(true);
+        state.inspH = 0;
+        document.getElementById('inspRange').value = '0';
+        document.getElementById('inspPct').textContent = '0%';
+        updateInspector(def.id);
+      });
+      btn.addEventListener('pointerleave', () => ctrl.hover(false));
+      btn.addEventListener('click', () => {
+        if (selectedBtn && selectedBtn !== btn) selectedBtn.classList.remove('is-selected');
+        btn.classList.add('is-selected');
+        selectedBtn = btn;
+        if (def.toggle) {
+          const next = !(committedValues[def.id] || 0);
+          ctrl.commit(next);
+          v2RedrawHooks.forEach(fn => fn());
+        }
+        updateInspector(def.id);
+      });
+      el.appendChild(btn);
+      wbRows.push({ btn, ctrl });
+    });
+  }
+  mountList('modernRail', modernDefs);
+  mountList('settingsRail', settingsDefs);
 }
 
 function applyTheme() {
-  const p = PALETTES[state.palette] || PALETTES['soft-ribbon'];
+  const p = THEMES[state.palette] || THEMES['soft-ribbon'];
   const t = p[state.mode];
+  const c = V2Art.resolve(t);
   const el = document.getElementById('studio');
-  el.setAttribute('data-style', state.style);
+  el.setAttribute('data-style', state.style === 'outline' ? 'outline' : 'duotone');
   const vars = {
     '--tx-wash-start': t.washStart, '--tx-wash-mid': t.washMid, '--tx-wash-end': t.washEnd,
     '--tx-paper': t.paper, '--tx-paper-subtle': t.paperSubtle, '--tx-recessed': t.recessed,
@@ -1736,99 +2399,92 @@ function applyTheme() {
     '--tx-accent': t.accent, '--tx-accent-hover': t.accentHover, '--tx-wash': t.wash,
     '--tx-ribbon-start': t.ribbonStart, '--tx-ribbon-mid': t.ribbonMid, '--tx-ribbon-end': t.ribbonEnd,
     '--tx-hairline': t.hairline, '--tx-hover-bg': t.hoverBg, '--tx-active-bg': t.activeBg,
-    '--tx-on-primary': state.mode === 'dark' ? '#151923' : '#FFFFFF',
+    '--tx-on-primary': t.onPrimary || (state.mode === 'dark' ? '#151923' : '#FFFFFF'),
     '--ic-stroke': t.stroke, '--ic-accent': t.accent, '--ic-wash': t.wash, '--ic-paper': t.paper,
-    '--ic-danger': state.mode === 'dark' ? '#FF6B70' : '#E5484D',
+    '--ic-danger': t.danger || (state.mode === 'dark' ? '#FF9CA6' : '#A32C3A'),
     '--ic-danger-wash': state.mode === 'dark' ? 'rgba(255,107,112,0.22)' : 'rgba(229,72,77,0.16)',
-    '--ic-sw': String(state.sw), '--ic-speed': state.slow ? '2.4' : '1',
+    '--ic-sw': '1.85', '--ic-speed': state.slow ? '4' : '1',
   };
   for (const [k, v] of Object.entries(vars)) {
     el.style.setProperty(k, v);
     document.documentElement.style.setProperty(k, v);
   }
-  document.querySelectorAll('.tx-icon').forEach(s => {
-    s.style.setProperty('--ic-stroke', t.stroke);
-    s.style.setProperty('--ic-accent', t.accent);
-    s.style.setProperty('--ic-wash', t.wash);
-    s.style.setProperty('--ic-paper', t.paper);
-    s.style.setProperty('--ic-danger', state.mode === 'dark' ? '#FF6B70' : '#E5484D');
-    s.style.setProperty('--ic-danger-wash', state.mode === 'dark' ? 'rgba(255,107,112,0.22)' : 'rgba(229,72,77,0.16)');
-    s.style.setProperty('--ic-sw', String(state.sw));
-    s.style.setProperty('--ic-speed', state.slow ? '2.4' : '1');
-  });
   document.querySelectorAll('#palGroup .pal-btn').forEach(x => {
     const pid = x.dataset.pal;
-    const pt = PALETTES[pid][state.mode];
+    const pt = THEMES[pid][state.mode];
     x.classList.toggle('active', pid === state.palette);
     x.setAttribute('aria-checked', pid === state.palette ? 'true' : 'false');
-    const da = x.querySelector('.dot-acc');
-    const dw = x.querySelector('.dot-wash');
-    if (da) da.style.background = pt.accent;
-    if (dw) dw.style.background = pt.wash;
+    x.querySelector('.dot-acc').style.background = pt.accent;
+    x.querySelector('.dot-wash').style.background = pt.wash;
   });
-  const tokenChips = document.getElementById('tokenChips');
-  if (tokenChips) {
-    tokenChips.innerHTML =
-      '<span class="tok-chip" title="120° z-ribbon"><span class="tok-ribbon"></span><span>' + p.en + '</span></span>' +
-      '<span class="tok-chip"><span class="tok-sw" style="background:' + t.stroke + '"></span><span>stroke ' + t.stroke + '</span></span>' +
-      '<span class="tok-chip"><span class="tok-sw" style="background:' + t.accent + '"></span><span>accent ' + t.accent + '</span></span>' +
-      '<span class="tok-chip"><span class="tok-sw" style="background:' + t.wash + '"></span><span>wash ' + t.wash + '</span></span>';
-  }
+  document.getElementById('tokenChips').innerHTML =
+    '<span class="tok-chip"><span class="tok-sw" style="background:' + c.edge + '"></span>edge ' + c.edge + '</span>' +
+    '<span class="tok-chip"><span class="tok-sw" style="background:' + c.signal + '"></span>signal ' + c.signal + '</span>' +
+    '<span class="tok-chip"><span class="tok-sw" style="background:' + c.back + '"></span>back ' + c.back + '</span>' +
+    '<span class="tok-chip"><span class="tok-sw" style="background:' + c.paneB + '"></span>paneB ' + c.paneB + '</span>' +
+    '<span class="tok-chip"><span class="tok-sw" style="background:' + c.fold + '"></span>fold ' + c.fold + '</span>';
+
   document.querySelectorAll('#modeGroup .chip-btn').forEach(x => x.classList.toggle('active', x.dataset.mode === state.mode));
   document.querySelectorAll('#styleGroup .chip-btn').forEach(x => x.classList.toggle('active', x.dataset.style === state.style));
-  document.querySelectorAll('#swGroup .chip-btn').forEach(x => x.classList.toggle('active', parseFloat(x.dataset.sw) === state.sw));
+  document.querySelectorAll('#sizeGroup .chip-btn').forEach(x => x.classList.toggle('active', Number(x.dataset.size) === state.size));
+  document.getElementById('flatBtn').classList.toggle('active', state.flat);
+  document.getElementById('slowBtn').classList.toggle('active', state.slow);
+  document.getElementById('reduceBtn').classList.toggle('active', state.reduced);
+
+  v2RedrawHooks.forEach(fn => fn());
+  updateInspector(state.inspId);
+
+  const styleLbl = state.style === 'glass' ? '琉璃折面 v2' : state.style === 'outline' ? '纯线性' : '折纸双色';
   document.getElementById('themeReadout').textContent =
-    '当前：' + p.name + ' (' + p.en + ') · ' + (state.mode === 'light' ? '浅色' : '深色') + ' · ' + (state.style === 'outline' ? '纯线性' : '折纸双色') + ' · 线宽 ' + state.sw;
+    '当前：' + p.name + ' (' + p.en + ') · ' + (state.mode === 'light' ? '浅色' : '深色') + ' · ' + styleLbl + ' · ' + opticalTierLabel(state.size, state.style);
 }
 
-function triggerPlay(el) {
-  el.classList.remove('is-playing');
-  void el.offsetWidth;
-  el.classList.add('is-playing');
-  clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('is-playing'), Math.round(1180 * (state.slow ? 2.4 : 1)));
-}
-
+// Mount 5 official palette buttons
 const palGroup = document.getElementById('palGroup');
-for (const [id, p] of Object.entries(PALETTES)) {
+for (const [id, p] of Object.entries(THEMES)) {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'pal-btn' + (id === state.palette ? ' active' : '');
-  b.setAttribute('role', 'radio');
-  b.setAttribute('aria-checked', id === state.palette ? 'true' : 'false');
+  b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', id === state.palette ? 'true' : 'false');
   b.title = p.name + ' · ' + p.en; b.dataset.pal = id;
   const pt = p[state.mode];
-  b.innerHTML =
-    '<span class="sw-pair"><span class="dot-acc" style="background:' + pt.accent + '"></span><span class="dot-wash" style="background:' + pt.wash + '"></span></span>' +
-    '<span>' + p.name + '</span>';
-  b.addEventListener('click', () => {
-    state.palette = id;
-    applyTheme();
-  });
+  b.innerHTML = '<span class="sw-pair"><span class="dot-acc" style="background:' + pt.accent + '"></span><span class="dot-wash" style="background:' + pt.wash + '"></span></span><span>' + p.name + '</span>';
+  b.addEventListener('click', () => { state.palette = id; applyTheme(); });
   palGroup.appendChild(b);
 }
 
-document.getElementById('modeGroup').addEventListener('click', e => {
-  const b = e.target.closest('[data-mode]'); if (!b) return;
-  state.mode = b.dataset.mode; applyTheme();
+document.getElementById('modeGroup').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) { state.mode = b.dataset.mode; applyTheme(); } });
+document.getElementById('styleGroup').addEventListener('click', e => { const b = e.target.closest('[data-style]'); if (b) { state.style = b.dataset.style; renderGrid(); applyTheme(); } });
+document.getElementById('sizeGroup').addEventListener('click', e => { const b = e.target.closest('[data-size]'); if (b) { state.size = Number(b.dataset.size); renderGrid(); applyTheme(); } });
+document.getElementById('flatBtn').addEventListener('click', () => { state.flat = !state.flat; applyTheme(); });
+document.getElementById('slowBtn').addEventListener('click', () => { state.slow = !state.slow; applyTheme(); });
+document.getElementById('reduceBtn').addEventListener('click', () => { state.reduced = !state.reduced; applyTheme(); });
+
+document.getElementById('inspRange').addEventListener('input', e => {
+  state.inspH = Number(e.target.value) / 100;
+  document.getElementById('inspPct').textContent = e.target.value + '%';
+  updateInspector(state.inspId);
 });
-document.getElementById('styleGroup').addEventListener('click', e => {
-  const b = e.target.closest('[data-style]'); if (!b) return;
-  state.style = b.dataset.style; applyTheme();
+document.getElementById('inspCommitBtn').addEventListener('click', () => {
+  committedValues[state.inspId] = committedValues[state.inspId] ? 0 : 1;
+  v2RedrawHooks.forEach(fn => fn());
+  updateInspector(state.inspId);
 });
-document.getElementById('swGroup').addEventListener('click', e => {
-  const b = e.target.closest('[data-sw]'); if (!b) return;
-  state.sw = parseFloat(b.dataset.sw); applyTheme();
-});
-document.getElementById('slowBtn').addEventListener('click', function() {
-  state.slow = !state.slow; this.classList.toggle('active', state.slow); applyTheme();
+document.getElementById('sweepDemoBtn').addEventListener('click', () => {
+  wbRows.forEach(({ ctrl }, idx) => {
+    setTimeout(() => ctrl.hover(true), idx * 65);
+    setTimeout(() => ctrl.hover(false), idx * 65 + 117);
+  });
 });
 
+// Category filter tabs
 const catTabs = document.getElementById('catTabs');
+const v2Count = ICONS.filter(x => x.v2Pilot).length;
 const statefulCount = ICONS.filter(x => x.toggleable).length;
 const allTabs = [
   { id: 'all', zh: '全部 (' + ICONS.length + ')' },
+  { id: 'v2', zh: 'v2 琉璃试点 (' + v2Count + ')' },
   { id: 'stateful', zh: '状态切换 ⇄ (' + statefulCount + ')' },
-  ...CATEGORIES
+  ...CATEGORIES,
 ];
 allTabs.forEach(c => {
   const b = document.createElement('button');
@@ -1841,121 +2497,129 @@ allTabs.forEach(c => {
   });
   catTabs.appendChild(b);
 });
-
 document.getElementById('searchInput').addEventListener('input', e => {
   state.query = e.target.value.trim().toLowerCase();
   renderGrid();
 });
 
-let visibleCards = [];
+function triggerLegacyPlay(el) {
+  if (state.reduced) return;
+  el.classList.remove('is-playing');
+  void el.offsetWidth;
+  el.classList.add('is-playing');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('is-playing'), Math.round(1150 * (state.slow ? 4 : 1)));
+}
+
+let gridRedrawStart = 0;
 function renderGrid() {
+  // Trim previous grid redraw hooks while preserving workbench hooks
+  v2RedrawHooks.length = gridRedrawStart;
   const grid = document.getElementById('iconGrid');
   grid.innerHTML = '';
-  visibleCards = [];
+
   const filtered = ICONS.filter(ic => {
-    if (state.category === 'stateful' && !ic.toggleable) return false;
-    else if (state.category !== 'all' && state.category !== 'stateful' && ic.category !== state.category) return false;
+    if (state.category === 'v2' && !ic.v2Pilot) return false;
+    else if (state.category === 'stateful' && !ic.toggleable) return false;
+    else if (!['all', 'v2', 'stateful'].includes(state.category) && ic.category !== state.category) return false;
     if (!state.query) return true;
     return (ic.id + ' ' + ic.zh + ' ' + ic.en + ' ' + ic.zone).toLowerCase().includes(state.query);
   });
+
   filtered.forEach(ic => {
-    const card = document.createElement('div');
-    card.className = 'card tx-trigger';
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'card tx-trigger' + (committedValues[ic.id] ? ' is-active' : '');
+    const topBadge = ic.v2Pilot
+      ? '<span class="badge-v2">v2 试点</span>'
+      : (state.style === 'glass' ? '<span class="badge-fb">回退 ' + ic.fallbackStyle + '</span>' : '<span>' + ic.zone.split(' · ')[0] + '</span>');
     const pillHtml = ic.toggleable
-      ? '<span class="state-pill">' + (ic.stateLabels ? ic.stateLabels[0] : '默认态') + '</span>'
+      ? '<span class="state-pill">' + (ic.stateLabels ? ic.stateLabels[committedValues[ic.id] ? 1 : 0] : (committedValues[ic.id] ? '已激活' : '默认态')) + '</span>'
       : '';
+
+    const heroSize = state.size === 48 ? 44 : Math.max(28, state.size);
+    const ladderA = state.size === 18 ? 18 : 20;
+    const ladderB = state.size === 15 ? 15 : 16;
+
+    const v2Meta = ic.v2Pilot ? V2Art.icons.find(x => x.id === ic.id) : null;
+    const motionDesc = (v2Meta && state.style === 'glass')
+      ? ('v2 ' + v2Meta.title + '（' + v2Meta.enter + '/' + v2Meta.exit + 'ms）：' + v2Meta.detail)
+      : ic.motion;
     card.innerHTML =
-      '<div class="card-top"><span class="card-idx">#' + String(ic.index).padStart(2, '0') + '</span><span>' + ic.zone.split(' · ')[0] + '</span></div>' +
+      '<div class="card-top"><span class="card-idx">#' + String(ic.index).padStart(2, '0') + '</span>' + topBadge + '</div>' +
       '<div class="hero-well">' +
-        '<div>' + makeSvg(ic.id, 34) + '</div>' +
+        '<div class="g-hero"></div>' +
         '<div class="size-ladder">' +
-          '<div class="sz-item">' + makeSvg(ic.id, 22) + '<span>22</span></div>' +
-          '<div class="sz-item">' + makeSvg(ic.id, 16) + '<span>16</span></div>' +
+          '<div class="sz-item"><span class="g-s1"></span><span>' + ladderA + '</span></div>' +
+          '<div class="sz-item"><span class="g-s2"></span><span>' + ladderB + '</span></div>' +
         '</div>' +
       '</div>' +
       '<div><div class="card-name">' + ic.zh + '</div><div class="card-id">' + ic.id + '</div></div>' +
-      '<p class="card-motion">' + ic.motion + '</p>' +
-      '<div class="card-foot"><span>' + (ic.toggleable ? ic.toggleLabel : '悬停 / 点击试播') + '</span>' + pillHtml + '</div>';
-    card.addEventListener('mouseenter', () => {
-      triggerPlay(card);
-    });
-    card.addEventListener('click', () => {
-      if (ic.toggleable) {
-        const active = card.classList.toggle('is-active');
+      '<p class="card-motion">' + motionDesc + '</p>' +
+      '<div class="card-foot"><span>' + (ic.toggleable ? (ic.toggleLabel || '点击切换状态 ⇄') : (ic.v2Pilot ? '可逆悬停预览' : '悬停 / 点击试播')) + '</span>' + pillHtml + '</div>';
+
+    const heroEl = card.querySelector('.g-hero');
+    const s1El = card.querySelector('.g-s1');
+    const s2El = card.querySelector('.g-s2');
+
+    if (ic.v2Pilot) {
+      const ctrl = createV2Controller(ic.id, (h, a) => {
+        heroEl.innerHTML = renderV2Html(ic.id, heroSize, h, a, 'c-' + ic.id);
+        s1El.innerHTML = renderV2Html(ic.id, ladderA, h, a, 'c1-' + ic.id);
+        s2El.innerHTML = renderV2Html(ic.id, ladderB, h, a, 'c2-' + ic.id);
+      });
+      v2RedrawHooks.push(() => {
+        ctrl.a = committedValues[ic.id] || 0;
+        card.classList.toggle('is-active', !!ctrl.a);
         const pill = card.querySelector('.state-pill');
-        if (pill && ic.stateLabels) pill.textContent = active ? ic.stateLabels[1] : ic.stateLabels[0];
-      } else {
-        triggerPlay(card);
-      }
-    });
+        if (pill && ic.stateLabels) pill.textContent = ic.stateLabels[ctrl.a ? 1 : 0];
+        ctrl.draw();
+      });
+      card.addEventListener('pointerenter', () => {
+        ctrl.hover(true);
+        updateInspector(ic.id);
+      });
+      card.addEventListener('pointerleave', () => ctrl.hover(false));
+      card.addEventListener('click', () => {
+        if (ic.toggleable) {
+          const next = !(committedValues[ic.id] || 0);
+          ctrl.commit(next);
+          card.classList.toggle('is-active', next);
+          const pill = card.querySelector('.state-pill');
+          if (pill && ic.stateLabels) pill.textContent = ic.stateLabels[next ? 1 : 0];
+          v2RedrawHooks.forEach(fn => fn());
+        } else {
+          ctrl.hover(true);
+          setTimeout(() => ctrl.hover(false), state.slow ? 900 : 280);
+        }
+        updateInspector(ic.id);
+      });
+    } else {
+      const effStyle = state.style === 'glass' ? ic.fallbackStyle : state.style;
+      heroEl.innerHTML = renderLegacyHtml(ic.id, heroSize, effStyle);
+      s1El.innerHTML = renderLegacyHtml(ic.id, ladderA, effStyle);
+      s2El.innerHTML = renderLegacyHtml(ic.id, ladderB, effStyle);
+      card.addEventListener('mouseenter', () => triggerLegacyPlay(card));
+      card.addEventListener('click', () => {
+        if (ic.toggleable) {
+          const next = !(committedValues[ic.id] || 0);
+          committedValues[ic.id] = next ? 1 : 0;
+          card.classList.toggle('is-active', next);
+          const pill = card.querySelector('.state-pill');
+          if (pill && ic.stateLabels) pill.textContent = ic.stateLabels[next ? 1 : 0];
+        } else {
+          triggerLegacyPlay(card);
+        }
+      });
+    }
     grid.appendChild(card);
-    visibleCards.push(card);
   });
-  applyTheme();
 }
 
-document.getElementById('playAllBtn').addEventListener('click', () => {
-  const step = state.slow ? 140 : 65;
-  visibleCards.slice(0, 24).forEach((c, i) => setTimeout(() => triggerPlay(c), i * step));
-});
-
-// Build Live Interactive State-Transition Showcase Strip
-const demoStrip = document.getElementById('stateDemoStrip');
-const sampleText = document.getElementById('demoSampleText');
-const demoDefs = [
-  { id: 'bold', labels: ['粗体', '已加粗'], onToggle: on => sampleText.classList.toggle('is-b', on) },
-  { id: 'italic', labels: ['斜体', '已斜体'], onToggle: on => sampleText.classList.toggle('is-i', on) },
-  { id: 'strikethrough', labels: ['删除线', '已划线'], onToggle: on => sampleText.classList.toggle('is-s', on) },
-  { sep: true },
-  { id: 'zen-focus', labels: ['禅模式', '禅模式 · 开'] },
-  { id: 'spotlight-writing', labels: ['聚光灯', '聚光灯 · 开'] },
-  { id: 'typewriter-mode', labels: ['打字机', '打字机 · 锁'] },
-  { sep: true },
-  { id: 'chevron-down', labels: ['已展开 ▾', '已收起 ▴'] },
-  { id: 'sidebar-toggle', labels: ['侧栏展开', '侧栏收起'] },
-  { id: 'layout-switch', labels: ['现代布局', '书架布局'] },
-  { id: 'split-view', labels: ['右窗焦点', '左窗焦点'] },
-  { id: 'lock-readonly', labels: ['已锁定', '已解锁'] },
-  { sep: true },
-  { id: 'theme-mode-toggle', labels: ['浅色 ☀', '深色 🌙'], syncMode: true, onToggle: on => { state.mode = on ? 'dark' : 'light'; applyTheme(); } },
-  { id: 'window-maximize', labels: ['最大化', '窗口化'] },
-  { id: 'window-close', labels: ['红叉关闭', '红叉关闭'], hoverOnly: true },
-];
-let themeDemoBtn = null;
-demoDefs.forEach(item => {
-  if (item.sep) {
-    const s = document.createElement('span'); s.className = 'demo-sep'; demoStrip.appendChild(s); return;
-  }
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'demo-btn tx-trigger' + (item.defaultActive ? ' is-active' : '');
-  const initActive = item.syncMode ? (state.mode === 'dark') : !!item.defaultActive;
-  if (initActive) btn.classList.add('is-active');
-  btn.innerHTML = makeSvg(item.id, 18) + '<span class="d-lbl">' + (initActive ? item.labels[1] : item.labels[0]) + '</span>';
-  if (item.syncMode) themeDemoBtn = { btn, item };
-  btn.addEventListener('mouseenter', () => {
-    triggerPlay(btn);
-  });
-  btn.addEventListener('click', () => {
-    if (item.hoverOnly) { triggerPlay(btn); return; }
-    const active = btn.classList.toggle('is-active');
-    btn.querySelector('.d-lbl').textContent = active ? item.labels[1] : item.labels[0];
-    if (item.onToggle) item.onToggle(active);
-  });
-  demoStrip.appendChild(btn);
-});
-// Keep sun/moon demo button in sync when top light/dark buttons are clicked
-const _origApply = applyTheme;
-applyTheme = function() {
-  _origApply();
-  if (themeDemoBtn) {
-    const isDark = state.mode === 'dark';
-    themeDemoBtn.btn.classList.toggle('is-active', isDark);
-    themeDemoBtn.btn.querySelector('.d-lbl').textContent = isDark ? themeDemoBtn.item.labels[1] : themeDemoBtn.item.labels[0];
-  }
-};
-
+buildWorkbench();
+gridRedrawStart = v2RedrawHooks.length;
 renderGrid();
+applyTheme();
 </script>
 </body>
 </html>

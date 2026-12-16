@@ -1,0 +1,433 @@
+{
+  "schema": "study-2",
+  "specVersion": "v2.0",
+  "grid": 24,
+  "gateMs": 0,
+  "sampleFps": 60,
+  "curve": {
+    "hold": "1-(1-t)^3",
+    "workspace": "(1-exp(-4.25*t))/(1-exp(-4.25))",
+    "return": "1-(1-t)^2.35",
+    "sequence": "linear phase",
+    "pulse": "impulse(x,t) in src/v2-art.mjs"
+  },
+  "hoverGain": {
+    "workspace-folder": 0.82,
+    "folder": 0.76,
+    "otherToggle": 0.54
+  },
+  "sampleTheme": "soft-ribbon/light",
+  "sampleStyle": "glass/flat",
+  "sequence": [
+    "HoverOff",
+    "HoverOn",
+    "Activate",
+    "Deactivate"
+  ],
+  "icons": [
+    {
+      "id": "workspace-folder",
+      "name": "工作区",
+      "title": "先开夹口，再见纸页",
+      "detail": "底边和页签固定。前片让开，亮纸从夹层露出。展开后，纸张进一步升起。",
+      "enter": 320,
+      "exit": 250,
+      "on": "展开",
+      "off": "合拢",
+      "type": "hold",
+      "old": [
+        280,
+        170
+      ],
+      "control": "dist/v2/reversible/workspace-folder.json",
+      "tracks": 4,
+      "frameCounts": [
+        36,
+        36,
+        21,
+        16
+      ],
+      "sample": "dist/v2/tracks/workspace-folder-glass.frames"
+    },
+    {
+      "id": "folder",
+      "name": "普通文件夹",
+      "title": "空夹口外翻",
+      "detail": "底部固定，整个夹口向右下翻。没有内页和折角，是否展开仍由目录树决定。",
+      "enter": 260,
+      "exit": 200,
+      "on": "展开",
+      "off": "合拢",
+      "type": "hold",
+      "old": [
+        190,
+        130
+      ],
+      "control": "dist/v2/reversible/folder.json",
+      "tracks": 4,
+      "frameCounts": [
+        29,
+        29,
+        17,
+        13
+      ],
+      "sample": "dist/v2/tracks/folder-glass.frames"
+    },
+    {
+      "id": "explorer",
+      "name": "资源管理器",
+      "title": "斜抽后页",
+      "detail": "前页稳住，后页一边上移一边略微转出。离开沿同一路径归叠。",
+      "enter": 255,
+      "exit": 188,
+      "type": "hold",
+      "old": [
+        220,
+        150
+      ],
+      "control": "dist/v2/reversible/explorer.json",
+      "tracks": 1,
+      "frameCounts": [
+        28
+      ],
+      "sample": "dist/v2/tracks/explorer-glass.frames"
+    },
+    {
+      "id": "layout-bookshelf",
+      "name": "书架",
+      "title": "斜册扶正",
+      "detail": "书脚落在原处，斜册扶正后，书脊上的短签才随之抬高。",
+      "enter": 270,
+      "exit": 205,
+      "type": "hold",
+      "old": [
+        245,
+        165
+      ],
+      "control": "dist/v2/reversible/layout-bookshelf.json",
+      "tracks": 1,
+      "frameCounts": [
+        30
+      ],
+      "sample": "dist/v2/tracks/layout-bookshelf-glass.frames"
+    },
+    {
+      "id": "search",
+      "name": "搜索",
+      "title": "镜片探查",
+      "detail": "握柄末端不动。先探出镜圈，再让短弧沿着镜缘转过一段。",
+      "enter": 215,
+      "exit": 170,
+      "type": "hold",
+      "old": [
+        185,
+        130
+      ],
+      "control": "dist/v2/reversible/search.json",
+      "tracks": 1,
+      "frameCounts": [
+        25
+      ],
+      "sample": "dist/v2/tracks/search-glass.frames"
+    },
+    {
+      "id": "command",
+      "name": "统一命令",
+      "title": "收拢再松开",
+      "detail": "四环内侧向心轻扣一次，自行回松。打开面板由入口选中条确认。",
+      "enter": 310,
+      "exit": 145,
+      "type": "pulse",
+      "old": [
+        170,
+        120
+      ],
+      "control": "dist/v2/reversible/command.json",
+      "tracks": 1,
+      "frameCounts": [
+        20
+      ],
+      "sample": "dist/v2/tracks/command-glass.frames"
+    },
+    {
+      "id": "blitz-bolt",
+      "name": "闪写",
+      "title": "折腰落笔",
+      "detail": "闪电先收腰，右下角从一点带出短横。离开时先收笔迹。",
+      "enter": 250,
+      "exit": 178,
+      "type": "hold",
+      "old": [
+        155,
+        115
+      ],
+      "control": "dist/v2/reversible/blitz-bolt.json",
+      "tracks": 1,
+      "frameCounts": [
+        27
+      ],
+      "sample": "dist/v2/tracks/blitz-bolt-glass.frames"
+    },
+    {
+      "id": "toolbox",
+      "name": "工具箱",
+      "title": "提把带盖",
+      "detail": "箱体固定。上盖带着提把提起，内沿被揭开，锁扣仍扣在上盖。",
+      "enter": 285,
+      "exit": 205,
+      "type": "hold",
+      "old": [
+        230,
+        160
+      ],
+      "control": "dist/v2/reversible/toolbox.json",
+      "tracks": 1,
+      "frameCounts": [
+        31
+      ],
+      "sample": "dist/v2/tracks/toolbox-glass.frames"
+    },
+    {
+      "id": "markdown-doc",
+      "name": "折纸文档",
+      "title": "展角露行",
+      "detail": "右上折角收小，短行随折角展开。文字基线和纸张底部对齐。",
+      "enter": 240,
+      "exit": 175,
+      "type": "hold",
+      "old": [
+        220,
+        145
+      ],
+      "control": "dist/v2/reversible/markdown-doc.json",
+      "tracks": 1,
+      "frameCounts": [
+        26
+      ],
+      "sample": "dist/v2/tracks/markdown-doc-glass.frames"
+    },
+    {
+      "id": "split-view",
+      "name": "左右分屏",
+      "title": "两栏让位",
+      "detail": "中缝先让出空间，右页跟随。只有确认分屏后才等宽并加实分隔线。",
+      "enter": 225,
+      "exit": 175,
+      "on": "分屏",
+      "off": "合并",
+      "type": "hold",
+      "old": [
+        210,
+        145
+      ],
+      "control": "dist/v2/reversible/split-view.json",
+      "tracks": 4,
+      "frameCounts": [
+        25,
+        25,
+        15,
+        12
+      ],
+      "sample": "dist/v2/tracks/split-view-glass.frames"
+    },
+    {
+      "id": "copy",
+      "name": "复制",
+      "title": "前后页分离",
+      "detail": "前页不动，后页从左上展开。复制成功要等应用回执。",
+      "enter": 220,
+      "exit": 166,
+      "type": "hold",
+      "old": [
+        205,
+        140
+      ],
+      "control": "dist/v2/reversible/copy.json",
+      "tracks": 1,
+      "frameCounts": [
+        25
+      ],
+      "sample": "dist/v2/tracks/copy-glass.frames"
+    },
+    {
+      "id": "task-checkbox",
+      "name": "任务列表",
+      "title": "沿笔顺打勾",
+      "detail": "悬停只翻起角尖。确认后才从短边起笔，沿长边写完。",
+      "enter": 210,
+      "exit": 154,
+      "on": "勾选",
+      "off": "取消勾选",
+      "type": "hold",
+      "old": [
+        200,
+        145
+      ],
+      "control": "dist/v2/reversible/task-checkbox.json",
+      "tracks": 4,
+      "frameCounts": [
+        23,
+        23,
+        14,
+        11
+      ],
+      "sample": "dist/v2/tracks/task-checkbox-glass.frames"
+    },
+    {
+      "id": "lock-readonly",
+      "name": "只读锁",
+      "title": "锁芯应手",
+      "detail": "悬停只让锁芯轻沉。解锁获准后锁梁才抬起，锁体固定。",
+      "enter": 238,
+      "exit": 174,
+      "on": "解锁",
+      "off": "锁定",
+      "type": "hold",
+      "old": [
+        235,
+        155
+      ],
+      "control": "dist/v2/reversible/lock-readonly.json",
+      "tracks": 4,
+      "frameCounts": [
+        26,
+        26,
+        16,
+        12
+      ],
+      "sample": "dist/v2/tracks/lock-readonly-glass.frames"
+    },
+    {
+      "id": "bell-notice",
+      "name": "通知",
+      "title": "铃舌晚半拍",
+      "detail": "吊点不动，铃身轻摆后停稳，铃舌稍后跟上。移出时不再响一次。",
+      "enter": 410,
+      "exit": 140,
+      "type": "pulse",
+      "old": [
+        255,
+        175
+      ],
+      "control": "dist/v2/reversible/bell-notice.json",
+      "tracks": 1,
+      "frameCounts": [
+        26
+      ],
+      "sample": "dist/v2/tracks/bell-notice-glass.frames"
+    },
+    {
+      "id": "settings",
+      "name": "设置",
+      "title": "齿圈转位",
+      "detail": "齿圈向前转过一个齿距，内轴不动。停住后不再循环。",
+      "enter": 312,
+      "exit": 235,
+      "type": "hold",
+      "old": [
+        210,
+        150
+      ],
+      "control": "dist/v2/reversible/settings.json",
+      "tracks": 1,
+      "frameCounts": [
+        34
+      ],
+      "sample": "dist/v2/tracks/settings-glass.frames"
+    },
+    {
+      "id": "theme-palette",
+      "name": "主题配色",
+      "title": "逐张展开",
+      "detail": "三张色样共用一个铆钉。背片打开后中片跟随，最前片保持竖直。",
+      "enter": 300,
+      "exit": 225,
+      "type": "hold",
+      "old": [
+        280,
+        175
+      ],
+      "control": "dist/v2/reversible/theme-palette.json",
+      "tracks": 1,
+      "frameCounts": [
+        33
+      ],
+      "sample": "dist/v2/tracks/theme-palette-glass.frames"
+    },
+    {
+      "id": "settings-editor",
+      "name": "编辑器设置",
+      "title": "落笔留下短线",
+      "detail": "笔尖先触纸，再从接触点向右带出短线。移开时先收线再抬笔。",
+      "enter": 276,
+      "exit": 200,
+      "type": "hold",
+      "control": "dist/v2/reversible/settings-editor.json",
+      "tracks": 1,
+      "frameCounts": [
+        30
+      ],
+      "sample": "dist/v2/tracks/settings-editor-glass.frames"
+    },
+    {
+      "id": "quote",
+      "name": "引用块",
+      "title": "双引号交错",
+      "detail": "外框固定。两枚引号前后起落一次，停留时已对齐。移开时波动顺序反转。",
+      "enter": 330,
+      "exit": 250,
+      "type": "sequence",
+      "control": "dist/v2/reversible/quote.json",
+      "tracks": 1,
+      "frameCounts": [
+        36
+      ],
+      "sample": "dist/v2/tracks/quote-glass.frames"
+    },
+    {
+      "id": "image",
+      "name": "插入图片",
+      "title": "山后升日",
+      "detail": "画框保持稳定，日轮从远山后升起，远峰稍向左移，前景山脊不动。",
+      "enter": 284,
+      "exit": 202,
+      "type": "hold",
+      "control": "dist/v2/reversible/image.json",
+      "tracks": 1,
+      "frameCounts": [
+        31
+      ],
+      "sample": "dist/v2/tracks/image-glass.frames"
+    },
+    {
+      "id": "keyboard",
+      "name": "快捷键",
+      "title": "键帽接力",
+      "detail": "上排键帽依次轻压，最后空格沉入槽中。移开倒序松开。",
+      "enter": 388,
+      "exit": 275,
+      "type": "sequence",
+      "control": "dist/v2/reversible/keyboard.json",
+      "tracks": 1,
+      "frameCounts": [
+        41
+      ],
+      "sample": "dist/v2/tracks/keyboard-glass.frames"
+    },
+    {
+      "id": "settings-logs",
+      "name": "应用日志",
+      "title": "归档微探与日志舒展",
+      "detail": "日志本外框与时间轴固定。后页日志卡微探出，首末条日志线轻展，不冒充未读红点。",
+      "enter": 270,
+      "exit": 195,
+      "type": "hold",
+      "control": "dist/v2/reversible/settings-logs.json",
+      "tracks": 1,
+      "frameCounts": [
+        29
+      ],
+      "sample": "dist/v2/tracks/settings-logs-glass.frames"
+    }
+  ]
+}

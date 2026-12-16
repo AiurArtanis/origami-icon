@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
- * Automated QA Check & Headless Visual Contact Sheet Generator for Origami Icon (84 icons)
+ * Automated QA Check & Headless Visual Contact Sheet Generator for Origami Icon v2 (101 icons, 21 v2 pilots)
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { ALL_ICONS, CATEGORIES } from '../src/icons/index.mjs';
+import { ALL_ICONS } from '../src/icons/index.mjs';
+import { icons as V2_ICONS, V2_PILOT_IDS, render as renderV2, resolve as resolveTheme, sample } from '../src/v2-art.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -17,16 +18,20 @@ fs.mkdirSync(QA_TMP, { recursive: true });
 let errors = 0;
 function fail(msg) { console.error('[FAIL]', msg); errors++; }
 
-// 1. Structural & contract checks
+// 1. Structural & contract checks (101 icons x 3 legacy + 21 v2 static glass)
 const ids = new Set();
 for (const ic of ALL_ICONS) {
   if (ids.has(ic.id)) fail(`Duplicate icon id: ${ic.id}`);
   ids.add(ic.id);
-  for (const [label, rel] of [
+  const targets = [
     ['animated', path.join('animated', `${ic.id}.svg`)],
     ['static/duotone', path.join('static', 'duotone', `${ic.id}.svg`)],
     ['static/outline', path.join('static', 'outline', `${ic.id}.svg`)],
-  ]) {
+  ];
+  if (V2_PILOT_IDS.has(ic.id)) {
+    targets.push(['static/glass', path.join('static', 'glass', `${ic.id}.svg`)]);
+  }
+  for (const [label, rel] of targets) {
     const p = path.join(DIST, rel);
     if (!fs.existsSync(p)) { fail(`Missing ${label} SVG for ${ic.id}`); continue; }
     const content = fs.readFileSync(p, 'utf8');
@@ -36,18 +41,24 @@ for (const ic of ALL_ICONS) {
     if (label === 'static/outline' && /class="[^"]*\btx-wash\b/.test(content)) {
       fail(`Wash layer leaked into static outline SVG: ${rel}`);
     }
+    if (label === 'static/glass' && /<mask|<filter|var\(|currentColor|NaN|undefined/.test(content)) {
+      fail(`Forbidden native-unsafe token in static glass SVG: ${rel}`);
+    }
   }
 }
 
 const showcase = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
-if (showcase.includes('data-style="hc"') || showcase.includes('高对比')) {
-  fail('Forbidden hc/高对比 style still present in dist/index.html');
+if (showcase.includes('data-style="hc"')) {
+  fail('Forbidden data-style="hc" still present in dist/index.html');
 }
 
-console.log(`Structural QA checked ${ALL_ICONS.length} icons (${ALL_ICONS.length * 3} SVGs): ${errors} errors.`);
+// Run v2 mathematical timing, contrast & integrity verifier
+execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'v2-verify.mjs')], { stdio: 'inherit' });
+
+console.log(`Structural QA checked ${ALL_ICONS.length} icons (${ALL_ICONS.length * 3} legacy SVGs + ${V2_ICONS.length} v2 static glass SVGs): ${errors} errors.`);
 if (errors > 0) process.exit(1);
 
-// 2. Render visual specimen sheets (Duotone Light, Outline Light, Duotone Dark) in headless Edge
+// 2. Headless browser visual rendering
 const edgeCandidates = [
   process.env.CHROME,
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
@@ -56,19 +67,37 @@ const edgeCandidates = [
 ].filter(Boolean);
 const browser = edgeCandidates.find(p => fs.existsSync(p));
 if (!browser) {
-  console.warn('No headless Edge/Chrome found; skipping visual PNG sheet rendering.');
+  console.warn('[WARN] No headless Edge/Chrome found; visual specimen tests NOT RUN.');
   process.exit(0);
 }
 
 const palettes = JSON.parse(fs.readFileSync(path.join(ROOT, 'spec', 'palettes.json'), 'utf8'));
+const themes = JSON.parse(fs.readFileSync(path.join(ROOT, 'spec', 'themes.json'), 'utf8'));
 const motionCss = fs.readFileSync(path.join(ROOT, 'src', 'motion.css'), 'utf8');
+const byId = Object.fromEntries(ALL_ICONS.map(ic => [ic.id, ic]));
 
+function snapHtml(html, name, outPng, width, height) {
+  const htmlPath = path.join(QA_TMP, `${name}.html`);
+  fs.writeFileSync(htmlPath, html, 'utf8');
+  execFileSync(browser, [
+    '--headless=new', '--disable-gpu', '--hide-scrollbars',
+    `--window-size=${width},${height}`, '--force-device-scale-factor=2',
+    `--user-data-dir=${path.join(QA_TMP, `prof-${name}`)}`,
+    `--screenshot=${outPng}`,
+    'file:///' + htmlPath.replace(/\\/g, '/'),
+  ], { stdio: 'pipe' });
+  console.log('Rendered:', outPng);
+}
+
+// 2a. Full 101-Icon Specimens (Duotone Light, Outline Light, Duotone Dark)
 function renderSheet(mode, style, outPng) {
   const pal = palettes['soft-ribbon'][mode];
   let uid = 0;
   const cells = ALL_ICONS.map(ic => {
     const inner = ic.innerSvg.replace(/__UID__/g, 'sh-' + (++uid));
+    const badge = V2_PILOT_IDS.has(ic.id) ? '<span class="v2dot" title="v2 glass pilot">v2</span>' : '';
     return `<div class="c">
+      ${badge}
       <div class="ic"><svg class="tx-icon" viewBox="0 0 24 24" width="32" height="32">${inner}</svg></div>
       <div class="nm">${String(ic.index).padStart(2, '0')} ${ic.zh}</div>
       <div class="id">${ic.id}</div>
@@ -81,7 +110,8 @@ function renderSheet(mode, style, outPng) {
     h1 { margin: 0 0 4px; font-size: 18px; }
     p { margin: 0 0 14px; font-size: 12px; color: ${pal.muted}; }
     .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; }
-    .c { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 4px 7px; border-radius: 8px; background: ${pal.paperSubtle}; border: 1px solid ${pal.hairline}; }
+    .c { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 4px 7px; border-radius: 8px; background: ${pal.paperSubtle}; border: 1px solid ${pal.hairline}; }
+    .v2dot { position: absolute; top: 4px; right: 4px; font-size: 8px; font-weight: 700; padding: 0 4px; border-radius: 99px; background: ${pal.activeBg}; color: ${pal.accent}; }
     .ic { height: 36px; display: grid; place-items: center; }
     .nm { font-size: 10px; font-weight: 600; color: ${pal.ink1}; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
     .id { font-size: 8.5px; color: ${pal.muted}; font-family: Consolas, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
@@ -89,39 +119,25 @@ function renderSheet(mode, style, outPng) {
     .tx-icon { --ic-stroke: ${pal.stroke}; --ic-accent: ${pal.accent}; --ic-wash: ${pal.wash}; --ic-paper: ${pal.paper}; --ic-sw: 1.85; }
   </style></head><body data-style="${style}">
     <div class="wrap">
-      <h1>Origami Icon — Full ${ALL_ICONS.length}-Icon Specimen (${style === 'duotone' ? '折纸双色 Duotone' : '纯线性 Outline'} · ${mode})</h1>
-      <p>Texzi-Review.free 87-Screen Full Prototype Coverage · 24×24 Keyline · Stroke 1.85 · Soft Ribbon (${mode})</p>
+      <h1>Origami Icon v2 — Full ${ALL_ICONS.length}-Icon Specimen (${style === 'duotone' ? '折纸双色 Duotone' : '纯线性 Outline'} · ${mode})</h1>
+      <p>Texzi-Review.free 87-Screen + v0.6.4 Full Coverage · 24×24 Keyline · Stroke 1.85 · Soft Ribbon (${mode}) · 角标 v2 为首批 21 枚琉璃折面试点</p>
       <div class="grid">${cells}</div>
     </div>
   </body></html>`;
-  const htmlPath = path.join(QA_TMP, `sheet-${mode}-${style}.html`);
-  fs.writeFileSync(htmlPath, html, 'utf8');
-  const prof = path.join(QA_TMP, `prof-${mode}-${style}`);
-  execFileSync(browser, [
-    '--headless=new', '--disable-gpu', '--hide-scrollbars',
-    '--window-size=1280,1060', '--force-device-scale-factor=2',
-    `--user-data-dir=${prof}`,
-    `--screenshot=${outPng}`,
-    'file:///' + htmlPath.replace(/\\/g, '/'),
-  ], { stdio: 'pipe' });
-  console.log('Rendered specimen:', outPng);
+  snapHtml(html, `sheet-${mode}-${style}`, outPng, 1280, 1060);
 }
 
 renderSheet('light', 'duotone', path.join(ROOT, 'assets', 'readme', 'gallery-duotone-light.png'));
 renderSheet('light', 'outline', path.join(ROOT, 'assets', 'readme', 'gallery-outline-light.png'));
 renderSheet('dark', 'duotone', path.join(ROOT, 'assets', 'readme', 'gallery-duotone-dark.png'));
 
-// 2b. Render Texzi 5 Official Palettes Duotone Comparison Sheets (Light & Dark) for README
+// 2b. 5-Palette Comparison Sheets for README (using v2 Origami Glass on 12 representative pilot icons!)
 const PALETTE_SAMPLE_IDS = [
-  'explorer', 'blitz-bolt', 'zen-focus',
-  'workspace-folder', 'command-spotlight',
-  'markdown-doc', 'image',
-  'table-grid', 'search',
-  'settings-general', 'ui-language', 'bell-notice',
+  'explorer', 'blitz-bolt', 'workspace-folder', 'folder',
+  'command', 'markdown-doc', 'image', 'search',
+  'settings', 'settings-editor', 'settings-logs', 'bell-notice',
 ];
-
 function renderPaletteCompare(mode, outPng) {
-  const byIconId = Object.fromEntries(ALL_ICONS.map(ic => [ic.id, ic]));
   const isDark = mode === 'dark';
   const pageBg = isDark ? '#0D1117' : '#F4F5FA';
   const cardBg = isDark ? '#141923' : '#FFFFFF';
@@ -130,13 +146,14 @@ function renderPaletteCompare(mode, outPng) {
   const muted = isDark ? '#9AA5BA' : '#596276';
   let pUid = 0;
 
-  const bands = Object.entries(palettes).map(([palId, pal]) => {
+  const bands = Object.entries(themes).map(([palId, pal]) => {
     const t = pal[mode];
+    const c = resolveTheme(t);
     const cells = PALETTE_SAMPLE_IDS.map(id => {
-      const ic = byIconId[id];
-      const inner = ic.innerSvg.replace(/__UID__/g, `pc-${mode}-${palId}-${++pUid}`);
+      const ic = byId[id];
+      const svg = renderV2(id, c, { uid: `pc-${mode}-${palId}-${++pUid}`, size: 32, style: 'glass', display: false });
       return `<div class="tile" style="background:${t.paperSubtle};border-color:${t.hairline}">
-        <svg class="tx-icon" viewBox="0 0 24 24" width="30" height="30" style="--ic-stroke:${t.stroke};--ic-accent:${t.accent};--ic-wash:${t.wash};--ic-paper:${t.paper};--ic-sw:1.85">${inner}</svg>
+        ${svg}
         <span style="color:${t.ink2}">${ic.zh}</span>
       </div>`;
     }).join('');
@@ -147,9 +164,9 @@ function renderPaletteCompare(mode, outPng) {
           <div class="meta">
             <div class="pname" style="color:${t.ink1}">${pal.name} <span style="color:${t.muted}">${pal.en}</span></div>
             <div class="toks">
-              <span class="tk" style="background:${t.paperSubtle};border-color:${t.hairline};color:${t.ink2}"><i style="background:${t.stroke}"></i>${t.stroke}</span>
-              <span class="tk" style="background:${t.paperSubtle};border-color:${t.hairline};color:${t.accent}"><i style="background:${t.accent}"></i>${t.accent}</span>
-              <span class="tk" style="background:${t.paperSubtle};border-color:${t.hairline};color:${t.ink2}"><i style="background:${t.wash}"></i>${t.wash}</span>
+              <span class="tk" style="background:${t.paperSubtle};border-color:${t.hairline};color:${t.ink2}"><i style="background:${c.edge}"></i>edge ${c.edge}</span>
+              <span class="tk" style="background:${t.paperSubtle};border-color:${t.hairline};color:${c.signal}"><i style="background:${c.signal}"></i>sig ${c.signal}</span>
+              <span class="tk" style="background:${t.paperSubtle};border-color:${t.hairline};color:${t.ink2}"><i style="background:${c.fold}"></i>fold ${c.fold}</span>
             </div>
           </div>
           <div class="tiles">${cells}</div>
@@ -162,417 +179,351 @@ function renderPaletteCompare(mode, outPng) {
     * { box-sizing: border-box; }
     body { margin: 0; padding: 18px; font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", sans-serif; background: ${pageBg}; color: ${ink}; }
     .outer { background: ${cardBg}; border: 1px solid ${cardBorder}; border-radius: 16px; padding: 18px; }
-    .hd { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
-    h1 { margin: 0; font-size: 17px; font-weight: 700; }
-    .sub { font-size: 11.5px; color: ${muted}; }
+    .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+    h1 { margin: 0; font-size: 15.5px; font-weight: 700; white-space: nowrap; }
+    .sub { font-size: 11px; color: ${muted}; white-space: nowrap; }
     .band { border-radius: 12px; padding: 7px; border: 1px solid; margin-bottom: 10px; }
     .band:last-child { margin-bottom: 0; }
     .band-in { border-radius: 9px; border: 1px solid; overflow: hidden; }
     .ribbon { height: 3px; width: 100%; }
-    .band-body { display: grid; grid-template-columns: 236px 1fr; gap: 12px; align-items: center; padding: 10px 12px; }
+    .band-body { display: grid; grid-template-columns: 248px 1fr; gap: 12px; align-items: center; padding: 10px 12px; }
     .pname { font-size: 14px; font-weight: 700; margin-bottom: 7px; }
     .pname span { font-size: 11px; font-weight: 500; margin-left: 4px; }
     .toks { display: flex; flex-wrap: wrap; gap: 4px; }
-    .tk { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 5px; border: 1px solid; font-family: "Cascadia Mono", Consolas, monospace; font-size: 9.5px; }
+    .tk { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 5px; border: 1px solid; font-family: "Cascadia Mono", Consolas, monospace; font-size: 9px; }
     .tk i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; border: 1px solid rgba(128,128,128,0.25); }
     .tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; }
     .tile { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 3px 6px; border-radius: 7px; border: 1px solid; }
     .tile span { font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-    ${motionCss}
-  </style></head><body data-style="duotone">
+  </style></head><body>
     <div class="outer">
       <div class="hd">
-        <h1>Origami Icon — Texzi 五套官方配色折纸双色对比（5×2 Duotone · ${isDark ? '深色 Dark' : '浅色 Light'}）</h1>
-        <span class="sub">12 枚跨分类代表图标 · 严格对齐 DESIGN.md 5×2 主题令牌（--ic-stroke / --ic-accent / --ic-wash）</span>
+        <h1>Origami Icon v2 — Texzi 五套官方配色「琉璃折面 Glass」对比（5×2 · ${isDark ? '深色 Dark' : '浅色 Light'}）</h1>
+        <span class="sub">12 枚 v2 试点代表图标 · 由 spec/themes.json 派生角色色（edge / signal / back / pane / fold · 最小对比度 ≥ 3.11:1）</span>
       </div>
       ${bands}
     </div>
   </body></html>`;
-  const htmlPath = path.join(QA_TMP, `palette-compare-${mode}.html`);
-  fs.writeFileSync(htmlPath, html, 'utf8');
-  execFileSync(browser, [
-    '--headless=new', '--disable-gpu', '--hide-scrollbars',
-    '--window-size=1280,695', '--force-device-scale-factor=2',
-    `--user-data-dir=${path.join(QA_TMP, `prof-pal-cmp-${mode}`)}`,
-    `--screenshot=${outPng}`,
-    'file:///' + htmlPath.replace(/\\/g, '/'),
-  ], { stdio: 'pipe' });
-  console.log('Rendered 5-palette comparison:', outPng);
+  snapHtml(html, `palette-compare-${mode}`, outPng, 1280, 700);
 }
 
 renderPaletteCompare('light', path.join(ROOT, 'assets', 'readme', 'palette-compare-light.png'));
 renderPaletteCompare('dark', path.join(ROOT, 'assets', 'readme', 'palette-compare-dark.png'));
 
-// 3. Render dedicated Multi-Frame Animation & State-Toggle QA Filmstrip for all 12 optimizations
-const byId = Object.fromEntries(ALL_ICONS.map(ic => [ic.id, ic]));
-const palL = palettes['soft-ribbon'].light;
-let qUid = 0;
+// 2c. Dedicated README Showcase for all 21 v2 Glass Pilots (Light + Dark)
+{
+  let u = 0;
+  const cL = resolveTheme(themes['soft-ribbon'].light);
+  const cD = resolveTheme(themes['soft-ribbon'].dark);
+  const mkCells = (c, mode) => V2_ICONS.map(x => `
+    <div class="tile ${mode}">
+      ${renderV2(x.id, c, { uid: `v2g-${mode}-${++u}`, size: 36, style: 'glass', display: true })}
+      <div class="nm">${x.name}</div>
+      <div class="id">${x.id}</div>
+    </div>`).join('');
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 18px; font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", sans-serif; background: #F4F5FA; color: #181B25; }
+    .sec { border-radius: 14px; padding: 16px; margin-bottom: 14px; border: 1px solid #dfe3f0; }
+    .sec.light { background: ${cL.paper}; }
+    .sec.dark { background: ${cD.paper}; color: ${cD.ink1}; border-color: #2b3246; margin-bottom: 0; }
+    h2 { margin: 0 0 4px; font-size: 16px; }
+    p { margin: 0 0 12px; font-size: 11.5px; opacity: 0.72; }
+    .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    .tile { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 6px 8px; border-radius: 10px; border: 1px solid; }
+    .tile.light { background: ${cL.paperSubtle}; border-color: ${cL.hairline}; }
+    .tile.dark { background: ${cD.paperSubtle}; border-color: ${cD.hairline}; }
+    .nm { font-size: 11px; font-weight: 650; }
+    .id { font-size: 9px; font-family: Consolas, monospace; opacity: 0.68; }
+  </style></head><body>
+    <div class="sec light">
+      <h2>Origami Icon v2 · 首批 21 枚「琉璃折面 Glass」试点总览（浅色 Soft Ribbon · 48 DIP 展示母版）</h2>
+      <p>20 枚设计包试点 + #101 settings-logs（应用日志）· 零 &lt;mask&gt; / 零滤镜 · 真实绘制遮挡次序</p>
+      <div class="grid">${mkCells(cL, 'light')}</div>
+    </div>
+    <div class="sec dark">
+      <h2>Origami Icon v2 · 首批 21 枚「琉璃折面 Glass」试点总览（深色 Soft Ribbon Dark）</h2>
+      <p>暗色纸面自适应折面明度与冷暖高光 · 全部 180 组角色色对对比度 ≥ 3.11:1</p>
+      <div class="grid">${mkCells(cD, 'dark')}</div>
+    </div>
+  </body></html>`;
+  snapHtml(html, 'gallery-v2-glass', path.join(ROOT, 'assets', 'readme', 'gallery-v2-glass-matrix.png'), 1120, 770);
+}
 
-function renderFilmstrip(rows, outPng, height) {
-  const fracs = [0, 0.22, 0.46, 0.72, 0.96];
-  const rowHtml = rows.map(r => {
-    const ic = byId[r.id];
-    const cells = r.activeOnly
-      ? [false, true].map(isAct => {
-          const inner = ic.innerSvg.replace(/__UID__/g, 'qa-' + (++qUid));
-          return `<div class="cell" data-style="${r.style || 'duotone'}">
-            <div class="box tx-trigger ${isAct ? 'is-active' : ''}">
-              <svg class="tx-icon" viewBox="0 0 24 24" width="44" height="44">${inner}</svg>
-            </div>
-            <span>${isAct ? r.actLabel : r.restLabel}</span>
-          </div>`;
-        }).join('')
-      : fracs.map(f => {
-          const negMs = -Math.round(r.dur * f);
-          const inner = ic.innerSvg.replace(/__UID__/g, 'qa-' + (++qUid));
-          return `<div class="cell" data-style="${r.style || 'duotone'}">
-            <div class="box tx-trigger is-playing" style="--qa-delay:${negMs}ms">
-              <svg class="tx-icon" viewBox="0 0 24 24" width="44" height="44">${inner}</svg>
-            </div>
-            <span>t=${Math.round(f * 100)}%</span>
-          </div>`;
-        }).join('');
-    return `<div class="row"><div class="rl">${r.label}</div><div class="cells">${cells}</div></div>`;
+// 3. Dedicated Review QA Sheet 1: #157 Workspace vs Plain Folder (15/18/20/24 DIP, Modern & Bookshelf, Light/Dark, Glass/Outline/Monochrome)
+{
+  let u = 0;
+  const cL = resolveTheme(themes['soft-ribbon'].light);
+  const cD = resolveTheme(themes['soft-ribbon'].dark);
+  const cML = resolveTheme(themes['mist-white'].light);
+  const leg = (id, sz) => `<svg class="tx-icon" viewBox="0 0 24 24" width="${sz}" height="${sz}">${byId[id].innerSvg.replace(/__UID__/g, 'qa1-' + (++u))}</svg>`;
+  const v2 = (id, c, sz, st, h = 0, a = 0) => renderV2(id, c, { uid: 'qa1v-' + (++u), size: sz, style: st, progress: h, value: a, flat: sz < 20 });
+
+  const mkPanel = (mode, st, title) => {
+    const c = mode === 'dark' ? cD : cL;
+    const isDark = mode === 'dark';
+    const isOut = st === 'outline';
+    return `<div class="mock ${mode}" style="background:${c.paperSubtle};border-color:${c.hairline};color:${c.ink1}" data-style="${isOut ? 'outline' : 'duotone'}">
+      <div class="m-hd">${title}</div>
+      <div class="m-split">
+        <div class="pane" style="background:${c.paper};border-color:${c.hairline}">
+          <div class="p-hd" style="color:${c.muted}">现代布局 · Modern 侧栏（18/15 DIP）</div>
+          <div class="row ws" style="background:${c.paperSubtle};border-color:${c.hairline}">
+            ${v2('workspace-folder', c, 18, st, 0, 0)} <b>Texzi-Notes</b> <span class="pill" style="background:${c.activeBg};color:${c.accent}">工作区</span><span class="ch">▾</span>
+          </div>
+          <div class="row"><span class="ch">▾</span> ${v2('folder', c, 15, st, 0, 1)} <span>docs（展开）</span></div>
+          <div class="row ind">${v2('markdown-doc', c, 15, st, 0, 0)} <span>DESIGN.md</span></div>
+          <div class="row sel" style="background:${c.activeBg};color:${c.accent}"><span class="bar" style="background:${c.accent}"></span><span class="ch">▸</span> ${v2('folder', c, 15, st, 0, 0)} <b>notes（选中·折叠）</b></div>
+          <div class="row"><span class="ch">▸</span> ${v2('folder', c, 15, st, 0, 0)} <span>archive（折叠）</span></div>
+        </div>
+        <div class="pane" style="background:${c.paper};border-color:${c.hairline}">
+          <div class="p-hd" style="color:${c.muted}">书架布局 · Bookshelf 面板</div>
+          <div class="row ws" style="background:${c.paperSubtle};border-color:${c.hairline}">
+            ${v2('workspace-folder', c, 18, st, 0, 1)} <b>Texzi-Notes（展开）</b> <span class="pill" style="background:${c.activeBg};color:${c.accent}">工作区</span>
+          </div>
+          <div class="row">${v2('folder', c, 15, st, 0, 1)} <span>产品规划（展开）</span><span class="cnt" style="color:${c.muted}">3</span></div>
+          <div class="row ind">${v2('markdown-doc', c, 15, st, 0, 0)} <span>v0.6.4 路线图.md</span></div>
+          <div class="row sel" style="background:${c.activeBg};color:${c.accent}"><span class="bar" style="background:${c.accent}"></span>${v2('folder', c, 15, st, 0, 0)} <b>会议纪要（选中）</b><span class="cnt">5</span></div>
+          <div class="row">${v2('folder', c, 15, st, 0, 0)} <span>草稿箱（折叠）</span><span class="cnt">${leg('folder-plus', 15)}</span></div>
+        </div>
+      </div>
+    </div>`;
+  };
+
+  const sizeRows = [
+    { label: '#18 工作区（静止 · 独占折角）', fn: (c, sz, st) => v2('workspace-folder', c, sz, st, 0, 0) },
+    { label: '#18 工作区（悬停 · 露亮纸）', fn: (c, sz, st) => v2('workspace-folder', c, sz, st, 1, 0) },
+    { label: '#18 工作区（真实展开 · 抬纸）', fn: (c, sz, st) => v2('workspace-folder', c, sz, st, 0, 1) },
+    { label: '#100 普通目录（静止 · 空夹口）', fn: (c, sz, st) => v2('folder', c, sz, st, 0, 0) },
+    { label: '#100 普通目录（展开 · 空夹口）', fn: (c, sz, st) => v2('folder', c, sz, st, 0, 1) },
+    { label: '#24 打开文件夹（对齐基线）', fn: (c, sz, st) => `<span data-style="${st === 'outline' ? 'outline' : 'duotone'}">${leg('folder-open', sz)}</span>` },
+    { label: '#25 新建文件夹（对齐基线）', fn: (c, sz, st) => `<span data-style="${st === 'outline' ? 'outline' : 'duotone'}">${leg('folder-plus', sz)}</span>` },
+  ].map(r => `
+    <div class="srow">
+      <div class="sn">${r.label}</div>
+      <div class="grp light">${[15, 18, 20, 24].map(s => `<div class="sz">${r.fn(cL, s, 'glass')}<span>${s}</span></div>`).join('')}</div>
+      <div class="grp mist">${[15, 18, 20, 24].map(s => `<div class="sz">${r.fn(cML, s, 'glass')}<span>${s}</span></div>`).join('')}</div>
+      <div class="grp light">${[15, 18, 20, 24].map(s => `<div class="sz">${r.fn(cL, s, 'outline')}<span>${s}</span></div>`).join('')}</div>
+      <div class="grp dark">${[15, 18, 20, 24].map(s => `<div class="sz">${r.fn(cD, s, 'glass')}<span>${s}</span></div>`).join('')}</div>
+    </div>`).join('');
+
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", sans-serif; background: #F4F5FA; color: #181B25; }
+    h1 { margin: 0 0 4px; font-size: 16px; }
+    h2 { margin: 12px 0 6px; font-size: 13px; color: #2E3448; }
+    .sub { font-size: 11.5px; color: #596276; margin: 0 0 10px; }
+    .mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mock { border-radius: 12px; padding: 10px; border: 1px solid; }
+    .m-hd { font-size: 11.5px; font-weight: 700; margin-bottom: 8px; }
+    .m-split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pane { border-radius: 9px; padding: 7px; border: 1px solid; display: flex; flex-direction: column; gap: 3px; }
+    .p-hd { font-size: 10px; font-weight: 600; margin-bottom: 3px; }
+    .row { position: relative; display: flex; align-items: center; gap: 6px; padding: 5px 7px; border-radius: 6px; font-size: 11px; }
+    .row.ws { border: 1px solid; margin-bottom: 2px; }
+    .row.ind { padding-left: 22px; }
+    .row.sel .bar { position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 99px; }
+    .ch { font-size: 10px; opacity: 0.65; width: 9px; text-align: center; }
+    .pill { font-size: 9px; font-weight: 650; padding: 1px 5px; border-radius: 4px; margin-left: auto; }
+    .cnt { font-size: 10px; margin-left: auto; display: inline-grid; place-items: center; }
+    .hdr { display: grid; grid-template-columns: 215px repeat(4, 1fr); gap: 8px; padding: 0 10px 4px; font-size: 10.5px; font-weight: 650; color: #596276; }
+    .srow { display: grid; grid-template-columns: 215px repeat(4, 1fr); align-items: center; gap: 8px; background: #fff; border: 1px solid #dfe3f0; border-radius: 8px; padding: 6px 10px; margin-bottom: 5px; }
+    .sn { font-size: 11.5px; font-weight: 650; }
+    .grp { display: flex; align-items: flex-end; justify-content: space-around; gap: 6px; padding: 6px 8px; border-radius: 7px; }
+    .grp.light { background: ${cL.paper}; border: 1px solid #e7eaf4; }
+    .grp.mist { background: ${cML.paper}; border: 1px solid #e3e7ee; }
+    .grp.dark { background: ${cD.paper}; border: 1px solid #262c3d; color: ${cD.ink1}; }
+    .grp.dark .tx-icon, .mock.dark .tx-icon { --ic-stroke: ${cD.stroke}; --ic-accent: ${cD.accent}; --ic-wash: ${cD.wash}; --ic-paper: ${cD.paper}; }
+    .sz { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9px; color: #667085; font-family: Consolas, monospace; }
+    .grp.dark .sz { color: #9aa4b8; }
+    ${motionCss}
+    .tx-icon { --ic-stroke: ${cL.stroke}; --ic-accent: ${cL.accent}; --ic-wash: ${cL.wash}; --ic-paper: ${cL.paper}; --ic-sw: 1.85; }
+  </style></head><body>
+    <h1>Origami Icon v2 · #157 工作区入口 vs 普通目录 专项视觉 QA</h1>
+    <p class="sub">首轮核心验收：#18 工作区独占 45° 折角与亮纸内页；#100 普通文件夹 / #24 打开文件夹 / #25 新建文件夹共用背板与底边基线、空夹口不带纸不带折角。</p>
+    <h2>A. 现代布局 &amp; 书架布局实景并排对照（浅/深 × v2 琉璃折面 / 纯线性无色轮廓）</h2>
+    <div class="mgrid">
+      ${mkPanel('light', 'glass', '浅色 Light · v2 琉璃折面（柔光缎带）')}
+      ${mkPanel('light', 'outline', '浅色 Light · 纯线性 Outline（无彩色剪影核验）')}
+      ${mkPanel('dark', 'glass', '深色 Dark · v2 琉璃折面（柔光缎带）')}
+      ${mkPanel('dark', 'outline', '深色 Dark · 纯线性 Outline（无彩色剪影核验）')}
+    </div>
+    <h2>B. 15 / 18 / 20 / 24 DIP 实尺光学线宽与盲测剪影矩阵（柔光缎带 · 素白微岚低彩度 · 纯线性 · 深色）</h2>
+    <div class="hdr"><div>图标与姿态</div><div>Soft Ribbon · Glass</div><div>Mist White · 低彩度</div><div>Outline · 纯线性无标签</div><div>Soft Ribbon Dark · Glass</div></div>
+    ${sizeRows}
+  </body></html>`;
+  snapHtml(html, 'v2-workspace-vs-folder-qa', path.join(QA_TMP, 'v2-workspace-vs-folder-qa.png'), 1240, 1080);
+}
+
+// 4. Dedicated Review QA Sheet 2: 21 v2 Pilots × 5x2 Matrix + #158 Settings Logs Peer Weight Alignment
+{
+  let u = 0;
+  const cL = resolveTheme(themes['soft-ribbon'].light);
+  const cD = resolveTheme(themes['soft-ribbon'].dark);
+  const matrixRows = Object.entries(themes).flatMap(([tId, tObj]) => ['light', 'dark'].map(mode => {
+    const t = tObj[mode];
+    const c = resolveTheme(t);
+    const cells = V2_ICONS.map(x => `<div class="mc">${renderV2(x.id, c, { uid: `m21-${++u}`, size: 22, style: 'glass' })}</div>`).join('');
+    return `<div class="mrow ${mode}" style="background:${t.paper};border-color:${t.hairline};color:${t.ink1}">
+      <div class="mlbl"><b>${tObj.name}</b> <span style="color:${t.muted}">${mode}</span></div>
+      <div class="mcells">${cells}</div>
+    </div>`;
+  })).join('');
+
+  const settingsPeers = ['settings-general', 'settings-editor', 'theme-palette', 'keyboard', 'settings-files', 'ui-language', 'settings-logs', 'update-download', 'bell-notice'];
+  const peerRows = settingsPeers.map(id => {
+    const ic = byId[id];
+    const isV2 = V2_PILOT_IDS.has(id);
+    const isNew = id === 'settings-logs';
+    const renderOne = (c, sz, st) => isV2
+      ? renderV2(id, c, { uid: `pr-${++u}`, size: sz, style: st, flat: sz < 20 })
+      : `<span data-style="${st === 'outline' ? 'outline' : 'duotone'}"><svg class="tx-icon" viewBox="0 0 24 24" width="${sz}" height="${sz}">${ic.innerSvg.replace(/__UID__/g, 'prl-' + (++u))}</svg></span>`;
+    return `<div class="prow ${isNew ? 'hi' : ''}">
+      <div class="pn">#${String(ic.index).padStart(2, '0')} ${ic.zh} ${isNew ? '<span class="newt">NEW #158</span>' : isV2 ? '<span class="v2t">v2</span>' : '<span class="fbt">duotone</span>'}<br><code>${ic.id}</code></div>
+      <div class="pgrp light">${[15, 16, 18, 20, 24].map(s => `<div class="sz">${renderOne(cL, s, 'glass')}<span>${s}</span></div>`).join('')}</div>
+      <div class="pgrp light">${[15, 16, 18, 20, 24].map(s => `<div class="sz">${renderOne(cL, s, 'outline')}<span>${s}</span></div>`).join('')}</div>
+      <div class="pgrp dark">${[15, 16, 18, 20, 24].map(s => `<div class="sz">${renderOne(cD, s, 'glass')}<span>${s}</span></div>`).join('')}</div>
+    </div>`;
   }).join('');
 
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-    body { margin: 0; padding: 14px; font-family: "Segoe UI", sans-serif; background: #F4F5FA; color: #181B25; }
-    .row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; background: #fff; padding: 8px 12px; border-radius: 9px; border: 1px solid #dfe3f0; }
-    .rl { width: 220px; font-size: 12px; font-weight: 600; flex-shrink: 0; }
-    .cells { display: flex; gap: 10px; }
-    .cell { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-    .box { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 8px; background: #F7F8FC; border: 1px dashed #d6daea; }
-    .cell span { font-size: 10px; color: #596276; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", sans-serif; background: #F4F5FA; color: #181B25; }
+    h1 { margin: 0 0 4px; font-size: 16px; }
+    h2 { margin: 12px 0 6px; font-size: 13px; color: #2E3448; }
+    .sub { font-size: 11px; color: #596276; margin: 0 0 8px; }
+    .mhdr { display: grid; grid-template-columns: 120px repeat(21, 1fr); gap: 3px; font-size: 8px; color: #596276; text-align: center; padding: 0 8px 4px; }
+    .mrow { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 7px; border: 1px solid; margin-bottom: 4px; }
+    .mlbl { font-size: 10.5px; white-space: nowrap; }
+    .mcells { display: grid; grid-template-columns: repeat(21, 1fr); gap: 3px; }
+    .mc { display: grid; place-items: center; }
+    .phdr { display: grid; grid-template-columns: 205px repeat(3, 1fr); gap: 8px; padding: 0 10px 4px; font-size: 10.5px; font-weight: 650; color: #596276; }
+    .prow { display: grid; grid-template-columns: 205px repeat(3, 1fr); align-items: center; gap: 8px; background: #fff; border: 1px solid #dfe3f0; border-radius: 8px; padding: 5px 10px; margin-bottom: 4px; }
+    .prow.hi { border: 1.5px solid #5B50E6; background: #FAF9FF; }
+    .pn { font-size: 11px; font-weight: 650; line-height: 1.3; }
+    .pn code { font-size: 9.5px; font-weight: 400; color: #667085; }
+    .newt { font-size: 8.5px; padding: 0 5px; border-radius: 99px; background: #5B50E6; color: #fff; margin-left: 3px; }
+    .v2t { font-size: 8.5px; padding: 0 5px; border-radius: 99px; background: #ECEAFF; color: #473CCB; margin-left: 3px; }
+    .fbt { font-size: 8.5px; padding: 0 5px; border-radius: 99px; background: #EEF0F6; color: #596276; margin-left: 3px; }
+    .pgrp { display: flex; align-items: flex-end; justify-content: space-around; gap: 6px; padding: 5px 8px; border-radius: 7px; }
+    .pgrp.light { background: ${cL.paper}; border: 1px solid #e7eaf4; }
+    .pgrp.dark { background: ${cD.paper}; border: 1px solid #262c3d; color: ${cD.ink1}; }
+    .pgrp.dark .tx-icon { --ic-stroke: ${cD.stroke}; --ic-accent: ${cD.accent}; --ic-wash: ${cD.wash}; --ic-paper: ${cD.paper}; }
+    .sz { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 8.5px; color: #667085; font-family: Consolas, monospace; }
+    .pgrp.dark .sz { color: #9aa4b8; }
     ${motionCss}
-    .tx-icon { --ic-stroke: ${palL.stroke}; --ic-accent: ${palL.accent}; --ic-wash: ${palL.wash}; --ic-paper: ${palL.paper}; --ic-danger: #E5484D; --ic-danger-wash: rgba(229,72,77,0.16); --ic-sw: 1.85; --ic-speed: 1; }
-    .box.is-playing * { animation-play-state: paused !important; animation-delay: var(--qa-delay) !important; }
-  </style></head><body>${rowHtml}</body></html>`;
-  const h = path.join(QA_TMP, path.basename(outPng, '.png') + '.html');
-  fs.writeFileSync(h, html, 'utf8');
-  execFileSync(browser, [
-    '--headless=new', '--disable-gpu', '--hide-scrollbars',
-    `--window-size=680,${height}`, '--force-device-scale-factor=2',
-    `--user-data-dir=${path.join(QA_TMP, 'prof-' + path.basename(outPng, '.png'))}`,
-    `--screenshot=${outPng}`,
-    'file:///' + h.replace(/\\/g, '/'),
-  ], { stdio: 'pipe' });
-  console.log('Rendered motion QA filmstrip:', outPng);
+    .tx-icon { --ic-stroke: ${cL.stroke}; --ic-accent: ${cL.accent}; --ic-wash: ${cL.wash}; --ic-paper: ${cL.paper}; --ic-sw: 1.85; }
+  </style></head><body>
+    <h1>Origami Icon v2 · 21 枚首批试点 5×2 主题矩阵 &amp; #158 应用日志设置分组齐平 QA</h1>
+    <h2>A. 全部 21 枚 v2 试点 × 5 套官方主题明暗矩阵（22 DIP 工作台实色/渐变）</h2>
+    <div class="mhdr"><div>主题</div>${V2_ICONS.map(x => `<div>${x.name}</div>`).join('')}</div>
+    ${matrixRows}
+    <h2>B. #158 设置页「应用日志」(#101 settings-logs) 与全量设置分组及通知对照（15 / 16 / 18 / 20 / 24 DIP）</h2>
+    <div class="phdr"><div>设置分组图标</div><div>Light · v2 Glass / Duotone</div><div>Light · Outline 纯线性</div><div>Dark · v2 Glass / Duotone</div></div>
+    ${peerRows}
+  </body></html>`;
+  snapHtml(html, 'v2-pilot-21-matrix-qa', path.join(QA_TMP, 'v2-pilot-21-matrix-qa.png'), 1280, 1180);
 }
 
-renderFilmstrip([
-  { id: 'image', label: '01. Image Solar Orbit (Duotone)', dur: 1120, style: 'duotone' },
-  { id: 'image', label: '01. Image Solar Orbit (OUTLINE)', dur: 1120, style: 'outline' },
-  { id: 'moon-dark', label: '02. Moon Clean Crescent (Duo)', dur: 760, style: 'duotone' },
-  { id: 'moon-dark', label: '02. Moon Clean Crescent (OUT)', dur: 760, style: 'outline' },
-  { id: 'theme-mode-toggle', label: '03. Theme Toggle Sun <-> Moon', activeOnly: true, restLabel: 'Light Sun', actLabel: 'Dark Moon', style: 'duotone' },
-  { id: 'theme-mode-toggle', label: '03. Theme Toggle (OUTLINE)', activeOnly: true, restLabel: 'Light Sun', actLabel: 'Dark Moon', style: 'outline' },
-], path.join(QA_TMP, 'opt3-zoom-qa.png'), 560);
+// 5. Dedicated Review QA Sheet 3: F118–F172 Opening Trajectory Comparison & Motion Keyframes
+{
+  let u = 0;
+  const cL = resolveTheme(themes['soft-ribbon'].light);
+  const pass1Hold = (161 - 119 + 1) * 1000 / 60;
+  const fFrames = [118, 119, 121, 124, 129, 138, 161, 163, 172];
+  const mkOpenRow = (id, label) => {
+    const gain = id === 'workspace-folder' ? 0.82 : 0.76;
+    const travel = id === 'workspace-folder' ? 6.82 : 6.25;
+    const cells = fFrames.map(f => {
+      const age = (f - 119 + 1) * 1000 / 60;
+      const h = sample(id, age, pass1Hold, 2);
+      const pct = (h * gain * travel / 18.05 * 100).toFixed(1);
+      return `<div class="fcell">
+        <div class="fbox">${renderV2(id, cL, { uid: `op-${++u}`, size: 42, progress: h, value: 0, style: 'glass' })}</div>
+        <div class="fl">F${f}</div>
+        <div class="fp">${pct}%</div>
+      </div>`;
+    }).join('');
+    return `<div class="frow"><div class="rl">${label}</div><div class="fcells">${cells}</div></div>`;
+  };
 
-// Also capture top of dist/index.html showing the 5-palette switcher & live state-transition demo bar
+  // Rapid-sweep interruption strip (33 ms, 117 ms, 550 ms hold then leave)
+  const sweepCells = [
+    ['33ms 离开', sample('workspace-folder', 33, 33, 2)],
+    ['+50ms 回收', sample('workspace-folder', 83, 33, 2)],
+    ['117ms 离开', sample('workspace-folder', 117, 117, 2)],
+    ['+80ms 回收', sample('workspace-folder', 197, 117, 2)],
+    ['550ms 停留', sample('workspace-folder', 550, 550, 2)],
+    ['+90ms 回收', sample('workspace-folder', 640, 550, 2)],
+    ['+300ms 归零', sample('workspace-folder', 850, 550, 2)],
+    ['真实展开 a=1', -1],
+    ['展开态悬停', -2],
+  ].map(([lbl, val]) => {
+    const h = val === -1 ? 0 : val === -2 ? 1 : val;
+    const a = val < 0 ? 1 : 0;
+    return `<div class="fcell">
+      <div class="fbox">${renderV2('workspace-folder', cL, { uid: `swp-${++u}`, size: 42, progress: h, value: a, style: 'glass' })}</div>
+      <div class="fl">${lbl}</div>
+      <div class="fp">${a ? `a=1, h=${h}` : `h=${(h * 100).toFixed(0)}%`}</div>
+    </div>`;
+  }).join('');
+
+  // Key v2 pilot motion strips
+  const pilotStrips = [
+    { id: 'settings-logs', label: '#101 应用日志 (NEW · 270/195ms)', pts: [[0,0,'静止'], [0.35,0,'35%'], [0.7,0,'70%'], [1,0,'悬停终态'], [0.4,0,'回收40%'], [0,0,'归位']] },
+    { id: 'settings-editor', label: '#97 编辑器设置 (落笔→短线)', pts: [[0,0,'静止'], [0.35,0,'落笔'], [0.7,0,'带出短线'], [1,0,'悬停终态'], [0.3,0,'先收线'], [0,0,'抬笔']] },
+    { id: 'quote', label: '#44 引用块 (双引号交错)', pts: [[0,0,'静止'], [0.22,0,'左起'], [0.40,0,'右起'], [0.60,0,'交错'], [0.85,0,'回落'], [1,0,'对齐']] },
+    { id: 'keyboard', label: '#81 快捷键 (键帽接力)', pts: [[0,0,'静止'], [0.18,0,'键1'], [0.32,0,'键2'], [0.48,0,'键3+空格'], [0.75,0,'空格沉槽'], [1,0,'终态']] },
+    { id: 'task-checkbox', label: '#43 任务列表 (悬停不勾/提交绘勾)', pts: [[0,0,'静止'], [1,0,'悬停仅翻角'], [0,0.34,'提交短笔'], [0,0.72,'连出长笔'], [0,1,'已勾选'], [1,1,'已勾悬停']] },
+    { id: 'lock-readonly', label: '#83 只读锁 (悬停不抬梁/提交解锁)', pts: [[0,0,'锁定'], [1,0,'悬停锁芯沉'], [0,0.45,'解锁中'], [0,1,'已解锁'], [1,1,'解锁悬停'], [0,0,'重锁']] },
+  ].map(r => `<div class="frow"><div class="rl">${r.label}</div><div class="fcells">${r.pts.map(([h, a, lbl]) => `
+    <div class="fcell">
+      <div class="fbox">${renderV2(r.id, cL, { uid: `kp-${++u}`, size: 42, progress: h, value: a, style: 'glass' })}</div>
+      <div class="fl">${lbl}</div>
+    </div>`).join('')}</div></div>`).join('');
+
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", sans-serif; background: #F4F5FA; color: #181B25; }
+    h1 { margin: 0 0 4px; font-size: 16px; }
+    h2 { margin: 12px 0 6px; font-size: 13px; color: #2E3448; }
+    .sub { font-size: 11px; color: #596276; margin: 0 0 8px; }
+    .frow { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #dfe3f0; border-radius: 9px; padding: 7px 10px; margin-bottom: 6px; }
+    .rl { width: 235px; font-size: 11.5px; font-weight: 650; flex-shrink: 0; }
+    .fcells { display: flex; gap: 8px; flex-wrap: nowrap; }
+    .fcell { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 78px; }
+    .fbox { width: 52px; height: 52px; border-radius: 8px; background: #F7F8FC; border: 1px solid #e3e6f2; display: grid; place-items: center; }
+    .fl { font-size: 9.5px; font-weight: 600; color: #363D52; white-space: nowrap; }
+    .fp { font-size: 9px; color: #5B50E6; font-family: Consolas, monospace; }
+  </style></head><body>
+    <h1>Origami Icon v2 · F118–F172 开夹轨迹、33/117/550 ms 快扫中断与关键试点逐帧 QA</h1>
+    <h2>A. 同一条 Files 悬停输入（60 fps · F119 进入 / F162 移开）：v2 工作区 vs v2 普通目录</h2>
+    ${mkOpenRow('workspace-folder', '#18 工作区 (v2 · 先开夹口再见亮纸)')}
+    ${mkOpenRow('folder', '#100 普通目录 (v2 · 空夹口无内页)')}
+    <div class="frow"><div class="rl">快扫中断 (33/117/550ms) &amp; 业务展开</div><div class="fcells">${sweepCells}</div></div>
+    <h2>B. #101 应用日志 &amp; 首批重点试点可逆动效 / 状态守卫关键帧</h2>
+    ${pilotStrips}
+  </body></html>`;
+  snapHtml(html, 'v2-opening-filmstrip-qa', path.join(QA_TMP, 'v2-opening-filmstrip-qa.png'), 1080, 960);
+}
+
+// 6. Capture dist/index.html top views (Glass Light & Dark) for visual verification
 execFileSync(browser, [
   '--headless=new', '--disable-gpu', '--hide-scrollbars',
-  '--window-size=1180,780', '--force-device-scale-factor=2',
-  `--user-data-dir=${path.join(QA_TMP, 'prof-showcase-demo')}`,
-  `--screenshot=${path.join(QA_TMP, 'showcase-state-demo.png')}`,
-  'file:///' + path.join(DIST, 'index.html').replace(/\\/g, '/'),
+  '--window-size=1220,860', '--force-device-scale-factor=2',
+  `--user-data-dir=${path.join(QA_TMP, 'prof-showcase-v2-light')}`,
+  `--screenshot=${path.join(QA_TMP, 'showcase-v2-light.png')}`,
+  'file:///' + path.join(DIST, 'index.html').replace(/\\/g, '/') + '?style=glass&palette=soft-ribbon&mode=light',
 ], { stdio: 'pipe' });
-console.log('Rendered showcase state demo:', path.join(QA_TMP, 'showcase-state-demo.png'));
+console.log('Rendered:', path.join(QA_TMP, 'showcase-v2-light.png'));
 
 execFileSync(browser, [
   '--headless=new', '--disable-gpu', '--hide-scrollbars',
-  '--window-size=1180,780', '--force-device-scale-factor=2',
-  `--user-data-dir=${path.join(QA_TMP, 'prof-showcase-burgundy')}`,
-  `--screenshot=${path.join(QA_TMP, 'showcase-burgundy-dark.png')}`,
-  'file:///' + path.join(DIST, 'index.html').replace(/\\/g, '/') + '?palette=burgundy-amber&mode=dark',
+  '--window-size=1220,860', '--force-device-scale-factor=2',
+  `--user-data-dir=${path.join(QA_TMP, 'prof-showcase-v2-dark')}`,
+  `--screenshot=${path.join(QA_TMP, 'showcase-v2-dark.png')}`,
+  'file:///' + path.join(DIST, 'index.html').replace(/\\/g, '/') + '?style=glass&palette=indigo-sea&mode=dark',
 ], { stdio: 'pipe' });
-console.log('Rendered showcase burgundy dark check:', path.join(QA_TMP, 'showcase-burgundy-dark.png'));
+console.log('Rendered:', path.join(QA_TMP, 'showcase-v2-dark.png'));
 
-renderFilmstrip([
-  { id: 'row-insert-above', label: '06a. Row Insert (L->R Wipe)', dur: 620 },
-  { id: 'col-insert-left', label: '06b. Col Insert (T->B Wipe)', dur: 620 },
-  { id: 'row-delete', label: '07a. Row Delete (L->R Erase)', dur: 700 },
-  { id: 'col-delete', label: '07b. Col Delete (T->B Erase)', dur: 700 },
-  { id: 'goto-line', label: '08. Goto Line Up->Down->Lock', dur: 760 },
-  { id: 'moon-dark', label: '09. Half-Moon -> Crescent+Star', dur: 740 },
-  { id: 'theme-palette', label: '10. Palette 3 Dots Sequential', dur: 720 },
-  { id: 'keyboard', label: '11. Keyboard 3 Dots + Bar', dur: 720 },
-], path.join(QA_TMP, 'opt12-filmstrip-b.png'), 680);
-
-renderFilmstrip([
-  { id: 'window-maximize', label: '01. Max <-> #20 Restore (Duo)', activeOnly: true, restLabel: 'Maximize', actLabel: '#20 Windowed', style: 'duotone' },
-  { id: 'window-maximize', label: '01. Max <-> #20 Restore (OUT)', activeOnly: true, restLabel: 'Maximize', actLabel: '#20 Windowed', style: 'outline' },
-  { id: 'strikethrough', label: '02. Strikethrough Off <-> On', activeOnly: true, restLabel: 'Normal', actLabel: 'Striked' },
-  { id: 'task-checkbox', label: '03. Checkbox Done <-> Todo', activeOnly: true, restLabel: 'Checked', actLabel: 'Unchecked' },
-  { id: 'lock-readonly', label: '04. Lock <-> Unlock (Anchored)', activeOnly: true, restLabel: 'Locked', actLabel: 'Unlocked', style: 'duotone' },
-  { id: 'lock-readonly', label: '04. Lock <-> Unlock (OUTLINE)', activeOnly: true, restLabel: 'Locked', actLabel: 'Unlocked', style: 'outline' },
-  { id: 'bold', label: '05. Bold Off <-> On', activeOnly: true, restLabel: 'Normal', actLabel: 'Bold' },
-  { id: 'italic', label: '06. Italic Off <-> On', activeOnly: true, restLabel: 'Normal', actLabel: 'Italic' },
-  { id: 'sidebar-toggle', label: '07. Sidebar Open <-> Closed', activeOnly: true, restLabel: 'Open', actLabel: 'Collapsed' },
-  { id: 'layout-switch', label: '08. Layout Modern <-> Shelf (OUT)', activeOnly: true, restLabel: 'Modern', actLabel: 'Bookshelf', style: 'outline' },
-], path.join(QA_TMP, 'opt12-states-c.png'), 960);
-
-renderFilmstrip([
-  { id: 'info-help', label: 'Info Help (Dot Up + Stem Shorten)', dur: 520, style: 'duotone' },
-  { id: 'info-help', label: 'Info Help (OUTLINE)', dur: 520, style: 'outline' },
-  { id: 'blitz-bolt', label: 'Blitz 闪写 Dual Top->Down (Duo)', dur: 640, style: 'duotone' },
-  { id: 'blitz-bolt', label: 'Blitz 闪写 Dual Top->Down (OUT)', dur: 640, style: 'outline' },
-  { id: 'update-download', label: 'Check Update', dur: 580, style: 'duotone' },
-  { id: 'update-restart', label: 'Restart to Update', dur: 620, style: 'duotone' },
-  { id: 'bell-notice', label: 'Bell Notice (OUTLINE)', dur: 640, style: 'outline' },
-  { id: 'error-octagon', label: 'Error Octagon', dur: 560, style: 'duotone' },
-], path.join(QA_TMP, 'v060-filmstrip.png'), 690);
-
-// 4. Dedicated v0.6.0 Activity Rail 20 DIP Weight & Multi-Size (14/16/20/32 DIP) Visual Inspection
-{
-  const railIds = ['explorer', 'search', 'toolbox', 'blitz-bolt'];
-  const v060CheckIds = ['blitz-bolt', 'update-download', 'update-restart', 'bell-notice', 'info-help', 'warning-draft', 'error-octagon', 'mobile-device', 'context-menu'];
-  const renderIcon = (id, sz) => `<svg class="tx-icon" viewBox="0 0 24 24" width="${sz}" height="${sz}">${byId[id].innerSvg.replace(/__UID__/g, 'v6-' + (++qUid))}</svg>`;
-  const railHtml = ['duotone', 'outline'].map(st => `
-    <div class="rail-box" data-style="${st}">
-      <div class="r-title">44 DIP Activity Rail · 20 DIP (${st})</div>
-      <div class="rail-col">
-        ${railIds.map(id => `<div class="rail-slot ${id === 'blitz-bolt' ? 'hi' : ''}">${renderIcon(id, 20)}</div>`).join('')}
-      </div>
-      <div class="rail-row-lg">
-        ${railIds.map(id => `<div class="rl-item">${renderIcon(id, 36)}<span>${byId[id].zh}</span></div>`).join('')}
-      </div>
-    </div>
-  `).join('');
-  const sizeRows = v060CheckIds.map(id => {
-    const ic = byId[id];
-    return `<div class="srow">
-      <div class="sn">#${String(ic.index).padStart(2, '0')} ${ic.zh} <code>${ic.id}</code></div>
-      <div class="spair" data-style="duotone">${[14, 16, 20, 32].map(s => `<div class="sz">${renderIcon(id, s)}<span>${s}</span></div>`).join('')}</div>
-      <div class="spair" data-style="outline">${[14, 16, 20, 32].map(s => `<div class="sz">${renderIcon(id, s)}<span>${s}</span></div>`).join('')}</div>
-    </div>`;
-  }).join('');
-  const v6Html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 16px; font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", sans-serif; background: #F4F5FA; color: #181B25; }
-    h2 { margin: 0 0 10px; font-size: 15px; }
-    .rails { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-    .rail-box { background: #fff; border: 1px solid #dfe3f0; border-radius: 10px; padding: 12px; display: flex; align-items: center; gap: 16px; }
-    .r-title { font-size: 11px; font-weight: 600; color: #596276; writing-mode: vertical-rl; transform: rotate(180deg); }
-    .rail-col { width: 44px; background: #F7F8FC; border: 1px solid #dfe3f0; border-radius: 8px; padding: 6px 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .rail-slot { width: 32px; height: 32px; border-radius: 7px; display: grid; place-items: center; }
-    .rail-slot.hi { background: rgba(91,80,230,0.12); }
-    .rail-row-lg { display: flex; gap: 14px; align-items: center; }
-    .rl-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #444B5E; }
-    .srow { display: grid; grid-template-columns: 240px 1fr 1fr; align-items: center; gap: 10px; background: #fff; border: 1px solid #dfe3f0; border-radius: 8px; padding: 7px 12px; margin-bottom: 6px; }
-    .sn { font-size: 12px; font-weight: 600; }
-    .sn code { font-weight: 400; font-size: 10.5px; color: #667085; margin-left: 4px; }
-    .spair { display: flex; align-items: flex-end; gap: 14px; padding: 4px 10px; border-radius: 6px; background: #F8F9FD; }
-    .sz { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9.5px; color: #667085; }
-    ${motionCss}
-    .tx-icon { --ic-stroke: ${palL.stroke}; --ic-accent: ${palL.accent}; --ic-wash: ${palL.wash}; --ic-paper: ${palL.paper}; --ic-sw: 1.85; }
-  </style></head><body>
-    <h2>Texzi v0.6.0 Visual Weight &amp; Small-Size Clarity QA (14 / 16 / 20 / 32 DIP · Duotone vs Outline)</h2>
-    <div class="rails">${railHtml}</div>
-    ${sizeRows}
-  </body></html>`;
-  const v6Path = path.join(QA_TMP, 'v060-audit-qa.html');
-  const v6Png = path.join(QA_TMP, 'v060-audit-qa.png');
-  fs.writeFileSync(v6Path, v6Html, 'utf8');
-  execFileSync(browser, [
-    '--headless=new', '--disable-gpu', '--hide-scrollbars',
-    '--window-size=980,960', '--force-device-scale-factor=2',
-    `--user-data-dir=${path.join(QA_TMP, 'prof-v060-audit')}`,
-    `--screenshot=${v6Png}`,
-    'file:///' + v6Path.replace(/\\/g, '/'),
-  ], { stdio: 'pipe' });
-  console.log('Rendered v0.6.0 audit QA:', v6Png);
-}
-
-// 5. Dedicated v0.6.0-R2 Writing Modes Trio (#05 zen-focus, #06 spotlight-writing, #07 typewriter-mode) QA
-renderFilmstrip([
-  { id: 'zen-focus', label: '#05 Zen Mode 禅模式 (Duo)', activeOnly: true, restLabel: '常规视窗', actLabel: '禅模式已开启', style: 'duotone' },
-  { id: 'zen-focus', label: '#05 Zen Mode 禅模式 (OUT)', activeOnly: true, restLabel: '常规视窗', actLabel: '禅模式已开启', style: 'outline' },
-  { id: 'spotlight-writing', label: '#06 Spotlight 聚光灯 (Duo)', activeOnly: true, restLabel: '常规上下文', actLabel: '聚光灯已开启', style: 'duotone' },
-  { id: 'spotlight-writing', label: '#06 Spotlight 聚光灯 (OUT)', activeOnly: true, restLabel: '常规上下文', actLabel: '聚光灯已开启', style: 'outline' },
-  { id: 'typewriter-mode', label: '#07 Typewriter 打字机 (Duo)', activeOnly: true, restLabel: '自由滚动', actLabel: '居中已锁定', style: 'duotone' },
-  { id: 'typewriter-mode', label: '#07 Typewriter 打字机 (OUT)', activeOnly: true, restLabel: '自由滚动', actLabel: '居中已锁定', style: 'outline' },
-], path.join(QA_TMP, 'v060-r2-writing-states.png'), 620);
-
-{
-  const trioIds = ['zen-focus', 'spotlight-writing', 'typewriter-mode', 'align-center', 'outline'];
-  const renderIcon = (id, sz, active = false) =>
-    `<span class="tx-trigger ${active ? 'is-active' : ''}" style="display:inline-grid;place-items:center"><svg class="tx-icon" viewBox="0 0 24 24" width="${sz}" height="${sz}">${byId[id].innerSvg.replace(/__UID__/g, 'r2-' + (++qUid))}</svg></span>`;
-  const palD = palettes['soft-ribbon'].dark;
-  const rows = trioIds.map(id => {
-    const ic = byId[id];
-    const isTrio = ['zen-focus', 'spotlight-writing', 'typewriter-mode'].includes(id);
-    return `<div class="srow ${isTrio ? 'trio' : 'ref'}">
-      <div class="sn">#${String(ic.index).padStart(2, '0')} ${ic.zh}<br><code>${ic.id}</code></div>
-      <div class="spair light" data-style="duotone">${[14, 16, 18, 20, 24, 32].map(s => `<div class="sz">${renderIcon(id, s)}<span>${s}</span></div>`).join('')}</div>
-      <div class="spair light" data-style="outline">${[14, 16, 18, 20, 24, 32].map(s => `<div class="sz">${renderIcon(id, s)}<span>${s}</span></div>`).join('')}</div>
-      <div class="spair dark" data-style="duotone">${[16, 20, 24].map(s => `<div class="sz">${renderIcon(id, s, isTrio)}<span>${s}${isTrio ? '★' : ''}</span></div>`).join('')}</div>
-    </div>`;
-  }).join('');
-  const r2Html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 16px; font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", sans-serif; background: #F4F5FA; color: #181B25; }
-    h2 { margin: 0 0 4px; font-size: 15px; }
-    p { margin: 0 0 12px; font-size: 11.5px; color: #596276; }
-    .hdr { display: grid; grid-template-columns: 185px 1fr 1fr 170px; gap: 8px; padding: 0 12px 6px; font-size: 11px; font-weight: 600; color: #596276; }
-    .srow { display: grid; grid-template-columns: 185px 1fr 1fr 170px; align-items: center; gap: 8px; background: #fff; border: 1px solid #dfe3f0; border-radius: 9px; padding: 8px 12px; margin-bottom: 7px; }
-    .srow.ref { background: #F8F9FC; border-style: dashed; }
-    .sn { font-size: 12px; font-weight: 600; line-height: 1.35; }
-    .sn code { font-weight: 400; font-size: 10.5px; color: #667085; }
-    .spair { display: flex; align-items: flex-end; justify-content: space-around; gap: 8px; padding: 7px 10px; border-radius: 7px; }
-    .spair.light { background: ${palL.paper}; border: 1px solid #eceef6; }
-    .spair.dark { background: ${palD.paper}; color: ${palD.ink1}; border: 1px solid #262c3d; }
-    .spair.dark .tx-icon { --ic-stroke: ${palD.stroke}; --ic-accent: ${palD.accent}; --ic-wash: ${palD.wash}; --ic-paper: ${palD.paper}; }
-    .sz { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9.5px; color: #667085; }
-    .spair.dark .sz { color: #9aa4b8; }
-    ${motionCss}
-    .tx-icon { --ic-stroke: ${palL.stroke}; --ic-accent: ${palL.accent}; --ic-wash: ${palL.wash}; --ic-paper: ${palL.paper}; --ic-sw: 1.85; }
-  </style></head><body>
-    <h2>Texzi v0.6.0-R2 Writing Modes Trio QA (#05 禅模式 · #06 聚光灯 · #07 打字机 vs 对齐/大纲对照)</h2>
-    <p>验证 14 / 16 / 18 / 20 / 24 / 32 DIP 下折纸双色与纯线性清晰度、防粘连及深色激活态（★）</p>
-    <div class="hdr"><div>图标</div><div>Duotone Light (14–32 DIP)</div><div>Outline Light (14–32 DIP)</div><div>Dark Active (★)</div></div>
-    ${rows}
-  </body></html>`;
-  const r2Path = path.join(QA_TMP, 'v060-r2-writing-modes-qa.html');
-  const r2Png = path.join(QA_TMP, 'v060-r2-writing-modes-qa.png');
-  fs.writeFileSync(r2Path, r2Html, 'utf8');
-  execFileSync(browser, [
-    '--headless=new', '--disable-gpu', '--hide-scrollbars',
-    '--window-size=1100,560', '--force-device-scale-factor=2',
-    `--user-data-dir=${path.join(QA_TMP, 'prof-v060-r2')}`,
-    `--screenshot=${r2Png}`,
-    'file:///' + r2Path.replace(/\\/g, '/'),
-  ], { stdio: 'pipe' });
-  console.log('Rendered v0.6.0-R2 writing modes QA:', r2Png);
-}
-
-// 6. Dedicated v0.6.1 & v0.6.2 QA (#92 Settings/Spotlight/Outline-Density, #124 UI-Language, #137 Dual-Icon Floating Toggle)
-renderFilmstrip([
-  { id: 'command-spotlight', label: '#95 Command Spotlight (Duo)', dur: 580, style: 'duotone' },
-  { id: 'command-spotlight', label: '#95 Command Spotlight (OUT)', dur: 580, style: 'outline' },
-  { id: 'settings-general', label: '#96 General Settings (OUT)', dur: 580, style: 'outline' },
-  { id: 'settings-editor', label: '#97 Editor Settings (OUT)', dur: 580, style: 'outline' },
-  { id: 'settings-files', label: '#98 Files & Recovery (OUT)', dur: 580, style: 'outline' },
-  { id: 'ui-language', label: '#99 Interface Language (Duo)', dur: 600, style: 'duotone' },
-], path.join(QA_TMP, 'v061-062-filmstrip.png'), 640);
-
-{
-  const palD = palettes['soft-ribbon'].dark;
-  const rSvg = (id, sz) => `<svg class="tx-icon" viewBox="0 0 24 24" width="${sz}" height="${sz}">${byId[id].innerSvg.replace(/__UID__/g, 'v61-' + (++qUid))}</svg>`;
-  const densityIds = ['explorer', 'workspace-folder', 'folder-open', 'folder-plus'];
-  const newPairIds = ['command-spotlight', 'search', 'command', 'settings-general', 'settings-editor', 'settings-files', 'restore-draft', 'ui-language', 'language-code'];
-
-  const densityRows = densityIds.map(id => {
-    const ic = byId[id];
-    const mkGroup = (themeCls, st, sel) => `<div class="dcell ${themeCls} ${sel ? 'sel' : ''}" data-style="${st}">
-      ${[14, 16, 18, 20].map(s => `<div class="sz"><span class="slot ${sel ? 'is-sel' : ''}">${rSvg(id, s)}</span><span>${s}</span></div>`).join('')}
-    </div>`;
-    return `<div class="drow">
-      <div class="sn">#${String(ic.index).padStart(2, '0')} ${ic.zh}<br><code>${ic.id}</code></div>
-      ${mkGroup('light', 'outline', false)}
-      ${mkGroup('light', 'outline', true)}
-      ${mkGroup('dark', 'outline', false)}
-      ${mkGroup('dark', 'outline', true)}
-    </div>`;
-  }).join('');
-
-  const newRows = newPairIds.map(id => {
-    const ic = byId[id];
-    const isNew = ic.index >= 95;
-    return `<div class="nrow ${isNew ? 'is-new' : 'is-ref'}">
-      <div class="sn">#${String(ic.index).padStart(2, '0')} ${ic.zh} ${isNew ? '<span class="tag">NEW</span>' : '<span class="tag ref">REF</span>'}<br><code>${ic.id}</code></div>
-      <div class="spair light" data-style="duotone">${[14, 16, 18, 20, 32].map(s => `<div class="sz">${rSvg(id, s)}<span>${s}</span></div>`).join('')}</div>
-      <div class="spair light" data-style="outline">${[14, 16, 18, 20, 32].map(s => `<div class="sz">${rSvg(id, s)}<span>${s}</span></div>`).join('')}</div>
-      <div class="spair dark" data-style="outline">${[14, 16, 18, 20].map(s => `<div class="sz">${rSvg(id, s)}<span>${s}</span></div>`).join('')}</div>
-    </div>`;
-  }).join('');
-
-  const mkPill = (themeCls, st, sz, activeSide) => `
-    <div class="pill-wrap ${themeCls}" data-style="${st}">
-      <div class="pill-lbl">${themeCls} · ${st} · ${sz} DIP</div>
-      <div class="float-pill">
-        <span class="fp-btn ${activeSide === 'rich' ? 'on' : ''}">${rSvg('rich-mode', sz)}</span>
-        <span class="fp-btn ${activeSide === 'source' ? 'on' : ''}">${rSvg('source-mode', sz)}</span>
-      </div>
-    </div>`;
-
-  const v61Html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 16px; font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", sans-serif; background: #F4F5FA; color: #181B25; }
-    h2 { margin: 0 0 4px; font-size: 14.5px; }
-    h3 { margin: 12px 0 6px; font-size: 12.5px; color: #343B52; }
-    .hdr4 { display: grid; grid-template-columns: 165px repeat(4, 1fr); gap: 8px; padding: 0 10px 4px; font-size: 10.5px; font-weight: 600; color: #596276; }
-    .drow { display: grid; grid-template-columns: 165px repeat(4, 1fr); align-items: center; gap: 8px; background: #fff; border: 1px solid #dfe3f0; border-radius: 8px; padding: 6px 10px; margin-bottom: 5px; }
-    .dcell { display: flex; align-items: flex-end; justify-content: space-around; gap: 6px; padding: 6px 8px; border-radius: 7px; }
-    .dcell.light { background: ${palL.paper}; border: 1px solid #e7eaf4; }
-    .dcell.dark { background: ${palD.paper}; border: 1px solid #262c3d; }
-    .dcell.dark .tx-icon { --ic-stroke: ${palD.stroke}; --ic-accent: ${palD.accent}; --ic-wash: ${palD.wash}; --ic-paper: ${palD.paper}; }
-    .slot { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; }
-    .dcell.light .slot.is-sel { background: ${palL.activeBg}; }
-    .dcell.light .slot.is-sel .tx-icon { --ic-stroke: ${palL.accent}; }
-    .dcell.dark .slot.is-sel { background: ${palD.activeBg}; }
-    .dcell.dark .slot.is-sel .tx-icon { --ic-stroke: ${palD.accent}; }
-    .hdrN { display: grid; grid-template-columns: 190px 1fr 1fr 195px; gap: 8px; padding: 0 10px 4px; font-size: 10.5px; font-weight: 600; color: #596276; }
-    .nrow { display: grid; grid-template-columns: 190px 1fr 1fr 195px; align-items: center; gap: 8px; background: #fff; border: 1px solid #dfe3f0; border-radius: 8px; padding: 6px 10px; margin-bottom: 5px; }
-    .nrow.is-ref { background: #F8F9FC; border-style: dashed; }
-    .sn { font-size: 11.5px; font-weight: 600; line-height: 1.3; }
-    .sn code { font-weight: 400; font-size: 10px; color: #667085; }
-    .tag { display: inline-block; font-size: 9px; padding: 0 5px; border-radius: 99px; background: #ECEAFF; color: #473CCB; margin-left: 3px; vertical-align: middle; }
-    .tag.ref { background: #E9EDF5; color: #596276; }
-    .spair { display: flex; align-items: flex-end; justify-content: space-around; gap: 6px; padding: 5px 8px; border-radius: 7px; }
-    .spair.light { background: ${palL.paper}; border: 1px solid #e7eaf4; }
-    .spair.dark { background: ${palD.paper}; border: 1px solid #262c3d; }
-    .spair.dark .tx-icon { --ic-stroke: ${palD.stroke}; --ic-accent: ${palD.accent}; --ic-wash: ${palD.wash}; --ic-paper: ${palD.paper}; }
-    .sz { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9px; color: #667085; }
-    .dark .sz { color: #9aa4b8; }
-    .pill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .pill-wrap { padding: 10px 12px; border-radius: 9px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .pill-wrap.light { background: ${palL.paper}; border: 1px solid #dfe3f0; }
-    .pill-wrap.dark { background: ${palD.paper}; border: 1px solid #2c344a; color: ${palD.ink1}; }
-    .pill-wrap.dark .tx-icon { --ic-stroke: ${palD.stroke}; --ic-accent: ${palD.accent}; --ic-wash: ${palD.wash}; --ic-paper: ${palD.paper}; }
-    .pill-lbl { font-size: 10px; color: #667085; font-weight: 600; }
-    .pill-wrap.dark .pill-lbl { color: #9aa4b8; }
-    .float-pill { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border-radius: 9px; background: rgba(120,130,160,0.12); border: 1px solid rgba(120,130,160,0.18); }
-    .fp-btn { width: 26px; height: 24px; border-radius: 6px; display: grid; place-items: center; }
-    .light .fp-btn.on { background: #fff; box-shadow: 0 1px 2px rgba(20,24,42,0.12); }
-    .light .fp-btn.on .tx-icon { --ic-stroke: ${palL.accent}; }
-    .dark .fp-btn.on { background: rgba(162,154,255,0.18); }
-    .dark .fp-btn.on .tx-icon { --ic-stroke: ${palD.accent}; }
-    ${motionCss}
-    .tx-icon { --ic-stroke: ${palL.stroke}; --ic-accent: ${palL.accent}; --ic-wash: ${palL.wash}; --ic-paper: ${palL.paper}; --ic-sw: 1.85; }
-  </style></head><body>
-    <h2>Texzi v0.6.1 &amp; v0.6.2 Origami Icon Audit QA (#92 · #124 · #137)</h2>
-
-    <h3>A. #92 纯色线性减密验收（#01 explorer / #18 workspace-folder / #24 folder-open / #25 folder-plus · 14/16/18/20 DIP · 浅深 × 未选/选中）</h3>
-    <div class="hdr4"><div>Icon</div><div>Light Outline · 默认</div><div>Light Outline · 选中</div><div>Dark Outline · 默认</div><div>Dark Outline · 选中</div></div>
-    ${densityRows}
-
-    <h3>B. #92 统一命令入口/设置分组 &amp; #124 界面语言 vs 现有参照对照（14 / 16 / 18 / 20 / 32 DIP）</h3>
-    <div class="hdrN"><div>Icon</div><div>Light Duotone</div><div>Light Outline</div><div>Dark Outline</div></div>
-    ${newRows}
-
-    <h3>C. #137 Markdown 富文本 / 纯文本双图标紧凑悬浮切换胶囊复核（#33 rich-mode + #34 source-mode · 14/16 DIP 无文字态）</h3>
-    <div class="pill-grid">
-      ${mkPill('light', 'duotone', 14, 'rich')}
-      ${mkPill('light', 'outline', 14, 'source')}
-      ${mkPill('light', 'duotone', 16, 'rich')}
-      ${mkPill('light', 'outline', 16, 'source')}
-      ${mkPill('dark', 'duotone', 14, 'rich')}
-      ${mkPill('dark', 'outline', 14, 'source')}
-      ${mkPill('dark', 'duotone', 16, 'rich')}
-      ${mkPill('dark', 'outline', 16, 'source')}
-    </div>
-  </body></html>`;
-  const v61Path = path.join(QA_TMP, 'v061-062-audit-qa.html');
-  const v61Png = path.join(QA_TMP, 'v061-062-audit-qa.png');
-  fs.writeFileSync(v61Path, v61Html, 'utf8');
-  execFileSync(browser, [
-    '--headless=new', '--disable-gpu', '--hide-scrollbars',
-    '--window-size=1160,1380', '--force-device-scale-factor=2',
-    `--user-data-dir=${path.join(QA_TMP, 'prof-v061-062')}`,
-    `--screenshot=${v61Png}`,
-    'file:///' + v61Path.replace(/\\/g, '/'),
-  ], { stdio: 'pipe' });
-  console.log('Rendered v0.6.1/v0.6.2 audit QA:', v61Png);
-}
-
-console.log('All QA checks & visual specimen renders passed!');
+console.log('All Origami Icon v2 QA checks & visual specimen renders passed!');

@@ -1,10 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" class="tx-icon tx-standalone" role="img" aria-label="只读 / 锁定 (Read-Only Lock)">
   <title>只读 / 锁定 · Read-Only Lock</title>
-  <style>/* Origami Glass Motion & State-Transition Engine — 2 Official Styles (duotone | outline), Zero-Stutter Curves */
+  <style><![CDATA[/* Origami Glass Motion & State-Transition Engine — Styles: glass (v2) | duotone | outline */
 .tx-icon {
   display: inline-block;
   vertical-align: middle;
   overflow: visible;
+}
+.tx-icon.tx-standalone {
   --ic-stroke: #2B3042;
   --ic-accent: #5B50E6;
   --ic-wash: #D8D1FF;
@@ -16,49 +18,49 @@
 }
 .tx-icon .tx-stroke {
   fill: none;
-  stroke: var(--ic-stroke);
-  stroke-width: var(--ic-sw);
+  stroke: var(--ic-stroke, #2B3042);
+  stroke-width: var(--ic-sw, 1.85);
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: stroke 180ms ease;
 }
 .tx-icon .tx-stroke-dot {
-  fill: var(--ic-stroke);
+  fill: var(--ic-stroke, #2B3042);
   stroke: none;
   transition: fill 180ms ease;
 }
 .tx-icon .tx-accent-stroke {
   fill: none;
-  stroke: var(--ic-accent);
-  stroke-width: var(--ic-sw);
+  stroke: var(--ic-accent, #5B50E6);
+  stroke-width: var(--ic-sw, 1.85);
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: stroke 180ms ease, opacity 180ms ease;
 }
 .tx-icon .tx-wash {
-  fill: var(--ic-wash);
+  fill: var(--ic-wash, #D8D1FF);
   stroke: none;
   transition: fill 200ms ease, opacity 200ms ease;
 }
 .tx-icon .tx-wash-stroke {
   fill: none;
-  stroke: var(--ic-wash);
+  stroke: var(--ic-wash, #D8D1FF);
   stroke-width: 3.1;
   stroke-linecap: round;
   transition: stroke 200ms ease, opacity 200ms ease;
 }
 .tx-icon .tx-accent-fill {
-  fill: var(--ic-accent);
+  fill: var(--ic-accent, #5B50E6);
   stroke: none;
   transition: fill 180ms ease, opacity 180ms ease;
 }
 .tx-icon .tx-paper-fill {
-  fill: var(--ic-paper);
+  fill: var(--ic-paper, #FCFCFE);
   stroke: none;
 }
 .tx-icon .tx-paper-line {
   fill: none;
-  stroke: var(--ic-paper);
+  stroke: var(--ic-paper, #FCFCFE);
   stroke-width: 1.3;
   stroke-linecap: round;
 }
@@ -1329,10 +1331,45 @@
   100% { transform: scaleX(1); }
 }
 
+/* #100 Plain Folder — Empty-Pocket Hinged Front Flap (Bottom Fixed, Zero Paper/Dog-Ear) */
+.tx-fld-front {
+  transform-origin: 11.8px 20.1px;
+  transition: transform calc(260ms * var(--ic-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.tx-trigger.is-playing:not(.is-active) .tx-fld-front,
+.tx-standalone:hover .tx-fld-front {
+  animation: tx-fld-open-preview calc(460ms * var(--ic-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.tx-trigger.is-active .tx-fld-front {
+  transform: skewX(-10deg) scaleY(0.68);
+}
+@keyframes tx-fld-open-preview {
+  0%   { transform: skewX(0deg) scaleY(1); }
+  52%  { transform: skewX(-8deg) scaleY(0.74); }
+  100% { transform: skewX(0deg) scaleY(1); }
+}
+
+/* #101 App Logs — Sequential 3-Row Timeline Entry Draw */
+.tx-slog-d1, .tx-slog-d2, .tx-slog-d3 { transform-box: fill-box; transform-origin: center; }
+.tx-slog-l1, .tx-slog-l2, .tx-slog-l3 { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.tx-trigger.is-playing .tx-slog-d1, .tx-standalone:hover .tx-slog-d1 { animation: tx-slog-dot calc(580ms * var(--ic-speed, 1)) ease-out forwards; }
+.tx-trigger.is-playing .tx-slog-l1, .tx-standalone:hover .tx-slog-l1 { animation: tx-slog-line1 calc(580ms * var(--ic-speed, 1)) ease-out forwards; }
+.tx-trigger.is-playing .tx-slog-d2, .tx-standalone:hover .tx-slog-d2 { animation: tx-slog-dot2 calc(580ms * var(--ic-speed, 1)) ease-out forwards; }
+.tx-trigger.is-playing .tx-slog-l2, .tx-standalone:hover .tx-slog-l2 { animation: tx-slog-line2 calc(580ms * var(--ic-speed, 1)) ease-out forwards; }
+.tx-trigger.is-playing .tx-slog-d3, .tx-standalone:hover .tx-slog-d3 { animation: tx-slog-dot3 calc(580ms * var(--ic-speed, 1)) ease-out forwards; }
+.tx-trigger.is-playing .tx-slog-l3, .tx-standalone:hover .tx-slog-l3 { animation: tx-slog-line3 calc(580ms * var(--ic-speed, 1)) ease-out forwards; }
+@keyframes tx-slog-dot   { 0%, 6% { transform: scale(0.7); } 28% { transform: scale(1.22); } 48%, 100% { transform: scale(1); } }
+@keyframes tx-slog-dot2  { 0%, 22% { transform: scale(0.8); } 46% { transform: scale(1.18); } 68%, 100% { transform: scale(1); } }
+@keyframes tx-slog-dot3  { 0%, 40% { transform: scale(0.8); } 64% { transform: scale(1.18); } 86%, 100% { transform: scale(1); } }
+@keyframes tx-slog-line1 { 0% { stroke-dashoffset: 100; } 34%, 100% { stroke-dashoffset: 0; } }
+@keyframes tx-slog-line2 { 0%, 18% { stroke-dashoffset: 100; } 56%, 100% { stroke-dashoffset: 0; } }
+@keyframes tx-slog-line3 { 0%, 36% { stroke-dashoffset: 100; } 78%, 100% { stroke-dashoffset: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   .tx-icon * { animation: none !important; transition-duration: 0.01ms !important; }
 }
-</style>
+]]></style>
   <defs>
         <mask id="tx-lock-mask-anim-lock-readonly" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect x="0" y="0" width="24" height="24" fill="#ffffff" />

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" role="img" aria-label="Origami Icon — Texzi 99-icon Origami Glass keyline specimen (dark)">
-  <title>Origami Icon · Texzi 折纸琉璃图标系统 (99 Icons · dark)</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" role="img" aria-label="Origami Icon v2 — Texzi 101-icon Origami Glass keyline specimen (dark)">
+  <title>Origami Icon v2 · Texzi 折纸琉璃图标系统 (101 Icons · 21 v2 Pilots · dark)</title>
   <defs>
     <linearGradient id="bg-wash-dark" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#16192A" />
@@ -18,76 +18,46 @@
       <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="rgba(0,0,0,0.45)" />
     </filter>
   </defs>
-  <style>
-    .hero-dark-duo .tx-stroke { fill: none; stroke: #E8EDF8; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
-    .hero-dark-duo .tx-stroke-dot { fill: #E8EDF8; stroke: none; }
-    .hero-dark-duo .tx-accent-stroke { fill: none; stroke: #A29AFF; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
-    .hero-dark-duo .tx-wash { fill: #383264; stroke: none; }
-    .hero-dark-duo .tx-wash-stroke { fill: none; stroke: #383264; stroke-width: 3.1; stroke-linecap: round; }
-    .hero-dark-duo .tx-accent-fill { fill: #A29AFF; stroke: none; }
-    .hero-dark-duo .tx-paper-fill { fill: #1B2133; stroke: none; }
-    .hero-dark-duo .tx-paper-line { fill: none; stroke: #1B2133; stroke-width: 1.3; stroke-linecap: round; }
-    .hero-dark-duo .tx-folder-sheet-body { fill: #A29AFF; }
-    .hero-dark-duo .tx-folder-sheet-line { stroke: #1B2133; stroke-width: 1.3; stroke-linecap: round; }
 
-    .hero-dark-out .tx-stroke, .hero-dark-out .tx-accent-stroke { fill: none; stroke: #E8EDF8; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
-    .hero-dark-out .tx-stroke-dot, .hero-dark-out .tx-accent-fill { fill: #E8EDF8; stroke: none; }
-    .hero-dark-out .tx-wash, .hero-dark-out .tx-wash-stroke, .hero-dark-out .tx-dogear-fill { opacity: 0; }
-  </style>
-
-  <!-- Outer Ambient Origami Glass Backdrop -->
   <rect x="1" y="1" width="1278" height="538" rx="22" fill="url(#bg-wash-dark)" stroke="#343D5C" stroke-width="2" />
 
-  <!-- Main Folded Vellum Specimen Sheet (45deg Origami Dog-Ear Top-Right) -->
   <g filter="url(#card-shadow-dark)">
     <path d="M36 24 H1196 L1256 84 V504 C1256 510.6 1250.6 516 1244 516 H36 C29.4 516 24 510.6 24 504 V36 C24 29.4 29.4 24 36 24 Z"
           fill="#1B2133" stroke="#333D5C" stroke-width="1.5" />
-    <!-- Top Signature Texzi Ribbon Accent Bar -->
     <rect x="24" y="24" width="1172" height="5" fill="url(#ribbon-dark)" clip-path="url(#sheet-clip-dark)" />
-    <!-- Folded 45deg Origami Corner Flap -->
     <path d="M1196 24 V74 C1196 79.5 1200.5 84 1206 84 H1256 Z" fill="#2C3554" stroke="#333D5C" stroke-width="1.5" stroke-linejoin="round" />
     <path d="M1196 24 L1256 84" stroke="rgba(162,154,255,0.48)" stroke-width="1.2" stroke-dasharray="4 4" />
   </g>
 
-  <!-- LEFT EDITORIAL COLUMN (x=72..596 — generous 52px gutter before Keyline Loupe) -->
-  <rect x="72" y="68" width="302" height="36" rx="18" fill="#262D4A" />
+  <rect x="72" y="68" width="310" height="36" rx="18" fill="#262D4A" />
   <circle cx="94" cy="86" r="5" fill="#A29AFF" />
-  <text x="110" y="92" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="16" font-weight="700" fill="#CFC9FF">TEXZI DESIGN SYSTEM · V1.0</text>
+  <text x="110" y="92" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="16" font-weight="700" fill="#CFC9FF">TEXZI DESIGN SYSTEM · V2.0</text>
 
-  <!-- Hero Display Title (84px -> ~54px at GitHub 830px, bold and legible even at 360px!) -->
   <text x="68" y="202" font-family="'Segoe UI Variable Display', 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="84" font-weight="800" letter-spacing="-2.5" fill="#F2F5FC">origami-icon</text>
+  <text x="72" y="254" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="28" font-weight="600" fill="#C3CCE0">折纸琉璃 v2 · 琉璃折面与可逆动效图标系统</text>
+  <text x="72" y="294" font-family="'Segoe UI Variable Text', 'Segoe UI', -apple-system, sans-serif" font-size="19" fill="#95A1BC">24×24 keyline · glass / duotone / outline · reversible motion</text>
 
-  <!-- Subtitle (28px -> ~18px at GitHub 830px) -->
-  <text x="72" y="254" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="28" font-weight="600" fill="#C3CCE0">折纸琉璃 · Texzi 全量动态与静态图标系统</text>
-
-  <!-- Concise Proof Line (safely fits inside x=72..590) -->
-  <text x="72" y="294" font-family="'Segoe UI Variable Text', 'Segoe UI', -apple-system, sans-serif" font-size="20" fill="#95A1BC">24×24 folded keyline · smooth hover motion · zero-bleed mask</text>
-
-  <!-- Hairline Divider -->
   <line x1="72" y1="330" x2="594" y2="330" stroke="#2E3754" stroke-width="1.5" />
 
-  <!-- Grounded Evidence Telemetry Strip -->
   <g transform="translate(72, 356)">
-    <text x="0" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#F2F5FC">99</text>
+    <text x="0" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#F2F5FC">101</text>
     <text x="0" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="#95A1BC">全量原型图标</text>
 
-    <text x="144" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#A29AFF">2</text>
-    <text x="144" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="#95A1BC">双色 / 纯线性</text>
+    <text x="148" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#A29AFF">21</text>
+    <text x="148" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="#95A1BC">v2 琉璃试点</text>
 
-    <text x="296" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#F2F5FC">297</text>
-    <text x="296" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="#95A1BC">SVG 资产文件</text>
+    <text x="300" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#F2F5FC">3</text>
+    <text x="300" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="#95A1BC">折面/双色/线性</text>
 
-    <text x="444" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#F2F5FC">5×2</text>
-    <text x="444" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="#95A1BC">主题联动</text>
+    <text x="452" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#F2F5FC">5×2</text>
+    <text x="452" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="#95A1BC">主题角色色</text>
   </g>
 
-  <!-- Bottom 5-Palette Swatch Proof Bar -->
   <g>
     <circle cx="82" cy="462" r="8.5" fill="#9B92FF" stroke="#1B2133" stroke-width="2" /><circle cx="110" cy="462" r="8.5" fill="#74A9FF" stroke="#1B2133" stroke-width="2" /><circle cx="138" cy="462" r="8.5" fill="#8CC9AC" stroke="#1B2133" stroke-width="2" /><circle cx="166" cy="462" r="8.5" fill="#EC7D9E" stroke="#1B2133" stroke-width="2" /><circle cx="194" cy="462" r="8.5" fill="#B8CBE0" stroke="#1B2133" stroke-width="2" />
-    <text x="232" y="468" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="17" font-weight="600" fill="#95A1BC">STROKE 1.5 / 1.85 / 2.2 · MIT</text>
+    <text x="232" y="468" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="16" font-weight="600" fill="#95A1BC">GLASS 1.58 / 1.16 / 0.88 · MIT</text>
   </g>
 
-  <!-- CENTER-RIGHT FOCAL SPECIMEN: 24x24 Architectural Keyline Loupe -->
   <g>
     <rect x="648" y="68" width="240" height="240" rx="18" fill="#22293F" stroke="#333D5C" stroke-width="1.5" />
     <line x1="658" y1="68" x2="658" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="78" x2="888" y2="78" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="668" y1="68" x2="668" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="88" x2="888" y2="88" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="678" y1="68" x2="678" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="98" x2="888" y2="98" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="688" y1="68" x2="688" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="648" y1="108" x2="888" y2="108" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="698" y1="68" x2="698" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="118" x2="888" y2="118" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="708" y1="68" x2="708" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="128" x2="888" y2="128" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="718" y1="68" x2="718" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="138" x2="888" y2="138" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="728" y1="68" x2="728" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="648" y1="148" x2="888" y2="148" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="738" y1="68" x2="738" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="158" x2="888" y2="158" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="748" y1="68" x2="748" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="168" x2="888" y2="168" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="758" y1="68" x2="758" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="178" x2="888" y2="178" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="768" y1="68" x2="768" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="648" y1="188" x2="888" y2="188" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="778" y1="68" x2="778" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="198" x2="888" y2="198" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="788" y1="68" x2="788" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="208" x2="888" y2="208" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="798" y1="68" x2="798" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="218" x2="888" y2="218" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="808" y1="68" x2="808" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="648" y1="228" x2="888" y2="228" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="818" y1="68" x2="818" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="238" x2="888" y2="238" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="828" y1="68" x2="828" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="248" x2="888" y2="248" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="838" y1="68" x2="838" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="258" x2="888" y2="258" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="848" y1="68" x2="848" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="648" y1="268" x2="888" y2="268" stroke="rgba(162,154,255,0.18)" stroke-width="1.1" opacity="1" /><line x1="858" y1="68" x2="858" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="278" x2="888" y2="278" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="868" y1="68" x2="868" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="288" x2="888" y2="288" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="878" y1="68" x2="878" y2="308" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" /><line x1="648" y1="298" x2="888" y2="298" stroke="rgba(162,154,255,0.18)" stroke-width="0.7" opacity="0.45" />
@@ -95,141 +65,72 @@
     <circle cx="768" cy="188" r="100" fill="none" stroke="rgba(162,154,255,0.48)" stroke-width="1.1" stroke-dasharray="4 4" />
     <line x1="668" y1="288" x2="868" y2="88" stroke="rgba(162,154,255,0.48)" stroke-width="1.1" stroke-dasharray="3 5" />
 
-    <!-- Real Signature Origami Folder Vector Scaled 10x onto the 24x24 Grid -->
-    <svg x="648" y="68" width="240" height="240" viewBox="0 0 24 24" class="hero-dark-duo">
-      <defs>
-        <mask id="tx-folder-mask-hero-big-dark" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
-          <g class="tx-folder-flap">
-            <path d="M3.0 13.6 L6.6 10.0 H19.0 C20.1 10.0 21.0 10.9 21.0 12.0 V17.4 C21.0 18.6 20.0 19.6 18.8 19.6 H5.2 C4.0 19.6 3.0 18.6 3.0 17.4 Z" fill="#000000" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
-          </g>
-        </mask>
-      </defs>
-      <g class="tx-hover-breathe">
-        <path class="tx-stroke tx-folder-back" d="M3.0 14.8 V6.2 C3.0 5.0 4.0 4.0 5.2 4.0 H9.0 C9.7 4.0 10.3 4.3 10.7 4.9 L11.8 6.4 H18.8 C20.0 6.4 21.0 7.4 21.0 8.6 V13.4" />
-        <g mask="url(#tx-folder-mask-hero-big-dark)">
-          <g class="tx-folder-sheet">
-            <rect class="tx-folder-sheet-body" x="8.6" y="11.2" width="9.6" height="5.0" rx="1.3" />
-            <line class="tx-folder-sheet-line" x1="10.6" y1="13.4" x2="16.2" y2="13.4" />
-          </g>
-        </g>
-        <g class="tx-folder-flap">
-          <path class="tx-wash" d="M3.0 13.6 L6.6 10.0 H19.0 C20.1 10.0 21.0 10.9 21.0 12.0 V17.4 C21.0 18.6 20.0 19.6 18.8 19.6 H5.2 C4.0 19.6 3.0 18.6 3.0 17.4 Z" />
-          <path class="tx-paper-fill tx-dogear-fill" d="M3.2 13.6 L6.6 10.0 V12.4 C6.6 13.1 6.1 13.6 5.4 13.6 Z" />
-          <path class="tx-stroke" d="M3.0 13.6 L6.6 10.0 H19.0 C20.1 10.0 21.0 10.9 21.0 12.0 V17.4 C21.0 18.6 20.0 19.6 18.8 19.6 H5.2 C4.0 19.6 3.0 18.6 3.0 17.4 Z" />
-          <path class="tx-stroke tx-folder-crease" d="M3.2 13.6 H5.4 C6.1 13.6 6.6 13.1 6.6 12.4 V10.2" />
-        </g>
-      </g>
+    <svg x="648" y="68" width="240" height="240" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+      <defs><linearGradient id="hero-ws-darke" x1="0" y1="0" x2=".9004" y2="1"><stop offset="0" stop-color="#A69FFD"/><stop offset="0.5" stop-color="#A9A5EB"/><stop offset="1" stop-color="#ACADD4"/></linearGradient><linearGradient id="hero-ws-darka" x1="0" y1="0" x2=".9004" y2="1"><stop offset="0" stop-color="#72818E"/><stop offset="0.333" stop-color="#455C6E"/><stop offset="0.667" stop-color="#54527F"/><stop offset="1" stop-color="#535188"/></linearGradient><linearGradient id="hero-ws-darkb" x1="0" y1="0" x2=".9004" y2="1"><stop offset="0" stop-color="#92CAE8"/><stop offset="0.5" stop-color="#9B92FF"/><stop offset="1" stop-color="#ACADD4"/></linearGradient><linearGradient id="hero-ws-darkc" x1="0" y1="0" x2=".9004" y2="1"><stop offset="0" stop-color="#695959"/><stop offset="0.5" stop-color="#F2C2B0"/><stop offset="1" stop-color="#CCC8B1"/></linearGradient><linearGradient id="hero-ws-darkx" x1="0" y1="0" x2=".9004" y2="1"><stop offset="0" stop-color="#78A5BF"/><stop offset="0.5" stop-color="#A0A7FD"/><stop offset="1" stop-color="#535188"/></linearGradient><linearGradient id="hero-ws-darkr" x1="0" y1="0" x2=".9004" y2="1"><stop offset="0" stop-color="#8C919D"/><stop offset="0.5" stop-color="#65638A"/><stop offset="1" stop-color="#54527F"/></linearGradient></defs><path d="M2.75 17V6.5Q2.75 4 5.25 4H9Q9.7 4 10.35 4.65L12 6.3H18.25Q20.65 6.3 20.65 8.7V17Q20.65 19 18.65 19H5Q2.75 19 2.75 17Z" fill="url(#hero-ws-darkb)" stroke="url(#hero-ws-darke)" stroke-width="0.88"/><g transform="rotate(-2.503 12.6 14)"><rect x="5.68" y="9.988" width="13.32" height="6.8" rx="1.12" fill="#C2C3C6"/></g><path d="M3.809 14.934L7.189 11.554H19.796Q21.796 11.554 21.796 13.554L20.8 17.8Q20.65 20.1 18.6 20.1H5.25Q2.75 20.1 2.75 17.65Z" fill="url(#hero-ws-darka)"/><path d="M3.6 17.95L20.596 11.874L19.98 17.4Q20.2 19.45 18.2 19.45H5Q4 19.45 3.6 17.95Z" fill="url(#hero-ws-darkx)"/><path d="M8.522 12.284H11.772L8.222 15.834L6.442 14.364Z" fill="url(#hero-ws-darkr)"/><path d="M8.269 12.794H18.419" fill="none" stroke="#C2C3C6" stroke-width="0.48"/><path d="M14.096 12.074h1.4l-3.25 3.25h-1.4Z" fill="#85919B"/><path d="M4.15 17.4Q4.15 18.75 5.6 18.75H9" fill="none" stroke="#C2C3C6" stroke-width="0.35"/><path d="M3.809 14.934H6.289Q7.189 14.934 7.189 14.034V11.554Z" fill="url(#hero-ws-darkc)" stroke="url(#hero-ws-darke)" stroke-width="0.82"/><path d="M3.809 14.934L7.189 11.554H19.796Q21.796 11.554 21.796 13.554L20.8 17.8Q20.65 20.1 18.6 20.1H5.25Q2.75 20.1 2.75 17.65Z" fill="none" stroke="url(#hero-ws-darke)" stroke-width="0.88"/>
     </svg>
 
-    <!-- Blueprint Dimension Callout below Keyline -->
     <rect x="648" y="328" width="240" height="150" rx="14" fill="#22293F" stroke="#333D5C" stroke-width="1.3" />
-    <text x="666" y="360" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#A29AFF">KEYLINE SPECIMEN</text>
-    <text x="666" y="392" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="19" font-weight="700" fill="#F2F5FC">45° 折纸微折角</text>
-    <text x="666" y="424" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" fill="#95A1BC">24×24 grid · 20×20 live</text>
-    <text x="666" y="452" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" fill="#95A1BC">SVG mask · zero-bleed</text>
+    <text x="666" y="360" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#A29AFF">V2 GLASS SPECIMEN</text>
+    <text x="666" y="392" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="19" font-weight="700" fill="#F2F5FC">先开夹口 · 再见纸页</text>
+    <text x="666" y="424" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" fill="#95A1BC">zero mask · NSH solid</text>
+    <text x="666" y="452" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" fill="#95A1BC">0 ms gate · reversible</text>
   </g>
 
-  <!-- FAR-RIGHT SPLIT-COMPARISON SPECIMEN MATRIX (Duotone Top Row vs Outline Bottom Row) -->
   <g>
-    <text x="924" y="92" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="16" font-weight="700" fill="#A29AFF">STYLE 01 · DUOTONE 折纸双色</text>
-    <text x="924" y="240" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="16" font-weight="700" fill="#C3CCE0">STYLE 02 · OUTLINE 纯线性</text>
+    <text x="924" y="92" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15.5" font-weight="700" fill="#A29AFF">STYLE 01 · GLASS 琉璃折面</text>
+    <text x="924" y="240" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15.5" font-weight="700" fill="#C3CCE0">STYLE 02/03 · DUO / OUT</text>
     
       <g transform="translate(924, 110)">
         <rect x="0" y="0" width="88" height="94" rx="12" fill="#1B2133" stroke="#333D5C" stroke-width="1.3" />
-        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" class="hero-dark-duo">
-          <g class="tx-hover-breathe">
-        <g class="tx-bold-group">
-          <path class="tx-wash tx-bold-wash" d="M7.2 4.6 H10.6 V19.4 H7.2 Z" />
-          <path class="tx-wash tx-bold-bowl-wash" d="M10.6 4.6 H13.0 C15.0 4.6 16.4 5.9 16.4 7.8 C16.4 9.7 15.0 11.1 13.0 11.1 H10.6 Z M10.6 11.1 H13.8 C16.1 11.1 17.7 12.6 17.7 15.25 C17.7 17.9 16.1 19.4 13.8 19.4 H10.6 Z" opacity="0.4" />
-          <path class="tx-stroke tx-bold-glyph" d="M7.2 4.6 H13.0 C15.0 4.6 16.4 5.9 16.4 7.8 C16.4 9.7 15.0 11.1 13.0 11.1 H7.2 V4.6 Z M7.2 11.1 H13.8 C16.1 11.1 17.7 12.6 17.7 15.25 C17.7 17.9 16.1 19.4 13.8 19.4 H7.2 V11.1 Z" />
-          
-        </g>
-      </g>
-        </svg>
-        <text x="44" y="78" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="600" fill="#95A1BC">bold</text>
-      </g>
-
-      <g transform="translate(1022, 110)">
-        <rect x="0" y="0" width="88" height="94" rx="12" fill="#1B2133" stroke="#333D5C" stroke-width="1.3" />
-        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" class="hero-dark-duo">
-          <g class="tx-refresh-spin">
-        <g class="tx-refresh-dip">
-          <path class="tx-wash-stroke tx-refresh-trail1" d="M7.6 5.6 A8.2 8.2 0 0 1 16.4 5.6" />
-          <path class="tx-wash-stroke tx-refresh-trail2" d="M16.4 18.4 A8.2 8.2 0 0 1 7.6 18.4" />
-          <path class="tx-stroke tx-refresh-arc1" d="M5.11 8.79 A7.6 7.6 0 0 1 18.71 8.43" />
-          <path class="tx-stroke tx-refresh-head1" d="M15.88 7.17 L18.71 8.43 L19.25 5.38" />
-          <path class="tx-stroke tx-refresh-arc2" d="M18.89 15.21 A7.6 7.6 0 0 1 5.29 15.57" />
-          <path class="tx-stroke tx-refresh-head2" d="M8.12 16.83 L5.29 15.57 L4.75 18.62" />
-        </g>
-      </g>
-        </svg>
-        <text x="44" y="78" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="600" fill="#95A1BC">refresh</text>
-      </g>
-
-      <g transform="translate(1120, 110)">
-        <rect x="0" y="0" width="88" height="94" rx="12" fill="#1B2133" stroke="#333D5C" stroke-width="1.3" />
-        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" class="hero-dark-duo">
-          <g class="tx-search-rig">
-        <circle class="tx-wash tx-search-lens-bg" cx="10.5" cy="10.5" r="6.1" />
-        <path class="tx-accent-stroke tx-search-glint" d="M7.6 9.3 A3.6 3.6 0 0 1 11.4 6.9" />
-        <circle class="tx-stroke tx-search-ring" cx="10.5" cy="10.5" r="6.1" />
-        <path class="tx-stroke tx-search-handle" d="M15.1 15.1 L20.0 20.0" />
-      </g>
+        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <defs><linearGradient id="hs-dark-0-0e" x1="0" y1="0" x2=".9004" y2="1"><stop offset="0" stop-color="#A69FFD"/><stop offset="0.5" stop-color="#A9A5EB"/><stop offset="1" stop-color="#ACADD4"/></linearGradient><linearGradient id="hs-dark-0-0a" x1="0" y1="0" x2=".9004" y2="1"><stop offset="0" stop-color="#72818E"/><stop offset="0.333" stop-color="#455C6E"/><stop offset="0.667" stop-color="#54527F"/><stop offset="1" stop-color="#535188"/></linearGradient><linearGradient id="hs-dark-0-0c" x1="0" y1="0" x2=".9004" y2="1"><stop offset="0" stop-color="#695959"/><stop offset="0.5" stop-color="#F2C2B0"/><stop offset="1" stop-color="#CCC8B1"/></linearGradient></defs><path d="M14.25 14.25L20.7 20.7" fill="none" stroke="#ACADD4" stroke-width="2.15"/><path d="M17.25 17.25L20.3 20.3" fill="none" stroke="#A19BF3" stroke-width="1.09"/><circle cx="10.15" cy="10.15" r="6.55" fill="url(#hs-dark-0-0a)" stroke="url(#hs-dark-0-0e)" stroke-width="1.1"/><path d="M4.35 10.15a5.8 5.8 0 0 0 5.8 5.8Z" fill="url(#hs-dark-0-0c)"/><g transform="rotate(0 10.15 10.15)"><path d="M6.7 9.55q.6 -2.45 3.12 -2.85" fill="none" stroke="#E4E9F4" stroke-width="1.5"/><path d="M11.8 7l.32 .21" fill="none" stroke="#C2C3C6" stroke-width="1.03"/></g>
         </svg>
         <text x="44" y="78" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="600" fill="#95A1BC">search</text>
       </g>
 
-      <g transform="translate(924, 258)">
+      <g transform="translate(1022, 110)">
         <rect x="0" y="0" width="88" height="94" rx="12" fill="#1B2133" stroke="#333D5C" stroke-width="1.3" />
-        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" class="hero-dark-out">
-          <g class="tx-hover-breathe">
-        <clipPath id="tx-split-clip-h-dark-split-view"><rect x="3" y="4.2" width="18" height="15.6" rx="2.8" /></clipPath>
-        <g clip-path="url(#tx-split-clip-h-dark-split-view)">
-          
-          <rect class="tx-accent-fill tx-split-ribbon" x="13.6" y="6.1" width="5.6" height="1.8" rx="0.9" />
-        </g>
-        <rect class="tx-stroke" x="3" y="4.2" width="18" height="15.6" rx="2.8" />
-        <line class="tx-stroke tx-split-seam" x1="12" y1="4.5" x2="12" y2="19.5" />
-      </g>
-        </svg>
-        <text x="44" y="78" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="600" fill="#95A1BC">split</text>
-      </g>
-
-      <g transform="translate(1022, 258)">
-        <rect x="0" y="0" width="88" height="94" rx="12" fill="#1B2133" stroke="#333D5C" stroke-width="1.3" />
-        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" class="hero-dark-out">
-          <path class="tx-stroke" d="M6.8 2.8 H13.8 L19.2 8.2 V19.0 C19.2 20.2 18.2 21.2 17.0 21.2 H6.8 C5.6 21.2 4.6 20.2 4.6 19.0 V5.0 C4.6 3.8 5.6 2.8 6.8 2.8 Z" />
-      <g class="tx-doc-fold">
-        
-        <path class="tx-stroke" d="M13.8 2.8 V6.8 C13.8 7.6 14.4 8.2 15.2 8.2 H19.2" />
-      </g>
-      <line class="tx-accent-stroke tx-doc-l1" x1="7.8" y1="10.2" x2="12.6" y2="10.2" />
-      <line class="tx-stroke tx-doc-l2" x1="7.8" y1="13.8" x2="16.0" y2="13.8" />
-      <line class="tx-stroke tx-doc-l3" x1="7.8" y1="17.2" x2="14.0" y2="17.2" />
-        </svg>
-        <text x="44" y="78" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="600" fill="#95A1BC">markdown</text>
-      </g>
-
-      <g transform="translate(1120, 258)">
-        <rect x="0" y="0" width="88" height="94" rx="12" fill="#1B2133" stroke="#333D5C" stroke-width="1.3" />
-        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" class="hero-dark-out">
-          <g class="tx-gear-spin">
-        
-        <path class="tx-stroke" d="M9.87 5.25 Q10.4 5.03 10.49 4.5 L10.67 3.36 Q10.76 2.83 11.36 2.83 L12.64 2.83 Q13.24 2.83 13.33 3.36 L13.51 4.5 Q13.6 5.03 14.13 5.25 L15.27 5.72 Q15.8 5.94 16.23 5.63 L17.17 4.95 Q17.6 4.64 18.02 5.06 L18.94 5.98 Q19.36 6.4 19.05 6.83 L18.37 7.77 Q18.06 8.2 18.28 8.73 L18.75 9.87 Q18.97 10.4 19.5 10.49 L20.64 10.67 Q21.17 10.76 21.17 11.36 L21.17 12.64 Q21.17 13.24 20.64 13.33 L19.5 13.51 Q18.97 13.6 18.75 14.13 L18.28 15.27 Q18.06 15.8 18.37 16.23 L19.05 17.17 Q19.36 17.6 18.94 18.02 L18.02 18.94 Q17.6 19.36 17.17 19.05 L16.23 18.37 Q15.8 18.06 15.27 18.28 L14.13 18.75 Q13.6 18.97 13.51 19.5 L13.33 20.64 Q13.24 21.17 12.64 21.17 L11.36 21.17 Q10.76 21.17 10.67 20.64 L10.49 19.5 Q10.4 18.97 9.87 18.75 L8.73 18.28 Q8.2 18.06 7.77 18.37 L6.83 19.05 Q6.4 19.36 5.98 18.94 L5.06 18.02 Q4.64 17.6 4.95 17.17 L5.63 16.23 Q5.94 15.8 5.72 15.27 L5.25 14.13 Q5.03 13.6 4.5 13.51 L3.36 13.33 Q2.83 13.24 2.83 12.64 L2.83 11.36 Q2.83 10.76 3.36 10.67 L4.5 10.49 Q5.03 10.4 5.25 9.87 L5.72 8.73 Q5.94 8.2 5.63 7.77 L4.95 6.83 Q4.64 6.4 5.06 5.98 L5.98 5.06 Q6.4 4.64 6.83 4.95 L7.77 5.63 Q8.2 5.94 8.73 5.72 Z" />
-      </g>
-      
-      
-      <circle class="tx-stroke" cx="12" cy="12" r="3.2" />
-      <circle class="tx-accent-fill tx-gear-hub" cx="12" cy="12" r="1.6" />
+        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <defs><linearGradient id="hs-dark-0-1e" x1="0" y1="0" x2=".9004" y2="1"><stop offset="0" stop-color="#A69FFD"/><stop offset="0.5" stop-color="#A9A5EB"/><stop offset="1" stop-color="#ACADD4"/></linearGradient><linearGradient id="hs-dark-0-1a" x1="0" y1="0" x2=".9004" y2="1"><stop offset="0" stop-color="#72818E"/><stop offset="0.333" stop-color="#455C6E"/><stop offset="0.667" stop-color="#54527F"/><stop offset="1" stop-color="#535188"/></linearGradient><linearGradient id="hs-dark-0-1b" x1="0" y1="0" x2=".9004" y2="1"><stop offset="0" stop-color="#92CAE8"/><stop offset="0.5" stop-color="#9B92FF"/><stop offset="1" stop-color="#ACADD4"/></linearGradient><linearGradient id="hs-dark-0-1c" x1="0" y1="0" x2=".9004" y2="1"><stop offset="0" stop-color="#695959"/><stop offset="0.5" stop-color="#F2C2B0"/><stop offset="1" stop-color="#CCC8B1"/></linearGradient><linearGradient id="hs-dark-0-1d" x1="0" y1="0" x2=".9004" y2="1"><stop offset="0" stop-color="#151923"/><stop offset="1" stop-color="#293141"/></linearGradient></defs><g transform="rotate(0 12 12)"><path d="M18.51 8.68Q18.735 9.21 18.951 9.745Q19.166 10.28 20.136 10.419Q21.106 10.558 21.106 12Q21.106 13.442 20.136 13.581Q19.166 13.72 18.951 14.255Q18.735 14.79 18.51 15.32Q18.284 15.851 18.872 16.635Q19.459 17.419 18.439 18.439Q17.419 19.459 16.635 18.872Q15.851 18.284 15.32 18.51Q14.79 18.735 14.255 18.951Q13.72 19.166 13.581 20.136Q13.442 21.106 12 21.106Q10.558 21.106 10.419 20.136Q10.28 19.166 9.745 18.951Q9.21 18.735 8.68 18.51Q8.149 18.284 7.365 18.872Q6.581 19.459 5.561 18.439Q4.541 17.419 5.128 16.635Q5.716 15.851 5.49 15.32Q5.265 14.79 5.049 14.255Q4.834 13.72 3.864 13.581Q2.894 13.442 2.894 12Q2.894 10.558 3.864 10.419Q4.834 10.28 5.049 9.745Q5.265 9.21 5.49 8.68Q5.716 8.149 5.128 7.365Q4.541 6.581 5.561 5.561Q6.581 4.541 7.365 5.128Q8.149 5.716 8.68 5.49Q9.21 5.265 9.745 5.049Q10.28 4.834 10.419 3.864Q10.558 2.894 12 2.894Q13.442 2.894 13.581 3.864Q13.72 4.834 14.255 5.049Q14.79 5.265 15.32 5.49Q15.851 5.716 16.635 5.128Q17.419 4.541 18.439 5.561Q19.459 6.581 18.872 7.365Q18.284 8.149 18.51 8.68Z" fill="url(#hs-dark-0-1a)" stroke="url(#hs-dark-0-1e)" stroke-width="0.88"/></g><path d="M12 12L18.85 12Q18.3 17.65 12 18.85Z" fill="url(#hs-dark-0-1b)"/><circle cx="12" cy="12" r="3.6" fill="url(#hs-dark-0-1d)" stroke="url(#hs-dark-0-1e)" stroke-width="0.88"/><circle cx="12" cy="12" r="1.68" fill="url(#hs-dark-0-1c)"/>
         </svg>
         <text x="44" y="78" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="600" fill="#95A1BC">settings</text>
       </g>
 
-    <!-- Bottom Coverage Proof Box -->
+      <g transform="translate(1120, 110)">
+        <rect x="0" y="0" width="88" height="94" rx="12" fill="#1B2133" stroke="#333D5C" stroke-width="1.3" />
+        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <defs><linearGradient id="hs-dark-0-2e" x1="0" y1="0" x2=".9004" y2="1"><stop offset="0" stop-color="#A69FFD"/><stop offset="0.5" stop-color="#A9A5EB"/><stop offset="1" stop-color="#ACADD4"/></linearGradient><linearGradient id="hs-dark-0-2a" x1="0" y1="0" x2=".9004" y2="1"><stop offset="0" stop-color="#72818E"/><stop offset="0.333" stop-color="#455C6E"/><stop offset="0.667" stop-color="#54527F"/><stop offset="1" stop-color="#535188"/></linearGradient><linearGradient id="hs-dark-0-2c" x1="0" y1="0" x2=".9004" y2="1"><stop offset="0" stop-color="#695959"/><stop offset="0.5" stop-color="#F2C2B0"/><stop offset="1" stop-color="#CCC8B1"/></linearGradient><linearGradient id="hs-dark-0-2x" x1="0" y1="0" x2=".9004" y2="1"><stop offset="0" stop-color="#739EB7"/><stop offset="1" stop-color="#9FA4FD"/></linearGradient></defs><rect x="4.15" y="4.15" width="15.7" height="16.7" rx="2.55" fill="url(#hs-dark-0-2a)" stroke="url(#hs-dark-0-2e)" stroke-width="0.88"/><path d="M6.65 4.85H9.15V20.15H6.65Q4.85 20.15 4.85 18.35V6.65Q4.85 4.85 6.65 4.85Z" fill="url(#hs-dark-0-2x)"/><path d="M14.6 20.15L19.15 15.6V18.35Q19.15 20.15 17.35 20.15Z" fill="url(#hs-dark-0-2c)"/><path d="M6.55 5.65H17.2" fill="none" stroke="#C2C3C6" stroke-width="0.52"/><path d="M7.45 10.05V10.95 M7.45 14.05V14.95" fill="none" stroke="url(#hs-dark-0-2e)" stroke-width="0.78"/><circle cx="7.45" cy="8.4" r="1.12" fill="#E4E9F4"/><path d="M10.5 8.4H15.1" fill="none" stroke="#E4E9F4" stroke-width="1.46"/><circle cx="7.45" cy="12.5" r="1.04" fill="#ACADD4"/><path d="M10.5 12.5H16.85" fill="none" stroke="#ACADD4" stroke-width="1.4"/><circle cx="7.45" cy="16.6" r="1.04" fill="#ACADD4"/><path d="M10.5 16.6H14.5" fill="none" stroke="#ACADD4" stroke-width="1.4"/>
+        </svg>
+        <text x="44" y="78" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="600" fill="#95A1BC">logs</text>
+      </g>
+
+      <g transform="translate(924, 258)">
+        <rect x="0" y="0" width="88" height="94" rx="12" fill="#1B2133" stroke="#333D5C" stroke-width="1.3" />
+        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2.75 17V6.5Q2.75 4 5.25 4H9Q9.7 4 10.35 4.65L12 6.3H18.25Q20.65 6.3 20.65 8.7V17Q20.65 19 18.65 19H5Q2.75 19 2.75 17Z" fill="#433C70" stroke="#E4E9F4" stroke-width="1.85"/><path d="M2.75 8.77Q2.75 6.8 4.72 6.8H18.8Q20.8 6.8 20.8 8.8L20.8 17.8Q20.65 20.1 18.6 20.1H5.25Q2.75 20.1 2.75 17.65Z" fill="#322D54"/><path d="M2.75 8.77Q2.75 6.8 4.72 6.8H18.8Q20.8 6.8 20.8 8.8L20.8 17.8Q20.65 20.1 18.6 20.1H5.25Q2.75 20.1 2.75 17.65Z" fill="none" stroke="#E4E9F4" stroke-width="1.85"/>
+        </svg>
+        <text x="44" y="78" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="600" fill="#95A1BC">folder</text>
+      </g>
+
+      <g transform="translate(1022, 258)">
+        <rect x="0" y="0" width="88" height="94" rx="12" fill="#1B2133" stroke="#333D5C" stroke-width="1.3" />
+        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6.8 2.8H12.7L19.2 9.3V18.9Q19.2 21.2 16.9 21.2H6.8Q4.5 21.2 4.5 18.9V5.1Q4.5 2.8 6.8 2.8Z" fill="#151923" stroke="#E4E9F4" stroke-width="1.85"/><path d="M12.7 2.8V7.9q0 1.4 1.4 1.4H19.2Z" fill="#151923" stroke="#E4E9F4" stroke-width="1.573"/><path d="M8.4 12.25H15.35" fill="none" stroke="#E4E9F4" stroke-width="1.64"/><path d="M8.4 16.1H11.2" fill="none" stroke="#E4E9F4" stroke-width="1.45"/>
+        </svg>
+        <text x="44" y="78" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="600" fill="#95A1BC">doc</text>
+      </g>
+
+      <g transform="translate(1120, 258)">
+        <rect x="0" y="0" width="88" height="94" rx="12" fill="#1B2133" stroke="#333D5C" stroke-width="1.3" />
+        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8.7" y="8.7" width="6.6" height="6.6" rx="0.3" fill="#151923"/><path d="M8.7 8.7V5.975a2.725 2.725 0 1 0 -2.725 2.725H18.025a2.725 2.725 0 1 0 -2.725 -2.725V18.025a2.725 2.725 0 1 0 2.725 -2.725H5.975a2.725 2.725 0 1 0 2.725 2.725Z" fill="none" stroke="#E4E9F4" stroke-width="2.12"/>
+        </svg>
+        <text x="44" y="78" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="600" fill="#95A1BC">cmd</text>
+      </g>
+
     <rect x="924" y="376" width="284" height="102" rx="14" fill="#22293F" stroke="#333D5C" stroke-width="1.3" />
-    <text x="944" y="406" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#95A1BC">PROTOTYPE COVERAGE</text>
-    <text x="944" y="438" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="19" font-weight="700" fill="#F2F5FC">Texzi-Review.free · 87 屏</text>
-    <text x="944" y="464" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" font-weight="600" fill="#A29AFF">dist/animated + static/*</text>
+    <text x="944" y="406" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#95A1BC">CONTRAST &amp; COVERAGE</text>
+    <text x="944" y="438" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="19" font-weight="700" fill="#F2F5FC">Texzi v0.6.4 · 101 枚</text>
+    <text x="944" y="464" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" font-weight="600" fill="#A29AFF">180 pairs min ≥ 3.11:1</text>
   </g>
 </svg>

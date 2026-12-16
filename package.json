@@ -1,7 +1,7 @@
 {
   "name": "origami-icon",
-  "version": "1.0.0",
-  "description": "Origami Glass animated & static icon system for Texzi — 99 precision-folded 24×24 duotone & outline SVGs with unified smooth stateful transitions and 5×2 theme tokens",
+  "version": "2.0.0",
+  "description": "Origami Icon v2 for Texzi — 101 precision-folded 24×24 icons with v2 Origami Glass (21 Batch-1 pilots), backward-compatible duotone & outline SVGs, optical stroke tiering, 5×2 computed role colors, and reversible motion tracks",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -10,6 +10,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "verify-v2": "node scripts/v2-verify.mjs",
     "qa": "node scripts/qa-check.mjs",
     "render-hero": "node scripts/render-readme-hero.mjs"
   },
@@ -18,8 +19,10 @@
     "svg",
     "animated-icons",
     "origami-glass",
+    "glass",
     "duotone",
     "outline",
+    "reversible-motion",
     "texzi"
   ]
 }

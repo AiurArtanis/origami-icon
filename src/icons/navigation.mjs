@@ -7,34 +7,41 @@ export const NAVIGATION_ICONS = [
     category: 'navigation',
     zh: '工作区文件夹',
     en: 'Workspace Folder',
-    zone: '单根工作区切换器 · #16/#75',
-    prototypeRefs: ['FRAME: folder (18x18 · 258x)', '工作区槽位 / Default', '03-6 · 切换工作区', 'v0.6.1 #92 纯线性减密与消除双描边'],
-    motion: '悬停折纸前片微掀、内部书页探头并顺滑落回（动态遮罩消除双描边与纯线性透视），点击可切换展开 / 合拢态',
+    zone: '单根工作区切换器（独占折角与内页，区别于 #100 普通文件夹）· #16/#75/#157',
+    prototypeRefs: ['FRAME: folder (18x18 · 258x)', '工作区槽位 / Default', '03-6 · 切换工作区', 'v0.6.4 #157 v2 重构：工作区独占 45° 折角与亮纸内页，18 DIP 悬停前片下翻露纸'],
+    motion: 'v2 先开夹口再见纸页（320/250 ms 可逆驻留）：底边与页签固定，前片下翻让出约 30% 图形宽度并露出亮纸，点击展开后纸再抬高且移出保留',
     toggleable: true,
     toggleLabel: '点击切换展开 / 合拢 ⇄',
     stateLabels: ['合拢', '已展开'],
+    staticInnerSvg: `
+      <path class="tx-stroke tx-folder-back" d="M2.75 17.0 V6.5 Q2.75 4.0 5.25 4.0 H9.0 Q9.7 4.0 10.35 4.65 L12.0 6.3 H18.25 Q20.65 6.3 20.65 8.7 V17.0" />
+      <path class="tx-wash" d="M2.75 10.45 L6.4 6.8 H18.8 Q20.8 6.8 20.8 8.8 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z" />
+      <path class="tx-paper-fill tx-dogear-fill" d="M2.75 10.45 H5.5 Q6.4 10.45 6.4 9.55 V6.8 Z" />
+      <path class="tx-stroke" d="M2.75 10.45 L6.4 6.8 H18.8 Q20.8 6.8 20.8 8.8 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z" />
+      <path class="tx-accent-stroke" d="M2.95 10.45 H5.5 Q6.4 10.45 6.4 9.55 V7.0" />
+    `,
     innerSvg: `
       <defs>
         <mask id="tx-folder-mask-__UID__" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
           <g class="tx-folder-flap">
-            <path d="M3.0 13.6 L6.6 10.0 H19.0 C20.1 10.0 21.0 10.9 21.0 12.0 V17.4 C21.0 18.6 20.0 19.6 18.8 19.6 H5.2 C4.0 19.6 3.0 18.6 3.0 17.4 Z" fill="#000000" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M2.75 10.45 L6.4 6.8 H18.8 Q20.8 6.8 20.8 8.8 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z" fill="#000000" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
           </g>
         </mask>
       </defs>
       <g class="tx-hover-breathe">
-        <path class="tx-stroke tx-folder-back" d="M3.0 14.8 V6.2 C3.0 5.0 4.0 4.0 5.2 4.0 H9.0 C9.7 4.0 10.3 4.3 10.7 4.9 L11.8 6.4 H18.8 C20.0 6.4 21.0 7.4 21.0 8.6 V13.4" />
+        <path class="tx-stroke tx-folder-back" d="M2.75 17.0 V6.5 Q2.75 4.0 5.25 4.0 H9.0 Q9.7 4.0 10.35 4.65 L12.0 6.3 H18.25 Q20.65 6.3 20.65 8.7 V17.0" />
         <g mask="url(#tx-folder-mask-__UID__)">
           <g class="tx-folder-sheet">
-            <rect class="tx-folder-sheet-body" x="8.6" y="11.2" width="9.6" height="5.0" rx="1.3" />
-            <line class="tx-folder-sheet-line" x1="10.6" y1="13.4" x2="16.2" y2="13.4" />
+            <rect class="tx-folder-sheet-body" x="5.68" y="10.4" width="13.32" height="6.4" rx="1.15" />
+            <line class="tx-folder-sheet-line" x1="8.5" y1="13.6" x2="14.15" y2="13.6" />
           </g>
         </g>
         <g class="tx-folder-flap">
-          <path class="tx-wash" d="M3.0 13.6 L6.6 10.0 H19.0 C20.1 10.0 21.0 10.9 21.0 12.0 V17.4 C21.0 18.6 20.0 19.6 18.8 19.6 H5.2 C4.0 19.6 3.0 18.6 3.0 17.4 Z" />
-          <path class="tx-paper-fill tx-dogear-fill" d="M3.2 13.6 L6.6 10.0 V12.4 C6.6 13.1 6.1 13.6 5.4 13.6 Z" />
-          <path class="tx-stroke" d="M3.0 13.6 L6.6 10.0 H19.0 C20.1 10.0 21.0 10.9 21.0 12.0 V17.4 C21.0 18.6 20.0 19.6 18.8 19.6 H5.2 C4.0 19.6 3.0 18.6 3.0 17.4 Z" />
-          <path class="tx-stroke tx-folder-crease" d="M3.2 13.6 H5.4 C6.1 13.6 6.6 13.1 6.6 12.4 V10.2" />
+          <path class="tx-wash" d="M2.75 10.45 L6.4 6.8 H18.8 Q20.8 6.8 20.8 8.8 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z" />
+          <path class="tx-paper-fill tx-dogear-fill" d="M2.75 10.45 H5.5 Q6.4 10.45 6.4 9.55 V6.8 Z" />
+          <path class="tx-stroke" d="M2.75 10.45 L6.4 6.8 H18.8 Q20.8 6.8 20.8 8.8 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z" />
+          <path class="tx-accent-stroke" d="M2.95 10.45 H5.5 Q6.4 10.45 6.4 9.55 V7.0" />
         </g>
       </g>
     `,
@@ -133,14 +140,14 @@ export const NAVIGATION_ICONS = [
     category: 'navigation',
     zh: '打开文件夹',
     en: 'Folder Open',
-    zone: '工作区下拉 / 展开目录 / 空状态',
-    prototypeRefs: ['03-6 · 打开文件夹…', '03-5 · 未打开文件夹', '04-4 · 无文件夹', 'v0.6.1 #92 纯线性减密优化'],
-    motion: '悬停敞开式折纸前盖向前轻倾展开再合拢，内衬柔光同步点亮',
+    zone: '打开文件夹命令 / 普通文件夹展开态（与 #100 共用背板、页签与底边基线）· #157',
+    prototypeRefs: ['03-6 · 打开文件夹…', '03-5 · 未打开文件夹', '04-4 · 无文件夹', 'v0.6.4 #157 与 #100 folder 共用页签与底边基线，空夹口无内页无折角'],
+    motion: '敞口前盖向外略倾（底边与后片页签固定），离开仍保留敞口姿态，不退回闭合态',
     innerSvg: `
-      <path class="tx-stroke" d="M3.4 17.6 V6.2 C3.4 5.1 4.3 4.2 5.4 4.2 H9.0 C9.6 4.2 10.2 4.5 10.6 5.0 L11.7 6.4 H17.8 C18.9 6.4 19.8 7.3 19.8 8.4 V10.4" />
+      <path class="tx-stroke" d="M2.75 17.65 V6.5 Q2.75 4.0 5.25 4.0 H9.0 Q9.7 4.0 10.35 4.65 L12.0 6.3 H18.25 Q20.65 6.3 20.65 8.7 V11.9" />
       <g class="tx-fopen-flap">
-        <path class="tx-wash" d="M3.4 17.6 L5.4 11.4 C5.6 10.8 6.2 10.4 6.8 10.4 H19.6 C20.5 10.4 21.1 11.2 20.8 12.1 L19.1 17.8 C18.9 18.6 18.2 19.2 17.4 19.2 H4.8 C3.9 19.2 3.2 18.4 3.4 17.6 Z" />
-        <path class="tx-stroke" d="M3.4 17.6 L5.4 11.4 C5.6 10.8 6.2 10.4 6.8 10.4 H19.6 C20.5 10.4 21.1 11.2 20.8 12.1 L19.1 17.8 C18.9 18.6 18.2 19.2 17.4 19.2 H4.8 C3.9 19.2 3.2 18.4 3.4 17.6 Z" />
+        <path class="tx-wash" d="M4.27 14.42 Q4.27 12.45 6.24 12.45 H19.8 Q21.8 12.45 21.6 14.45 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z" />
+        <path class="tx-stroke" d="M4.27 14.42 Q4.27 12.45 6.24 12.45 H19.8 Q21.8 12.45 21.6 14.45 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z" />
       </g>
     `,
   },
@@ -149,16 +156,17 @@ export const NAVIGATION_ICONS = [
     category: 'navigation',
     zh: '新建文件夹',
     en: 'New Folder',
-    zone: '书架文件夹行悬停新建',
-    prototypeRefs: ['书架行 / 悬停新建', '04-1 · 默认与文件夹悬停'],
-    motion: '悬停内置加号平稳顺时针旋过 90°，文件夹轻盈微抬',
+    zone: '书架与目录树新建文件夹（与 #100/#24 共用页签、背板与底边基线）· #157',
+    prototypeRefs: ['书架行 / 悬停新建', '04-1 · 默认与文件夹悬停', 'v0.6.4 #157 与 #100 folder 共用页签、背板与底边基线'],
+    motion: '加号从夹面底色中加强并轻柔聚焦，文件夹外框边界稳驻不动',
     innerSvg: `
       <g class="tx-lift-subtle">
-        <path class="tx-wash" d="M3.2 10.2 H20.8 V17.2 C20.8 18.4 19.8 19.4 18.6 19.4 H5.4 C4.2 19.4 3.2 18.4 3.2 17.2 Z" />
-        <path class="tx-stroke" d="M3.2 6.8 C3.2 5.6 4.2 4.6 5.4 4.6 H9.1 C9.7 4.6 10.3 4.9 10.7 5.4 L11.7 6.6 H18.6 C19.8 6.6 20.8 7.6 20.8 8.8 V17.2 C20.8 18.4 19.8 19.4 18.6 19.4 H5.4 C4.2 19.4 3.2 18.4 3.2 17.2 Z" />
+        <path class="tx-stroke" d="M2.75 17.65 V6.5 Q2.75 4.0 5.25 4.0 H9.0 Q9.7 4.0 10.35 4.65 L12.0 6.3 H18.25 Q20.65 6.3 20.65 8.7 V17.0" />
+        <path class="tx-wash" d="M2.75 8.77 Q2.75 6.8 4.72 6.8 H18.8 Q20.8 6.8 20.8 8.8 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z" />
+        <path class="tx-stroke" d="M2.75 8.77 Q2.75 6.8 4.72 6.8 H18.8 Q20.8 6.8 20.8 8.8 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z" />
         <g class="tx-fplus-badge">
-          <line class="tx-accent-stroke" x1="12" y1="10.4" x2="12" y2="16.0" />
-          <line class="tx-accent-stroke" x1="9.2" y1="13.2" x2="14.8" y2="13.2" />
+          <line class="tx-accent-stroke" x1="11.8" y1="10.6" x2="11.8" y2="16.4" />
+          <line class="tx-accent-stroke" x1="8.9" y1="13.5" x2="14.7" y2="13.5" />
         </g>
       </g>
     `,
