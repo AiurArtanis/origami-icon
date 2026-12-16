@@ -264,19 +264,54 @@ writeFileEnsure(path.join(ROOT, 'spec', 'motion.json'), JSON.stringify({
   icons: v2MotionCatalog,
 }, null, 2) + '\n');
 
-// 4. Write manifest.json (101 icons, 3 styles, explicit v2 pilot + fallback declarations)
+// 4. Write manifest.json (Dual-Edition: Line Edition 线稿版 + Fluid Edition 灵动版)
 const v2ById = Object.fromEntries(v2MotionCatalog.map(x => [x.id, x]));
 const manifest = {
   name: 'origami-icon',
   version: pkg.version,
   specVersion: 'v2.0',
-  aesthetic: 'Origami Glass v2 (折纸琉璃 · 琉璃折面 / 折纸双色 / 纯线性)',
+  aesthetic: 'Origami Icon 双版本长期并存体系：线稿版（Line Edition · 折纸双色/纯线性）+ 灵动版（Fluid Edition v2 · 琉璃折面/可逆动效）',
   grid: '24x24',
+  editions: {
+    line: {
+      id: 'line',
+      zh: '线稿版',
+      en: 'Line Edition',
+      description: '完整保留原版 #01–#99 折纸双色与纯线性资产（零覆盖），并补齐 #100 普通文件夹与 #101 应用日志。',
+      styles: ['duotone', 'outline'],
+      defaultStrokeWidth: 1.85,
+      totalIcons: ALL_ICONS.length,
+      paths: {
+        animated: 'dist/animated/<id>.svg',
+        staticDuotone: 'dist/static/duotone/<id>.svg',
+        staticOutline: 'dist/static/outline/<id>.svg',
+      },
+    },
+    fluid: {
+      id: 'fluid',
+      zh: '灵动版',
+      en: 'Fluid Edition (v2)',
+      description: '独立并存的 v2 琉璃折面与可逆进度动效体系（零 <mask>/零滤镜、光学线宽 1.58/1.16/0.88、5×2 派生角色色），未迁移项显式回退线稿版。',
+      styles: ['glass'],
+      opticalStrokeTiers: { compact: 1.58, workbench: 1.16, display: 0.88 },
+      pilotIcons: V2_ICONS.length,
+      fallbackEdition: 'line',
+      paths: {
+        staticGlass: 'dist/static/glass/<id>.svg',
+        themedGlass: 'dist/v2/glass/<theme>-<mode>/<id>.svg',
+        display: 'dist/v2/display/<theme>-<mode>/<id>.svg',
+        flat: 'dist/v2/flat/<mode>/<size>/<id>.svg',
+        reversible: 'dist/v2/reversible/<id>.json',
+        frames: 'dist/v2/tracks/<id>-glass.frames',
+      },
+    },
+  },
   styles: ['glass', 'duotone', 'outline'],
   opticalStrokeTiers: { compact: 1.58, workbench: 1.16, display: 0.88, legacy: 1.85 },
   defaultStrokeWidth: 1.85,
   totalIcons: ALL_ICONS.length,
   v2PilotCount: V2_ICONS.length,
+  fluidPilotCount: V2_ICONS.length,
   categories: CATEGORIES,
   icons: ALL_ICONS.map(({ index, id, category, zh, en, zone, prototypeRefs, motion, toggleable }) => {
     const mig = migrationMap.get(id);
@@ -296,11 +331,14 @@ const manifest = {
     return {
       index, id, category, zh, en, zone, prototypeRefs, motion,
       toggleable: !!toggleable,
+      editions: isV2 ? ['line', 'fluid'] : ['line'],
+      fluidPilot: isV2,
       v2Pilot: isV2,
+      fallbackEdition: isV2 ? null : 'line',
       migrationBatch: mig?.['批次'] || '3 · 其余场景',
       recommendedStyle: recStyle,
       fallbackStyle,
-      motionType: isV2 ? v2ById[id].type : 'css-legacy',
+      motionType: isV2 ? v2ById[id].type : 'css-line',
       availableStyles: isV2 ? ['glass', 'duotone', 'outline'] : ['duotone', 'outline'],
       files,
     };
@@ -341,29 +379,29 @@ if (fs.existsSync(orcaScratch)) {
 const catMap = Object.fromEntries(CATEGORIES.map(c => [c.id, c.zh]));
 const mdRows = ALL_ICONS.map(ic => {
   const m = manifest.icons[ic.index - 1];
-  const v2Badge = m.v2Pilot ? `v2 试点 (\`${m.recommendedStyle}\`)` : `计划 · 回退 \`${m.fallbackStyle}\``;
-  return `| ${String(ic.index).padStart(2, '0')} | \`${ic.id}\` | ${ic.zh} | ${catMap[ic.category]} | ${v2Badge} | ${ic.zone} | ${ic.prototypeRefs.join(' · ')} |`;
+  const edBadge = m.fluidPilot
+    ? `线稿版 + **灵动版** (\`${m.recommendedStyle}\`)`
+    : `线稿版（灵动版回退 \`${m.fallbackStyle}\`）`;
+  return `| ${String(ic.index).padStart(2, '0')} | \`${ic.id}\` | ${ic.zh} | ${catMap[ic.category]} | ${edBadge} | ${ic.zone} | ${ic.prototypeRefs.join(' · ')} |`;
 }).join('\n');
 
-const mappingMd = `# Texzi-Review.free 全量原型图标映射表（${ALL_ICONS.length} 枚 · Origami Icon v2）
+const mappingMd = `# Texzi-Review.free 全量原型图标映射表（${ALL_ICONS.length} 枚 · 线稿版 & 灵动版长期并存）
 
-> 本表由 \`scripts/build.mjs\` 自动生成，逐一追踪 \`Texzi-Review.free\`（7 页、87 屏画板、47 组件）与 \`texzi-app\`（含 v0.6.0–v0.6.4）原生工作台的全部图标槽位，并同步登记 \`spec/migration.csv\` 的 v2 迁移状态。
+> 本表由 \`scripts/build.mjs\` 自动生成，逐一追踪 \`Texzi-Review.free\`（7 页、87 屏画板、47 组件）与 \`texzi-app\`（含 v0.6.0–v0.6.4）原生工作台的全部图标槽位，并同时维护**「线稿版」**与**「灵动版」**两套独立资产。
 
+- **两套长期并存体系（互不覆盖）**：
+  - **线稿版（Line Edition · 全量 ${ALL_ICONS.length} 枚）**：完整保留原版 \`#01–#99\` 折纸双色（\`duotone\`）与纯线性（\`outline\`）几何及动效（零覆盖），并新增 \`#100 folder\` 与 \`#101 settings-logs\`；默认线宽 \`1.85\`（支持 \`1.5 / 1.85 / 2.2\`），资产位于 \`dist/static/duotone/\`、\`dist/static/outline/\`、\`dist/animated/\`。
+  - **灵动版（Fluid Edition v2 · 首批 ${V2_ICONS.length} 枚试点 + ${ALL_ICONS.length - V2_ICONS.length} 枚规划）**：独立维护的琉璃折面（\`glass\`）与可逆进度动效体系，采用后片→内页→遮挡前片的真实绘制次序（零 \`<mask>\` / 零滤镜，适配原生 NSH 实色路径）、光学尺寸分级线宽 \`1.58u\`（12–19 DIP 去渐变）/ \`1.16u\`（20–31 DIP）/ \`0.88u\`（≥32 DIP 展示），资产位于 \`dist/static/glass/\` 与 \`dist/v2/{glass,display,flat,poses,reversible,tracks}/\`。其余 ${ALL_ICONS.length - V2_ICONS.length} 枚在 \`spec/migration.csv\` 登记并显式回退至线稿版（绝不机械套渐变）。
 - **网格与几何**：\`24×24\` 网格 · \`2..22\` 活性区（所有中间帧与半线宽严守 \`0..24\`）· 外圆角 \`~2.5\` · 45° 折角 · 每枚 ≤ 4 语义部件
-- **三套样式体系**：
-  - **琉璃折面（\`glass\` · v2）**：以明度分前后、以同主题色带分材质，采用后片→内页→遮挡前片的真实绘制次序（零 \`<mask>\` / 模糊 / 滤镜，适配原生 NSH 实色路径），光学线宽 \`1.58u\`（12–19 DIP 去渐变）/ \`1.16u\`（20–31 DIP）/ \`0.88u\`（≥32 DIP 展示）。当前已完成 **${V2_ICONS.length} 枚首批试点**（20 枚设计包试点 + \`#101 settings-logs\`），其余 ${ALL_ICONS.length - V2_ICONS.length} 枚在 \`spec/migration.csv\` 登记并显式回退至 \`duotone\` / \`outline\`（绝不机械套渐变）。
-  - **折纸双色（\`duotone\`）**：保留全量 ${ALL_ICONS.length} 枚兼容，适配密集编辑区与紧凑目录行。
-  - **纯线性（\`outline\`）**：保留全量 ${ALL_ICONS.length} 枚 \`currentColor\` 纯轮廓兼容，供高对比度、面包屑与单色工具栏使用。
-- **交付产物**：\`dist/animated/*.svg\`（${ALL_ICONS.length}）· \`dist/static/duotone/*.svg\`（${ALL_ICONS.length}）· \`dist/static/outline/*.svg\`（${ALL_ICONS.length}）· \`dist/static/glass/*.svg\`（${V2_ICONS.length}）· \`dist/v2/{glass,display,flat,poses,reversible,tracks}/*\`
 - **关键语义区分约定（v0.6.1 – v0.6.4）**：
-  - **工作区入口 vs 普通文件夹（\`#157\` · v2 首轮核心验收）**：
-    - \`#18 workspace-folder\`（工作区文件夹）：**独占 45° 折角与亮纸内页**，18 DIP 悬停前片下翻让出约 29–30% 图形宽度、显露亮纸（对齐 F119/F124/F129/F162/F163/F172 节拍），真实展开后纸再抬高且移出保留；纯线性静止无标签态亦凭 45° 折角一眼分辨。
-    - \`#100 folder\`（普通文件夹闭合）、\`#24 folder-open\`（展开命令/旧版展开端点）、\`#25 folder-plus\`（新建文件夹）：**共用页签、背板和底边基线**，空夹口、不带纸、不带折角，15 DIP 目录树与书架展开只动前片。
-  - **设置页「应用日志」分组（\`#158\`）**：新增 \`#101 settings-logs\`（归入「设置、外观与状态」，已纳入首批 v2 试点），与 \`#96 settings-general\` / \`#97 settings-editor\` / \`#98 settings-files\` / \`#99 ui-language\` 视觉重量齐平，且与 \`#91 bell-notice\`（实时通知）、\`#32 markdown-doc\`、\`#89 file-code\` 清晰区分。
+  - **工作区入口 vs 普通文件夹（\`#157\`）**：
+    - \`#18 workspace-folder\`（工作区文件夹）：**线稿版**保留原版 45° 折纸微折角与探出书页；**灵动版**独占 45° 折角与亮纸内页，18 DIP 悬停前片下翻让出约 29–30% 图形宽度、显露亮纸（对齐 F119/F124/F129/F162/F163/F172 节拍），真实展开后纸再抬高且移出保留。
+    - \`#100 folder\`（普通文件夹）：空夹口、不带纸、不带折角（线稿版与灵动版均与 \`#18\` 一眼区分；灵动版与 \`#24 folder-open\` / \`#25 folder-plus\` 共用页签与底边基线，展开只动前片）。
+  - **设置页「应用日志」分组（\`#158\`）**：新增 \`#101 settings-logs\`（归入「设置、外观与状态」，线稿版与灵动版双版齐备），与 \`#96 settings-general\` / \`#97 settings-editor\` / \`#98 settings-files\` / \`#99 ui-language\` 视觉重量齐平，且与 \`#91 bell-notice\`（实时通知）、\`#32 markdown-doc\`、\`#89 file-code\` 清晰区分。
   - **Spotlight / 统一命令面板 vs 独立搜索（\`#92/#118\`）**：统一命令面板与 Spotlight 为同一面板，入口与面板头统一使用 \`#28 command\`；\`#95 command-spotlight\` 保留作备选；独立搜索保持专用于 \`#67 search\`。
   - **界面语言 vs 文档语法语言（\`#124\`）**：界面语言使用 \`#99 ui-language\`；文档语法高亮保持 \`#85 language-code\`。
 
-| # | Icon ID | 中文名 | 分类 | v2 迁移状态 | 位置 / 语义 | 原型出处（Texzi-Review.free / 实码） |
+| # | Icon ID | 中文名 | 分类 | 双版本覆盖状态 | 位置 / 语义 | 原型出处（Texzi-Review.free / 实码） |
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- |
 ${mdRows}
 `;

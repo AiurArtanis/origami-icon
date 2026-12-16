@@ -1,6 +1,7 @@
-// Builds the offline interactive Origami Icon v2 Studio HTML (dist/index.html & Orca inline visual)
-// Supports: glass (v2) / duotone / outline, 5x2 official themes, 15/18/20/24/48 DIP real optical sizing,
-// true reversible RAF hover/interrupt/0.25x slow-mo/reduced-motion controller, and Modern + Bookshelf live workbench comparison.
+// Builds the offline interactive Origami Icon Dual-Edition Studio HTML (dist/index.html & Orca inline visual)
+// Permanently coexists two official editions:
+//   - 灵动版 (Fluid Edition v2): 21 glass pilots, optical 15/18/20/24/48 DIP stroke tiering, flat NSH fallback, reversible RAF controller
+//   - 线稿版 (Line Edition): 101 intact duotone/outline/animated icons (#01-#99 untouched verbatim + #100/#101), 1.5/1.85/2.2 stroke width
 
 export function buildShowcaseHtml({ icons, categories, palettes, themes, motionCss, v2ArtSource, manifestIcons, isInline = false }) {
   const manifestById = Object.fromEntries((manifestIcons || []).map(m => [m.id, m]));
@@ -11,15 +12,14 @@ export function buildShowcaseHtml({ icons, categories, palettes, themes, motionC
       toggleable: !!toggleable,
       toggleLabel: toggleLabel || '',
       stateLabels: stateLabels || null,
-      v2Pilot: !!m.v2Pilot,
+      fluidPilot: !!m.fluidPilot,
       recommendedStyle: m.recommendedStyle || 'duotone',
       fallbackStyle: m.fallbackStyle || 'duotone',
-      motionType: m.motionType || 'css-legacy',
+      motionType: m.motionType || 'css-line',
       migrationBatch: m.migrationBatch || '3 · 其余场景',
     };
   });
 
-  // Transform src/v2-art.mjs ESM exports into an inline IIFE namespace V2Art so dist/index.html works 100% offline via file://
   const v2InlineJs = v2ArtSource
     .replace(/^export const /gm, 'const ')
     .replace(/^export function /gm, 'function ') +
@@ -35,7 +35,7 @@ export function buildShowcaseHtml({ icons, categories, palettes, themes, motionC
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Origami Icon v2 · Texzi 全量 ${icons.length} 枚折纸琉璃图标库（glass / duotone / outline）</title>
+<title>Origami Icon · 线稿版 &amp; 灵动版 双版本全量 ${icons.length} 枚图标库</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html, body {
@@ -70,15 +70,21 @@ export function buildShowcaseHtml({ icons, categories, palettes, themes, motionC
     display: inline-flex; align-items: center; gap: 2px;
     padding: 3px; border-radius: 8px; background: var(--tx-recessed);
   }
+  .ctrl-group.edition-grp {
+    border: 1px solid var(--tx-accent); background: var(--tx-paper);
+  }
   .chip-btn {
     border: 0; border-radius: 6px; background: transparent; color: var(--tx-ink2);
-    font: inherit; font-size: 11.5px; font-weight: 500; height: 24px; padding: 0 8px;
+    font: inherit; font-size: 11.5px; font-weight: 500; height: 24px; padding: 0 9px;
     cursor: pointer; transition: background 140ms ease, color 140ms ease; white-space: nowrap;
   }
   .chip-btn:hover { background: var(--tx-hover-bg); color: var(--tx-ink1); }
   .chip-btn.active {
     background: var(--tx-paper); color: var(--tx-accent); font-weight: 650;
     box-shadow: 0 1px 2px rgba(20,24,42,0.08);
+  }
+  .edition-grp .chip-btn.active {
+    background: var(--tx-accent); color: var(--tx-on-primary, #fff); box-shadow: none;
   }
   .chip-btn:focus-visible, .pal-btn:focus-visible, .action-btn:focus-visible, .cat-tab:focus-visible, .wb-row:focus-visible, .card:focus-visible {
     outline: 2px solid var(--tx-accent); outline-offset: 1px;
@@ -93,6 +99,7 @@ export function buildShowcaseHtml({ icons, categories, palettes, themes, motionC
     background: var(--tx-paper); color: var(--tx-ink1); border: 1px solid var(--tx-hairline);
   }
   .action-btn.ghost.active { background: var(--tx-active-bg); color: var(--tx-accent); border-color: var(--tx-accent); }
+  .is-hidden { display: none !important; }
 
   .pal-bar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -129,7 +136,21 @@ export function buildShowcaseHtml({ icons, categories, palettes, themes, motionC
   }
   .tok-sw { width: 8px; height: 8px; border-radius: 2px; border: 1px solid rgba(128,128,128,0.28); }
 
-  /* v2 Reversible Workbench Panel */
+  /* Edition Banner */
+  .edition-banner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; padding: 8px 12px; border-radius: 10px; margin-bottom: 10px;
+    background: var(--tx-paper); border: 1px solid var(--tx-hairline);
+    font-size: 11.5px; color: var(--tx-ink2);
+  }
+  .edition-banner b { color: var(--tx-ink1); }
+  .edition-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 8px; border-radius: 99px; font-weight: 650; font-size: 11px;
+    background: var(--tx-active-bg); color: var(--tx-accent); margin-right: 6px;
+  }
+
+  /* Fluid Edition Reversible Workbench Panel */
   .v2-workbench {
     border-radius: 12px; padding: 11px 12px; margin-bottom: 10px;
     background: var(--tx-paper); border: 1px solid var(--tx-hairline);
@@ -172,9 +193,7 @@ export function buildShowcaseHtml({ icons, categories, palettes, themes, motionC
     background: var(--tx-recessed); color: var(--tx-muted); font-weight: 500; pointer-events: none;
   }
   .wb-row.is-selected .wb-tag { background: var(--tx-paper); color: var(--tx-accent); }
-  .wb-insp {
-    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
-  }
+  .wb-insp { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
   .wb-insp-top { display: flex; align-items: center; gap: 12px; }
   .wb-loupe {
     width: 68px; height: 68px; border-radius: 10px; background: var(--tx-paper);
@@ -189,6 +208,34 @@ export function buildShowcaseHtml({ icons, categories, palettes, themes, motionC
   .wb-sz { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9.5px; color: var(--tx-muted); font-family: "Cascadia Mono", Consolas, monospace; }
   .wb-scrub { display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: var(--tx-muted); }
   .wb-scrub input[type="range"] { flex: 1; accent-color: var(--tx-accent); }
+
+  /* Line Edition Live State-Transition Demo Strip */
+  .state-demo-panel {
+    border-radius: 11px; padding: 10px 12px; margin-bottom: 10px;
+    background: var(--tx-paper); border: 1px solid var(--tx-hairline);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .demo-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .demo-title { font-size: 12px; font-weight: 650; color: var(--tx-ink1); }
+  .demo-sub { font-size: 11px; color: var(--tx-muted); }
+  .demo-sample-text {
+    font-size: 12px; padding: 3px 9px; border-radius: 6px;
+    background: var(--tx-paper-subtle); border: 1px solid var(--tx-hairline);
+    color: var(--tx-ink1);
+  }
+  .demo-sample-text.is-b { font-weight: 700; }
+  .demo-sample-text.is-i { font-style: italic; }
+  .demo-sample-text.is-s { text-decoration: line-through; opacity: 0.72; }
+  .demo-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .demo-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 30px; padding: 0 9px 0 7px; border-radius: 7px;
+    border: 1px solid var(--tx-hairline); background: var(--tx-paper-subtle);
+    color: var(--tx-ink1); font: inherit; font-size: 11.5px; font-weight: 500;
+    cursor: pointer;
+  }
+  .demo-btn:hover { background: var(--tx-hover-bg); border-color: var(--tx-accent); }
+  .demo-btn.is-active { background: var(--tx-active-bg); border-color: var(--tx-accent); color: var(--tx-accent); font-weight: 600; }
 
   .filter-bar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -260,32 +307,41 @@ export function buildShowcaseHtml({ icons, categories, palettes, themes, motionC
 </style>
 </head>
 <body>
-<div class="studio" id="studio" data-style="glass">
+<div class="studio" id="studio" data-style="duotone">
   <div class="shell-frame">
     <div class="studio-hd">
       <div class="brand-title">
         <div class="z-badge">Z</div>
         <div>
-          <h1>Origami Icon v2 · Texzi 全量 ${icons.length} 枚折纸琉璃图标库</h1>
-          <p>首批 21 枚 v2 琉璃折面试点（含 #100 普通目录 / #101 应用日志）· 保留 duotone &amp; outline 全量兼容 · 可逆进度动效与 15–48 DIP 光学线宽分级</p>
+          <h1>Origami Icon · 线稿版 &amp; 灵动版 双版本全量 ${icons.length} 枚图标库</h1>
+          <p>长期并存维护两套独立资产：<b>线稿版</b>（原版 101 枚折纸双色/纯线性零覆盖）与 <b>灵动版</b>（v2 琉璃折面与可逆进度动效，首批 21 枚试点）</p>
         </div>
       </div>
       <div class="controls">
+        <div class="ctrl-group edition-grp" id="editionGroup" title="切换长期并存的两套版本">
+          <button type="button" class="chip-btn active" data-edition="fluid">灵动版（v2 琉璃）</button>
+          <button type="button" class="chip-btn" data-edition="line">线稿版（原版全量）</button>
+        </div>
         <div class="ctrl-group" id="modeGroup">
           <button type="button" class="chip-btn active" data-mode="light">浅色</button>
           <button type="button" class="chip-btn" data-mode="dark">深色</button>
         </div>
         <div class="ctrl-group" id="styleGroup">
-          <button type="button" class="chip-btn active" data-style="glass">琉璃折面 v2</button>
+          <button type="button" class="chip-btn active" data-style="glass" data-only="fluid">琉璃折面</button>
           <button type="button" class="chip-btn" data-style="duotone">折纸双色</button>
           <button type="button" class="chip-btn" data-style="outline">纯线性</button>
         </div>
-        <div class="ctrl-group" id="sizeGroup" title="切换实尺预览与光学线宽档位">
+        <div class="ctrl-group" id="sizeGroup" title="灵动版光学尺寸与线宽档位">
           <button type="button" class="chip-btn" data-size="15">15</button>
           <button type="button" class="chip-btn" data-size="18">18</button>
           <button type="button" class="chip-btn" data-size="20">20</button>
           <button type="button" class="chip-btn active" data-size="24">24</button>
           <button type="button" class="chip-btn" data-size="48">48</button>
+        </div>
+        <div class="ctrl-group is-hidden" id="swGroup" title="线稿版可调线宽">
+          <button type="button" class="chip-btn" data-sw="1.5">1.5</button>
+          <button type="button" class="chip-btn active" data-sw="1.85">1.85</button>
+          <button type="button" class="chip-btn" data-sw="2.2">2.2</button>
         </div>
         <button type="button" class="action-btn ghost" id="flatBtn" title="关闭渐变与细高光，验证 NSH 原生实色回退">实色 Flat</button>
         <button type="button" class="action-btn ghost" id="slowBtn">慢放 0.25×</button>
@@ -301,11 +357,13 @@ export function buildShowcaseHtml({ icons, categories, palettes, themes, motionC
       <div class="token-chips" id="tokenChips"></div>
     </div>
 
-    <!-- v2 Reversible Motion & Modern/Bookshelf Live Workbench -->
-    <div class="v2-workbench">
+    <div class="edition-banner" id="editionBanner"></div>
+
+    <!-- Fluid Edition (灵动版) Reversible Motion Workbench -->
+    <div class="v2-workbench" id="fluidWorkbench">
       <div class="wb-hd">
         <div>
-          <span class="wb-title">v2 工作台实时联调（现代侧栏 &amp; 书架面板 · 可逆悬停 / 快扫立即折返 / 点击真实提交）</span>
+          <span class="wb-title">灵动版实时联调（现代侧栏 &amp; 书架面板 · 可逆悬停 / 快扫立即折返 / 点击真实提交）</span>
           <span class="wb-sub">快速划过各行验证 0 ms 起动与中途折返不排队；点击工作区/目录/任务/只读锁独立切换真实业务态</span>
         </div>
         <button type="button" class="action-btn" id="sweepDemoBtn">模拟快速连扫</button>
@@ -320,7 +378,7 @@ export function buildShowcaseHtml({ icons, categories, palettes, themes, motionC
           <div id="settingsRail"></div>
         </div>
         <div class="wb-col wb-insp">
-          <div class="wb-col-hd"><span>当前焦点逐帧校样（可拖动进度 h）</span><span id="inspTierLbl">24 DIP · 1.16u</span></div>
+          <div class="wb-col-hd"><span>灵动版逐帧校样（可拖动进度 h）</span><span id="inspTierLbl">24 DIP · 1.16u</span></div>
           <div class="wb-insp-top">
             <div class="wb-loupe" id="inspLoupe"></div>
             <div class="wb-insp-meta">
@@ -339,6 +397,18 @@ export function buildShowcaseHtml({ icons, categories, palettes, themes, motionC
       </div>
     </div>
 
+    <!-- Line Edition (线稿版) Live State-Transition Workbench Strip -->
+    <div class="state-demo-panel is-hidden" id="lineWorkbench">
+      <div class="demo-head">
+        <div>
+          <span class="demo-title">线稿版实景状态切换（原版 #01–#99 完整保留 + #100 普通文件夹 / #101 应用日志）</span>
+          <span class="demo-sub"> · 点击体验原版粗体/斜体/删除线、三写作模式、太阳↔眉月切主题、工作区与普通目录展开对照</span>
+        </div>
+        <span class="demo-sample-text" id="demoSampleText">Texzi 线稿版 · 实时格式预览</span>
+      </div>
+      <div class="demo-strip" id="lineDemoStrip"></div>
+    </div>
+
     <div class="filter-bar">
       <div class="cat-tabs" id="catTabs"></div>
       <input type="search" class="search-input" id="searchInput" placeholder="筛选图标 ID / 中文名 / 槽位…" />
@@ -349,7 +419,7 @@ export function buildShowcaseHtml({ icons, categories, palettes, themes, motionC
     </div>
 
     <div class="spec-bar">
-      <span>规范：<code>24×24</code> 网格 · <code>glass / duotone / outline</code> · 光学线宽 <code>1.58 / 1.16 / 0.88</code> · 零 <code>&lt;mask&gt;</code>/滤镜原生路径 · 可逆进度控制器</span>
+      <span>双版本长期并存：<code>线稿版（dist/static/duotone · outline · dist/animated）</code> + <code>灵动版（dist/static/glass · dist/v2/*）</code></span>
       <span id="themeReadout"></span>
     </div>
   </div>
@@ -369,11 +439,16 @@ ${svgMapEntries}
 };
 
 const qs = new URLSearchParams(location.search);
+const initEdition = qs.get('edition') === 'line' ? 'line' : 'fluid';
 let state = {
+  edition: initEdition,
   palette: THEMES[qs.get('palette')] ? qs.get('palette') : 'soft-ribbon',
   mode: qs.get('mode') === 'dark' ? 'dark' : 'light',
-  style: ['glass', 'duotone', 'outline'].includes(qs.get('style')) ? qs.get('style') : 'glass',
+  style: initEdition === 'line'
+    ? (qs.get('style') === 'outline' ? 'outline' : 'duotone')
+    : (['glass', 'duotone', 'outline'].includes(qs.get('style')) ? qs.get('style') : 'glass'),
   size: [15, 18, 20, 24, 48].includes(Number(qs.get('size'))) ? Number(qs.get('size')) : 24,
+  sw: parseFloat(qs.get('sw') || '1.85') || 1.85,
   flat: qs.get('flat') === '1',
   slow: false,
   reduced: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -384,7 +459,7 @@ let state = {
 };
 
 let uidCounter = 0;
-const committedValues = Object.create(null); // Persists true business state a (0 or 1) by icon id across filter/theme changes
+const committedValues = Object.create(null);
 const activeControllers = new Set();
 let rafId = 0;
 
@@ -405,23 +480,19 @@ function renderV2Html(id, size, h, a, uidPrefix, overrideStyle) {
   const isDisplay = st === 'glass' && size >= 32 && !state.flat;
   return V2Art.render(id, c, {
     uid: uidPrefix + '-' + (++uidCounter),
-    size,
-    progress: h,
-    value: a,
-    style: st,
+    size, progress: h, value: a, style: st,
     flat: state.flat || size < 20,
     display: isDisplay,
   });
 }
 
-function renderLegacyHtml(id, size, fallbackStyle) {
-  const u = 'lg-' + (++uidCounter) + '-' + id;
-  return '<span data-style="' + fallbackStyle + '" style="display:inline-grid;place-items:center">' +
+function renderLineHtml(id, size, styleMode) {
+  const u = 'ln-' + (++uidCounter) + '-' + id;
+  return '<span data-style="' + styleMode + '" style="display:inline-grid;place-items:center">' +
     '<svg class="tx-icon" viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true">' +
     SVG_MAP[id].replace(/__UID__/g, u) + '</svg></span>';
 }
 
-// Reversible RAF Controller (gateMs=0, immediate mid-flight reversal with D*sqrt(|h1-h0|), stops when settled)
 function createV2Controller(id, drawFn) {
   const meta = V2Art.icons.find(x => x.id === id);
   const ctrl = {
@@ -440,9 +511,7 @@ function createV2Controller(id, drawFn) {
       }
       if (meta.type === 'pulse') {
         if (enter && this.pulseStart < 0) {
-          this.pulseStart = now;
-          this.hDur = meta.enter * speed;
-          scheduleTick(this);
+          this.pulseStart = now; this.hDur = meta.enter * speed; scheduleTick(this);
         }
         return;
       }
@@ -450,11 +519,8 @@ function createV2Controller(id, drawFn) {
       if (target === this.h1 && this.hDur > 0) return;
       const dist = Math.abs(target - this.h);
       if (dist < 0.001) { this.h = target; this.hDur = 0; this.draw(); return; }
-      this.h0 = this.h;
-      this.h1 = target;
-      this.hStart = now;
-      const baseDur = (enter ? meta.enter : meta.exit) * speed;
-      this.hDur = Math.max(16, baseDur * Math.sqrt(dist));
+      this.h0 = this.h; this.h1 = target; this.hStart = now;
+      this.hDur = Math.max(16, (enter ? meta.enter : meta.exit) * speed * Math.sqrt(dist));
       scheduleTick(this);
     },
     commit(nextVal) {
@@ -517,7 +583,6 @@ function tickAll(now) {
   if (activeControllers.size > 0) rafId = requestAnimationFrame(tickAll);
 }
 
-// Track all live v2 redraw callbacks for theme/style/size sync
 const v2RedrawHooks = [];
 
 function updateInspector(id) {
@@ -525,22 +590,22 @@ function updateInspector(id) {
   const meta = V2Art.icons.find(x => x.id === id) || V2Art.icons[0];
   const a = committedValues[meta.id] || 0;
   const h = state.inspH;
+  const st = state.edition === 'fluid' ? state.style : 'glass';
   document.getElementById('inspTitle').textContent = meta.name + ' · ' + meta.id + ' (' + meta.type + ' · ' + meta.enter + '/' + meta.exit + 'ms)';
   document.getElementById('inspDesc').textContent = meta.detail;
-  document.getElementById('inspTierLbl').textContent = opticalTierLabel(state.size, state.style);
-  document.getElementById('inspLoupe').innerHTML = renderV2Html(meta.id, 52, h, a, 'insp-lg');
+  document.getElementById('inspTierLbl').textContent = opticalTierLabel(state.size, st);
+  document.getElementById('inspLoupe').innerHTML = renderV2Html(meta.id, 52, h, a, 'insp-lg', st);
   const szWrap = document.getElementById('inspSizes');
   szWrap.innerHTML = [15, 18, 20, 24, 32].map(sz =>
-    '<div class="wb-sz">' + renderV2Html(meta.id, sz, h, a, 'insp-' + sz) + '<span>' + sz + '</span></div>'
+    '<div class="wb-sz">' + renderV2Html(meta.id, sz, h, a, 'insp-' + sz, st) + '<span>' + sz + '</span></div>'
   ).join('');
   const cBtn = document.getElementById('inspCommitBtn');
   cBtn.style.display = meta.on ? '' : 'none';
   if (meta.on) cBtn.textContent = a ? ('当前：' + meta.on + ' → ' + meta.off) : ('当前：' + meta.off + ' → ' + meta.on);
 }
 
-// Build Workbench interactive rails
 const wbRows = [];
-function buildWorkbench() {
+function buildFluidWorkbench() {
   const modernDefs = [
     { id: 'workspace-folder', label: 'Texzi-Notes', tag: '工作区 · 18', size: 18, toggle: true },
     { id: 'folder', label: '项目笔记', tag: '目录 · 15', size: 15, toggle: true, indent: true },
@@ -557,7 +622,6 @@ function buildWorkbench() {
     { id: 'keyboard', label: '快捷键（键帽接力）', tag: 'sequence', size: 18 },
     { id: 'layout-bookshelf', label: '书架布局', tag: '20 DIP', size: 20 },
   ];
-
   let selectedBtn = null;
   function mountList(containerId, defs) {
     const el = document.getElementById(containerId);
@@ -571,14 +635,14 @@ function buildWorkbench() {
       slot.className = 'wb-slot';
       slot.style.width = Math.max(20, def.size) + 'px';
       slot.style.height = Math.max(20, def.size) + 'px';
-      const chev = def.id === 'folder' ? '<span class="wb-chev">▸</span>' : '';
-      btn.innerHTML = chev;
+      btn.innerHTML = def.id === 'folder' ? '<span class="wb-chev">▸</span>' : '';
       btn.appendChild(slot);
       const lbl = document.createElement('span'); lbl.textContent = def.label; btn.appendChild(lbl);
       const tag = document.createElement('span'); tag.className = 'wb-tag'; tag.textContent = def.tag; btn.appendChild(tag);
 
       const ctrl = createV2Controller(def.id, (h, a) => {
-        slot.innerHTML = renderV2Html(def.id, def.size, h, a, 'wb-' + def.id);
+        const st = state.edition === 'fluid' ? state.style : 'glass';
+        slot.innerHTML = renderV2Html(def.id, def.size, h, a, 'wb-' + def.id, st);
         const ch = btn.querySelector('.wb-chev');
         if (ch) ch.textContent = a > 0.5 ? '▾' : '▸';
       });
@@ -611,12 +675,46 @@ function buildWorkbench() {
   mountList('settingsRail', settingsDefs);
 }
 
+function buildLineWorkbench() {
+  const strip = document.getElementById('lineDemoStrip');
+  const sampleText = document.getElementById('demoSampleText');
+  strip.innerHTML = '';
+  const defs = [
+    { id: 'workspace-folder', labels: ['工作区·合拢', '工作区·展开'] },
+    { id: 'folder', labels: ['普通目录·合拢', '普通目录·展开'] },
+    { id: 'settings-logs', labels: ['应用日志', '应用日志'], hoverOnly: true },
+    { id: 'bold', labels: ['粗体', '已加粗'], onToggle: on => sampleText.classList.toggle('is-b', on) },
+    { id: 'italic', labels: ['斜体', '已斜体'], onToggle: on => sampleText.classList.toggle('is-i', on) },
+    { id: 'strikethrough', labels: ['删除线', '已划线'], onToggle: on => sampleText.classList.toggle('is-s', on) },
+    { id: 'zen-focus', labels: ['禅模式', '禅模式·开'] },
+    { id: 'theme-mode-toggle', labels: ['浅色 ☀', '深色 🌙'], syncMode: true, onToggle: on => { state.mode = on ? 'dark' : 'light'; applyTheme(); } },
+    { id: 'window-maximize', labels: ['最大化', '窗口化'] },
+  ];
+  defs.forEach(item => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'demo-btn tx-trigger' + (item.syncMode && state.mode === 'dark' ? ' is-active' : '');
+    btn.innerHTML = renderLineHtml(item.id, 18, state.style === 'outline' ? 'outline' : 'duotone') +
+      '<span class="d-lbl">' + (item.syncMode && state.mode === 'dark' ? item.labels[1] : item.labels[0]) + '</span>';
+    btn.addEventListener('mouseenter', () => triggerLegacyPlay(btn));
+    btn.addEventListener('click', () => {
+      if (item.hoverOnly) { triggerLegacyPlay(btn); return; }
+      const active = btn.classList.toggle('is-active');
+      btn.querySelector('.d-lbl').textContent = active ? item.labels[1] : item.labels[0];
+      if (item.onToggle) item.onToggle(active);
+    });
+    strip.appendChild(btn);
+  });
+}
+
 function applyTheme() {
   const p = THEMES[state.palette] || THEMES['soft-ribbon'];
   const t = p[state.mode];
   const c = V2Art.resolve(t);
   const el = document.getElementById('studio');
+  const isFluid = state.edition === 'fluid';
   el.setAttribute('data-style', state.style === 'outline' ? 'outline' : 'duotone');
+
   const vars = {
     '--tx-wash-start': t.washStart, '--tx-wash-mid': t.washMid, '--tx-wash-end': t.washEnd,
     '--tx-paper': t.paper, '--tx-paper-subtle': t.paperSubtle, '--tx-recessed': t.recessed,
@@ -628,12 +726,26 @@ function applyTheme() {
     '--ic-stroke': t.stroke, '--ic-accent': t.accent, '--ic-wash': t.wash, '--ic-paper': t.paper,
     '--ic-danger': t.danger || (state.mode === 'dark' ? '#FF9CA6' : '#A32C3A'),
     '--ic-danger-wash': state.mode === 'dark' ? 'rgba(255,107,112,0.22)' : 'rgba(229,72,77,0.16)',
-    '--ic-sw': '1.85', '--ic-speed': state.slow ? '4' : '1',
+    '--ic-sw': String(state.sw), '--ic-speed': state.slow ? '4' : '1',
   };
   for (const [k, v] of Object.entries(vars)) {
     el.style.setProperty(k, v);
     document.documentElement.style.setProperty(k, v);
   }
+
+  // Sync edition-specific UI visibility
+  document.querySelectorAll('#editionGroup .chip-btn').forEach(x => x.classList.toggle('active', x.dataset.edition === state.edition));
+  document.querySelectorAll('#styleGroup [data-only="fluid"]').forEach(x => x.classList.toggle('is-hidden', !isFluid));
+  document.getElementById('sizeGroup').classList.toggle('is-hidden', !isFluid);
+  document.getElementById('flatBtn').classList.toggle('is-hidden', !isFluid);
+  document.getElementById('swGroup').classList.toggle('is-hidden', isFluid);
+  document.getElementById('fluidWorkbench').classList.toggle('is-hidden', !isFluid);
+  document.getElementById('lineWorkbench').classList.toggle('is-hidden', isFluid);
+
+  document.getElementById('editionBanner').innerHTML = isFluid
+    ? '<div><span class="edition-tag">灵动版 · Fluid v2</span><b>琉璃折面与可逆进度动效</b>（21 枚首批试点；零 &lt;mask&gt;/滤镜原生实色路径；其余 80 枚显式回退至线稿版，绝不机械套渐变）</div><span>资产目录：<code>dist/static/glass/</code> · <code>dist/v2/*</code></span>'
+    : '<div><span class="edition-tag">线稿版 · Line Classic</span><b>原版全量 101 枚完整保留零覆盖</b>（#01–#99 几何与原版一像素不差 + 新增 #100 普通文件夹 / #101 应用日志，支持折纸双色与纯线性及 1.5/1.85/2.2 线宽）</div><span>资产目录：<code>dist/static/duotone/</code> · <code>dist/static/outline/</code> · <code>dist/animated/</code></span>';
+
   document.querySelectorAll('#palGroup .pal-btn').forEach(x => {
     const pid = x.dataset.pal;
     const pt = THEMES[pid][state.mode];
@@ -642,29 +754,38 @@ function applyTheme() {
     x.querySelector('.dot-acc').style.background = pt.accent;
     x.querySelector('.dot-wash').style.background = pt.wash;
   });
-  document.getElementById('tokenChips').innerHTML =
-    '<span class="tok-chip"><span class="tok-sw" style="background:' + c.edge + '"></span>edge ' + c.edge + '</span>' +
-    '<span class="tok-chip"><span class="tok-sw" style="background:' + c.signal + '"></span>signal ' + c.signal + '</span>' +
-    '<span class="tok-chip"><span class="tok-sw" style="background:' + c.back + '"></span>back ' + c.back + '</span>' +
-    '<span class="tok-chip"><span class="tok-sw" style="background:' + c.paneB + '"></span>paneB ' + c.paneB + '</span>' +
-    '<span class="tok-chip"><span class="tok-sw" style="background:' + c.fold + '"></span>fold ' + c.fold + '</span>';
+
+  document.getElementById('tokenChips').innerHTML = isFluid
+    ? '<span class="tok-chip"><span class="tok-sw" style="background:' + c.edge + '"></span>edge ' + c.edge + '</span>' +
+      '<span class="tok-chip"><span class="tok-sw" style="background:' + c.signal + '"></span>signal ' + c.signal + '</span>' +
+      '<span class="tok-chip"><span class="tok-sw" style="background:' + c.back + '"></span>back ' + c.back + '</span>' +
+      '<span class="tok-chip"><span class="tok-sw" style="background:' + c.paneB + '"></span>paneB ' + c.paneB + '</span>' +
+      '<span class="tok-chip"><span class="tok-sw" style="background:' + c.fold + '"></span>fold ' + c.fold + '</span>'
+    : '<span class="tok-chip"><span class="tok-sw" style="background:' + t.stroke + '"></span>stroke ' + t.stroke + '</span>' +
+      '<span class="tok-chip"><span class="tok-sw" style="background:' + t.accent + '"></span>accent ' + t.accent + '</span>' +
+      '<span class="tok-chip"><span class="tok-sw" style="background:' + t.wash + '"></span>wash ' + t.wash + '</span>';
 
   document.querySelectorAll('#modeGroup .chip-btn').forEach(x => x.classList.toggle('active', x.dataset.mode === state.mode));
   document.querySelectorAll('#styleGroup .chip-btn').forEach(x => x.classList.toggle('active', x.dataset.style === state.style));
   document.querySelectorAll('#sizeGroup .chip-btn').forEach(x => x.classList.toggle('active', Number(x.dataset.size) === state.size));
+  document.querySelectorAll('#swGroup .chip-btn').forEach(x => x.classList.toggle('active', parseFloat(x.dataset.sw) === state.sw));
   document.getElementById('flatBtn').classList.toggle('active', state.flat);
   document.getElementById('slowBtn').classList.toggle('active', state.slow);
   document.getElementById('reduceBtn').classList.toggle('active', state.reduced);
 
-  v2RedrawHooks.forEach(fn => fn());
-  updateInspector(state.inspId);
+  if (isFluid) {
+    v2RedrawHooks.forEach(fn => fn());
+    updateInspector(state.inspId);
+  } else {
+    buildLineWorkbench();
+  }
 
-  const styleLbl = state.style === 'glass' ? '琉璃折面 v2' : state.style === 'outline' ? '纯线性' : '折纸双色';
+  const edName = isFluid ? '灵动版' : '线稿版';
+  const styleLbl = state.style === 'glass' ? '琉璃折面' : state.style === 'outline' ? '纯线性' : '折纸双色';
   document.getElementById('themeReadout').textContent =
-    '当前：' + p.name + ' (' + p.en + ') · ' + (state.mode === 'light' ? '浅色' : '深色') + ' · ' + styleLbl + ' · ' + opticalTierLabel(state.size, state.style);
+    '当前：' + edName + ' · ' + p.name + ' (' + (state.mode === 'light' ? '浅色' : '深色') + ') · ' + styleLbl + ' · ' + (isFluid ? opticalTierLabel(state.size, state.style) : ('线宽 ' + state.sw));
 }
 
-// Mount 5 official palette buttons
 const palGroup = document.getElementById('palGroup');
 for (const [id, p] of Object.entries(THEMES)) {
   const b = document.createElement('button');
@@ -677,9 +798,18 @@ for (const [id, p] of Object.entries(THEMES)) {
   palGroup.appendChild(b);
 }
 
+document.getElementById('editionGroup').addEventListener('click', e => {
+  const b = e.target.closest('[data-edition]'); if (!b) return;
+  state.edition = b.dataset.edition;
+  if (state.edition === 'line' && state.style === 'glass') state.style = 'duotone';
+  if (state.edition === 'fluid' && state.style !== 'glass') state.style = 'glass';
+  renderGrid();
+  applyTheme();
+});
 document.getElementById('modeGroup').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) { state.mode = b.dataset.mode; applyTheme(); } });
 document.getElementById('styleGroup').addEventListener('click', e => { const b = e.target.closest('[data-style]'); if (b) { state.style = b.dataset.style; renderGrid(); applyTheme(); } });
 document.getElementById('sizeGroup').addEventListener('click', e => { const b = e.target.closest('[data-size]'); if (b) { state.size = Number(b.dataset.size); renderGrid(); applyTheme(); } });
+document.getElementById('swGroup').addEventListener('click', e => { const b = e.target.closest('[data-sw]'); if (b) { state.sw = parseFloat(b.dataset.sw); applyTheme(); } });
 document.getElementById('flatBtn').addEventListener('click', () => { state.flat = !state.flat; applyTheme(); });
 document.getElementById('slowBtn').addEventListener('click', () => { state.slow = !state.slow; applyTheme(); });
 document.getElementById('reduceBtn').addEventListener('click', () => { state.reduced = !state.reduced; applyTheme(); });
@@ -701,13 +831,12 @@ document.getElementById('sweepDemoBtn').addEventListener('click', () => {
   });
 });
 
-// Category filter tabs
 const catTabs = document.getElementById('catTabs');
-const v2Count = ICONS.filter(x => x.v2Pilot).length;
+const fluidCount = ICONS.filter(x => x.fluidPilot).length;
 const statefulCount = ICONS.filter(x => x.toggleable).length;
 const allTabs = [
   { id: 'all', zh: '全部 (' + ICONS.length + ')' },
-  { id: 'v2', zh: 'v2 琉璃试点 (' + v2Count + ')' },
+  { id: 'fluid', zh: '灵动版试点 (' + fluidCount + ')' },
   { id: 'stateful', zh: '状态切换 ⇄ (' + statefulCount + ')' },
   ...CATEGORIES,
 ];
@@ -738,15 +867,15 @@ function triggerLegacyPlay(el) {
 
 let gridRedrawStart = 0;
 function renderGrid() {
-  // Trim previous grid redraw hooks while preserving workbench hooks
   v2RedrawHooks.length = gridRedrawStart;
   const grid = document.getElementById('iconGrid');
   grid.innerHTML = '';
+  const isFluid = state.edition === 'fluid';
 
   const filtered = ICONS.filter(ic => {
-    if (state.category === 'v2' && !ic.v2Pilot) return false;
+    if (state.category === 'fluid' && !ic.fluidPilot) return false;
     else if (state.category === 'stateful' && !ic.toggleable) return false;
-    else if (!['all', 'v2', 'stateful'].includes(state.category) && ic.category !== state.category) return false;
+    else if (!['all', 'fluid', 'stateful'].includes(state.category) && ic.category !== state.category) return false;
     if (!state.query) return true;
     return (ic.id + ' ' + ic.zh + ' ' + ic.en + ' ' + ic.zone).toLowerCase().includes(state.query);
   });
@@ -755,21 +884,25 @@ function renderGrid() {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'card tx-trigger' + (committedValues[ic.id] ? ' is-active' : '');
-    const topBadge = ic.v2Pilot
-      ? '<span class="badge-v2">v2 试点</span>'
-      : (state.style === 'glass' ? '<span class="badge-fb">回退 ' + ic.fallbackStyle + '</span>' : '<span>' + ic.zone.split(' · ')[0] + '</span>');
+    const useFluidEngine = isFluid && ic.fluidPilot;
+
+    const topBadge = isFluid
+      ? (ic.fluidPilot ? '<span class="badge-v2">灵动版</span>' : '<span class="badge-fb">回退线稿版 · ' + ic.fallbackStyle + '</span>')
+      : (ic.fluidPilot ? '<span class="badge-fb">线稿版 · 含灵动版</span>' : '<span class="badge-fb">线稿版</span>');
+
     const pillHtml = ic.toggleable
       ? '<span class="state-pill">' + (ic.stateLabels ? ic.stateLabels[committedValues[ic.id] ? 1 : 0] : (committedValues[ic.id] ? '已激活' : '默认态')) + '</span>'
       : '';
 
-    const heroSize = state.size === 48 ? 44 : Math.max(28, state.size);
-    const ladderA = state.size === 18 ? 18 : 20;
-    const ladderB = state.size === 15 ? 15 : 16;
+    const heroSize = isFluid ? (state.size === 48 ? 44 : Math.max(28, state.size)) : 34;
+    const ladderA = isFluid ? (state.size === 18 ? 18 : 20) : 22;
+    const ladderB = isFluid ? (state.size === 15 ? 15 : 16) : 16;
 
-    const v2Meta = ic.v2Pilot ? V2Art.icons.find(x => x.id === ic.id) : null;
-    const motionDesc = (v2Meta && state.style === 'glass')
-      ? ('v2 ' + v2Meta.title + '（' + v2Meta.enter + '/' + v2Meta.exit + 'ms）：' + v2Meta.detail)
+    const v2Meta = ic.fluidPilot ? V2Art.icons.find(x => x.id === ic.id) : null;
+    const motionDesc = (useFluidEngine && v2Meta)
+      ? ('灵动版 ' + v2Meta.title + '（' + v2Meta.enter + '/' + v2Meta.exit + 'ms）：' + v2Meta.detail)
       : ic.motion;
+
     card.innerHTML =
       '<div class="card-top"><span class="card-idx">#' + String(ic.index).padStart(2, '0') + '</span>' + topBadge + '</div>' +
       '<div class="hero-well">' +
@@ -781,13 +914,13 @@ function renderGrid() {
       '</div>' +
       '<div><div class="card-name">' + ic.zh + '</div><div class="card-id">' + ic.id + '</div></div>' +
       '<p class="card-motion">' + motionDesc + '</p>' +
-      '<div class="card-foot"><span>' + (ic.toggleable ? (ic.toggleLabel || '点击切换状态 ⇄') : (ic.v2Pilot ? '可逆悬停预览' : '悬停 / 点击试播')) + '</span>' + pillHtml + '</div>';
+      '<div class="card-foot"><span>' + (ic.toggleable ? (ic.toggleLabel || '点击切换状态 ⇄') : (useFluidEngine ? '可逆悬停预览' : '悬停 / 点击试播')) + '</span>' + pillHtml + '</div>';
 
     const heroEl = card.querySelector('.g-hero');
     const s1El = card.querySelector('.g-s1');
     const s2El = card.querySelector('.g-s2');
 
-    if (ic.v2Pilot) {
+    if (useFluidEngine) {
       const ctrl = createV2Controller(ic.id, (h, a) => {
         heroEl.innerHTML = renderV2Html(ic.id, heroSize, h, a, 'c-' + ic.id);
         s1El.innerHTML = renderV2Html(ic.id, ladderA, h, a, 'c1-' + ic.id);
@@ -800,10 +933,7 @@ function renderGrid() {
         if (pill && ic.stateLabels) pill.textContent = ic.stateLabels[ctrl.a ? 1 : 0];
         ctrl.draw();
       });
-      card.addEventListener('pointerenter', () => {
-        ctrl.hover(true);
-        updateInspector(ic.id);
-      });
+      card.addEventListener('pointerenter', () => { ctrl.hover(true); updateInspector(ic.id); });
       card.addEventListener('pointerleave', () => ctrl.hover(false));
       card.addEventListener('click', () => {
         if (ic.toggleable) {
@@ -820,10 +950,10 @@ function renderGrid() {
         updateInspector(ic.id);
       });
     } else {
-      const effStyle = state.style === 'glass' ? ic.fallbackStyle : state.style;
-      heroEl.innerHTML = renderLegacyHtml(ic.id, heroSize, effStyle);
-      s1El.innerHTML = renderLegacyHtml(ic.id, ladderA, effStyle);
-      s2El.innerHTML = renderLegacyHtml(ic.id, ladderB, effStyle);
+      const effStyle = isFluid ? ic.fallbackStyle : (state.style === 'outline' ? 'outline' : 'duotone');
+      heroEl.innerHTML = renderLineHtml(ic.id, heroSize, effStyle);
+      s1El.innerHTML = renderLineHtml(ic.id, ladderA, effStyle);
+      s2El.innerHTML = renderLineHtml(ic.id, ladderB, effStyle);
       card.addEventListener('mouseenter', () => triggerLegacyPlay(card));
       card.addEventListener('click', () => {
         if (ic.toggleable) {
@@ -841,7 +971,7 @@ function renderGrid() {
   });
 }
 
-buildWorkbench();
+buildFluidWorkbench();
 gridRedrawStart = v2RedrawHooks.length;
 renderGrid();
 applyTheme();

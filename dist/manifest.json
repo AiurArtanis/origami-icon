@@ -2,8 +2,51 @@
   "name": "origami-icon",
   "version": "2.0.0",
   "specVersion": "v2.0",
-  "aesthetic": "Origami Glass v2 (折纸琉璃 · 琉璃折面 / 折纸双色 / 纯线性)",
+  "aesthetic": "Origami Icon 双版本长期并存体系：线稿版（Line Edition · 折纸双色/纯线性）+ 灵动版（Fluid Edition v2 · 琉璃折面/可逆动效）",
   "grid": "24x24",
+  "editions": {
+    "line": {
+      "id": "line",
+      "zh": "线稿版",
+      "en": "Line Edition",
+      "description": "完整保留原版 #01–#99 折纸双色与纯线性资产（零覆盖），并补齐 #100 普通文件夹与 #101 应用日志。",
+      "styles": [
+        "duotone",
+        "outline"
+      ],
+      "defaultStrokeWidth": 1.85,
+      "totalIcons": 101,
+      "paths": {
+        "animated": "dist/animated/<id>.svg",
+        "staticDuotone": "dist/static/duotone/<id>.svg",
+        "staticOutline": "dist/static/outline/<id>.svg"
+      }
+    },
+    "fluid": {
+      "id": "fluid",
+      "zh": "灵动版",
+      "en": "Fluid Edition (v2)",
+      "description": "独立并存的 v2 琉璃折面与可逆进度动效体系（零 <mask>/零滤镜、光学线宽 1.58/1.16/0.88、5×2 派生角色色），未迁移项显式回退线稿版。",
+      "styles": [
+        "glass"
+      ],
+      "opticalStrokeTiers": {
+        "compact": 1.58,
+        "workbench": 1.16,
+        "display": 0.88
+      },
+      "pilotIcons": 21,
+      "fallbackEdition": "line",
+      "paths": {
+        "staticGlass": "dist/static/glass/<id>.svg",
+        "themedGlass": "dist/v2/glass/<theme>-<mode>/<id>.svg",
+        "display": "dist/v2/display/<theme>-<mode>/<id>.svg",
+        "flat": "dist/v2/flat/<mode>/<size>/<id>.svg",
+        "reversible": "dist/v2/reversible/<id>.json",
+        "frames": "dist/v2/tracks/<id>-glass.frames"
+      }
+    }
+  },
   "styles": [
     "glass",
     "duotone",
@@ -18,6 +61,7 @@
   "defaultStrokeWidth": 1.85,
   "totalIcons": 101,
   "v2PilotCount": 21,
+  "fluidPilotCount": 21,
   "categories": [
     {
       "id": "shell",
@@ -66,7 +110,13 @@
       ],
       "motion": "悬停后层折纸页轻盈向右上方展开再回位（动态遮罩防纯线性透视，疏朗减密）",
       "toggleable": false,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · 原型",
       "recommendedStyle": "glass",
       "fallbackStyle": "glass",
@@ -100,7 +150,13 @@
       ],
       "motion": "悬停箱盖与提手轻盈向上开启微弹，锁扣主色同步点亮",
       "toggleable": false,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · 原型",
       "recommendedStyle": "glass",
       "fallbackStyle": "glass",
@@ -133,11 +189,16 @@
       ],
       "motion": "悬停三级缩进标题线自上而下顺次轻滑入位，主色标记随动点亮",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "glass",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -161,7 +222,13 @@
       ],
       "motion": "悬停闪电左右两条等长折线同步自顶点向下疾速绘成汇合，右下主色速写笔迹顺势一笔划出",
       "toggleable": false,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · 原型",
       "recommendedStyle": "glass",
       "fallbackStyle": "glass",
@@ -194,11 +261,16 @@
       ],
       "motion": "悬停四角微息，点击顺滑展开四角并点亮中心焦点切换禅模式全屏态",
       "toggleable": true,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -221,11 +293,16 @@
       ],
       "motion": "悬停轻柔微息，点击左侧鸢尾紫细竖条与中段柔光平稳亮起，上下上下文线柔和微收",
       "toggleable": true,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -248,11 +325,16 @@
       ],
       "motion": "悬停轻柔微息，点击居中活动编辑行与主色光标稳锁高亮、上下对称折角标记向中心轻收对齐",
       "toggleable": true,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -278,11 +360,16 @@
       ],
       "motion": "悬停整体轻息，点击左侧栏面板与分隔线顺滑收拢 / 展开切换",
       "toggleable": true,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -306,11 +393,16 @@
       ],
       "motion": "悬停整体微息，点击顶部标签条与左侧书架栏顺滑互换常驻形态",
       "toggleable": true,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -334,11 +426,16 @@
       ],
       "motion": "悬停顶部标签激活条沿标签栏柔滑右移再归位",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -363,7 +460,13 @@
       ],
       "motion": "悬停左侧书脊高亮条顺滑下移浏览文档再回位",
       "toggleable": false,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · 原型",
       "recommendedStyle": "glass",
       "fallbackStyle": "glass",
@@ -396,7 +499,13 @@
       ],
       "motion": "悬停整体轻息，点击 #78 顶部 2px 焦点彩条与柔光衬底顺滑切向另一窗格",
       "toggleable": true,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · 原型",
       "recommendedStyle": "glass",
       "fallbackStyle": "glass",
@@ -428,11 +537,16 @@
       ],
       "motion": "悬停水平中缝柔和微调，点击可切换下窗格 / 上窗格焦点态",
       "toggleable": true,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -455,11 +569,16 @@
       ],
       "motion": "折纸辨识造型：底部水平落位基准线配上方 45° 微折纸页，悬停时纸页顺滑折平贴合底线再展开",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -482,11 +601,16 @@
       ],
       "motion": "合并最大化与窗口化还原：点击顺滑变形为叠窗还原态（带标题栏主色条，纯线性零透视）",
       "toggleable": true,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -509,11 +633,16 @@
       ],
       "motion": "双色与纯线性模式下均变警示红，四条射线自中心点同步向四角射出绘成",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -536,11 +665,16 @@
       ],
       "motion": "悬停菜单中段高亮选区柔光扫亮，当前主色选中项轻盈微移聚焦",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -557,16 +691,22 @@
       "category": "navigation",
       "zh": "工作区文件夹",
       "en": "Workspace Folder",
-      "zone": "单根工作区切换器（独占折角与内页，区别于 #100 普通文件夹）· #16/#75/#157",
+      "zone": "单根工作区切换器 · #16/#75",
       "prototypeRefs": [
         "FRAME: folder (18x18 · 258x)",
         "工作区槽位 / Default",
         "03-6 · 切换工作区",
-        "v0.6.4 #157 v2 重构：工作区独占 45° 折角与亮纸内页，18 DIP 悬停前片下翻露纸"
+        "v0.6.1 #92 纯线性减密与消除双描边"
       ],
-      "motion": "v2 先开夹口再见纸页（320/250 ms 可逆驻留）：底边与页签固定，前片下翻让出约 30% 图形宽度并露出亮纸，点击展开后纸再抬高且移出保留",
+      "motion": "悬停折纸前片微掀、内部书页探头并顺滑落回（动态遮罩消除双描边与纯线性透视），点击可切换展开 / 合拢态",
       "toggleable": true,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · 原型",
       "recommendedStyle": "glass",
       "fallbackStyle": "glass",
@@ -598,11 +738,16 @@
       ],
       "motion": "悬停顺时针一气呵成平滑旋转 360°（独立内层微缩护边防裁切，零顿挫回位）",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -626,11 +771,16 @@
       ],
       "motion": "悬停十字单弧顺时针平稳旋转 90°（完全对称零跳帧）",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -656,11 +806,16 @@
       ],
       "motion": "悬停平稳旋转 90° 并轻柔缩放呼吸",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -685,11 +840,16 @@
       ],
       "motion": "悬停折角轻柔下探，点击顺滑旋转 180° 切换展开 / 收起态",
       "toggleable": true,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -715,11 +875,16 @@
       ],
       "motion": "悬停折角向右轻推，点击顺滑旋转 90° 切换折叠 / 展开态",
       "toggleable": true,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -736,20 +901,25 @@
       "category": "navigation",
       "zh": "打开文件夹",
       "en": "Folder Open",
-      "zone": "打开文件夹命令 / 普通文件夹展开态（与 #100 共用背板、页签与底边基线）· #157",
+      "zone": "工作区下拉 / 展开目录 / 空状态",
       "prototypeRefs": [
         "03-6 · 打开文件夹…",
         "03-5 · 未打开文件夹",
         "04-4 · 无文件夹",
-        "v0.6.4 #157 与 #100 folder 共用页签与底边基线，空夹口无内页无折角"
+        "v0.6.1 #92 纯线性减密优化"
       ],
-      "motion": "敞口前盖向外略倾（底边与后片页签固定），离开仍保留敞口姿态，不退回闭合态",
+      "motion": "悬停敞开式折纸前盖向前轻倾展开再合拢，内衬柔光同步点亮",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -766,19 +936,23 @@
       "category": "navigation",
       "zh": "新建文件夹",
       "en": "New Folder",
-      "zone": "书架与目录树新建文件夹（与 #100/#24 共用页签、背板与底边基线）· #157",
+      "zone": "书架文件夹行悬停新建",
       "prototypeRefs": [
         "书架行 / 悬停新建",
-        "04-1 · 默认与文件夹悬停",
-        "v0.6.4 #157 与 #100 folder 共用页签、背板与底边基线"
+        "04-1 · 默认与文件夹悬停"
       ],
-      "motion": "加号从夹面底色中加强并轻柔聚焦，文件夹外框边界稳驻不动",
+      "motion": "悬停内置加号平稳顺时针旋过 90°，文件夹轻盈微抬",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -802,11 +976,16 @@
       ],
       "motion": "悬停折纸文档微抬，中央主色加号平滑旋转 90°",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -830,11 +1009,16 @@
       ],
       "motion": "悬停回收站顶盖绕右侧支点轻盈掀开 14° 再平稳合拢",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -859,7 +1043,13 @@
       ],
       "motion": "悬停命令键徽标柔和外扩呼吸，中心焦点格主色微亮",
       "toggleable": false,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · 原型",
       "recommendedStyle": "glass",
       "fallbackStyle": "glass",
@@ -891,11 +1081,16 @@
       ],
       "motion": "悬停外圈时间弧逆时针柔缓轻摆，分针平稳步进回位",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -920,11 +1115,16 @@
       ],
       "motion": "悬停三段路径节点自左向右顺次点亮轻滑",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -948,11 +1148,16 @@
       ],
       "motion": "悬停纸叠后两层向左上柔缓错开舒展再轻合（动态遮罩零透视）",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "glass",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -977,7 +1182,13 @@
       ],
       "motion": "悬停右上 45° 折纸角轻盈回折，随后标题与正文三行依次自左向右落笔绘出",
       "toggleable": false,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · 原型",
       "recommendedStyle": "glass",
       "fallbackStyle": "glass",
@@ -1011,11 +1222,16 @@
       ],
       "motion": "悬停右侧排版三行依次轻柔绘出，字母 A 稳驻清晰（与 source-mode 光学齐平）",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1041,11 +1257,16 @@
       ],
       "motion": "悬停提示符 > 轻推右移，下划线光标柔缓呼吸闪烁（无外框 14–16 DIP 高清晰配对）",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1070,11 +1291,16 @@
       ],
       "motion": "悬停整体微息，点击重墨描边顺滑浮现并锁定加粗激活态",
       "toggleable": true,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1097,11 +1323,16 @@
       ],
       "motion": "悬停字干顺滑右倾倾斜强调，点击可切换斜体激活锁定态",
       "toggleable": true,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1124,11 +1355,16 @@
       ],
       "motion": "悬停整体微息，点击主色删除线与衬底自左向右顺滑划过切换开关态",
       "toggleable": true,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1151,11 +1387,16 @@
       ],
       "motion": "悬停左右尖括号 < > 向两侧柔缓张开再平滑合拢",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1180,11 +1421,16 @@
       ],
       "motion": "悬停双链环沿对角轴轻盈拉近咬合再柔和松回",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1207,11 +1453,16 @@
       ],
       "motion": "悬停横梁自左向右平稳绘出，整体轻盈上提强调",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1234,11 +1485,16 @@
       ],
       "motion": "悬停三条列表行自上而下顺次轻描显现",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1261,11 +1517,16 @@
       ],
       "motion": "悬停三个项目圆点依次轻弹，正文横线顺次轻描",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1290,7 +1551,13 @@
       ],
       "motion": "悬停从零完整一笔绘出对勾（先落短笔再扫长笔），点击可切换已完成 / 待办态",
       "toggleable": true,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · 原型",
       "recommendedStyle": "glass",
       "fallbackStyle": "glass",
@@ -1322,7 +1589,13 @@
       ],
       "motion": "悬停左侧主色引线轻柔舒展，右侧引文横线平稳右滑入位",
       "toggleable": false,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · v2 新增",
       "recommendedStyle": "outline",
       "fallbackStyle": "glass",
@@ -1354,11 +1627,16 @@
       ],
       "motion": "悬停框内 < > 代码符号柔缓张开呼吸再合拢",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1381,11 +1659,16 @@
       ],
       "motion": "悬停中央主色分隔线从中心向左右柔缓伸展再微收",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1409,7 +1692,13 @@
       ],
       "motion": "悬停太阳沿纯圆弧轨道平滑向西落下山后，再自东山脊缓缓升起归位（山体清障遮罩零重叠）",
       "toggleable": false,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · v2 新增",
       "recommendedStyle": "duotone",
       "fallbackStyle": "glass",
@@ -1442,11 +1731,16 @@
       ],
       "motion": "悬停 Σ 折线顺畅重描一遍并微微缩放强调",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1469,11 +1763,16 @@
       ],
       "motion": "悬停六枚圆点分三排按不同幅度向两侧左右对称微扩散再柔和收回",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1498,11 +1797,16 @@
       ],
       "motion": "悬停左右花括号 { } 轻盈外展，内部属性条目顺势浮现",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1527,11 +1831,16 @@
       ],
       "motion": "悬停主色焦点格在表格单元格间轻盈跳步巡航，呼应 [R·C] 焦点操作",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1555,11 +1864,16 @@
       ],
       "motion": "悬停折返弧线沿逆时针方向柔缓回摆再归位",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1582,11 +1896,16 @@
       ],
       "motion": "悬停折返弧线沿顺时针方向柔缓前摆再归位",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1609,11 +1928,16 @@
       ],
       "motion": "悬停剪刃绕中枢轴轻巧开合剪裁一次",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1637,7 +1961,13 @@
       ],
       "motion": "悬停前层折纸片向右下方轻盈错位复刻再回位（动态遮罩防纯线性透视）",
       "toggleable": false,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · 原型",
       "recommendedStyle": "glass",
       "fallbackStyle": "glass",
@@ -1668,11 +1998,16 @@
       ],
       "motion": "悬停卡片内两行内容线自左向右逐条依次绘出",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1695,11 +2030,16 @@
       ],
       "motion": "悬停四角选区框微微向内收拢包覆，中间内容块柔光微亮",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1723,11 +2063,16 @@
       ],
       "motion": "悬停上方新增行自左向右顺滑绘出成型",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1750,11 +2095,16 @@
       ],
       "motion": "悬停下方新增行自左向右顺滑绘出成型",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1778,11 +2128,16 @@
       ],
       "motion": "悬停中段目标行自左向右顺滑擦除删去再复现",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1806,11 +2161,16 @@
       ],
       "motion": "悬停左侧新增列自上向下顺滑绘出成型",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1833,11 +2193,16 @@
       ],
       "motion": "悬停右侧新增列自上向下顺滑绘出成型",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1861,11 +2226,16 @@
       ],
       "motion": "悬停中段目标列自上向下顺滑擦除删去再复现",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1888,11 +2258,16 @@
       ],
       "motion": "悬停长短文本行柔和向左贴齐基准线再归位",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1915,11 +2290,16 @@
       ],
       "motion": "悬停四行水平居中线轻盈向中轴聚拢呼吸再复原",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1942,11 +2322,16 @@
       ],
       "motion": "悬停长短文本行柔和向右贴齐基准线再归位",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -1972,7 +2357,13 @@
       ],
       "motion": "悬停放大镜平滑放大再柔缓缩小回位（无顿挫缩放呼吸），镜面高光同步轻亮",
       "toggleable": false,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · 原型",
       "recommendedStyle": "glass",
       "fallbackStyle": "glass",
@@ -2005,11 +2396,16 @@
       ],
       "motion": "悬停上下反向替换箭头错身轻滑交换再平稳回位",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2034,11 +2430,16 @@
       ],
       "motion": "悬停大写 A 轻盈上提强调，点击可切换大小写锁定启用态",
       "toggleable": true,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2063,11 +2464,16 @@
       ],
       "motion": "悬停底部边界托架轻柔贴合词尾，点击可切换全词启用态",
       "toggleable": true,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2092,11 +2498,16 @@
       ],
       "motion": "悬停星号单弧平稳旋转 60°，点击可切换正则启用态",
       "toggleable": true,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2119,11 +2530,16 @@
       ],
       "motion": "悬停中间选区高亮带自左向右平滑扫亮",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2147,11 +2563,16 @@
       ],
       "motion": "悬停箭头轻盈向上轻推再柔和回落",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2175,11 +2596,16 @@
       ],
       "motion": "悬停箭头轻盈向下轻推再柔和回升",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2203,11 +2629,16 @@
       ],
       "motion": "悬停定位箭头先上移至首行、再下扫至末行，最后精准定格至目标高亮行",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2232,7 +2663,13 @@
       ],
       "motion": "悬停齿轮单弧平滑步进 +45°（恰好一齿距无跳帧），中心主色圆点柔和呼吸点亮",
       "toggleable": false,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · 原型",
       "recommendedStyle": "glass",
       "fallbackStyle": "glass",
@@ -2265,11 +2702,16 @@
       ],
       "motion": "悬停八道光芒单弧平稳旋转 45°（完全对称零跳帧），日芯柔光微亮",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "glass",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2294,11 +2736,16 @@
       ],
       "motion": "悬停单路径圆润月相从半月顺滑演变为眉月，同时星点于月弯浮现（零拼缝洁净线条）",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "glass",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2322,11 +2769,16 @@
       ],
       "motion": "点击顺滑切换太阳（浅色）↔ 眉月与星点（深色），悬停播放当前态呼吸动效",
       "toggleable": true,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "glass",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2351,7 +2803,13 @@
       ],
       "motion": "悬停画板稳驻，三枚色点自左向右依次柔和浮现",
       "toggleable": false,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · 原型",
       "recommendedStyle": "glass",
       "fallbackStyle": "glass",
@@ -2383,7 +2841,13 @@
       ],
       "motion": "悬停上方三枚键位圆点依次浮现，同时底部空格长条对称缩短再伸长",
       "toggleable": false,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · v2 新增",
       "recommendedStyle": "glass",
       "fallbackStyle": "glass",
@@ -2416,11 +2880,16 @@
       ],
       "motion": "悬停上方折纸存盘卡轻柔下压落槽再平缓回弹",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2444,7 +2913,13 @@
       ],
       "motion": "悬停锁梁轻扣微压，点击可顺滑抬起锁梁切换锁定 / 解锁态",
       "toggleable": true,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · 原型",
       "recommendedStyle": "glass",
       "fallbackStyle": "glass",
@@ -2477,11 +2952,16 @@
       ],
       "motion": "悬停逆时针恢复弧单弧轻摆，中心书页微抬唤回",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2506,11 +2986,16 @@
       ],
       "motion": "悬停折纸标签内 < > 轻盈张合呼应语法高亮切换",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "outline",
       "fallbackStyle": "outline",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2535,11 +3020,16 @@
       ],
       "motion": "悬停圆环柔光轻呼吸，主色对勾从零完整一笔绘成",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2564,11 +3054,16 @@
       ],
       "motion": "悬停信息圆点轻盈上弹，同时下方竖线同步柔缓缩短再恢复（圆头端点零畸变）",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2593,11 +3088,16 @@
       ],
       "motion": "悬停折纸三角警示框轻柔微震提醒，惊叹号圆点同步点亮",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2621,11 +3121,16 @@
       ],
       "motion": "悬停右上折纸角微折回弹，页内 < > 代码尖括号轻盈张合",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2649,11 +3154,16 @@
       ],
       "motion": "45° 折纸正八边形与中心叉号形成色盲友好几何区分，悬停轻柔微震并闪亮警示红",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2676,7 +3186,13 @@
       ],
       "motion": "悬停铃铛绕顶挂点阻尼轻摇，右上主色未读点同步轻弹呼吸（遮罩防 14 DIP 粘连）",
       "toggleable": false,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · 原型",
       "recommendedStyle": "glass",
       "fallbackStyle": "glass",
@@ -2707,11 +3223,16 @@
       ],
       "motion": "悬停主色下载箭头轻盈落入折纸托盘再平缓回升，托盘底座柔缓承接",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2734,11 +3255,16 @@
       ],
       "motion": "悬停单向顺时针重启环一气呵成平滑旋转 360°，中心折纸菱星同步柔和点亮",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2761,11 +3287,16 @@
       ],
       "motion": "悬停折纸机身轻盈微抬，屏内主副两行原件书写笔迹自左向右依次绘出",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "glass",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2788,11 +3319,16 @@
       ],
       "motion": "悬停左侧 Spotlight 四芒星平滑轻旋点亮，右侧指令横线自左向右顺滑绘出",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "3 · 其余场景",
       "recommendedStyle": "duotone",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2816,11 +3352,16 @@
       ],
       "motion": "悬停上下两枚折纸微调滑钮沿轨道相向轻滑再平滑归位（动态遮罩纯线性零穿透）",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "glass",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2844,7 +3385,13 @@
       ],
       "motion": "悬停 45° 折纸主色笔尖轻盈落笔书写再柔和抬回（动态遮罩防纸角透视）",
       "toggleable": false,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · v2 新增",
       "recommendedStyle": "glass",
       "fallbackStyle": "glass",
@@ -2876,11 +3423,16 @@
       ],
       "motion": "悬停右下主色恢复环逆时针轻摆回溯，折纸文档主体稳驻清晰（遮罩隔离零透视）",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "glass",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2903,11 +3455,16 @@
       ],
       "motion": "悬停中央主色经线优雅水平自转呼吸半拍，三笔极简地球轮廓在 14–16 DIP 依然清澈",
       "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
       "v2Pilot": false,
+      "fallbackEdition": "line",
       "migrationBatch": "2 · 主流程",
       "recommendedStyle": "glass",
       "fallbackStyle": "duotone",
-      "motionType": "css-legacy",
+      "motionType": "css-line",
       "availableStyles": [
         "duotone",
         "outline"
@@ -2924,13 +3481,19 @@
       "category": "navigation",
       "zh": "普通文件夹",
       "en": "Folder",
-      "zone": "目录树 / 书架普通文件夹（折叠态 / 展开态可逆切换）· #157",
+      "zone": "目录树 / 书架普通文件夹（线稿版：纯净空夹口；灵动版：可逆外翻空夹口）· #157",
       "prototypeRefs": [
         "v0.6.4 #157 普通目录与工作区入口分离（15 DIP 现代文件树 & 书架目录行，空夹口不带纸不带折角）"
       ],
-      "motion": "v2 空夹口外翻（260/200 ms 可逆驻留）：底边与背板页签固定，前片向右下翻，无内页无折角；是否展开由目录树状态决定",
+      "motion": "悬停折纸文件夹轻盈前倾微抬（空夹口无内页无折角，与 #18 工作区入口一眼区分）；灵动版提供 260/200 ms 可逆外翻",
       "toggleable": true,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · 原型",
       "recommendedStyle": "duotone",
       "fallbackStyle": "glass",
@@ -2959,9 +3522,15 @@
       "prototypeRefs": [
         "v0.6.3 #158 设置页新增「应用日志」分组导航与日志面板标题（16 DIP · 与 #96/#97/#98/#99 齐平，区别于 #91 实时通知）"
       ],
-      "motion": "v2 归档微探与日志舒展（270/195 ms 可逆驻留）：日志本外框与时间轴固定，后页归档卡微探出、首末日志线轻展",
+      "motion": "悬停三条时间线日志节点与横线自上而下依次点亮绘出；灵动版提供 270/195 ms 归档微探与日志舒展",
       "toggleable": false,
+      "editions": [
+        "line",
+        "fluid"
+      ],
+      "fluidPilot": true,
       "v2Pilot": true,
+      "fallbackEdition": null,
       "migrationBatch": "1 · v2 新增",
       "recommendedStyle": "glass",
       "fallbackStyle": "glass",

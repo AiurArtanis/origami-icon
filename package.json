@@ -1,7 +1,7 @@
 {
   "name": "origami-icon",
   "version": "2.0.0",
-  "description": "Origami Icon v2 for Texzi — 101 precision-folded 24×24 icons with v2 Origami Glass (21 Batch-1 pilots), backward-compatible duotone & outline SVGs, optical stroke tiering, 5×2 computed role colors, and reversible motion tracks",
+  "description": "Origami Icon for Texzi — Dual-edition 24×24 icon system maintaining both Line Edition (线稿版 · 101 duotone/outline/animated SVGs preserved intact) and Fluid Edition (灵动版 v2 · 21 glass pilots with optical stroke tiering, 5×2 computed role colors & reversible motion)",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -19,6 +19,8 @@
     "svg",
     "animated-icons",
     "origami-glass",
+    "line-edition",
+    "fluid-edition",
     "glass",
     "duotone",
     "outline",

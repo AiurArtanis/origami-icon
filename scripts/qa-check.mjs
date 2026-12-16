@@ -95,7 +95,7 @@ function renderSheet(mode, style, outPng) {
   let uid = 0;
   const cells = ALL_ICONS.map(ic => {
     const inner = ic.innerSvg.replace(/__UID__/g, 'sh-' + (++uid));
-    const badge = V2_PILOT_IDS.has(ic.id) ? '<span class="v2dot" title="v2 glass pilot">v2</span>' : '';
+    const badge = V2_PILOT_IDS.has(ic.id) ? '<span class="v2dot" title="同步提供灵动版">灵动</span>' : '';
     return `<div class="c">
       ${badge}
       <div class="ic"><svg class="tx-icon" viewBox="0 0 24 24" width="32" height="32">${inner}</svg></div>
@@ -119,8 +119,8 @@ function renderSheet(mode, style, outPng) {
     .tx-icon { --ic-stroke: ${pal.stroke}; --ic-accent: ${pal.accent}; --ic-wash: ${pal.wash}; --ic-paper: ${pal.paper}; --ic-sw: 1.85; }
   </style></head><body data-style="${style}">
     <div class="wrap">
-      <h1>Origami Icon v2 — Full ${ALL_ICONS.length}-Icon Specimen (${style === 'duotone' ? '折纸双色 Duotone' : '纯线性 Outline'} · ${mode})</h1>
-      <p>Texzi-Review.free 87-Screen + v0.6.4 Full Coverage · 24×24 Keyline · Stroke 1.85 · Soft Ribbon (${mode}) · 角标 v2 为首批 21 枚琉璃折面试点</p>
+      <h1>Origami Icon · 线稿版全量 ${ALL_ICONS.length} 枚图标总览（${style === 'duotone' ? '折纸双色 Duotone' : '纯线性 Outline'} · ${mode}）</h1>
+      <p>原版 #01–#99 零覆盖完整保留 + #100 普通文件夹 / #101 应用日志 · 24×24 Keyline · Stroke 1.85 · Soft Ribbon (${mode}) · 角标「灵动」表示同步提供灵动版</p>
       <div class="grid">${cells}</div>
     </div>
   </body></html>`;
@@ -198,8 +198,8 @@ function renderPaletteCompare(mode, outPng) {
   </style></head><body>
     <div class="outer">
       <div class="hd">
-        <h1>Origami Icon v2 — Texzi 五套官方配色「琉璃折面 Glass」对比（5×2 · ${isDark ? '深色 Dark' : '浅色 Light'}）</h1>
-        <span class="sub">12 枚 v2 试点代表图标 · 由 spec/themes.json 派生角色色（edge / signal / back / pane / fold · 最小对比度 ≥ 3.11:1）</span>
+        <h1>Origami Icon · 灵动版 五套官方配色对比（5×2 琉璃折面 · ${isDark ? '深色 Dark' : '浅色 Light'}）</h1>
+        <span class="sub">12 枚灵动版试点代表图标 · 由 spec/themes.json 派生角色色（edge / signal / back / pane / fold · 最小对比度 ≥ 3.11:1）</span>
       </div>
       ${bands}
     </div>
@@ -209,6 +209,86 @@ function renderPaletteCompare(mode, outPng) {
 
 renderPaletteCompare('light', path.join(ROOT, 'assets', 'readme', 'palette-compare-light.png'));
 renderPaletteCompare('dark', path.join(ROOT, 'assets', 'readme', 'palette-compare-dark.png'));
+
+// 2b-line. Line Edition (线稿版) 5-Palette Duotone Comparison Sheets (Light & Dark) for README
+const LINE_PALETTE_SAMPLE_IDS = [
+  'explorer', 'blitz-bolt', 'zen-focus',
+  'workspace-folder', 'folder', 'command',
+  'markdown-doc', 'table-grid', 'search',
+  'settings-general', 'ui-language', 'settings-logs',
+];
+function renderLinePaletteCompare(mode, outPng) {
+  const isDark = mode === 'dark';
+  const pageBg = isDark ? '#0D1117' : '#F4F5FA';
+  const cardBg = isDark ? '#141923' : '#FFFFFF';
+  const cardBorder = isDark ? '#2A3142' : '#DFE3F0';
+  const ink = isDark ? '#ECEFF7' : '#181B25';
+  const muted = isDark ? '#9AA5BA' : '#596276';
+  let pUid = 0;
+
+  const bands = Object.entries(palettes).map(([palId, pal]) => {
+    const t = pal[mode];
+    const cells = LINE_PALETTE_SAMPLE_IDS.map(id => {
+      const ic = byId[id];
+      const inner = ic.innerSvg.replace(/__UID__/g, `lpc-${mode}-${palId}-${++pUid}`);
+      return `<div class="tile" style="background:${t.paperSubtle};border-color:${t.hairline}">
+        <svg class="tx-icon" viewBox="0 0 24 24" width="30" height="30" style="--ic-stroke:${t.stroke};--ic-accent:${t.accent};--ic-wash:${t.wash};--ic-paper:${t.paper};--ic-sw:1.85">${inner}</svg>
+        <span style="color:${t.ink2}">${ic.zh}</span>
+      </div>`;
+    }).join('');
+    return `<div class="band" style="background:linear-gradient(132deg,${t.washStart} 0%,${t.washMid} 55%,${t.washEnd} 100%);border-color:${t.hairline}">
+      <div class="band-in" style="background:${t.paper};border-color:${t.hairline}">
+        <div class="ribbon" style="background:linear-gradient(120deg,${t.ribbonStart} 0%,${t.ribbonMid} 50%,${t.ribbonEnd} 100%)"></div>
+        <div class="band-body">
+          <div class="meta">
+            <div class="pname" style="color:${t.ink1}">${pal.name} <span style="color:${t.muted}">${pal.en}</span></div>
+            <div class="toks">
+              <span class="tk" style="background:${t.paperSubtle};border-color:${t.hairline};color:${t.ink2}"><i style="background:${t.stroke}"></i>${t.stroke}</span>
+              <span class="tk" style="background:${t.paperSubtle};border-color:${t.hairline};color:${t.accent}"><i style="background:${t.accent}"></i>${t.accent}</span>
+              <span class="tk" style="background:${t.paperSubtle};border-color:${t.hairline};color:${t.ink2}"><i style="background:${t.wash}"></i>${t.wash}</span>
+            </div>
+          </div>
+          <div class="tiles">${cells}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 18px; font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", sans-serif; background: ${pageBg}; color: ${ink}; }
+    .outer { background: ${cardBg}; border: 1px solid ${cardBorder}; border-radius: 16px; padding: 18px; }
+    .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+    h1 { margin: 0; font-size: 15.5px; font-weight: 700; white-space: nowrap; }
+    .sub { font-size: 11px; color: ${muted}; white-space: nowrap; }
+    .band { border-radius: 12px; padding: 7px; border: 1px solid; margin-bottom: 10px; }
+    .band:last-child { margin-bottom: 0; }
+    .band-in { border-radius: 9px; border: 1px solid; overflow: hidden; }
+    .ribbon { height: 3px; width: 100%; }
+    .band-body { display: grid; grid-template-columns: 238px 1fr; gap: 12px; align-items: center; padding: 10px 12px; }
+    .pname { font-size: 14px; font-weight: 700; margin-bottom: 7px; }
+    .pname span { font-size: 11px; font-weight: 500; margin-left: 4px; }
+    .toks { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tk { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 5px; border: 1px solid; font-family: "Cascadia Mono", Consolas, monospace; font-size: 9px; }
+    .tk i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; border: 1px solid rgba(128,128,128,0.25); }
+    .tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; }
+    .tile { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 3px 6px; border-radius: 7px; border: 1px solid; }
+    .tile span { font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    ${motionCss}
+  </style></head><body data-style="duotone">
+    <div class="outer">
+      <div class="hd">
+        <h1>Origami Icon · 线稿版 五套官方配色对比（5×2 折纸双色 · ${isDark ? '深色 Dark' : '浅色 Light'}）</h1>
+        <span class="sub">12 枚线稿版跨分类代表图标 · 原版零覆盖 · 严格对齐 DESIGN.md 5×2 令牌（--ic-stroke / --ic-accent / --ic-wash）</span>
+      </div>
+      ${bands}
+    </div>
+  </body></html>`;
+  snapHtml(html, `palette-compare-line-${mode}`, outPng, 1280, 695);
+}
+
+renderLinePaletteCompare('light', path.join(ROOT, 'assets', 'readme', 'palette-compare-line-light.png'));
+renderLinePaletteCompare('dark', path.join(ROOT, 'assets', 'readme', 'palette-compare-line-dark.png'));
 
 // 2c. Dedicated README Showcase for all 21 v2 Glass Pilots (Light + Dark)
 {
@@ -237,12 +317,12 @@ renderPaletteCompare('dark', path.join(ROOT, 'assets', 'readme', 'palette-compar
     .id { font-size: 9px; font-family: Consolas, monospace; opacity: 0.68; }
   </style></head><body>
     <div class="sec light">
-      <h2>Origami Icon v2 · 首批 21 枚「琉璃折面 Glass」试点总览（浅色 Soft Ribbon · 48 DIP 展示母版）</h2>
-      <p>20 枚设计包试点 + #101 settings-logs（应用日志）· 零 &lt;mask&gt; / 零滤镜 · 真实绘制遮挡次序</p>
+      <h2>Origami Icon · 灵动版（Fluid v2）首批 21 枚琉璃折面试点总览（浅色 Soft Ribbon）</h2>
+      <p>独立并存体系（不覆盖线稿版）· 20 枚设计包试点 + #101 settings-logs（应用日志）· 零 &lt;mask&gt; / 零滤镜</p>
       <div class="grid">${mkCells(cL, 'light')}</div>
     </div>
     <div class="sec dark">
-      <h2>Origami Icon v2 · 首批 21 枚「琉璃折面 Glass」试点总览（深色 Soft Ribbon Dark）</h2>
+      <h2>Origami Icon · 灵动版（Fluid v2）首批 21 枚琉璃折面试点总览（深色 Soft Ribbon Dark）</h2>
       <p>暗色纸面自适应折面明度与冷暖高光 · 全部 180 组角色色对对比度 ≥ 3.11:1</p>
       <div class="grid">${mkCells(cD, 'dark')}</div>
     </div>
@@ -291,13 +371,14 @@ renderPaletteCompare('dark', path.join(ROOT, 'assets', 'readme', 'palette-compar
   };
 
   const sizeRows = [
-    { label: '#18 工作区（静止 · 独占折角）', fn: (c, sz, st) => v2('workspace-folder', c, sz, st, 0, 0) },
-    { label: '#18 工作区（悬停 · 露亮纸）', fn: (c, sz, st) => v2('workspace-folder', c, sz, st, 1, 0) },
-    { label: '#18 工作区（真实展开 · 抬纸）', fn: (c, sz, st) => v2('workspace-folder', c, sz, st, 0, 1) },
-    { label: '#100 普通目录（静止 · 空夹口）', fn: (c, sz, st) => v2('folder', c, sz, st, 0, 0) },
-    { label: '#100 普通目录（展开 · 空夹口）', fn: (c, sz, st) => v2('folder', c, sz, st, 0, 1) },
-    { label: '#24 打开文件夹（对齐基线）', fn: (c, sz, st) => `<span data-style="${st === 'outline' ? 'outline' : 'duotone'}">${leg('folder-open', sz)}</span>` },
-    { label: '#25 新建文件夹（对齐基线）', fn: (c, sz, st) => `<span data-style="${st === 'outline' ? 'outline' : 'duotone'}">${leg('folder-plus', sz)}</span>` },
+    { label: '#18 灵动版·工作区（静止·独占折角）', fn: (c, sz, st) => v2('workspace-folder', c, sz, st, 0, 0) },
+    { label: '#18 灵动版·工作区（悬停·露亮纸）', fn: (c, sz, st) => v2('workspace-folder', c, sz, st, 1, 0) },
+    { label: '#18 灵动版·工作区（展开·抬纸）', fn: (c, sz, st) => v2('workspace-folder', c, sz, st, 0, 1) },
+    { label: '#100 灵动版·普通目录（静止·空夹口）', fn: (c, sz, st) => v2('folder', c, sz, st, 0, 0) },
+    { label: '#100 灵动版·普通目录（展开·空夹口）', fn: (c, sz, st) => v2('folder', c, sz, st, 0, 1) },
+    { label: '#18 线稿版·工作区（原版零覆盖）', fn: (c, sz, st) => `<span data-style="${st === 'outline' ? 'outline' : 'duotone'}">${leg('workspace-folder', sz)}</span>` },
+    { label: '#100 线稿版·普通目录（空夹口）', fn: (c, sz, st) => `<span data-style="${st === 'outline' ? 'outline' : 'duotone'}">${leg('folder', sz)}</span>` },
+    { label: '#24 线稿版·打开文件夹（原版零覆盖）', fn: (c, sz, st) => `<span data-style="${st === 'outline' ? 'outline' : 'duotone'}">${leg('folder-open', sz)}</span>` },
   ].map(r => `
     <div class="srow">
       <div class="sn">${r.label}</div>
@@ -352,7 +433,7 @@ renderPaletteCompare('dark', path.join(ROOT, 'assets', 'readme', 'palette-compar
     <div class="hdr"><div>图标与姿态</div><div>Soft Ribbon · Glass</div><div>Mist White · 低彩度</div><div>Outline · 纯线性无标签</div><div>Soft Ribbon Dark · Glass</div></div>
     ${sizeRows}
   </body></html>`;
-  snapHtml(html, 'v2-workspace-vs-folder-qa', path.join(QA_TMP, 'v2-workspace-vs-folder-qa.png'), 1240, 1080);
+  snapHtml(html, 'v2-workspace-vs-folder-qa', path.join(QA_TMP, 'v2-workspace-vs-folder-qa.png'), 1240, 1200);
 }
 
 // 4. Dedicated Review QA Sheet 2: 21 v2 Pilots × 5x2 Matrix + #158 Settings Logs Peer Weight Alignment
@@ -507,22 +588,31 @@ renderPaletteCompare('dark', path.join(ROOT, 'assets', 'readme', 'palette-compar
   snapHtml(html, 'v2-opening-filmstrip-qa', path.join(QA_TMP, 'v2-opening-filmstrip-qa.png'), 1080, 960);
 }
 
-// 6. Capture dist/index.html top views (Glass Light & Dark) for visual verification
+// 6. Capture dist/index.html views for BOTH editions (灵动版 Light/Dark + 线稿版 Light)
 execFileSync(browser, [
   '--headless=new', '--disable-gpu', '--hide-scrollbars',
-  '--window-size=1220,860', '--force-device-scale-factor=2',
+  '--window-size=1220,880', '--force-device-scale-factor=2',
   `--user-data-dir=${path.join(QA_TMP, 'prof-showcase-v2-light')}`,
   `--screenshot=${path.join(QA_TMP, 'showcase-v2-light.png')}`,
-  'file:///' + path.join(DIST, 'index.html').replace(/\\/g, '/') + '?style=glass&palette=soft-ribbon&mode=light',
+  'file:///' + path.join(DIST, 'index.html').replace(/\\/g, '/') + '?edition=fluid&style=glass&palette=soft-ribbon&mode=light',
 ], { stdio: 'pipe' });
 console.log('Rendered:', path.join(QA_TMP, 'showcase-v2-light.png'));
 
 execFileSync(browser, [
   '--headless=new', '--disable-gpu', '--hide-scrollbars',
-  '--window-size=1220,860', '--force-device-scale-factor=2',
+  '--window-size=1220,880', '--force-device-scale-factor=2',
+  `--user-data-dir=${path.join(QA_TMP, 'prof-showcase-line-light')}`,
+  `--screenshot=${path.join(QA_TMP, 'showcase-line-light.png')}`,
+  'file:///' + path.join(DIST, 'index.html').replace(/\\/g, '/') + '?edition=line&style=duotone&palette=soft-ribbon&mode=light',
+], { stdio: 'pipe' });
+console.log('Rendered:', path.join(QA_TMP, 'showcase-line-light.png'));
+
+execFileSync(browser, [
+  '--headless=new', '--disable-gpu', '--hide-scrollbars',
+  '--window-size=1220,880', '--force-device-scale-factor=2',
   `--user-data-dir=${path.join(QA_TMP, 'prof-showcase-v2-dark')}`,
   `--screenshot=${path.join(QA_TMP, 'showcase-v2-dark.png')}`,
-  'file:///' + path.join(DIST, 'index.html').replace(/\\/g, '/') + '?style=glass&palette=indigo-sea&mode=dark',
+  'file:///' + path.join(DIST, 'index.html').replace(/\\/g, '/') + '?edition=fluid&style=glass&palette=indigo-sea&mode=dark',
 ], { stdio: 'pipe' });
 console.log('Rendered:', path.join(QA_TMP, 'showcase-v2-dark.png'));
 

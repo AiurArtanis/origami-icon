@@ -63,31 +63,41 @@ function buildHeroSvg(mode) {
   // Real v2 Origami Glass workspace-folder opening pose (F129 peak preview: flap opened revealing bright sheet!)
   const heroInner = renderV2('workspace-folder', c, { uid: `hero-ws-${mode}`, size: 48, progress: 0.85, value: 0, style: 'glass', display: true, raw: true });
 
-  // 6 real v2 specimen cells (top row: Glass v2, bottom row: Duotone / Outline)
+  // 6 real specimen cells (top row: Fluid Edition v2 Glass, bottom row: untouched Line Edition Duotone/Outline)
+  const byId = Object.fromEntries(ALL_ICONS.map(ic => [ic.id, ic]));
+  const scope = `hero-${mode}`;
+  const cleanLine = (ic, outline, uid) => {
+    let s = (ic.staticInnerSvg ?? ic.innerSvg).replace(/__UID__/g, uid);
+    if (outline) s = s.replace(/<[^>]*class="[^"]*\b(tx-wash|tx-wash-stroke|tx-dogear-fill|tx-folder-crease|tx-table-cell-bg)\b[^"]*"[^>]*\/>/g, '');
+    return s.trim();
+  };
   const topSpec = [
-    { id: 'search', lbl: 'search', st: 'glass', disp: true },
-    { id: 'settings', lbl: 'settings', st: 'glass', disp: true },
-    { id: 'settings-logs', lbl: 'logs', st: 'glass', disp: true },
+    { id: 'search', lbl: 'search', fluid: true },
+    { id: 'settings', lbl: 'settings', fluid: true },
+    { id: 'settings-logs', lbl: 'logs', fluid: true },
   ];
   const botSpec = [
-    { id: 'folder', lbl: 'folder', st: 'duotone', disp: false },
-    { id: 'markdown-doc', lbl: 'doc', st: 'outline', disp: false },
-    { id: 'command', lbl: 'cmd', st: 'outline', disp: false },
+    { id: 'workspace-folder', lbl: 'workspace', fluid: false, outline: false },
+    { id: 'folder', lbl: 'folder', fluid: false, outline: false },
+    { id: 'command', lbl: 'cmd', fluid: false, outline: true },
   ];
   const specCells = [
     ...topSpec.map((it, col) => ({ ...it, col, row: 0 })),
     ...botSpec.map((it, col) => ({ ...it, col, row: 1 })),
-  ].map(({ id, lbl, st, disp, col, row }) => {
+  ].map(({ id, lbl, fluid, outline, col, row }) => {
     const cx = 924 + col * 98;
     const cy = row === 0 ? 110 : 258;
-    const inner = renderV2(id, c, { uid: `hs-${mode}-${row}-${col}`, size: disp ? 48 : 24, progress: 0, value: 0, style: st, display: disp, raw: true });
+    const inner = fluid
+      ? renderV2(id, c, { uid: `hs-${mode}-${row}-${col}`, size: 48, progress: 0, value: 0, style: 'glass', display: true, raw: true })
+      : cleanLine(byId[id], outline, `hl-${mode}-${col}`);
+    const clsAttr = fluid ? '' : ` class="${outline ? `${scope}-out` : `${scope}-duo`}"`;
     return `
       <g transform="translate(${cx}, ${cy})">
         <rect x="0" y="0" width="88" height="94" rx="12" fill="${T.card}" stroke="${T.cardBorder}" stroke-width="1.3" />
-        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+        <svg x="23" y="13" width="42" height="42" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"${clsAttr}>
           ${inner}
         </svg>
-        <text x="44" y="78" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="600" fill="${T.muted}">${lbl}</text>
+        <text x="44" y="78" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13.5" font-weight="600" fill="${T.muted}">${lbl}</text>
       </g>`;
   }).join('\n');
 
@@ -115,6 +125,19 @@ function buildHeroSvg(mode) {
       <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="${T.shadow}" />
     </filter>
   </defs>
+  <style>
+    .${scope}-duo .tx-stroke { fill: none; stroke: ${c.stroke}; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+    .${scope}-duo .tx-stroke-dot { fill: ${c.stroke}; stroke: none; }
+    .${scope}-duo .tx-accent-stroke { fill: none; stroke: ${c.accent}; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+    .${scope}-duo .tx-wash { fill: ${c.wash}; stroke: none; }
+    .${scope}-duo .tx-accent-fill { fill: ${c.accent}; stroke: none; }
+    .${scope}-duo .tx-paper-fill { fill: ${T.card}; stroke: none; }
+    .${scope}-duo .tx-folder-sheet-body { fill: ${c.accent}; }
+    .${scope}-duo .tx-folder-sheet-line { stroke: ${T.card}; stroke-width: 1.3; stroke-linecap: round; }
+    .${scope}-out .tx-stroke, .${scope}-out .tx-accent-stroke { fill: none; stroke: ${c.stroke}; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+    .${scope}-out .tx-stroke-dot, .${scope}-out .tx-accent-fill { fill: ${c.stroke}; stroke: none; }
+    .${scope}-out .tx-wash, .${scope}-out .tx-dogear-fill { opacity: 0; }
+  </style>
 
   <rect x="1" y="1" width="1278" height="538" rx="22" fill="url(#bg-wash-${mode})" stroke="${T.outerBorder}" stroke-width="2" />
 
@@ -126,28 +149,28 @@ function buildHeroSvg(mode) {
     <path d="M1196 24 L1256 84" stroke="${T.keyGuide}" stroke-width="1.2" stroke-dasharray="4 4" />
   </g>
 
-  <rect x="72" y="68" width="310" height="36" rx="18" fill="${T.badgeBg}" />
+  <rect x="72" y="68" width="336" height="36" rx="18" fill="${T.badgeBg}" />
   <circle cx="94" cy="86" r="5" fill="${T.accent}" />
-  <text x="110" y="92" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="16" font-weight="700" fill="${T.badgeText}">TEXZI DESIGN SYSTEM · V2.0</text>
+  <text x="110" y="92" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15.5" font-weight="700" fill="${T.badgeText}">LINE + FLUID DUAL EDITION · V2</text>
 
   <text x="68" y="202" font-family="'Segoe UI Variable Display', 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="84" font-weight="800" letter-spacing="-2.5" fill="${T.ink1}">origami-icon</text>
-  <text x="72" y="254" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="28" font-weight="600" fill="${T.ink2}">折纸琉璃 v2 · 琉璃折面与可逆动效图标系统</text>
-  <text x="72" y="294" font-family="'Segoe UI Variable Text', 'Segoe UI', -apple-system, sans-serif" font-size="19" fill="${T.muted}">24×24 keyline · glass / duotone / outline · reversible motion</text>
+  <text x="72" y="254" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="27" font-weight="600" fill="${T.ink2}">双版本长期并存 · 线稿版（全量）× 灵动版（v2）</text>
+  <text x="72" y="294" font-family="'Segoe UI Variable Text', 'Segoe UI', -apple-system, sans-serif" font-size="19" fill="${T.muted}">24×24 keyline · Line (duotone/outline) + Fluid (glass v2)</text>
 
   <line x1="72" y1="330" x2="594" y2="330" stroke="${T.rule}" stroke-width="1.5" />
 
   <g transform="translate(72, 356)">
     <text x="0" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="${T.ink1}">${ALL_ICONS.length}</text>
-    <text x="0" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="${T.muted}">全量原型图标</text>
+    <text x="0" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="${T.muted}">线稿版全量</text>
 
     <text x="148" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="${T.accent}">${V2_ICONS.length}</text>
-    <text x="148" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="${T.muted}">v2 琉璃试点</text>
+    <text x="148" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="${T.muted}">灵动版试点</text>
 
-    <text x="300" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="${T.ink1}">3</text>
-    <text x="300" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="${T.muted}">折面/双色/线性</text>
+    <text x="300" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="${T.ink1}">2</text>
+    <text x="300" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="${T.muted}">套长期并存</text>
 
     <text x="452" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="${T.ink1}">5×2</text>
-    <text x="452" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="${T.muted}">主题角色色</text>
+    <text x="452" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="${T.muted}">官方配色</text>
   </g>
 
   <g>
@@ -174,8 +197,8 @@ function buildHeroSvg(mode) {
   </g>
 
   <g>
-    <text x="924" y="92" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15.5" font-weight="700" fill="${T.accent}">STYLE 01 · GLASS 琉璃折面</text>
-    <text x="924" y="240" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15.5" font-weight="700" fill="${T.ink2}">STYLE 02/03 · DUO / OUT</text>
+    <text x="924" y="92" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15.5" font-weight="700" fill="${T.accent}">EDITION 01 · 灵动版 FLUID</text>
+    <text x="924" y="240" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15.5" font-weight="700" fill="${T.ink2}">EDITION 02 · 线稿版 LINE</text>
     ${specCells}
 
     <rect x="924" y="376" width="284" height="102" rx="14" fill="${T.cardAlt}" stroke="${T.cardBorder}" stroke-width="1.3" />

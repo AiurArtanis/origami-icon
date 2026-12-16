@@ -1,6 +1,6 @@
-// Texzi v0.6.3 & v0.6.4 Functional Icon Additions (#100-#101)
-// Appended to preserve 100% stability of existing #01-#99 indices while belonging strictly to the 6 clean categories.
-// Designed strictly under Origami Icon v2 rules (aligned folder baseline, empty pocket for #100, zero <mask> on #100/#101).
+// Texzi v0.6.3 & v0.6.4 Functional Icon Additions (#100-#101) — Line Edition (线稿版) source definitions
+// Appended to preserve 100% stability of existing #01-#99 indices and original Line Edition artwork verbatim.
+// Fluid Edition (灵动版 v2) parametric artwork lives independently in src/v2-art.mjs.
 
 export const V063_064_ICONS = [
   {
@@ -8,18 +8,17 @@ export const V063_064_ICONS = [
     category: 'navigation',
     zh: '普通文件夹',
     en: 'Folder',
-    zone: '目录树 / 书架普通文件夹（折叠态 / 展开态可逆切换）· #157',
+    zone: '目录树 / 书架普通文件夹（线稿版：纯净空夹口；灵动版：可逆外翻空夹口）· #157',
     prototypeRefs: ['v0.6.4 #157 普通目录与工作区入口分离（15 DIP 现代文件树 & 书架目录行，空夹口不带纸不带折角）'],
-    motion: 'v2 空夹口外翻（260/200 ms 可逆驻留）：底边与背板页签固定，前片向右下翻，无内页无折角；是否展开由目录树状态决定',
+    motion: '悬停折纸文件夹轻盈前倾微抬（空夹口无内页无折角，与 #18 工作区入口一眼区分）；灵动版提供 260/200 ms 可逆外翻',
     toggleable: true,
     toggleLabel: '点击切换展开 / 合拢 ⇄',
     stateLabels: ['合拢', '已展开'],
     innerSvg: `
       <g class="tx-fld-wrap">
-        <path class="tx-stroke" d="M2.75 17.65 V6.5 Q2.75 4.0 5.25 4.0 H9.0 Q9.7 4.0 10.35 4.65 L12.0 6.3 H18.25 Q20.65 6.3 20.65 8.7 V17.0 Q20.65 19.0 18.65 19.0 H5.0 Q2.75 19.0 2.75 17.65 Z" />
         <g class="tx-fld-front">
-          <path class="tx-wash" d="M2.75 8.77 Q2.75 6.8 4.72 6.8 H18.8 Q20.8 6.8 20.8 8.8 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z" />
-          <path class="tx-stroke" d="M2.75 8.77 Q2.75 6.8 4.72 6.8 H18.8 Q20.8 6.8 20.8 8.8 L20.8 17.8 Q20.65 20.1 18.6 20.1 H5.25 Q2.75 20.1 2.75 17.65 Z" />
+          <path class="tx-wash" d="M3.0 9.6 H21.0 V17.4 C21.0 18.6 20.0 19.6 18.8 19.6 H5.2 C4.0 19.6 3.0 18.6 3.0 17.4 Z" />
+          <path class="tx-stroke" d="M3.0 6.6 C3.0 5.4 4.0 4.4 5.2 4.4 H9.1 C9.8 4.4 10.4 4.7 10.8 5.3 L11.9 6.8 H18.8 C20.0 6.8 21.0 7.8 21.0 9.0 V17.4 C21.0 18.6 20.0 19.6 18.8 19.6 H5.2 C4.0 19.6 3.0 18.6 3.0 17.4 Z" />
         </g>
       </g>
     `,
@@ -31,7 +30,7 @@ export const V063_064_ICONS = [
     en: 'App Logs',
     zone: '设置页左侧分组 · 应用日志（报错 / 更新 / 应用内提示）· #158',
     prototypeRefs: ['v0.6.3 #158 设置页新增「应用日志」分组导航与日志面板标题（16 DIP · 与 #96/#97/#98/#99 齐平，区别于 #91 实时通知）'],
-    motion: 'v2 归档微探与日志舒展（270/195 ms 可逆驻留）：日志本外框与时间轴固定，后页归档卡微探出、首末日志线轻展',
+    motion: '悬停三条时间线日志节点与横线自上而下依次点亮绘出；灵动版提供 270/195 ms 归档微探与日志舒展',
     innerSvg: `
       <rect class="tx-wash" x="4.15" y="4.15" width="5.0" height="16.7" rx="2.2" />
       <rect class="tx-stroke" x="4.15" y="4.15" width="15.7" height="16.7" rx="2.55" />
