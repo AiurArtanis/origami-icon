@@ -52,27 +52,27 @@ export const V061_062_ICONS = [
     category: 'settings-status',
     zh: '编辑器设置',
     en: 'Editor Settings',
-    zone: '设置页左侧分组 · 编辑器 · #92',
-    prototypeRefs: ['v0.6.1 #92 设置页「编辑器」分组导航图标 (16 DIP)', '03-8 · 设置'],
+    zone: '设置页左侧分组 · 编辑器 · #92 / #187',
+    prototypeRefs: ['v0.6.1 #92 设置页「编辑器」分组导航图标 (16 DIP)', '03-8 · 设置', 'v0.7.0 #187 设置导航光学居中校准'],
     motion: '悬停 45° 折纸主色笔尖轻盈落笔书写再柔和抬回（动态遮罩防纸角透视）',
     innerSvg: `
       <defs>
         <mask id="tx-sedit-mask-__UID__" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
           <g class="tx-sedit-pen">
-            <path d="M18.6 9.8 L20.8 12.0 L14.4 18.4 L11.4 19.2 L12.2 16.2 Z" fill="#000000" stroke="#000000" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M18.2 9.8 L20.4 12.0 L14.0 18.4 L11.0 19.2 L11.8 16.2 Z" fill="#000000" stroke="#000000" stroke-width="2.4" stroke-linejoin="round" />
           </g>
         </mask>
       </defs>
       <g mask="url(#tx-sedit-mask-__UID__)">
-        <rect class="tx-wash" x="4.0" y="3.4" width="13.2" height="16.4" rx="2.6" opacity="0.65" />
-        <rect class="tx-stroke" x="4.0" y="3.4" width="13.2" height="16.4" rx="2.6" />
-        <line class="tx-stroke" x1="7.2" y1="8.2" x2="13.6" y2="8.2" />
-        <line class="tx-stroke" x1="7.2" y1="12.0" x2="11.6" y2="12.0" />
+        <rect class="tx-wash" x="3.6" y="3.8" width="13.2" height="16.4" rx="2.6" opacity="0.65" />
+        <rect class="tx-stroke" x="3.6" y="3.8" width="13.2" height="16.4" rx="2.6" />
+        <line class="tx-stroke" x1="6.8" y1="8.6" x2="13.2" y2="8.6" />
+        <line class="tx-stroke" x1="6.8" y1="12.4" x2="11.2" y2="12.4" />
       </g>
       <g class="tx-sedit-pen">
-        <path class="tx-wash" d="M18.6 9.8 L20.8 12.0 L14.4 18.4 L11.4 19.2 L12.2 16.2 Z" />
-        <path class="tx-accent-stroke" d="M18.6 9.8 L20.8 12.0 L14.4 18.4 L11.4 19.2 L12.2 16.2 Z" />
+        <path class="tx-wash" d="M18.2 9.8 L20.4 12.0 L14.0 18.4 L11.0 19.2 L11.8 16.2 Z" />
+        <path class="tx-accent-stroke" d="M18.2 9.8 L20.4 12.0 L14.0 18.4 L11.0 19.2 L11.8 16.2 Z" />
       </g>
     `,
   },

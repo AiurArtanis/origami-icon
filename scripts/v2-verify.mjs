@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
+import { ALL_ICONS } from '../src/icons/index.mjs';
 import { icons as V2_ICONS, sample, render, resolve, contrast } from '../src/v2-art.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -16,23 +17,33 @@ const DIST = path.join(ROOT, 'dist');
 const themes = JSON.parse(fs.readFileSync(path.join(ROOT, 'spec', 'themes.json'), 'utf8'));
 const manifest = JSON.parse(fs.readFileSync(path.join(DIST, 'manifest.json'), 'utf8'));
 const motion = JSON.parse(fs.readFileSync(path.join(ROOT, 'spec', 'motion.json'), 'utf8'));
+const commandMap = JSON.parse(fs.readFileSync(path.join(ROOT, 'spec', 'command-icon-map.json'), 'utf8'));
 
-// 1. Index stability & migration table 1:1 parity
-assert.equal(manifest.totalIcons, 101, 'Expected 101 icons in manifest');
-assert.equal(manifest.v2PilotCount, 21, 'Expected 21 v2 pilot icons');
+// 1. Index stability, migration table 1:1 parity & #197 command map integrity
+assert.equal(manifest.totalIcons, ALL_ICONS.length, `Expected ${ALL_ICONS.length} icons in manifest`);
+assert.equal(manifest.v2PilotCount, V2_ICONS.length, `Expected ${V2_ICONS.length} v2 pilot icons`);
 const expectedAnchors = [
-  [1, 'explorer'], [18, 'workspace-folder'], [24, 'folder-open'], [25, 'folder-plus'],
-  [28, 'command'], [67, 'search'], [95, 'command-spotlight'], [99, 'ui-language'],
-  [100, 'folder'], [101, 'settings-logs'],
+  [1, 'explorer'], [4, 'blitz-bolt'], [8, 'sidebar-toggle'], [9, 'layout-switch'],
+  [18, 'workspace-folder'], [24, 'folder-open'], [25, 'folder-plus'],
+  [28, 'command'], [67, 'search'], [80, 'theme-palette'], [92, 'update-download'],
+  [95, 'command-spotlight'], [96, 'settings-general'], [98, 'settings-files'],
+  [99, 'ui-language'], [100, 'folder'], [101, 'settings-logs'],
+  [102, 'file-open'], [146, 'text-transform'],
 ];
 for (const [idx, id] of expectedAnchors) {
   assert.equal(manifest.icons[idx - 1].id, id, `Index #${idx} drifted from ${id}`);
 }
 
+const allIdSet = new Set(ALL_ICONS.map(ic => ic.id));
+assert.equal(commandMap.commands.length, commandMap.totalVisibleCommands, 'Command map count mismatch');
+for (const c of commandMap.commands) {
+  assert(allIdSet.has(c.iconId), `Command ${c.commandId} references unknown iconId: ${c.iconId}`);
+}
+
 const migLines = fs.readFileSync(path.join(ROOT, 'spec', 'migration.csv'), 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/);
 const migHeaders = migLines[0].split(',');
 const migRows = migLines.slice(1).map(l => Object.fromEntries(migHeaders.map((h, i) => [h, (l.split(',')[i] || '').trim()])));
-assert.equal(migRows.length, 101, 'Expected 101 migration rows');
+assert.equal(migRows.length, ALL_ICONS.length, `Expected ${ALL_ICONS.length} migration rows`);
 const batch1Ids = new Set(migRows.filter(r => r['批次'].startsWith('1')).map(r => r.id));
 const v2Ids = new Set(V2_ICONS.map(x => x.id));
 assert.deepEqual(batch1Ids, v2Ids, 'Batch 1 migration IDs must match src/v2-art.mjs 1:1');
@@ -73,12 +84,23 @@ for (const x of V2_ICONS) {
   }
 }
 
-// 4. State guards (hover must never prematurely commit checkmark or unlock shackle)
+// 4. State guards & v0.7.0 issue invariants (#196 blitz-bolt rest clean, #195 sidebar-toggle, #192 folder-open)
 const srLight = resolve(themes['soft-ribbon'].light);
 for (const p of [0, 0.15, 0.55, 1]) {
   assert(!render('task-checkbox', srLight, { progress: p }).includes('M7.7 12.2'), 'task-checkbox leaked checkmark on hover');
   assert(render('lock-readonly', srLight, { progress: p }).includes('8.7 0V11.2'), 'lock-readonly lifted shackle on hover');
 }
+// #196: blitz-bolt at rest must have ZERO bottom-right dot/stroke in Fluid and Line editions
+assert(!render('blitz-bolt', srLight, { progress: 0, value: 0 }).includes('19.9H'), 'blitz-bolt Fluid rest leaked bottom-right dot');
+for (const rel of ['static/duotone/blitz-bolt.svg', 'static/outline/blitz-bolt.svg', 'animated/blitz-bolt.svg']) {
+  assert(!fs.readFileSync(path.join(DIST, rel), 'utf8').includes('tx-blitz-pen'), `blitz-bolt ${rel} leaked bottom-right pen line`);
+}
+// #195: sidebar-toggle Fluid rest (open) vs active (collapsed) must differ unmistakably
+const sbOpen = render('sidebar-toggle', srLight, { progress: 0, value: 0 });
+const sbCollapsed = render('sidebar-toggle', srLight, { progress: 0, value: 1 });
+assert.notEqual(sbOpen, sbCollapsed, 'sidebar-toggle open vs collapsed Fluid SVG must differ');
+// #192: folder-open Fluid must share exact backplate with folder
+assert(render('folder-open', srLight, { progress: 0 }).includes('M2.975 17V6.5Q2.975 4 5.475 4H9.225'), 'folder-open backplate mismatch with folder');
 
 // 5. 5x2 Contrast Verification (180 icon pairs >= 3.0 + text AA >= 4.5)
 let minIconContrast = 100;
@@ -133,7 +155,7 @@ walkSvgs(path.join(DIST, 'v2'));
 
 let frameRecordCount = 0;
 let reversiblePoseCount = 0;
-assert.equal(motion.icons.length, 21, 'Expected 21 icons in spec/motion.json');
+assert.equal(motion.icons.length, V2_ICONS.length, `Expected ${V2_ICONS.length} icons in spec/motion.json`);
 for (const x of motion.icons) {
   const tracks = fs.readFileSync(path.join(ROOT, x.sample), 'utf8').trim().split('\n\n');
   assert.equal(tracks.length, x.tracks);

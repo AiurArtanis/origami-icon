@@ -74,14 +74,13 @@ export const SHELL_ICONS = [
     category: 'shell',
     zh: '闪写',
     en: 'Blitz',
-    zone: '活动栏第 4 位常驻入口 · 20 DIP · Win+B · #69 / #91',
-    prototypeRefs: ['v0.6.0 #69 闪写（活动栏 20 DIP / 独立窗顶栏 16 DIP）', 'v0.6.0 #91 边框右键菜单 (16 DIP)'],
-    motion: '悬停闪电左右两条等长折线同步自顶点向下疾速绘成汇合，右下主色速写笔迹顺势一笔划出',
+    zone: '活动栏第 4 位常驻入口 · 20 DIP · Win+B · #69 / #91 / #196',
+    prototypeRefs: ['v0.6.0 #69 闪写（活动栏 20 DIP / 独立窗顶栏 16 DIP）', 'v0.6.0 #91 边框右键菜单 (16 DIP)', 'v0.7.0 #196 静止态纯净闪电轮廓（移除右下孤立圆点/笔迹）'],
+    motion: '悬停闪电左右两条等长折线同步自顶点向下疾速绘成汇合（静止态仅保留居中纯净闪电轮廓）',
     innerSvg: `
-      <path class="tx-wash tx-blitz-wash" d="M13.1 3.0 L4.9 12.6 H10.9 L9.9 21.0 L18.1 11.4 H12.1 Z" />
-      <path class="tx-stroke tx-blitz-l" pathLength="100" d="M13.1 3.0 L4.9 12.6 H10.9 L9.9 21.0" />
-      <path class="tx-stroke tx-blitz-r" pathLength="100" d="M13.1 3.0 L12.1 11.4 H18.1 L9.9 21.0" />
-      <line class="tx-accent-stroke tx-blitz-pen" pathLength="100" x1="15.0" y1="19.6" x2="19.6" y2="19.6" />
+      <path class="tx-wash tx-blitz-wash" d="M13.6 3.0 L5.4 12.6 H11.4 L10.4 21.0 L18.6 11.4 H12.6 Z" />
+      <path class="tx-stroke tx-blitz-l" pathLength="100" d="M13.6 3.0 L5.4 12.6 H11.4 L10.4 21.0" />
+      <path class="tx-stroke tx-blitz-r" pathLength="100" d="M13.6 3.0 L12.6 11.4 H18.6 L10.4 21.0" />
     `,
   },
   {
@@ -166,22 +165,24 @@ export const SHELL_ICONS = [
     category: 'shell',
     zh: '展开 / 收起侧栏',
     en: 'Sidebar Toggle',
-    zone: '工作区槽位 · 03-4 / 03-10b',
-    prototypeRefs: ['FRAME: sidebar (20x20/18x18 · 20x)', '工作区槽位 / Default·收起', '03-4 · 收起侧栏', '03-10b · 抽屉'],
-    motion: '悬停整体轻息，点击左侧栏面板与分隔线顺滑收拢 / 展开切换',
+    zone: '工作区槽位 · 03-4 / 03-10b / #195（rest=侧栏展开态 ‹ · active=侧栏收起态 ›）',
+    prototypeRefs: ['FRAME: sidebar (20x20/18x18 · 20x)', '工作区槽位 / Default·收起', '03-4 · 收起侧栏', 'v0.7.0 #195 展开/收起双态显式方向标识（灵动版+线稿版同步）'],
+    motion: '悬停整体轻息，点击左侧栏面板收拢并切换主色方向折角（展开态 ‹ ↔ 收起态 ›），纯线性亦一眼可辨',
     toggleable: true,
     toggleLabel: '点击切换展开 / 收起 ⇄',
-    stateLabels: ['侧栏展开', '侧栏收起'],
+    stateLabels: ['侧栏展开 ‹', '侧栏收起 ›'],
     innerSvg: `
       <g class="tx-hover-breathe">
         <clipPath id="tx-sb-clip-__UID__"><rect x="3.0" y="4.2" width="18.0" height="15.6" rx="2.8" /></clipPath>
         <g clip-path="url(#tx-sb-clip-__UID__)">
-          <rect class="tx-wash tx-sb-pane" x="3.0" y="4.2" width="6.2" height="15.6" />
-          <line class="tx-accent-stroke tx-sb-item" x1="5.2" y1="8.8" x2="7.2" y2="8.8" />
-          <line class="tx-stroke tx-sb-item" x1="5.2" y1="12.2" x2="7.2" y2="12.2" />
+          <rect class="tx-wash tx-sb-pane" x="3.0" y="4.2" width="6.6" height="15.6" />
+          <line class="tx-accent-stroke tx-sb-item" x1="5.2" y1="9.2" x2="7.4" y2="9.2" />
+          <line class="tx-stroke tx-sb-item" x1="5.2" y1="12.6" x2="7.4" y2="12.6" />
         </g>
         <rect class="tx-stroke" x="3.0" y="4.2" width="18.0" height="15.6" rx="2.8" />
-        <line class="tx-stroke tx-sb-seam" x1="9.2" y1="4.5" x2="9.2" y2="19.5" />
+        <line class="tx-stroke tx-sb-seam" x1="9.6" y1="4.5" x2="9.6" y2="19.5" />
+        <path class="tx-accent-stroke tx-sb-chev-in" d="M16.4 9.6 L13.8 12.0 L16.4 14.4" />
+        <path class="tx-accent-stroke tx-sb-chev-out" d="M12.2 9.6 L14.8 12.0 L12.2 14.4" />
       </g>
     `,
   },

@@ -485,15 +485,19 @@
   100% { transform: scaleY(1); }
 }
 
-/* Sidebar Toggle (Unified Spring Expanded <-> Collapsed State Transition) */
-.tx-sb-seam, .tx-sb-pane, .tx-sb-item {
+/* Sidebar Toggle (Unified Spring Expanded ‹ <-> Collapsed › Dual-State Transition · #195) */
+.tx-sb-seam, .tx-sb-pane, .tx-sb-item, .tx-sb-chev-in, .tx-sb-chev-out {
   will-change: transform, opacity;
-  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(240ms * var(--ic-speed)) ease;
+  transition: transform calc(340ms * var(--ic-speed)) cubic-bezier(0.34, 1.2, 0.64, 1), opacity calc(220ms * var(--ic-speed)) ease;
 }
+.tx-sb-chev-out { opacity: 0; transform: translateX(-1.5px); }
 .tx-trigger.is-active .tx-sb-seam,
 .tx-trigger.is-active .tx-sb-pane { transform: translateX(-4.6px); }
 .tx-trigger.is-active .tx-sb-item { transform: translateX(-4.6px); opacity: 0; }
+.tx-trigger.is-active .tx-sb-chev-in { opacity: 0; transform: translateX(1.5px); }
+.tx-trigger.is-active .tx-sb-chev-out { opacity: 1; transform: translateX(0); }
 .tx-standalone:hover .tx-sb-seam, .tx-standalone:hover .tx-sb-pane, .tx-standalone:hover .tx-sb-item { animation: tx-nudge-left calc(540ms * var(--ic-speed)) linear forwards; }
+.tx-standalone:hover .tx-sb-chev-in { animation: tx-nudge-left calc(540ms * var(--ic-speed)) linear forwards; }
 @keyframes tx-nudge-left {
   0%   { transform: translateX(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
   45%  { transform: translateX(-2.2px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
@@ -1152,8 +1156,8 @@
 
 /* ================= 08. TEXZI v0.6.0 ADDITIONS ================= */
 
-/* Blitz (闪写) — Left & Right Equal-Length Polylines Draw Synchronously Top -> Bottom, Then Pen Stroke Dashes */
-.tx-blitz-l, .tx-blitz-r, .tx-blitz-pen { stroke-dasharray: 100; stroke-dashoffset: 0; }
+/* Blitz (闪写 · #196) — Left & Right Equal-Length Polylines Draw Synchronously Top -> Bottom (Pure Centered Lightning at Rest) */
+.tx-blitz-l, .tx-blitz-r { stroke-dasharray: 100; stroke-dashoffset: 0; }
 .tx-blitz-wash { opacity: 1; }
 .tx-trigger.is-playing .tx-blitz-l,
 .tx-trigger.is-playing .tx-blitz-r,
@@ -1161,8 +1165,6 @@
 .tx-standalone:hover .tx-blitz-r { animation: tx-blitz-dual-draw calc(640ms * var(--ic-speed)) linear forwards; }
 .tx-trigger.is-playing .tx-blitz-wash,
 .tx-standalone:hover .tx-blitz-wash { animation: tx-blitz-wash-in calc(640ms * var(--ic-speed)) ease-out forwards; }
-.tx-trigger.is-playing .tx-blitz-pen,
-.tx-standalone:hover .tx-blitz-pen { animation: tx-blitz-draw calc(640ms * var(--ic-speed)) linear forwards; }
 @keyframes tx-blitz-dual-draw {
   0%   { stroke-dashoffset: 100; opacity: 0; animation-timing-function: linear; }
   4%   { stroke-dashoffset: 100; opacity: 1; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
@@ -1173,12 +1175,6 @@
   0%, 28% { opacity: 0; }
   76%     { opacity: 1; }
   100%    { opacity: 1; }
-}
-@keyframes tx-blitz-draw {
-  0%, 52% { stroke-dashoffset: 100; opacity: 0; animation-timing-function: linear; }
-  56%     { stroke-dashoffset: 100; opacity: 1; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-  92%     { stroke-dashoffset: 0; opacity: 1; }
-  100%    { stroke-dashoffset: 0; opacity: 1; }
 }
 
 /* #87 Check & Download Update — Arrow Settles Smoothly into Origami Tray */
@@ -1366,13 +1362,29 @@
 @keyframes tx-slog-line2 { 0%, 18% { stroke-dashoffset: 100; } 56%, 100% { stroke-dashoffset: 0; } }
 @keyframes tx-slog-line3 { 0%, 36% { stroke-dashoffset: 100; } 78%, 100% { stroke-dashoffset: 0; } }
 
+/* v0.7.0 #197 Command Palette Dedicated Line Icons — Smooth Directional & Spin Helpers */
+.tx-nudge-r, .tx-nudge-l, .tx-nudge-u, .tx-nudge-d, .tx-nudge-ur, .tx-wnew-plus { will-change: transform; }
+.tx-wnew-plus { transform-origin: 12px 14.4px; }
+.tx-trigger.is-playing .tx-nudge-r, .tx-standalone:hover .tx-nudge-r { animation: tx-cmd-nr calc(520ms * var(--ic-speed)) ease-in-out forwards; }
+.tx-trigger.is-playing .tx-nudge-l, .tx-standalone:hover .tx-nudge-l { animation: tx-cmd-nl calc(520ms * var(--ic-speed)) ease-in-out forwards; }
+.tx-trigger.is-playing .tx-nudge-u, .tx-standalone:hover .tx-nudge-u { animation: tx-cmd-nu calc(520ms * var(--ic-speed)) ease-in-out forwards; }
+.tx-trigger.is-playing .tx-nudge-d, .tx-standalone:hover .tx-nudge-d { animation: tx-cmd-nd calc(520ms * var(--ic-speed)) ease-in-out forwards; }
+.tx-trigger.is-playing .tx-nudge-ur, .tx-standalone:hover .tx-nudge-ur { animation: tx-cmd-nur calc(520ms * var(--ic-speed)) ease-in-out forwards; }
+.tx-trigger.is-playing .tx-wnew-plus, .tx-standalone:hover .tx-wnew-plus { animation: tx-cmd-spin90 calc(520ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes tx-cmd-nr { 0%, 100% { transform: translateX(0); } 48% { transform: translateX(1.6px); } }
+@keyframes tx-cmd-nl { 0%, 100% { transform: translateX(0); } 48% { transform: translateX(-1.6px); } }
+@keyframes tx-cmd-nu { 0%, 100% { transform: translateY(0); } 48% { transform: translateY(-1.5px); } }
+@keyframes tx-cmd-nd { 0%, 100% { transform: translateY(0); } 48% { transform: translateY(1.5px); } }
+@keyframes tx-cmd-nur { 0%, 100% { transform: translate(0, 0); } 48% { transform: translate(1.2px, -1.2px); } }
+@keyframes tx-cmd-spin90 { 0% { transform: rotate(0deg); } 100% { transform: rotate(90deg); } }
+
 @media (prefers-reduced-motion: reduce) {
   .tx-icon * { animation: none !important; transition-duration: 0.01ms !important; }
 }
 ]]></style>
-  <path class="tx-stroke" d="M3.4 17.6 V6.2 C3.4 5.1 4.3 4.2 5.4 4.2 H9.0 C9.6 4.2 10.2 4.5 10.6 5.0 L11.7 6.4 H17.8 C18.9 6.4 19.8 7.3 19.8 8.4 V10.4" />
+  <path class="tx-stroke" d="M3.0 17.4 V6.6 C3.0 5.4 4.0 4.4 5.2 4.4 H9.1 C9.8 4.4 10.4 4.7 10.8 5.3 L11.9 6.8 H18.4 C19.5 6.8 20.4 7.7 20.4 8.8 V10.6" />
       <g class="tx-fopen-flap">
-        <path class="tx-wash" d="M3.4 17.6 L5.4 11.4 C5.6 10.8 6.2 10.4 6.8 10.4 H19.6 C20.5 10.4 21.1 11.2 20.8 12.1 L19.1 17.8 C18.9 18.6 18.2 19.2 17.4 19.2 H4.8 C3.9 19.2 3.2 18.4 3.4 17.6 Z" />
-        <path class="tx-stroke" d="M3.4 17.6 L5.4 11.4 C5.6 10.8 6.2 10.4 6.8 10.4 H19.6 C20.5 10.4 21.1 11.2 20.8 12.1 L19.1 17.8 C18.9 18.6 18.2 19.2 17.4 19.2 H4.8 C3.9 19.2 3.2 18.4 3.4 17.6 Z" />
+        <path class="tx-wash" d="M3.0 17.4 L5.0 11.4 C5.2 10.8 5.8 10.4 6.5 10.4 H19.6 C20.5 10.4 21.2 11.2 20.9 12.1 L19.2 18.0 C19.0 18.9 18.2 19.6 17.3 19.6 H5.0 C3.9 19.6 2.8 18.6 3.0 17.4 Z" />
+        <path class="tx-stroke" d="M3.0 17.4 L5.0 11.4 C5.2 10.8 5.8 10.4 6.5 10.4 H19.6 C20.5 10.4 21.2 11.2 20.9 12.1 L19.2 18.0 C19.0 18.9 18.2 19.6 17.3 19.6 H5.0 C3.9 19.6 2.8 18.6 3.0 17.4 Z" />
       </g>
 </svg>

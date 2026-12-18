@@ -120,11 +120,11 @@ function renderSheet(mode, style, outPng) {
   </style></head><body data-style="${style}">
     <div class="wrap">
       <h1>Origami Icon · 线稿版全量 ${ALL_ICONS.length} 枚图标总览（${style === 'duotone' ? '折纸双色 Duotone' : '纯线性 Outline'} · ${mode}）</h1>
-      <p>原版 #01–#99 零覆盖完整保留 + #100 普通文件夹 / #101 应用日志 · 24×24 Keyline · Stroke 1.85 · Soft Ribbon (${mode}) · 角标「灵动」表示同步提供灵动版</p>
+      <p>编号稳定 #01–#101 + v0.7.0 统一命令面板专用图标 #102–#${ALL_ICONS.length} · 24×24 Keyline · Stroke 1.85 · Soft Ribbon (${mode}) · 角标「灵动」表示同步提供灵动版 (${V2_ICONS.length} 枚)</p>
       <div class="grid">${cells}</div>
     </div>
   </body></html>`;
-  snapHtml(html, `sheet-${mode}-${style}`, outPng, 1280, 1060);
+  snapHtml(html, `sheet-${mode}-${style}`, outPng, 1280, 1410);
 }
 
 renderSheet('light', 'duotone', path.join(ROOT, 'assets', 'readme', 'gallery-duotone-light.png'));
@@ -309,25 +309,25 @@ renderLinePaletteCompare('dark', path.join(ROOT, 'assets', 'readme', 'palette-co
     .sec.dark { background: ${cD.paper}; color: ${cD.ink1}; border-color: #2b3246; margin-bottom: 0; }
     h2 { margin: 0 0 4px; font-size: 16px; }
     p { margin: 0 0 12px; font-size: 11.5px; opacity: 0.72; }
-    .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
-    .tile { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 6px 8px; border-radius: 10px; border: 1px solid; }
+    .grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; }
+    .tile { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 4px 7px; border-radius: 10px; border: 1px solid; }
     .tile.light { background: ${cL.paperSubtle}; border-color: ${cL.hairline}; }
     .tile.dark { background: ${cD.paperSubtle}; border-color: ${cD.hairline}; }
-    .nm { font-size: 11px; font-weight: 650; }
-    .id { font-size: 9px; font-family: Consolas, monospace; opacity: 0.68; }
+    .nm { font-size: 10.5px; font-weight: 650; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .id { font-size: 8.5px; font-family: Consolas, monospace; opacity: 0.68; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   </style></head><body>
     <div class="sec light">
-      <h2>Origami Icon · 灵动版（Fluid v2）首批 21 枚琉璃折面试点总览（浅色 Soft Ribbon）</h2>
-      <p>独立并存体系（不覆盖线稿版）· 20 枚设计包试点 + #101 settings-logs（应用日志）· 零 &lt;mask&gt; / 零滤镜</p>
+      <h2>Origami Icon · 灵动版（Fluid v2）全部 ${V2_ICONS.length} 枚琉璃折面试点总览（浅色 Soft Ribbon）</h2>
+      <p>独立并存体系（不覆盖线稿版）· 覆盖全部 10 项设置导航、目录树开合（folder / folder-open）、侧栏双态（sidebar-toggle）与核心工作台 · 零 &lt;mask&gt; / 零滤镜</p>
       <div class="grid">${mkCells(cL, 'light')}</div>
     </div>
     <div class="sec dark">
-      <h2>Origami Icon · 灵动版（Fluid v2）首批 21 枚琉璃折面试点总览（深色 Soft Ribbon Dark）</h2>
+      <h2>Origami Icon · 灵动版（Fluid v2）全部 ${V2_ICONS.length} 枚琉璃折面试点总览（深色 Soft Ribbon Dark）</h2>
       <p>暗色纸面自适应折面明度与冷暖高光 · 全部 180 组角色色对对比度 ≥ 3.11:1</p>
       <div class="grid">${mkCells(cD, 'dark')}</div>
     </div>
   </body></html>`;
-  snapHtml(html, 'gallery-v2-glass', path.join(ROOT, 'assets', 'readme', 'gallery-v2-glass-matrix.png'), 1120, 770);
+  snapHtml(html, 'gallery-v2-glass', path.join(ROOT, 'assets', 'readme', 'gallery-v2-glass-matrix.png'), 1180, 770);
 }
 
 // 3. Dedicated Review QA Sheet 1: #157 Workspace vs Plain Folder (15/18/20/24 DIP, Modern & Bookshelf, Light/Dark, Glass/Outline/Monochrome)
@@ -473,10 +473,10 @@ renderLinePaletteCompare('dark', path.join(ROOT, 'assets', 'readme', 'palette-co
     h1 { margin: 0 0 4px; font-size: 16px; }
     h2 { margin: 12px 0 6px; font-size: 13px; color: #2E3448; }
     .sub { font-size: 11px; color: #596276; margin: 0 0 8px; }
-    .mhdr { display: grid; grid-template-columns: 120px repeat(21, 1fr); gap: 3px; font-size: 8px; color: #596276; text-align: center; padding: 0 8px 4px; }
-    .mrow { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 7px; border: 1px solid; margin-bottom: 4px; }
-    .mlbl { font-size: 10.5px; white-space: nowrap; }
-    .mcells { display: grid; grid-template-columns: repeat(21, 1fr); gap: 3px; }
+    .mhdr { display: grid; grid-template-columns: 110px repeat(${V2_ICONS.length}, 1fr); gap: 2px; font-size: 7.5px; color: #596276; text-align: center; padding: 0 6px 4px; }
+    .mrow { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 7px; border: 1px solid; margin-bottom: 4px; }
+    .mlbl { font-size: 10px; white-space: nowrap; }
+    .mcells { display: grid; grid-template-columns: repeat(${V2_ICONS.length}, 1fr); gap: 2px; }
     .mc { display: grid; place-items: center; }
     .phdr { display: grid; grid-template-columns: 205px repeat(3, 1fr); gap: 8px; padding: 0 10px 4px; font-size: 10.5px; font-weight: 650; color: #596276; }
     .prow { display: grid; grid-template-columns: 205px repeat(3, 1fr); align-items: center; gap: 8px; background: #fff; border: 1px solid #dfe3f0; border-radius: 8px; padding: 5px 10px; margin-bottom: 4px; }
@@ -615,5 +615,281 @@ execFileSync(browser, [
   'file:///' + path.join(DIST, 'index.html').replace(/\\/g, '/') + '?edition=fluid&style=glass&palette=indigo-sea&mode=dark',
 ], { stdio: 'pipe' });
 console.log('Rendered:', path.join(QA_TMP, 'showcase-v2-dark.png'));
+
+// 7. v0.7.0 Dedicated Review QA Specimens (4 required PNGs in .qa-tmp/, NEVER committed to Git)
+const commandMap = JSON.parse(fs.readFileSync(path.join(ROOT, 'spec', 'command-icon-map.json'), 'utf8'));
+{
+  // 7a. #197 Command Palette Full 91-Command Coverage Matrix (16 DIP Light / Dark / Selected)
+  let u = 0;
+  const cL = resolveTheme(themes['soft-ribbon'].light);
+  const cD = resolveTheme(themes['soft-ribbon'].dark);
+  const mkIcon = (id, mode, sz = 16) => {
+    const ic = byId[id];
+    const p = palettes['soft-ribbon'][mode];
+    const inner = (ic.staticInnerSvg ?? ic.innerSvg).replace(/__UID__/g, `cmd-${mode}-${++u}`);
+    return `<svg class="tx-icon" viewBox="0 0 24 24" width="${sz}" height="${sz}" style="--ic-stroke:${p.stroke};--ic-accent:${p.accent};--ic-wash:${p.wash};--ic-paper:${p.paper};--ic-sw:1.85">${inner}</svg>`;
+  };
+  const rows = commandMap.commands.map((c, idx) => {
+    const ic = byId[c.iconId];
+    const sel = idx % 7 === 0;
+    const badge = c.status === 'new' ? '<b class="bnew">NEW</b>' : c.status === 'new-shared' ? '<b class="bsh">SHR</b>' : '';
+    return `<div class="crow ${sel ? 'sel' : ''}">
+      <span class="n">${String(idx + 1).padStart(2, '0')}</span>
+      <span class="ic-l">${mkIcon(c.iconId, 'light', 16)}</span>
+      <span class="ic-d">${mkIcon(c.iconId, 'dark', 16)}</span>
+      <span class="nm">${c.name} ${badge}</span>
+      <span class="id">#${String(ic.index).padStart(3, '0')} ${c.iconId}</span>
+    </div>`;
+  }).join('');
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 14px; font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", sans-serif; background: #F4F5FA; color: #181B25; }
+    .hd { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    h1 { margin: 0; font-size: 15.5px; }
+    .stat { font-size: 11px; color: #473CCB; font-weight: 650; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 8px; }
+    .crow { display: grid; grid-template-columns: 20px 22px 22px 1fr auto; align-items: center; gap: 5px; padding: 3px 6px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E3E6F2; font-size: 10.5px; }
+    .crow.sel { background: #ECEAFF; border-color: #5B50E6; }
+    .n { font-size: 9px; color: #7C859C; font-family: Consolas, monospace; }
+    .ic-l { width: 22px; height: 22px; border-radius: 4px; background: ${cL.paper}; display: grid; place-items: center; border: 1px solid #E8EAF4; }
+    .ic-d { width: 22px; height: 22px; border-radius: 4px; background: ${cD.paper}; display: grid; place-items: center; border: 1px solid #2A3142; }
+    .nm { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .id { font-size: 8.5px; color: #667085; font-family: Consolas, monospace; white-space: nowrap; }
+    .bnew { font-size: 7.5px; padding: 0 3px; border-radius: 3px; background: #5B50E6; color: #fff; margin-left: 2px; }
+    .bsh { font-size: 7.5px; padding: 0 3px; border-radius: 3px; background: #0E7C66; color: #fff; margin-left: 2px; }
+    ${motionCss}
+  </style></head><body data-style="duotone">
+    <div class="hd">
+      <h1>#197 统一命令面板全量 ${commandMap.totalVisibleCommands} 条可见命令专用图标覆盖矩阵（16 DIP · 浅色 / 深色 / 选中态）</h1>
+      <span class="stat">覆盖率 ${commandMap.mappedCommands}/${commandMap.totalVisibleCommands} (${commandMap.coveragePercent}%) · ${commandMap.distinctIconsUsed} 枚独立图标（复用 ${commandMap.reusedExistingIcons} + 新增 ${commandMap.newDedicatedIcons} · 共享仅 ${commandMap.sharedGroups.length} 组）· 零 source-mode 占位</span>
+    </div>
+    <div class="grid">${rows}</div>
+  </body></html>`;
+  snapHtml(html, 'v070-197-command-palette-qa', path.join(QA_TMP, 'v070-197-command-palette-qa.png'), 1360, 1140);
+}
+
+{
+  // 7b. #196 Blitz Bolt Rest State Clean Verification (Enlarged 96px + 16/20 DIP · Light & Dark · Fluid/Duotone/Outline)
+  let u = 0;
+  const cL = resolveTheme(themes['soft-ribbon'].light);
+  const cD = resolveTheme(themes['soft-ribbon'].dark);
+  const pL = palettes['soft-ribbon'].light;
+  const pD = palettes['soft-ribbon'].dark;
+  const lineSvg = (style, mode, sz) => {
+    const p = mode === 'dark' ? pD : pL;
+    const raw = fs.readFileSync(path.join(DIST, 'static', style, 'blitz-bolt.svg'), 'utf8')
+      .replace(/width="24" height="24"/, `width="${sz}" height="${sz}"`);
+    return `<span style="color:${p.stroke};--ic-stroke:${p.stroke};--ic-accent:${p.accent};--ic-wash:${p.wash};--ic-paper:${p.paper};display:inline-flex">${raw}</span>`;
+  };
+  const v2Svg = (mode, sz, h = 0) => renderV2('blitz-bolt', mode === 'dark' ? cD : cL, { uid: `bb-${mode}-${++u}`, size: sz, progress: h, value: 0, style: 'glass', display: sz >= 32, flat: sz < 20 });
+  const cell = (title, dark, big, s20, s16) => `<div class="card ${dark ? 'dk' : 'lt'}">
+    <div class="t">${title}</div>
+    <div class="big"><div class="gridbg"></div>${big}</div>
+    <div class="mini"><span>20 DIP ${s20}</span><span>16 DIP ${s16}</span></div>
+  </div>`;
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", sans-serif; background: #F4F5FA; color: #181B25; }
+    h1 { margin: 0 0 4px; font-size: 16px; }
+    p { margin: 0 0 12px; font-size: 11.5px; color: #596276; }
+    .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }
+    .card { border-radius: 12px; padding: 12px; border: 1px solid #dfe3f0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .card.lt { background: ${cL.paper}; }
+    .card.dk { background: ${cD.paper}; color: ${cD.ink1}; border-color: #2b3246; }
+    .t { font-size: 11.5px; font-weight: 650; }
+    .big { position: relative; width: 108px; height: 108px; border-radius: 10px; display: grid; place-items: center; border: 1px dashed rgba(91,80,230,0.35); }
+    .big::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(235,64,92,0.35); }
+    .big::after { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: rgba(235,64,92,0.35); }
+    .mini { display: flex; gap: 14px; align-items: center; font-size: 10.5px; font-family: Consolas, monospace; opacity: 0.85; }
+    .mini span { display: inline-flex; align-items: center; gap: 5px; }
+  </style></head><body>
+    <h1>#196 闪写（#04 blitz-bolt）静止态纯净闪电轮廓核验（放大 96px 十字基准 + 20 / 16 DIP 实尺）</h1>
+    <p>验证灵动版（Glass）、线稿版双色（Duotone）、线稿版纯线性（Outline）在静止态（h=0）均已彻底移除右下角孤立圆点/笔迹，仅保留水平居中（cx=12.0）纯净闪电轮廓；第四列对照灵动版悬停态（h=1）速写笔迹。</p>
+    <div class="row">
+      ${cell('Light · 灵动版 Glass (静止 h=0)', false, v2Svg('light', 96, 0), v2Svg('light', 20, 0), v2Svg('light', 16, 0))}
+      ${cell('Light · 线稿版 Duotone (静止)', false, lineSvg('duotone', 'light', 96), lineSvg('duotone', 'light', 20), lineSvg('duotone', 'light', 16))}
+      ${cell('Light · 线稿版 Outline (静止)', false, lineSvg('outline', 'light', 96), lineSvg('outline', 'light', 20), lineSvg('outline', 'light', 16))}
+      ${cell('Light · 灵动版悬停态 (h=1 仅悬停出现)', false, v2Svg('light', 96, 1), v2Svg('light', 20, 1), v2Svg('light', 16, 1))}
+    </div>
+    <div class="row">
+      ${cell('Dark · 灵动版 Glass (静止 h=0)', true, v2Svg('dark', 96, 0), v2Svg('dark', 20, 0), v2Svg('dark', 16, 0))}
+      ${cell('Dark · 线稿版 Duotone (静止)', true, lineSvg('duotone', 'dark', 96), lineSvg('duotone', 'dark', 20), lineSvg('duotone', 'dark', 16))}
+      ${cell('Dark · 线稿版 Outline (静止)', true, lineSvg('outline', 'dark', 96), lineSvg('outline', 'dark', 20), lineSvg('outline', 'dark', 16))}
+      ${cell('Dark · 灵动版悬停态 (h=1 仅悬停出现)', true, v2Svg('dark', 96, 1), v2Svg('dark', 20, 1), v2Svg('dark', 16, 1))}
+    </div>
+  </body></html>`;
+  snapHtml(html, 'v070-196-blitz-bolt-qa', path.join(QA_TMP, 'v070-196-blitz-bolt-qa.png'), 1120, 540);
+}
+
+{
+  // 7c. #192 Explorer Folder Closed (#100) <-> Open (#24) <-> Workspace (#18) Side-by-Side Parity QA
+  let u = 0;
+  const cL = resolveTheme(themes['soft-ribbon'].light);
+  const cD = resolveTheme(themes['soft-ribbon'].dark);
+  const pL = palettes['soft-ribbon'].light;
+  const pD = palettes['soft-ribbon'].dark;
+  const lineSvg = (id, style, mode, sz) => {
+    const p = mode === 'dark' ? pD : pL;
+    const raw = fs.readFileSync(path.join(DIST, 'static', style, `${id}.svg`), 'utf8')
+      .replace(/width="24" height="24"/, `width="${sz}" height="${sz}"`);
+    return `<span style="color:${p.stroke};--ic-stroke:${p.stroke};--ic-accent:${p.accent};--ic-wash:${p.wash};--ic-paper:${p.paper};display:inline-flex">${raw}</span>`;
+  };
+  const v2Svg = (id, mode, sz) => renderV2(id, mode === 'dark' ? cD : cL, { uid: `fp-${id}-${mode}-${++u}`, size: sz, progress: 0, value: 0, style: 'glass', display: sz >= 32, flat: sz < 20 });
+  const sizes = [15, 16, 18, 24, 48];
+  const mkRow = (label, mode, kind) => {
+    const dark = mode === 'dark';
+    const tri = sz => ['folder', 'folder-open', 'workspace-folder'].map(id => {
+      const g = kind === 'glass' ? v2Svg(id, mode, sz) : lineSvg(id, kind, mode, sz);
+      return `<div class="it">${g}</div>`;
+    }).join('');
+    return `<div class="r ${dark ? 'dk' : 'lt'}">
+      <div class="rl">${label}</div>
+      ${sizes.map(sz => `<div class="grp"><div class="sz">${sz} DIP</div><div class="tri">${tri(sz)}</div></div>`).join('')}
+    </div>`;
+  };
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", sans-serif; background: #F4F5FA; color: #181B25; }
+    h1 { margin: 0 0 4px; font-size: 16px; }
+    p { margin: 0 0 12px; font-size: 11.5px; color: #596276; }
+    .r { display: grid; grid-template-columns: 185px repeat(5, 1fr); align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; border: 1px solid #dfe3f0; margin-bottom: 8px; }
+    .r.lt { background: ${cL.paper}; }
+    .r.dk { background: ${cD.paper}; color: ${cD.ink1}; border-color: #2b3246; }
+    .rl { font-size: 11.5px; font-weight: 650; }
+    .grp { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .sz { font-size: 9.5px; opacity: 0.72; font-family: Consolas, monospace; }
+    .tri { display: flex; align-items: center; gap: 10px; border-bottom: 1px dashed rgba(235,64,92,0.45); padding: 2px 6px 3px; }
+    .it { display: grid; place-items: center; }
+    .tree { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    .tbox { border-radius: 10px; padding: 10px 14px; border: 1px solid #dfe3f0; font-size: 12.5px; }
+    .tbox.lt { background: ${cL.paper}; }
+    .tbox.dk { background: ${cD.paper}; color: ${cD.ink1}; border-color: #2b3246; }
+    .trow { display: flex; align-items: center; gap: 7px; padding: 4px 6px; border-radius: 6px; }
+    .trow.ind { padding-left: 22px; }
+    .trow.act { background: rgba(91,80,230,0.12); font-weight: 600; }
+  </style></head><body>
+    <h1>#192 资源管理器目录折叠 / 展开同源成对核验（#100 folder ↔ #24 folder-open ↔ #18 workspace-folder）</h1>
+    <p>每组三枚从左至右依次为：<strong>#100 folder（闭合空夹）</strong> · <strong>#24 folder-open（展开空夹 · 新增灵动版）</strong> · <strong>#18 workspace-folder（工作区独占折角+纸页）</strong>，红虚线为底边基线核验线。</p>
+    ${mkRow('Light · 灵动版 Fluid Glass', 'light', 'glass')}
+    ${mkRow('Dark · 灵动版 Fluid Glass', 'dark', 'glass')}
+    ${mkRow('Light · 线稿版 Duotone', 'light', 'duotone')}
+    ${mkRow('Dark · 线稿版 Duotone', 'dark', 'duotone')}
+    ${mkRow('Light · 线稿版 Outline', 'light', 'outline')}
+    <div class="tree">
+      <div class="tbox lt">
+        <div class="trow">${v2Svg('workspace-folder', 'light', 16)} <strong>texzi-notes（工作区入口 #18）</strong></div>
+        <div class="trow act">${v2Svg('folder-open', 'light', 16)} docs（已展开目录 #24 · 灵动版同源零跳变）</div>
+        <div class="trow ind">${v2Svg('markdown-doc', 'light', 15)} README.md</div>
+        <div class="trow">${v2Svg('folder', 'light', 16)} drafts（折叠目录 #100 · 灵动版空夹口）</div>
+      </div>
+      <div class="tbox dk">
+        <div class="trow">${v2Svg('workspace-folder', 'dark', 16)} <strong>texzi-notes（工作区入口 #18）</strong></div>
+        <div class="trow act">${v2Svg('folder-open', 'dark', 16)} docs（已展开目录 #24 · 灵动版同源零跳变）</div>
+        <div class="trow ind">${v2Svg('markdown-doc', 'dark', 15)} README.md</div>
+        <div class="trow">${v2Svg('folder', 'dark', 16)} drafts（折叠目录 #100 · 灵动版空夹口）</div>
+      </div>
+    </div>
+  </body></html>`;
+  snapHtml(html, 'v070-192-folder-pair-qa', path.join(QA_TMP, 'v070-192-folder-pair-qa.png'), 1180, 680);
+}
+
+{
+  // 7d. #187 (Fig 6) + #198 Settings Nav 10-Item Vertical Optical Alignment & Slot Proof + #195 Sidebar Toggle Dual-State
+  let u = 0;
+  const cL = resolveTheme(themes['soft-ribbon'].light);
+  const cD = resolveTheme(themes['soft-ribbon'].dark);
+  const pL = palettes['soft-ribbon'].light;
+  const pD = palettes['soft-ribbon'].dark;
+  const settingsNav = [
+    ['settings-general', '常用', '#96 · 新增灵动'],
+    ['settings-editor', '编辑器', '#97 · 居中校准'],
+    ['theme-palette', '外观', '#80 · 对称色扇'],
+    ['settings-files', '文件与恢复', '#98 · 新增灵动'],
+    ['folder', '文件夹 (#198)', '#100 · 复用去重'],
+    ['markdown-doc', 'Markdown', '#32 · 居中校准'],
+    ['layout-switch', '窗口与标签', '#09 · 新增灵动'],
+    ['keyboard', '快捷键', '#81 · 均宽校准'],
+    ['settings-logs', '应用日志', '#101 · 居中校准'],
+    ['update-download', '关于与更新', '#92 · 新增灵动'],
+  ];
+  const lineSvg = (id, style, mode, sz) => {
+    const p = mode === 'dark' ? pD : pL;
+    const raw = fs.readFileSync(path.join(DIST, 'static', style, `${id}.svg`), 'utf8')
+      .replace(/width="24" height="24"/, `width="${sz}" height="${sz}"`);
+    return `<span style="color:${p.stroke};--ic-stroke:${p.stroke};--ic-accent:${p.accent};--ic-wash:${p.wash};--ic-paper:${p.paper};display:inline-flex">${raw}</span>`;
+  };
+  const v2Svg = (id, mode, sz, a = 0) => renderV2(id, mode === 'dark' ? cD : cL, { uid: `sn-${id}-${mode}-${++u}`, size: sz, progress: 0, value: a, style: 'glass', display: sz >= 32, flat: sz < 20 });
+  const mkNavCol = (title, mode, kind) => {
+    const dark = mode === 'dark';
+    const items = settingsNav.map(([id, label, note], i) => {
+      const g = kind === 'glass' ? v2Svg(id, mode, 16) : lineSvg(id, kind, mode, 16);
+      return `<div class="nav-item ${i === 4 ? 'hi' : ''}">
+        <span class="slot">${g}</span>
+        <span class="nlbl">${label}</span>
+        <span class="nnote">${note}</span>
+      </div>`;
+    }).join('');
+    return `<div class="col ${dark ? 'dk' : 'lt'}">
+      <div class="chd">${title}</div>
+      <div class="nav-list"><div class="axis"></div>${items}</div>
+    </div>`;
+  };
+  const sbPair = (title, mode, kind) => {
+    const dark = mode === 'dark';
+    const p = dark ? pD : pL;
+    const openG = sz => kind === 'glass'
+      ? v2Svg('sidebar-toggle', mode, sz, 0)
+      : `<svg class="tx-icon" viewBox="0 0 24 24" width="${sz}" height="${sz}" style="--ic-stroke:${p.stroke};--ic-accent:${p.accent};--ic-wash:${p.wash};--ic-paper:${p.paper};--ic-sw:1.85">${byId['sidebar-toggle'].innerSvg.replace(/__UID__/g, `sbo-${++u}`)}</svg>`;
+    const colG = sz => kind === 'glass'
+      ? v2Svg('sidebar-toggle', mode, sz, 1)
+      : `<svg class="tx-icon tx-trigger is-active" viewBox="0 0 24 24" width="${sz}" height="${sz}" style="--ic-stroke:${p.stroke};--ic-accent:${p.accent};--ic-wash:${p.wash};--ic-paper:${p.paper};--ic-sw:1.85">${byId['sidebar-toggle'].innerSvg.replace(/__UID__/g, `sbc-${++u}`)}</svg>`;
+    return `<div class="sbcard ${dark ? 'dk' : 'lt'}" data-style="${kind === 'outline' ? 'outline' : 'duotone'}">
+      <div class="chd">${title}</div>
+      <div class="sbrow"><span>展开态 (a=0 · ‹)</span>${[16, 18, 24].map(sz => `<span class="sbsz">${openG(sz)}<i>${sz}</i></span>`).join('')}</div>
+      <div class="sbrow"><span>收起态 (a=1 · ›)</span>${[16, 18, 24].map(sz => `<span class="sbsz">${colG(sz)}<i>${sz}</i></span>`).join('')}</div>
+    </div>`;
+  };
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", sans-serif; background: #F4F5FA; color: #181B25; }
+    h1 { margin: 0 0 4px; font-size: 16px; }
+    h2 { margin: 14px 0 8px; font-size: 13.5px; color: #2E3448; }
+    p { margin: 0 0 10px; font-size: 11px; color: #596276; }
+    .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .col, .sbcard { border-radius: 12px; padding: 10px 12px; border: 1px solid #dfe3f0; }
+    .col.lt, .sbcard.lt { background: ${cL.paper}; }
+    .col.dk, .sbcard.dk { background: ${cD.paper}; color: ${cD.ink1}; border-color: #2b3246; }
+    .chd { font-size: 11.5px; font-weight: 700; margin-bottom: 8px; }
+    .nav-list { position: relative; display: flex; flex-direction: column; gap: 3px; }
+    .axis { position: absolute; left: 17px; top: 0; bottom: 0; width: 1px; background: rgba(235,64,92,0.55); pointer-events: none; z-index: 2; }
+    .nav-item { display: flex; align-items: center; gap: 9px; padding: 5px 8px; border-radius: 7px; font-size: 12px; }
+    .nav-item.hi { background: rgba(91,80,230,0.12); font-weight: 650; }
+    .slot { width: 18px; height: 18px; display: grid; place-items: center; border: 1px dashed rgba(91,80,230,0.28); border-radius: 3px; flex-shrink: 0; }
+    .nlbl { flex: 1; white-space: nowrap; }
+    .nnote { font-size: 9px; opacity: 0.65; font-family: Consolas, monospace; white-space: nowrap; }
+    .sbgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .sbrow { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 0; font-size: 11px; border-top: 1px solid rgba(128,128,128,0.16); }
+    .sbsz { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+    .sbsz i { font-style: normal; font-size: 8.5px; opacity: 0.65; font-family: Consolas, monospace; }
+    ${motionCss}
+  </style></head><body>
+    <h1>#187（图 6）设置页全量 10 项导航垂直光学居中与均宽槽位核验 + #198「文件夹」分组 + #195 侧栏双态</h1>
+    <p>红色纵轴贯穿所有 10 项设置导航 18×18 槽位中线（cx=12.0）：全部 10 项现已 100% 支持灵动版（Fluid Glass），消除原图 6 混用跳变与外观色扇左偏。</p>
+    <div class="cols">
+      ${mkNavCol('Light · 灵动版 Fluid Glass (16 DIP)', 'light', 'glass')}
+      ${mkNavCol('Dark · 灵动版 Fluid Glass (16 DIP)', 'dark', 'glass')}
+      ${mkNavCol('Light · 线稿版 Duotone (16 DIP)', 'light', 'duotone')}
+      ${mkNavCol('Light · 线稿版 Outline (16 DIP)', 'light', 'outline')}
+    </div>
+    <h2>#195 展开 / 收起侧栏（#08 sidebar-toggle）双态明确性核验（16 / 18 / 24 DIP · 展开 ‹ vs 收起 ›）</h2>
+    <div class="sbgrid">
+      ${sbPair('Light · 灵动版 Fluid', 'light', 'glass')}
+      ${sbPair('Dark · 灵动版 Fluid', 'dark', 'glass')}
+      ${sbPair('Light · 线稿版 Duotone', 'light', 'duotone')}
+      ${sbPair('Light · 线稿版 Outline', 'light', 'outline')}
+    </div>
+  </body></html>`;
+  snapHtml(html, 'v070-187-198-195-settings-sidebar-qa', path.join(QA_TMP, 'v070-187-198-195-settings-sidebar-qa.png'), 1280, 680);
+}
 
 console.log('All Origami Icon v2 QA checks & visual specimen renders passed!');

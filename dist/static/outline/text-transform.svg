@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="文本批量转换 (Text Transform)">
+  <title>文本批量转换 · Text Transform</title>
+  <style>
+    .tx-stroke, .tx-accent-stroke, .tx-table-focus { fill: none; stroke: currentColor; stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot, .tx-accent-fill { fill: currentColor; stroke: none; }
+    .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+    .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <g class="tx-hover-breathe">
+        <path class="tx-accent-fill" d="M7.5 4.8 L8.7 7.9 L11.8 9.1 L8.7 10.3 L7.5 13.4 L6.3 10.3 L3.2 9.1 L6.3 7.9 Z" />
+      </g>
+      <line class="tx-stroke" x1="13.8" y1="7.6" x2="20.4" y2="7.6" />
+      <line class="tx-stroke" x1="13.8" y1="12.0" x2="20.4" y2="12.0" />
+      <line class="tx-accent-stroke" x1="4.6" y1="17.2" x2="16.4" y2="17.2" />
+      <path class="tx-accent-stroke" d="M14.2 15.0 L16.6 17.2 L14.2 19.4" />
+</svg>

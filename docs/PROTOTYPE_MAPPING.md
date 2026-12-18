@@ -1,30 +1,37 @@
-# Texzi-Review.free 全量原型图标映射表（101 枚 · 线稿版 & 灵动版长期并存）
+# Texzi-Review.free 全量原型图标映射表（146 枚 · 线稿版 & 灵动版长期并存）
 
-> 本表由 `scripts/build.mjs` 自动生成，逐一追踪 `Texzi-Review.free`（7 页、87 屏画板、47 组件）与 `texzi-app`（含 v0.6.0–v0.6.4）原生工作台的全部图标槽位，并同时维护**「线稿版」**与**「灵动版」**两套独立资产。
+> 本表由 `scripts/build.mjs` 自动生成，逐一追踪 `Texzi-Review.free`（7 页、87 屏画板、47 组件）与 `texzi-app`（含 v0.6.0–v0.7.0）原生工作台的全部图标槽位，并同时维护**「线稿版」**与**「灵动版」**两套独立资产。
 
 - **两套长期并存体系（互不覆盖）**：
-  - **线稿版（Line Edition · 全量 101 枚）**：完整保留原版 `#01–#99` 折纸双色（`duotone`）与纯线性（`outline`）几何及动效（零覆盖），并新增 `#100 folder` 与 `#101 settings-logs`；默认线宽 `1.85`（支持 `1.5 / 1.85 / 2.2`），资产位于 `dist/static/duotone/`、`dist/static/outline/`、`dist/animated/`。
-  - **灵动版（Fluid Edition v2 · 首批 21 枚试点 + 80 枚规划）**：独立维护的琉璃折面（`glass`）与可逆进度动效体系，采用后片→内页→遮挡前片的真实绘制次序（零 `<mask>` / 零滤镜，适配原生 NSH 实色路径）、光学尺寸分级线宽 `1.58u`（12–19 DIP 去渐变）/ `1.16u`（20–31 DIP）/ `0.88u`（≥32 DIP 展示），资产位于 `dist/static/glass/` 与 `dist/v2/{glass,display,flat,poses,reversible,tracks}/`。其余 80 枚在 `spec/migration.csv` 登记并显式回退至线稿版（绝不机械套渐变）。
+  - **线稿版（Line Edition · 全量 146 枚）**：保持 `#01–#101` 编号稳定并补齐 v0.7.0 统一命令面板专用线稿图标 `#102–#146`；默认线宽 `1.85`（支持 `1.5 / 1.85 / 2.2`），资产位于 `dist/static/duotone/`、`dist/static/outline/`、`dist/animated/`。
+  - **灵动版（Fluid Edition v2 · 27 枚试点 + 119 枚规划）**：独立维护的琉璃折面（`glass`）与可逆进度动效体系，采用后片→内页→遮挡前片的真实绘制次序（零 `<mask>` / 零滤镜，适配原生 NSH 实色路径）、光学尺寸分级线宽 `1.58u`（12–19 DIP 去渐变）/ `1.16u`（20–31 DIP）/ `0.88u`（≥32 DIP 展示），资产位于 `dist/static/glass/` 与 `dist/v2/{glass,display,flat,poses,reversible,tracks}/`。其余 119 枚在 `spec/migration.csv` 登记并显式回退至线稿版（绝不机械套渐变）。
 - **网格与几何**：`24×24` 网格 · `2..22` 活性区（所有中间帧与半线宽严守 `0..24`）· 外圆角 `~2.5` · 45° 折角 · 每枚 ≤ 4 语义部件
-- **关键语义区分约定（v0.6.1 – v0.6.4）**：
-  - **工作区入口 vs 普通文件夹（`#157`）**：
-    - `#18 workspace-folder`（工作区文件夹）：**线稿版**保留原版 45° 折纸微折角与探出书页；**灵动版**独占 45° 折角与亮纸内页，18 DIP 悬停前片下翻让出约 29–30% 图形宽度、显露亮纸（对齐 F119/F124/F129/F162/F163/F172 节拍），真实展开后纸再抬高且移出保留。
-    - `#100 folder`（普通文件夹）：空夹口、不带纸、不带折角（线稿版与灵动版均与 `#18` 一眼区分；灵动版与 `#24 folder-open` / `#25 folder-plus` 共用页签与底边基线，展开只动前片）。
-  - **设置页「应用日志」分组（`#158`）**：新增 `#101 settings-logs`（归入「设置、外观与状态」，线稿版与灵动版双版齐备），与 `#96 settings-general` / `#97 settings-editor` / `#98 settings-files` / `#99 ui-language` 视觉重量齐平，且与 `#91 bell-notice`（实时通知）、`#32 markdown-doc`、`#89 file-code` 清晰区分。
+- **关键语义区分约定（v0.6.1 – v0.7.0）**：
+  - **工作区入口 vs 普通文件夹（折叠/展开）（`#157` / `#192`）**：
+    - `#18 workspace-folder`（工作区文件夹）：**线稿版**保留原版 45° 折纸微折角与探出书页；**灵动版**独占 45° 折角与亮纸内页，18 DIP 悬停前片下翻让出约 29–30% 图形宽度、显露亮纸（对齐 F119/F124/F129/F162/F163/F172 节拍）。
+    - `#100 folder`（普通文件夹 · 折叠）与 `#24 folder-open`（打开文件夹 · 展开）：v0.7.0 起在**线稿版与灵动版双版同源成对**——共用完全一致的后片页签、底边基线、宽度（`cx=12.0`）与空夹口无内页/无折角特征，目录展开/收起零位移跳动、零风格切换！
+  - **闪写静止态纯净闪电（`#196`）**：`#04 blitz-bolt` 在线稿版（`duotone` / `outline` / `animated`）与灵动版（`glass` / `poses/rest`）静止态均已移除右下孤立圆点/笔迹并水平居中（`cx=12.0`），仅保留纯净闪电轮廓（不影响独立状态徽标）。
+  - **侧栏展开/收起双态显式方向（`#195`）**：`#08 sidebar-toggle` 升级为线稿版 + 灵动版双版双态图标：`rest (a=0)` 为**侧栏展开态**（宽侧栏 + 向内收起折角 `‹`）；`active (a=1)` 为**侧栏收起态**（贴边窄轨 + 向外展开折角 `›`），在浅/深色与玻璃/双色/纯线性三种样式下均一眼可辨。
+  - **设置页全量 10 项导航光学居中对齐与「文件夹」分组（`#187` / `#198`）**：
+    - 全部 10 项设置导航现已 **100% 升级为灵动版（Fluid v2）+ 线稿版双版齐备**（补齐 `#96 settings-general`、`#98 settings-files`、`#09 layout-switch`、`#92 update-download`，消除图 6 混用跳变），且全部完成 `cx=12.0, cy=12.0` 光学居中校准（重点修正 `#80 theme-palette` 对称居中色扇、`#97 settings-editor`、`#32 markdown-doc`、`#81 keyboard`、`#101 settings-logs`）。
+    - **`#198` 设置页「文件夹」分组去重结论**：直接复用 `#100 folder`（普通文件夹，已双版齐备且 `cx=12.0` 光学居中，不重复造轮子；`#18 workspace-folder` 保持专用于单根工作区入口）。
+  - **统一命令面板 91 条可见命令全覆盖（`#197`）**：覆盖率 **91/91 (100%)**，共使用 **88** 枚独立图标（复用既有 43 枚 + 新增专用 45 枚 `#102–#146`），彻底消除大面积回退 `source-mode`（`>_`）占位问题，机器可读真源见 `spec/command-icon-map.json`。
   - **Spotlight / 统一命令面板 vs 独立搜索（`#92/#118`）**：统一命令面板与 Spotlight 为同一面板，入口与面板头统一使用 `#28 command`；`#95 command-spotlight` 保留作备选；独立搜索保持专用于 `#67 search`。
   - **界面语言 vs 文档语法语言（`#124`）**：界面语言使用 `#99 ui-language`；文档语法高亮保持 `#85 language-code`。
+
+## 一、全量 146 枚图标目录（`#01–#146`）
 
 | # | Icon ID | 中文名 | 分类 | 双版本覆盖状态 | 位置 / 语义 | 原型出处（Texzi-Review.free / 实码） |
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- |
 | 01 | `explorer` | 资源管理器 | 工作台与窗控 | 线稿版 + **灵动版** (`glass`) | 活动栏 · 文件树 | FRAME: explorer (20x20 · 78x) · 活动栏按钮 / Default·选中 · app_shell.rs::FILES_ICON · v0.6.1 #92 纯线性减密优化 |
 | 02 | `toolbox` | 文字工具箱 | 工作台与窗控 | 线稿版 + **灵动版** (`glass`) | 活动栏 · #74 / 06-3 | FRAME: toolbox (20x20 · 75x) · 06-3 · 文字工具箱 · 05-3 · 表格焦点与侧栏工具箱 · app_shell.rs::TOOLBOX_ICON |
 | 03 | `outline` | 文档大纲 | 工作台与窗控 | 线稿版（灵动版回退 `duotone`） | 活动栏 · 标题层级树 | FRAME: docs (20x20) · 活动栏按钮 / 文档徽章 · app_shell.rs::OUTLINE_ICON |
-| 04 | `blitz-bolt` | 闪写 | 工作台与窗控 | 线稿版 + **灵动版** (`glass`) | 活动栏第 4 位常驻入口 · 20 DIP · Win+B · #69 / #91 | v0.6.0 #69 闪写（活动栏 20 DIP / 独立窗顶栏 16 DIP） · v0.6.0 #91 边框右键菜单 (16 DIP) |
+| 04 | `blitz-bolt` | 闪写 | 工作台与窗控 | 线稿版 + **灵动版** (`glass`) | 活动栏第 4 位常驻入口 · 20 DIP · Win+B · #69 / #91 / #196 | v0.6.0 #69 闪写（活动栏 20 DIP / 独立窗顶栏 16 DIP） · v0.6.0 #91 边框右键菜单 (16 DIP) · v0.7.0 #196 静止态纯净闪电轮廓（移除右下孤立圆点/笔迹） |
 | 05 | `zen-focus` | 禅模式 | 工作台与窗控 | 线稿版（灵动版回退 `duotone`） | 模式菜单 / 边框右键 / 活动栏 · F11 / Esc · 03-9 | FRAME: zen (20x20 · 68x) · 03-9 · 禅模式 · #110 禅模式平滑全屏过渡 |
 | 06 | `spotlight-writing` | 聚光灯模式 | 工作台与窗控 | 线稿版（灵动版回退 `duotone`） | 模式菜单 / 边框右键 / 设置 · #109 · 写作模式卡 · 命令面板 | v0.6.0 #109 聚光灯模式重做（模式菜单 16 DIP / 边框右键 16 DIP / 设置写作模式卡 18 DIP / 命令面板 16 DIP） |
 | 07 | `typewriter-mode` | 打字机模式 | 工作台与窗控 | 线稿版（灵动版回退 `duotone`） | 模式菜单 / 边框右键 / 设置 · #48 · 写作模式卡 · 命令面板 | v0.6.0 #48 打字机模式（活动行恒定居中锁定 · 模式菜单 16 DIP / 边框右键 16 DIP / 设置写作模式卡 18 DIP / 命令面板 16 DIP） |
-| 08 | `sidebar-toggle` | 展开 / 收起侧栏 | 工作台与窗控 | 线稿版（灵动版回退 `duotone`） | 工作区槽位 · 03-4 / 03-10b | FRAME: sidebar (20x20/18x18 · 20x) · 工作区槽位 / Default·收起 · 03-4 · 收起侧栏 · 03-10b · 抽屉 |
-| 09 | `layout-switch` | 现代 ↔ 书架 | 工作台与窗控 | 线稿版（灵动版回退 `duotone`） | 右上角快速切布局 · workbench.layout | FRAME: layoutModern (18x18) · FRAME: layoutBookshelf (18x18) |
+| 08 | `sidebar-toggle` | 展开 / 收起侧栏 | 工作台与窗控 | 线稿版 + **灵动版** (`glass`) | 工作区槽位 · 03-4 / 03-10b / #195（rest=侧栏展开态 ‹ · active=侧栏收起态 ›） | FRAME: sidebar (20x20/18x18 · 20x) · 工作区槽位 / Default·收起 · 03-4 · 收起侧栏 · v0.7.0 #195 展开/收起双态显式方向标识（灵动版+线稿版同步） |
+| 09 | `layout-switch` | 现代 ↔ 书架 | 工作台与窗控 | 线稿版 + **灵动版** (`glass`) | 右上角快速切布局 · workbench.layout | FRAME: layoutModern (18x18) · FRAME: layoutBookshelf (18x18) |
 | 10 | `layout-modern` | 现代布局 | 工作台与窗控 | 线稿版（灵动版回退 `duotone`） | 顶栏布局切换 · 03-* 默认态 | FRAME: layoutModern (18x18 · 59x) · 03-1 · 现代 · 默认富文本 |
 | 11 | `layout-bookshelf` | 书架布局 | 工作台与窗控 | 线稿版 + **灵动版** (`glass`) | 顶栏布局切换 · 04-* 书架态 | FRAME: layoutBookshelf (18x18 · 8x) · 04-1 · 默认与文件夹悬停 · 04-2 · 双组文档 |
 | 12 | `split-view` | 左右分屏 | 工作台与窗控 | 线稿版 + **灵动版** (`glass`) | 路径导航 / 顶栏 · Ctrl+\ · #78 | FRAME: split (18x18/17x17 · 64x) · 03-3 · 左右分屏 · 04-2 · 双组文档 |
@@ -39,7 +46,7 @@
 | 21 | `close` | 关闭 / 清除 | 导航与工作区 | 线稿版（灵动版回退 `outline`） | 标签关闭 / 搜索清除 / 抽屉关闭 | FRAME: close (17x17/13x13) · FRAME: 关闭当前标签 (24x24 · 56x) · 查找替换 × · app_shell.rs::CLOSE_ICON |
 | 22 | `chevron-down` | 下拉展开 / 收起 | 导航与工作区 | 线稿版（灵动版回退 `outline`） | 工作区菜单 / 树展开 / 对齐下拉 | FRAME: chevD (13x13/12x12/11x11/8x8 · 416x) · 06-2 展开替换 ▾ · app_shell.rs::CHEVRON_DOWN_ICON |
 | 23 | `chevron-right` | 折叠 / 展开箭头 | 导航与工作区 | 线稿版（灵动版回退 `outline`） | 路径导航面包屑 / 子菜单 / 折叠树 | breadcrumbs.rs::CHEVRON_RIGHT · workspace_menu.rs · 03-6 切换工作区 › · 06-1 展开替换 ▸ |
-| 24 | `folder-open` | 打开文件夹 | 导航与工作区 | 线稿版（灵动版回退 `duotone`） | 工作区下拉 / 展开目录 / 空状态 | 03-6 · 打开文件夹… · 03-5 · 未打开文件夹 · 04-4 · 无文件夹 · v0.6.1 #92 纯线性减密优化 |
+| 24 | `folder-open` | 打开文件夹 | 导航与工作区 | 线稿版 + **灵动版** (`glass`) | 目录树展开目录 / 工作区下拉 / 空状态 · #192（与 #100 folder 同源成对） | 03-6 · 打开文件夹… · 03-5 · 未打开文件夹 · 04-4 · 无文件夹 · v0.7.0 #192 资源管理器展开目录与 #100 folder 双版成对对齐 |
 | 25 | `folder-plus` | 新建文件夹 | 导航与工作区 | 线稿版（灵动版回退 `duotone`） | 书架文件夹行悬停新建 | 书架行 / 悬停新建 · 04-1 · 默认与文件夹悬停 |
 | 26 | `file-plus` | 新建文件 | 导航与工作区 | 线稿版（灵动版回退 `duotone`） | 资源管理器 / 书架悬停新建 | 书架行 / 悬停新建 · 04-1 · 默认与文件夹悬停 |
 | 27 | `trash` | 移入回收站 | 导航与工作区 | 线稿版（灵动版回退 `outline`） | 工作区删除确认 · #75 · 03-6b | 03-6 · 删除文件夹 · 03-6b · 删除文件夹 · 移入回收站确认 |
@@ -107,13 +114,166 @@
 | 89 | `file-code` | 代码源码文件 | 设置、外观与状态 | 线稿版（灵动版回退 `duotone`） | 文件树 RS/代码文档 · 03-2 | 03-2 · 代码源码与多选 · 03-1 · highlight.rs (RS) |
 | 90 | `error-octagon` | 错误告警 | 设置、外观与状态 | 线稿版（灵动版回退 `duotone`） | 错误持久通知横幅 / 校验失败 · #94 / #20 | v0.6.0 #94 错误持久通知横幅 (16 DIP) · v0.6.0 #20 SHA-256 校验失败 / #19 权限丢失错误卡 (16·20 DIP) |
 | 91 | `bell-notice` | 通知队列 | 设置、外观与状态 | 线稿版 + **灵动版** (`glass`) | 右下角通知栈折叠胶囊 · 14 / 16 DIP · #94 | v0.6.0 #94 通知横幅（右下角通知栈折叠胶囊 14·16 DIP） |
-| 92 | `update-download` | 检查与下载更新 | 设置、外观与状态 | 线稿版（灵动版回退 `duotone`） | 设置 · 关于与更新 · 发现新版本 · #20 | v0.6.0 #20 自动更新（设置侧栏导航 16 DIP / 发现新版本卡片头与下载按钮 16·20 DIP） |
+| 92 | `update-download` | 检查与下载更新 | 设置、外观与状态 | 线稿版 + **灵动版** (`glass`) | 设置 · 关于与更新 · 发现新版本 · #20 | v0.6.0 #20 自动更新（设置侧栏导航 16 DIP / 发现新版本卡片头与下载按钮 16·20 DIP） |
 | 93 | `update-restart` | 重启并完成更新 | 设置、外观与状态 | 线稿版（灵动版回退 `duotone`） | 更新就绪通知横幅 / P3 重启弹窗 · #20 | v0.6.0 #20 自动更新（更新已就绪横幅 16 DIP / P3 重启确认弹窗 20·24 DIP） |
 | 94 | `mobile-device` | 移动版与原件同步 | 设置、外观与状态 | 线稿版（灵动版回退 `duotone`） | 移动版探索原型 / 原件直写标识 · #19 | v0.6.0 #19 移动版探索原型与原件直写标识 (16·20·24 DIP) |
 | 95 | `command-spotlight` | 统一命令入口 | 导航与工作区 | 线稿版（灵动版回退 `duotone`） | 备选命令入口图标（当前 Spotlight / 统一命令面板采用 #28 command） | 备选命令入口图标（保留于 99 枚库中，当前 Spotlight / 统一命令面板入口与面板头统一采用 #28 command） |
-| 96 | `settings-general` | 常用设置 | 设置、外观与状态 | 线稿版（灵动版回退 `duotone`） | 设置页左侧分组 · 常用 · #92 | v0.6.1 #92 设置页「常用」分组导航图标 (16 DIP) · 03-8 · 设置 |
-| 97 | `settings-editor` | 编辑器设置 | 设置、外观与状态 | 线稿版 + **灵动版** (`glass`) | 设置页左侧分组 · 编辑器 · #92 | v0.6.1 #92 设置页「编辑器」分组导航图标 (16 DIP) · 03-8 · 设置 |
-| 98 | `settings-files` | 文件与恢复设置 | 设置、外观与状态 | 线稿版（灵动版回退 `duotone`） | 设置页左侧分组 · 文件与恢复 · #92 | v0.6.1 #92 设置页「文件与恢复」分组导航图标 (16 DIP · 与页内恢复默认按钮 #84 restore-draft 区分) · 03-8 · 设置 |
+| 96 | `settings-general` | 常用设置 | 设置、外观与状态 | 线稿版 + **灵动版** (`glass`) | 设置页左侧分组 · 常用 · #92 | v0.6.1 #92 设置页「常用」分组导航图标 (16 DIP) · 03-8 · 设置 |
+| 97 | `settings-editor` | 编辑器设置 | 设置、外观与状态 | 线稿版 + **灵动版** (`glass`) | 设置页左侧分组 · 编辑器 · #92 / #187 | v0.6.1 #92 设置页「编辑器」分组导航图标 (16 DIP) · 03-8 · 设置 · v0.7.0 #187 设置导航光学居中校准 |
+| 98 | `settings-files` | 文件与恢复设置 | 设置、外观与状态 | 线稿版 + **灵动版** (`glass`) | 设置页左侧分组 · 文件与恢复 · #92 | v0.6.1 #92 设置页「文件与恢复」分组导航图标 (16 DIP · 与页内恢复默认按钮 #84 restore-draft 区分) · 03-8 · 设置 |
 | 99 | `ui-language` | 界面语言 | 设置、外观与状态 | 线稿版（灵动版回退 `duotone`） | 设置页 · 切换 Texzi 界面语言（简中 / EN） · #124 | v0.6.2 #124 支持切换 Texzi 界面语言（16 DIP · 与文档语法高亮 #85 language-code 区分） |
-| 100 | `folder` | 普通文件夹 | 导航与工作区 | 线稿版 + **灵动版** (`duotone`) | 目录树 / 书架普通文件夹（线稿版：纯净空夹口；灵动版：可逆外翻空夹口）· #157 | v0.6.4 #157 普通目录与工作区入口分离（15 DIP 现代文件树 & 书架目录行，空夹口不带纸不带折角） |
-| 101 | `settings-logs` | 应用日志 | 设置、外观与状态 | 线稿版 + **灵动版** (`glass`) | 设置页左侧分组 · 应用日志（报错 / 更新 / 应用内提示）· #158 | v0.6.3 #158 设置页新增「应用日志」分组导航与日志面板标题（16 DIP · 与 #96/#97/#98/#99 齐平，区别于 #91 实时通知） |
+| 100 | `folder` | 普通文件夹 | 导航与工作区 | 线稿版 + **灵动版** (`glass`) | 目录树 / 书架普通文件夹 / 设置页「文件夹」分组（#157 / #192 / #198 复用去重） | v0.6.4 #157 普通目录与工作区入口分离（15 DIP 现代文件树 & 书架目录行，空夹口不带纸不带折角） · v0.7.0 #192 与 #24 folder-open 双版成对对齐 · v0.7.0 #198 设置页「文件夹」分组导航复用 (16 DIP · 严守去重规范) |
+| 101 | `settings-logs` | 应用日志 | 设置、外观与状态 | 线稿版 + **灵动版** (`glass`) | 设置页左侧分组 · 应用日志（报错 / 更新 / 应用内提示）· #158 / #187 | v0.6.3 #158 设置页新增「应用日志」分组导航与日志面板标题（16 DIP · 与 #96/#97/#98/#99 齐平，区别于 #91 实时通知） · v0.7.0 #187 设置导航垂直光学居中校准 |
+| 102 | `file-open` | 打开文件 | 导航与工作区 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.file.open · #197 | v0.7.0 #197 命令面板专用图标 (texzi.file.open · 16 DIP) |
+| 103 | `folder-close` | 关闭文件夹 | 导航与工作区 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.folder.close · #197 | v0.7.0 #197 命令面板专用图标 (texzi.folder.close · 16 DIP) |
+| 104 | `save-as` | 另存为 | 设置、外观与状态 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.file.saveAs · #197 | v0.7.0 #197 命令面板专用图标 (texzi.file.saveAs · 16 DIP) |
+| 105 | `save-all` | 全部保存 | 设置、外观与状态 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.file.saveAll · #197 | v0.7.0 #197 命令面板专用图标 (texzi.file.saveAll · 16 DIP) |
+| 106 | `line-ending` | 转换换行符 | 设置、外观与状态 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.file.changeEol · #197 | v0.7.0 #197 命令面板专用图标 (texzi.file.changeEol · 16 DIP) |
+| 107 | `window-new` | 新建窗口 | 工作台与窗控 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.window.new · #197 | v0.7.0 #197 命令面板专用图标 (texzi.window.new · 16 DIP) |
+| 108 | `paste-plain` | 原样粘贴文本 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.edit.pastePlain · #197 | v0.7.0 #197 命令面板专用图标 (texzi.edit.pastePlain · 16 DIP) |
+| 109 | `indent-increase` | 增加缩进 | 表格与文字工具箱 | 线稿版（灵动版回退 `outline`） | 统一命令面板 · texzi.edit.indent · #197 | v0.7.0 #197 命令面板专用图标 (texzi.edit.indent · 16 DIP) |
+| 110 | `indent-decrease` | 减少缩进 | 表格与文字工具箱 | 线稿版（灵动版回退 `outline`） | 统一命令面板 · texzi.edit.outdent · #197 | v0.7.0 #197 命令面板专用图标 (texzi.edit.outdent · 16 DIP) |
+| 111 | `move-line-up` | 上移行 / 块 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.edit.moveLineUp / texzi.markdown.moveBlockUp · #197 | v0.7.0 #197 命令面板专用图标（行/块垂直上移共享组 · 16 DIP） |
+| 112 | `move-line-down` | 下移行 / 块 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.edit.moveLineDown / texzi.markdown.moveBlockDown · #197 | v0.7.0 #197 命令面板专用图标（行/块垂直下移共享组 · 16 DIP） |
+| 113 | `duplicate-line-up` | 向上复制行 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.edit.copyLineUp · #197 | v0.7.0 #197 命令面板专用图标 (texzi.edit.copyLineUp · 16 DIP) |
+| 114 | `duplicate-line-down` | 向下复制行 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.edit.copyLineDown · #197 | v0.7.0 #197 命令面板专用图标 (texzi.edit.copyLineDown · 16 DIP) |
+| 115 | `delete-line` | 删除整行 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.edit.deleteLine · #197 | v0.7.0 #197 命令面板专用图标 (texzi.edit.deleteLine · 16 DIP · 区别于表格 #60 row-delete) |
+| 116 | `insert-line-above` | 在上方插入行 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.edit.insertLineAbove · #197 | v0.7.0 #197 命令面板专用图标 (texzi.edit.insertLineAbove · 16 DIP · 区别于表格 #58 row-insert-above) |
+| 117 | `insert-line-below` | 在下方插入行 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.edit.insertLineBelow · #197 | v0.7.0 #197 命令面板专用图标 (texzi.edit.insertLineBelow · 16 DIP · 区别于表格 #59 row-insert-below) |
+| 118 | `select-line` | 选择当前行 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.selection.line · #197 | v0.7.0 #197 命令面板专用图标 (texzi.selection.line · 16 DIP) |
+| 119 | `zoom-in` | 放大正文 | 搜索与替换 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.view.pageZoomIn · #197 | v0.7.0 #197 命令面板专用图标 (texzi.view.pageZoomIn · 16 DIP) |
+| 120 | `zoom-out` | 缩小正文 | 搜索与替换 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.view.pageZoomOut · #197 | v0.7.0 #197 命令面板专用图标 (texzi.view.pageZoomOut · 16 DIP) |
+| 121 | `zoom-reset` | 恢复正文缩放 | 搜索与替换 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.view.pageZoomReset · #197 | v0.7.0 #197 命令面板专用图标 (texzi.view.pageZoomReset · 16 DIP) |
+| 122 | `cursor-add-above` | 在上方添加光标 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.multicursor.above · #197 | v0.7.0 #197 命令面板专用图标 (texzi.multicursor.above · 16 DIP) |
+| 123 | `cursor-add-below` | 在下方添加光标 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.multicursor.below · #197 | v0.7.0 #197 命令面板专用图标 (texzi.multicursor.below · 16 DIP) |
+| 124 | `match-add-next` | 选择下一个相同内容 | 搜索与替换 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.multicursor.addNext · #197 | v0.7.0 #197 命令面板专用图标 (texzi.multicursor.addNext · 16 DIP) |
+| 125 | `match-select-all` | 选中全部相同匹配 | 搜索与替换 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.multicursor.selectAllOccurrences / texzi.find.selectAllMatches · #197 | v0.7.0 #197 命令面板专用图标（全部相同匹配多选共享组 · 16 DIP） |
+| 126 | `cursor-undo` | 撤销光标操作 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.multicursor.undo · #197 | v0.7.0 #197 命令面板专用图标 (texzi.multicursor.undo · 16 DIP) |
+| 127 | `cursor-clear` | 清除额外选区 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.multicursor.clear · #197 | v0.7.0 #197 命令面板专用图标 (texzi.multicursor.clear · 16 DIP) |
+| 128 | `tab-close` | 关闭标签 | 导航与工作区 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.tab.close · #197 | v0.7.0 #197 命令面板专用图标 (texzi.tab.close · 16 DIP · 区别于查找关闭 #21 close) |
+| 129 | `search-folder` | 在文件夹中查找 | 搜索与替换 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.find.inFolder · #197 | v0.7.0 #197 命令面板专用图标 (texzi.find.inFolder · 16 DIP) |
+| 130 | `tab-reopen` | 重新打开已关闭标签 | 导航与工作区 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.tab.reopenClosed · #197 | v0.7.0 #197 命令面板专用图标 (texzi.tab.reopenClosed · 16 DIP) |
+| 131 | `tab-next` | 下一个标签 | 导航与工作区 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.tab.next · #197 | v0.7.0 #197 命令面板专用图标 (texzi.tab.next · 16 DIP) |
+| 132 | `tab-prev` | 上一个标签 | 导航与工作区 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.tab.previous · #197 | v0.7.0 #197 命令面板专用图标 (texzi.tab.previous · 16 DIP) |
+| 133 | `group-focus` | 聚焦编辑组 | 工作台与窗控 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.group.focusIndex · #197 | v0.7.0 #197 命令面板专用图标 (texzi.group.focusIndex · 16 DIP) |
+| 134 | `group-merge` | 合并为单一编辑组 | 工作台与窗控 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.group.joinAll · #197 | v0.7.0 #197 命令面板专用图标 (texzi.group.joinAll · 16 DIP) |
+| 135 | `zen-exit` | 退出禅模式 | 工作台与窗控 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.view.exitZen · #197 | v0.7.0 #197 命令面板专用图标 (texzi.view.exitZen · 16 DIP · 与 #05 zen-focus 反向呼应) |
+| 136 | `fullscreen` | 切换全屏 | 工作台与窗控 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.view.toggleFullScreen · #197 | v0.7.0 #197 命令面板专用图标 (texzi.view.toggleFullScreen · 16 DIP) |
+| 137 | `word-wrap` | 自动换行 | 富文本与斜线块 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.editor.toggleWrap · #197 | v0.7.0 #197 命令面板专用图标 (texzi.editor.toggleWrap · 16 DIP) |
+| 138 | `space-cjk` | 整理中英文空格 | 富文本与斜线块 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.markdown.spaceCjk · #197 | v0.7.0 #197 命令面板专用图标 (texzi.markdown.spaceCjk · 16 DIP) |
+| 139 | `sync-scroll` | 同步滚动 | 富文本与斜线块 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.markdown.toggleSyncScroll · #197 | v0.7.0 #197 命令面板专用图标 (texzi.markdown.toggleSyncScroll · 16 DIP) |
+| 140 | `paste-markdown` | 粘贴 Markdown | 富文本与斜线块 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.markdown.pasteMarkdown · #197 | v0.7.0 #197 命令面板专用图标 (texzi.markdown.pasteMarkdown · 16 DIP) |
+| 141 | `copy-markdown` | 复制为 Markdown | 富文本与斜线块 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.markdown.copyMarkdown · #197 | v0.7.0 #197 命令面板专用图标 (texzi.markdown.copyMarkdown · 16 DIP) |
+| 142 | `exit-code-block` | 退出代码块 | 富文本与斜线块 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.markdown.exitCodeBlock · #197 | v0.7.0 #197 命令面板专用图标 (texzi.markdown.exitCodeBlock · 16 DIP) |
+| 143 | `external-link` | 打开当前链接 | 富文本与斜线块 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.markdown.openCurrentLink · #197 | v0.7.0 #197 命令面板专用图标 (texzi.markdown.openCurrentLink · 16 DIP) |
+| 144 | `book-guide` | 使用说明 | 设置、外观与状态 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.help.guide · #197 | v0.7.0 #197 命令面板专用图标 (texzi.help.guide · 16 DIP · 与 #87 info-help 关于区分) |
+| 145 | `paged-preview` | 只读分页查看 | 设置、外观与状态 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.view.openPagedPreview · #197 | v0.7.0 #197 命令面板专用图标 (texzi.view.openPagedPreview · 16 DIP) |
+| 146 | `text-transform` | 文本批量转换 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.text.transform · #197 | v0.7.0 #197 命令面板专用图标 (texzi.text.transform · 16 DIP) |
+
+## 二、`#197` 统一命令面板全量 91 条可见命令 → 图标映射表（100% 覆盖）
+
+> 机器可读真源：`spec/command-icon-map.json`（追踪自 `crates/texzi-app/src/native_menu.rs` + `spotlight.rs` + `app_shell.rs::supported`）。
+
+### 语义共享说明（仅 3 组近义命令共享图标）
+
+| 共享图标 | 共享命令 ID | 共享合理性说明 |
+| :--- | :--- | :--- |
+| `#111 move-line-up` | `texzi.edit.moveLineUp` · `texzi.markdown.moveBlockUp` | 二者均为将当前编辑单元（纯文本行或 Markdown 块）向上移动一位的垂直重排动作，视觉语义完全一致。 |
+| `#112 move-line-down` | `texzi.edit.moveLineDown` · `texzi.markdown.moveBlockDown` | 二者均为将当前编辑单元（纯文本行或 Markdown 块）向下移动一位的垂直重排动作，视觉语义完全一致。 |
+| `#125 match-select-all` | `texzi.multicursor.selectAllOccurrences` · `texzi.find.selectAllMatches` | 二者均将文档中全部相同匹配项一键转为多选区，操作目标与视觉反馈高度一致。 |
+
+### 全部 91 条可见命令逐一映射
+
+| # | Command ID | 分组 | 命令名称 | 对应 Origami Icon | 状态 |
+| :-: | :--- | :--- | :--- | :--- | :--- |
+| 01 | `texzi.file.new` | 文件 | 新建文本 | `#026 file-plus` (新建文件) | 复用既有 |
+| 02 | `texzi.file.open` | 文件 | 打开文件 | `#102 file-open` (打开文件) | 新增专用 |
+| 03 | `texzi.folder.open` | 文件 | 打开文件夹 | `#024 folder-open` (打开文件夹) | 复用既有 |
+| 04 | `texzi.folder.close` | 文件 | 关闭文件夹 | `#103 folder-close` (关闭文件夹) | 新增专用 |
+| 05 | `texzi.file.save` | 文件 | 保存 | `#082 save` (保存文档) | 复用既有 |
+| 06 | `texzi.file.saveAs` | 文件 | 另存为 | `#104 save-as` (另存为) | 新增专用 |
+| 07 | `texzi.file.saveAll` | 文件 | 全部保存 | `#105 save-all` (全部保存) | 新增专用 |
+| 08 | `texzi.file.changeEol` | 文件 | 转换换行符 | `#106 line-ending` (转换换行符) | 新增专用 |
+| 09 | `texzi.window.new` | 窗口 | 新建窗口 | `#107 window-new` (新建窗口) | 新增专用 |
+| 10 | `texzi.window.close` | 窗口 | 关闭窗口 | `#016 window-close` (窗口关闭) | 复用既有 |
+| 11 | `texzi.edit.undo` | 编辑 | 撤销 | `#052 undo` (撤销) | 复用既有 |
+| 12 | `texzi.edit.redo` | 编辑 | 重做 | `#053 redo` (重做) | 复用既有 |
+| 13 | `texzi.edit.cut` | 编辑 | 剪切 | `#054 cut` (剪切) | 复用既有 |
+| 14 | `texzi.edit.copy` | 编辑 | 复制 | `#055 copy` (复制) | 复用既有 |
+| 15 | `texzi.edit.paste` | 编辑 | 粘贴 | `#056 paste` (粘贴) | 复用既有 |
+| 16 | `texzi.edit.pastePlain` | 编辑 | 原样粘贴文本 | `#108 paste-plain` (原样粘贴文本) | 新增专用 |
+| 17 | `texzi.edit.selectAll` | 编辑 | 全选 | `#057 select-all` (全选) | 复用既有 |
+| 18 | `texzi.edit.indent` | 编辑 | 增加缩进 | `#109 indent-increase` (增加缩进) | 新增专用 |
+| 19 | `texzi.edit.outdent` | 编辑 | 减少缩进 | `#110 indent-decrease` (减少缩进) | 新增专用 |
+| 20 | `texzi.edit.moveLineUp` | 编辑 | 上移行 | `#111 move-line-up` (上移行 / 块) | 新增（语义共享组） |
+| 21 | `texzi.edit.moveLineDown` | 编辑 | 下移行 | `#112 move-line-down` (下移行 / 块) | 新增（语义共享组） |
+| 22 | `texzi.edit.copyLineUp` | 编辑 | 向上复制行 | `#113 duplicate-line-up` (向上复制行) | 新增专用 |
+| 23 | `texzi.edit.copyLineDown` | 编辑 | 向下复制行 | `#114 duplicate-line-down` (向下复制行) | 新增专用 |
+| 24 | `texzi.edit.deleteLine` | 编辑 | 删除整行 | `#115 delete-line` (删除整行) | 新增专用 |
+| 25 | `texzi.edit.insertLineAbove` | 编辑 | 在上方插入行 | `#116 insert-line-above` (在上方插入行) | 新增专用 |
+| 26 | `texzi.edit.insertLineBelow` | 编辑 | 在下方插入行 | `#117 insert-line-below` (在下方插入行) | 新增专用 |
+| 27 | `texzi.selection.line` | 选择 | 选择当前行 | `#118 select-line` (选择当前行) | 新增专用 |
+| 28 | `texzi.view.pageZoomIn` | 视图 | 放大正文 | `#119 zoom-in` (放大正文) | 新增专用 |
+| 29 | `texzi.view.pageZoomOut` | 视图 | 缩小正文 | `#120 zoom-out` (缩小正文) | 新增专用 |
+| 30 | `texzi.view.pageZoomReset` | 视图 | 恢复正文缩放 | `#121 zoom-reset` (恢复正文缩放) | 新增专用 |
+| 31 | `texzi.navigation.toggleOutline` | 导航 | 切换组内大纲或缩略图 | `#003 outline` (文档大纲) | 复用既有 |
+| 32 | `texzi.view.toggleTypewriter` | 视图 | 打字机模式 | `#007 typewriter-mode` (打字机模式) | 复用既有 |
+| 33 | `texzi.view.toggleWritingSpotlight` | 视图 | 聚光灯模式 | `#006 spotlight-writing` (聚光灯模式) | 复用既有 |
+| 34 | `texzi.navigation.gotoLine` | 导航 | 转到行/列 | `#075 goto-line` (转到行 / 列) | 复用既有 |
+| 35 | `texzi.multicursor.above` | 多光标 | 在上方添加光标 | `#122 cursor-add-above` (在上方添加光标) | 新增专用 |
+| 36 | `texzi.multicursor.below` | 多光标 | 在下方添加光标 | `#123 cursor-add-below` (在下方添加光标) | 新增专用 |
+| 37 | `texzi.multicursor.addNext` | 多光标 | 选择下一个相同内容 | `#124 match-add-next` (选择下一个相同内容) | 新增专用 |
+| 38 | `texzi.multicursor.selectAllOccurrences` | 多光标 | 选择所有相同内容 | `#125 match-select-all` (选中全部相同匹配) | 新增（语义共享组） |
+| 39 | `texzi.multicursor.undo` | 多光标 | 撤销上次光标操作 | `#126 cursor-undo` (撤销光标操作) | 新增专用 |
+| 40 | `texzi.find.open` | 查找 | 查找 | `#067 search` (搜索) | 复用既有 |
+| 41 | `texzi.find.next` | 查找 | 下一个匹配 | `#074 arrow-down` (下一个匹配) | 复用既有 |
+| 42 | `texzi.find.previous` | 查找 | 上一个匹配 | `#073 arrow-up` (上一个匹配) | 复用既有 |
+| 43 | `texzi.find.toggleCase` | 查找 | 区分大小写 | `#069 match-case` (区分大小写) | 复用既有 |
+| 44 | `texzi.find.toggleWholeWord` | 查找 | 全字/部分匹配 | `#070 whole-word` (全词匹配) | 复用既有 |
+| 45 | `texzi.find.toggleRegex` | 查找 | 正则表达式 | `#071 regex` (正则表达式) | 复用既有 |
+| 46 | `texzi.find.toggleSelection` | 查找 | 仅在选区中查找 | `#072 selection-filter` (在选区中查找) | 复用既有 |
+| 47 | `texzi.find.selectAllMatches` | 查找 | 选中全部查找匹配 | `#125 match-select-all` (选中全部相同匹配) | 新增（语义共享组） |
+| 48 | `texzi.find.close` | 查找 | 关闭查找栏 | `#021 close` (关闭 / 清除) | 复用既有 |
+| 49 | `texzi.find.inFolder` | 查找 | 在文件夹中查找 | `#129 search-folder` (在文件夹中查找) | 新增专用 |
+| 50 | `texzi.tab.close` | 标签 | 关闭标签 | `#128 tab-close` (关闭标签) | 新增专用 |
+| 51 | `texzi.tab.reopenClosed` | 标签 | 重新打开已关闭标签 | `#130 tab-reopen` (重新打开已关闭标签) | 新增专用 |
+| 52 | `texzi.tab.next` | 标签 | 下一个标签 | `#131 tab-next` (下一个标签) | 新增专用 |
+| 53 | `texzi.tab.previous` | 标签 | 上一个标签 | `#132 tab-prev` (上一个标签) | 新增专用 |
+| 54 | `texzi.group.splitRight` | 分屏分窗 | 向右拆分 | `#012 split-view` (左右分屏) | 复用既有 |
+| 55 | `texzi.group.splitDown` | 分屏分窗 | 向下拆分 | `#013 split-vertical` (垂直上下分屏) | 复用既有 |
+| 56 | `texzi.group.focusIndex` | 分屏分窗 | 聚焦编辑组 | `#133 group-focus` (聚焦编辑组) | 新增专用 |
+| 57 | `texzi.group.joinAll` | 分屏分窗 | 合并为单一编辑组 | `#134 group-merge` (合并为单一编辑组) | 新增专用 |
+| 58 | `texzi.sidebar.toggle` | 界面 | 显示／隐藏侧边栏 | `#008 sidebar-toggle` (展开 / 收起侧栏) | 复用既有 |
+| 59 | `texzi.view.toggleZen` | 界面 | 切换禅模式 | `#005 zen-focus` (禅模式) | 复用既有 |
+| 60 | `texzi.view.exitZen` | 界面 | 退出禅模式 | `#135 zen-exit` (退出禅模式) | 新增专用 |
+| 61 | `texzi.view.toggleFullScreen` | 界面 | 切换全屏 | `#136 fullscreen` (切换全屏) | 新增专用 |
+| 62 | `texzi.editor.toggleWrap` | 界面 | 切换自动换行 | `#137 word-wrap` (自动换行) | 新增专用 |
+| 63 | `texzi.settings.open` | 界面 | 外观主题设置 | `#076 settings` (设置与主题) | 复用既有 |
+| 64 | `texzi.markdown.toggleSource` | Markdown | 切换富文本／纯文本 | `#034 source-mode` (纯文本源码) | 复用既有 |
+| 65 | `texzi.markdown.bold` | Markdown | 切换加粗 | `#035 bold` (粗体) | 复用既有 |
+| 66 | `texzi.markdown.italic` | Markdown | 切换斜体 | `#036 italic` (斜体) | 复用既有 |
+| 67 | `texzi.markdown.spaceCjk` | Markdown | 整理本文中英文空格 | `#138 space-cjk` (整理中英文空格) | 新增专用 |
+| 68 | `texzi.markdown.moveBlockUp` | Markdown | 上移 Markdown 块 | `#111 move-line-up` (上移行 / 块) | 新增（语义共享组） |
+| 69 | `texzi.markdown.moveBlockDown` | Markdown | 下移 Markdown 块 | `#112 move-line-down` (下移行 / 块) | 新增（语义共享组） |
+| 70 | `texzi.markdown.insertLink` | Markdown | 插入或编辑链接 | `#039 link` (链接 / Wiki 跳转) | 复用既有 |
+| 71 | `texzi.markdown.toggleSyncScroll` | Markdown | 切换关联区域同步滚动 | `#139 sync-scroll` (同步滚动) | 新增专用 |
+| 72 | `texzi.markdown.pasteMarkdown` | Markdown | 粘贴 Markdown | `#140 paste-markdown` (粘贴 Markdown) | 新增专用 |
+| 73 | `texzi.markdown.copyMarkdown` | Markdown | 复制为 Markdown | `#141 copy-markdown` (复制为 Markdown) | 新增专用 |
+| 74 | `texzi.markdown.exitCodeBlock` | Markdown | 退出代码块 | `#142 exit-code-block` (退出代码块) | 新增专用 |
+| 75 | `texzi.markdown.strikethrough` | Markdown | 切换删除线 | `#037 strikethrough` (删除线) | 复用既有 |
+| 76 | `texzi.markdown.inlineCode` | Markdown | 切换行内代码 | `#038 inline-code` (行内代码) | 复用既有 |
+| 77 | `texzi.markdown.toggleTask` | Markdown | 切换任务完成状态 | `#043 task-checkbox` (任务列表) | 复用既有 |
+| 78 | `texzi.markdown.setCodeLanguage` | Markdown | 设置代码块语言 | `#085 language-code` (语言模式) | 复用既有 |
+| 79 | `texzi.markdown.table.insertRow` | Markdown | 插入表格行 | `#059 row-insert-below` (后插一行) | 复用既有 |
+| 80 | `texzi.markdown.table.deleteRow` | Markdown | 删除表格行 | `#060 row-delete` (删除当前行) | 复用既有 |
+| 81 | `texzi.markdown.table.insertColumn` | Markdown | 插入表格列 | `#062 col-insert-right` (后插一列) | 复用既有 |
+| 82 | `texzi.markdown.table.deleteColumn` | Markdown | 删除表格列 | `#063 col-delete` (删除当前列) | 复用既有 |
+| 83 | `texzi.markdown.table.alignColumn` | Markdown | 设置表格列对齐 | `#065 align-center` (居中对齐) | 复用既有 |
+| 84 | `texzi.help.guide` | 帮助与外观 | 使用说明 | `#144 book-guide` (使用说明) | 新增专用 |
+| 85 | `texzi.help.about` | 帮助与外观 | 关于 texzi | `#087 info-help` (信息提示与帮助) | 复用既有 |
+| 86 | `texzi.appearance.light` | 帮助与外观 | 浅色主题 | `#077 sun-light` (浅色外观) | 复用既有 |
+| 87 | `texzi.appearance.dark` | 帮助与外观 | 深色主题 | `#078 moon-dark` (深色外观) | 复用既有 |
+| 88 | `texzi.multicursor.clear` | 帮助与外观 | 清除额外选区 | `#127 cursor-clear` (清除额外选区) | 新增专用 |
+| 89 | `texzi.view.openPagedPreview` | 帮助与外观 | 只读分页查看 | `#145 paged-preview` (只读分页查看) | 新增专用 |
+| 90 | `texzi.text.transform` | 文本处理 | 文本处理：预览批量更改 | `#146 text-transform` (文本批量转换) | 新增专用 |
+| 91 | `texzi.markdown.openCurrentLink` | 富文本 | 打开当前链接 | `#143 external-link` (打开当前链接) | 新增专用 |

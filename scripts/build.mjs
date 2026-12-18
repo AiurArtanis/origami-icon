@@ -32,6 +32,7 @@ const DOCS_DIR = path.join(ROOT, 'docs');
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const palettes = JSON.parse(fs.readFileSync(path.join(ROOT, 'spec', 'palettes.json'), 'utf8'));
 const themes = JSON.parse(fs.readFileSync(path.join(ROOT, 'spec', 'themes.json'), 'utf8'));
+const commandMap = JSON.parse(fs.readFileSync(path.join(ROOT, 'spec', 'command-icon-map.json'), 'utf8'));
 const motionCss = fs.readFileSync(path.join(ROOT, 'src', 'motion.css'), 'utf8');
 const v2ArtSource = fs.readFileSync(path.join(ROOT, 'src', 'v2-art.mjs'), 'utf8');
 
@@ -85,6 +86,7 @@ function toStaticDuotone(icon) {
   let inner = (icon.staticInnerSvg ?? icon.innerSvg).replace(/__UID__/g, uid);
   inner = inner.replace(/<path class="tx-bold-heavy"[^>]*\/>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\btx-lay-(side-wash|pill-side|line-side)\b[^"]*"[^>]*\/>/g, '');
+  inner = inner.replace(/<[^>]*class="[^"]*\btx-sb-chev-out\b[^"]*"[^>]*\/>/g, '');
   inner = inner.replace(/<g class="tx-wmax-back">[\s\S]*?<\/g>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\btx-wmax-restore-bar\b[^"]*"[^>]*\/>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\btx-strike-base\b[^"]*"[^>]*\/>/g, '');
@@ -114,6 +116,7 @@ function toStaticOutline(icon) {
   let inner = (icon.staticInnerSvg ?? icon.innerSvg).replace(/__UID__/g, uid);
   inner = inner.replace(/<path class="tx-bold-heavy"[^>]*\/>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\btx-lay-(side-wash|pill-side|line-side)\b[^"]*"[^>]*\/>/g, '');
+  inner = inner.replace(/<[^>]*class="[^"]*\btx-sb-chev-out\b[^"]*"[^>]*\/>/g, '');
   inner = inner.replace(/<g class="tx-wmax-back">[\s\S]*?<\/g>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\btx-wmax-restore-bar\b[^"]*"[^>]*\/>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\btx-strike-base\b[^"]*"[^>]*\/>/g, '');
@@ -277,7 +280,7 @@ const manifest = {
       id: 'line',
       zh: '线稿版',
       en: 'Line Edition',
-      description: '完整保留原版 #01–#99 折纸双色与纯线性资产（零覆盖），并补齐 #100 普通文件夹与 #101 应用日志。',
+      description: `完整保留原版 #01–#101 折纸双色与纯线性资产，并新增 v0.7.0 统一命令面板专用图标 #102–#${ALL_ICONS.length}（91 条可见命令 100% 覆盖）。`,
       styles: ['duotone', 'outline'],
       defaultStrokeWidth: 1.85,
       totalIcons: ALL_ICONS.length,
@@ -291,7 +294,7 @@ const manifest = {
       id: 'fluid',
       zh: '灵动版',
       en: 'Fluid Edition (v2)',
-      description: '独立并存的 v2 琉璃折面与可逆进度动效体系（零 <mask>/零滤镜、光学线宽 1.58/1.16/0.88、5×2 派生角色色），未迁移项显式回退线稿版。',
+      description: `独立并存的 v2 琉璃折面与可逆进度动效体系（${V2_ICONS.length} 枚试点，零 <mask>/零滤镜、光学线宽 1.58/1.16/0.88、5×2 派生角色色，覆盖全部 10 项设置导航与资源管理器开合目录），未迁移项显式回退线稿版。`,
       styles: ['glass'],
       opticalStrokeTiers: { compact: 1.58, workbench: 1.16, display: 0.88 },
       pilotIcons: V2_ICONS.length,
@@ -305,6 +308,14 @@ const manifest = {
         frames: 'dist/v2/tracks/<id>-glass.frames',
       },
     },
+  },
+  commandPalette: {
+    specFile: 'spec/command-icon-map.json',
+    totalVisibleCommands: commandMap.totalVisibleCommands,
+    mappedCommands: commandMap.mappedCommands,
+    coveragePercent: commandMap.coveragePercent,
+    distinctIconsUsed: commandMap.distinctIconsUsed,
+    sharedGroupCount: commandMap.sharedGroups.length,
   },
   styles: ['glass', 'duotone', 'outline'],
   opticalStrokeTiers: { compact: 1.58, workbench: 1.16, display: 0.88, legacy: 1.85 },
@@ -377,6 +388,7 @@ if (fs.existsSync(orcaScratch)) {
 
 // 6. Write docs/PROTOTYPE_MAPPING.md
 const catMap = Object.fromEntries(CATEGORIES.map(c => [c.id, c.zh]));
+const iconById = Object.fromEntries(ALL_ICONS.map(ic => [ic.id, ic]));
 const mdRows = ALL_ICONS.map(ic => {
   const m = manifest.icons[ic.index - 1];
   const edBadge = m.fluidPilot
@@ -385,25 +397,58 @@ const mdRows = ALL_ICONS.map(ic => {
   return `| ${String(ic.index).padStart(2, '0')} | \`${ic.id}\` | ${ic.zh} | ${catMap[ic.category]} | ${edBadge} | ${ic.zone} | ${ic.prototypeRefs.join(' · ')} |`;
 }).join('\n');
 
+const cmdRows = commandMap.commands.map((c, i) => {
+  const ic = iconById[c.iconId];
+  const tag = c.status === 'reused' ? '复用既有' : c.status === 'new-shared' ? '新增（语义共享组）' : '新增专用';
+  return `| ${String(i + 1).padStart(2, '0')} | \`${c.commandId}\` | ${c.group} | ${c.name} | \`#${String(ic.index).padStart(3, '0')} ${ic.id}\` (${ic.zh}) | ${tag} |`;
+}).join('\n');
+
+const sharedRows = commandMap.sharedGroups.map(g =>
+  `| \`#${g.iconIndex} ${g.iconId}\` | ${g.commands.map(c => `\`${c}\``).join(' · ')} | ${g.rationale} |`
+).join('\n');
+
 const mappingMd = `# Texzi-Review.free 全量原型图标映射表（${ALL_ICONS.length} 枚 · 线稿版 & 灵动版长期并存）
 
-> 本表由 \`scripts/build.mjs\` 自动生成，逐一追踪 \`Texzi-Review.free\`（7 页、87 屏画板、47 组件）与 \`texzi-app\`（含 v0.6.0–v0.6.4）原生工作台的全部图标槽位，并同时维护**「线稿版」**与**「灵动版」**两套独立资产。
+> 本表由 \`scripts/build.mjs\` 自动生成，逐一追踪 \`Texzi-Review.free\`（7 页、87 屏画板、47 组件）与 \`texzi-app\`（含 v0.6.0–v0.7.0）原生工作台的全部图标槽位，并同时维护**「线稿版」**与**「灵动版」**两套独立资产。
 
 - **两套长期并存体系（互不覆盖）**：
-  - **线稿版（Line Edition · 全量 ${ALL_ICONS.length} 枚）**：完整保留原版 \`#01–#99\` 折纸双色（\`duotone\`）与纯线性（\`outline\`）几何及动效（零覆盖），并新增 \`#100 folder\` 与 \`#101 settings-logs\`；默认线宽 \`1.85\`（支持 \`1.5 / 1.85 / 2.2\`），资产位于 \`dist/static/duotone/\`、\`dist/static/outline/\`、\`dist/animated/\`。
-  - **灵动版（Fluid Edition v2 · 首批 ${V2_ICONS.length} 枚试点 + ${ALL_ICONS.length - V2_ICONS.length} 枚规划）**：独立维护的琉璃折面（\`glass\`）与可逆进度动效体系，采用后片→内页→遮挡前片的真实绘制次序（零 \`<mask>\` / 零滤镜，适配原生 NSH 实色路径）、光学尺寸分级线宽 \`1.58u\`（12–19 DIP 去渐变）/ \`1.16u\`（20–31 DIP）/ \`0.88u\`（≥32 DIP 展示），资产位于 \`dist/static/glass/\` 与 \`dist/v2/{glass,display,flat,poses,reversible,tracks}/\`。其余 ${ALL_ICONS.length - V2_ICONS.length} 枚在 \`spec/migration.csv\` 登记并显式回退至线稿版（绝不机械套渐变）。
+  - **线稿版（Line Edition · 全量 ${ALL_ICONS.length} 枚）**：保持 \`#01–#101\` 编号稳定并补齐 v0.7.0 统一命令面板专用线稿图标 \`#102–#${ALL_ICONS.length}\`；默认线宽 \`1.85\`（支持 \`1.5 / 1.85 / 2.2\`），资产位于 \`dist/static/duotone/\`、\`dist/static/outline/\`、\`dist/animated/\`。
+  - **灵动版（Fluid Edition v2 · ${V2_ICONS.length} 枚试点 + ${ALL_ICONS.length - V2_ICONS.length} 枚规划）**：独立维护的琉璃折面（\`glass\`）与可逆进度动效体系，采用后片→内页→遮挡前片的真实绘制次序（零 \`<mask>\` / 零滤镜，适配原生 NSH 实色路径）、光学尺寸分级线宽 \`1.58u\`（12–19 DIP 去渐变）/ \`1.16u\`（20–31 DIP）/ \`0.88u\`（≥32 DIP 展示），资产位于 \`dist/static/glass/\` 与 \`dist/v2/{glass,display,flat,poses,reversible,tracks}/\`。其余 ${ALL_ICONS.length - V2_ICONS.length} 枚在 \`spec/migration.csv\` 登记并显式回退至线稿版（绝不机械套渐变）。
 - **网格与几何**：\`24×24\` 网格 · \`2..22\` 活性区（所有中间帧与半线宽严守 \`0..24\`）· 外圆角 \`~2.5\` · 45° 折角 · 每枚 ≤ 4 语义部件
-- **关键语义区分约定（v0.6.1 – v0.6.4）**：
-  - **工作区入口 vs 普通文件夹（\`#157\`）**：
-    - \`#18 workspace-folder\`（工作区文件夹）：**线稿版**保留原版 45° 折纸微折角与探出书页；**灵动版**独占 45° 折角与亮纸内页，18 DIP 悬停前片下翻让出约 29–30% 图形宽度、显露亮纸（对齐 F119/F124/F129/F162/F163/F172 节拍），真实展开后纸再抬高且移出保留。
-    - \`#100 folder\`（普通文件夹）：空夹口、不带纸、不带折角（线稿版与灵动版均与 \`#18\` 一眼区分；灵动版与 \`#24 folder-open\` / \`#25 folder-plus\` 共用页签与底边基线，展开只动前片）。
-  - **设置页「应用日志」分组（\`#158\`）**：新增 \`#101 settings-logs\`（归入「设置、外观与状态」，线稿版与灵动版双版齐备），与 \`#96 settings-general\` / \`#97 settings-editor\` / \`#98 settings-files\` / \`#99 ui-language\` 视觉重量齐平，且与 \`#91 bell-notice\`（实时通知）、\`#32 markdown-doc\`、\`#89 file-code\` 清晰区分。
+- **关键语义区分约定（v0.6.1 – v0.7.0）**：
+  - **工作区入口 vs 普通文件夹（折叠/展开）（\`#157\` / \`#192\`）**：
+    - \`#18 workspace-folder\`（工作区文件夹）：**线稿版**保留原版 45° 折纸微折角与探出书页；**灵动版**独占 45° 折角与亮纸内页，18 DIP 悬停前片下翻让出约 29–30% 图形宽度、显露亮纸（对齐 F119/F124/F129/F162/F163/F172 节拍）。
+    - \`#100 folder\`（普通文件夹 · 折叠）与 \`#24 folder-open\`（打开文件夹 · 展开）：v0.7.0 起在**线稿版与灵动版双版同源成对**——共用完全一致的后片页签、底边基线、宽度（\`cx=12.0\`）与空夹口无内页/无折角特征，目录展开/收起零位移跳动、零风格切换！
+  - **闪写静止态纯净闪电（\`#196\`）**：\`#04 blitz-bolt\` 在线稿版（\`duotone\` / \`outline\` / \`animated\`）与灵动版（\`glass\` / \`poses/rest\`）静止态均已移除右下孤立圆点/笔迹并水平居中（\`cx=12.0\`），仅保留纯净闪电轮廓（不影响独立状态徽标）。
+  - **侧栏展开/收起双态显式方向（\`#195\`）**：\`#08 sidebar-toggle\` 升级为线稿版 + 灵动版双版双态图标：\`rest (a=0)\` 为**侧栏展开态**（宽侧栏 + 向内收起折角 \`‹\`）；\`active (a=1)\` 为**侧栏收起态**（贴边窄轨 + 向外展开折角 \`›\`），在浅/深色与玻璃/双色/纯线性三种样式下均一眼可辨。
+  - **设置页全量 10 项导航光学居中对齐与「文件夹」分组（\`#187\` / \`#198\`）**：
+    - 全部 10 项设置导航现已 **100% 升级为灵动版（Fluid v2）+ 线稿版双版齐备**（补齐 \`#96 settings-general\`、\`#98 settings-files\`、\`#09 layout-switch\`、\`#92 update-download\`，消除图 6 混用跳变），且全部完成 \`cx=12.0, cy=12.0\` 光学居中校准（重点修正 \`#80 theme-palette\` 对称居中色扇、\`#97 settings-editor\`、\`#32 markdown-doc\`、\`#81 keyboard\`、\`#101 settings-logs\`）。
+    - **\`#198\` 设置页「文件夹」分组去重结论**：直接复用 \`#100 folder\`（普通文件夹，已双版齐备且 \`cx=12.0\` 光学居中，不重复造轮子；\`#18 workspace-folder\` 保持专用于单根工作区入口）。
+  - **统一命令面板 91 条可见命令全覆盖（\`#197\`）**：覆盖率 **${commandMap.mappedCommands}/${commandMap.totalVisibleCommands} (${commandMap.coveragePercent}%)**，共使用 **${commandMap.distinctIconsUsed}** 枚独立图标（复用既有 ${commandMap.reusedExistingIcons} 枚 + 新增专用 ${commandMap.newDedicatedIcons} 枚 \`#102–#${ALL_ICONS.length}\`），彻底消除大面积回退 \`source-mode\`（\`>_\`）占位问题，机器可读真源见 \`spec/command-icon-map.json\`。
   - **Spotlight / 统一命令面板 vs 独立搜索（\`#92/#118\`）**：统一命令面板与 Spotlight 为同一面板，入口与面板头统一使用 \`#28 command\`；\`#95 command-spotlight\` 保留作备选；独立搜索保持专用于 \`#67 search\`。
   - **界面语言 vs 文档语法语言（\`#124\`）**：界面语言使用 \`#99 ui-language\`；文档语法高亮保持 \`#85 language-code\`。
+
+## 一、全量 ${ALL_ICONS.length} 枚图标目录（\`#01–#${ALL_ICONS.length}\`）
 
 | # | Icon ID | 中文名 | 分类 | 双版本覆盖状态 | 位置 / 语义 | 原型出处（Texzi-Review.free / 实码） |
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- |
 ${mdRows}
+
+## 二、\`#197\` 统一命令面板全量 ${commandMap.totalVisibleCommands} 条可见命令 → 图标映射表（100% 覆盖）
+
+> 机器可读真源：\`spec/command-icon-map.json\`（追踪自 \`crates/texzi-app/src/native_menu.rs\` + \`spotlight.rs\` + \`app_shell.rs::supported\`）。
+
+### 语义共享说明（仅 ${commandMap.sharedGroups.length} 组近义命令共享图标）
+
+| 共享图标 | 共享命令 ID | 共享合理性说明 |
+| :--- | :--- | :--- |
+${sharedRows}
+
+### 全部 ${commandMap.totalVisibleCommands} 条可见命令逐一映射
+
+| # | Command ID | 分组 | 命令名称 | 对应 Origami Icon | 状态 |
+| :-: | :--- | :--- | :--- | :--- | :--- |
+${cmdRows}
 `;
 fs.writeFileSync(path.join(DOCS_DIR, 'PROTOTYPE_MAPPING.md'), mappingMd, 'utf8');
 
