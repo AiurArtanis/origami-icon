@@ -87,6 +87,7 @@ function toStaticDuotone(icon) {
   inner = inner.replace(/<path class="tx-bold-heavy"[^>]*\/>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\btx-lay-(side-wash|pill-side|line-side)\b[^"]*"[^>]*\/>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\btx-sb-chev-out\b[^"]*"[^>]*\/>/g, '');
+  inner = inner.replace(/<[^>]*class="[^"]*\btx-gfocus-dot\b[^"]*"[^>]*\/>/g, '');
   inner = inner.replace(/<g class="tx-wmax-back">[\s\S]*?<\/g>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\btx-wmax-restore-bar\b[^"]*"[^>]*\/>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\btx-strike-base\b[^"]*"[^>]*\/>/g, '');
@@ -117,6 +118,7 @@ function toStaticOutline(icon) {
   inner = inner.replace(/<path class="tx-bold-heavy"[^>]*\/>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\btx-lay-(side-wash|pill-side|line-side)\b[^"]*"[^>]*\/>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\btx-sb-chev-out\b[^"]*"[^>]*\/>/g, '');
+  inner = inner.replace(/<[^>]*class="[^"]*\btx-gfocus-dot\b[^"]*"[^>]*\/>/g, '');
   inner = inner.replace(/<g class="tx-wmax-back">[\s\S]*?<\/g>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\btx-wmax-restore-bar\b[^"]*"[^>]*\/>/g, '');
   inner = inner.replace(/<[^>]*class="[^"]*\btx-strike-base\b[^"]*"[^>]*\/>/g, '');

@@ -8,7 +8,7 @@
   </style>
   <rect class="tx-stroke" x="3.2" y="4.8" width="17.6" height="14.4" rx="3.0" />
       <g class="tx-nudge-l">
-        <path class="tx-accent-stroke" d="M16.8 8.4 V11.4 C16.8 12.6 15.8 13.6 14.6 13.6 H7.6" />
+        <path class="tx-accent-stroke tx-pmd-draw" pathLength="100" d="M16.8 8.4 V11.4 C16.8 12.6 15.8 13.6 14.6 13.6 H7.6" />
         <path class="tx-accent-stroke" d="M10.4 10.8 L7.6 13.6 L10.4 16.4" />
       </g>
 </svg>

@@ -16,9 +16,7 @@
   </style>
   <rect class="tx-wash" x="3.0" y="4.2" width="18.0" height="15.6" rx="2.8" />
       <rect class="tx-stroke" x="3.0" y="4.2" width="18.0" height="15.6" rx="2.8" />
-      <g class="tx-hover-breathe">
-        <path class="tx-accent-stroke" d="M6.6 9.4 L9.4 12.0 L6.6 14.6" />
-        <path class="tx-accent-stroke" d="M17.4 9.4 L14.6 12.0 L17.4 14.6" />
-        <line class="tx-accent-stroke" x1="12.0" y1="8.4" x2="12.0" y2="15.6" />
-      </g>
+      <path class="tx-accent-stroke tx-gmerge-l" d="M6.4 9.4 L9.2 12.0 L6.4 14.6" />
+      <path class="tx-accent-stroke tx-gmerge-r" d="M17.6 9.4 L14.8 12.0 L17.6 14.6" />
+      <line class="tx-accent-stroke tx-gmerge-mid" x1="12.0" y1="8.2" x2="12.0" y2="15.8" />
 </svg>

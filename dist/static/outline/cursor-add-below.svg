@@ -10,7 +10,8 @@
       <line class="tx-stroke" x1="6.4" y1="4.4" x2="9.6" y2="4.4" />
       <line class="tx-stroke" x1="6.4" y1="10.4" x2="9.6" y2="10.4" />
       <line class="tx-stroke" x1="13.0" y1="7.4" x2="19.4" y2="7.4" />
-      <g class="tx-nudge-d">
+      <g class="tx-cur-pop-d">
+        
         <line class="tx-accent-stroke" x1="8.0" y1="13.4" x2="8.0" y2="19.6" />
         <line class="tx-accent-stroke" x1="6.4" y1="13.4" x2="9.6" y2="13.4" />
         <line class="tx-accent-stroke" x1="6.4" y1="19.6" x2="9.6" y2="19.6" />

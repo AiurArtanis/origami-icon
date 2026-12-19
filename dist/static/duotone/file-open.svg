@@ -17,13 +17,17 @@
   <defs>
         <mask id="tx-fopenf-mask-duo-file-open" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
-          <path d="M2.4 13.0 H13.6 V19.6 H2.4 Z" fill="#000000" />
+          <g class="tx-nudge-r">
+            <path d="M2.4 13.0 H13.6 V19.6 H2.4 Z" fill="#000000" />
+          </g>
         </mask>
       </defs>
       <g mask="url(#tx-fopenf-mask-duo-file-open)">
         <path class="tx-stroke" d="M7.0 3.0 H14.0 L19.4 8.4 V18.8 C19.4 20.0 18.4 21.0 17.2 21.0 H7.0 C5.8 21.0 4.8 20.0 4.8 18.8 V5.2 C4.8 4.0 5.8 3.0 7.0 3.0 Z" />
-        <path class="tx-wash" d="M14.0 3.0 V7.0 C14.0 7.8 14.6 8.4 15.4 8.4 H19.4 Z" />
-        <path class="tx-stroke" d="M14.0 3.0 V7.0 C14.0 7.8 14.6 8.4 15.4 8.4 H19.4" />
+        <g class="tx-doc-fold">
+          <path class="tx-wash" d="M14.0 3.0 V7.0 C14.0 7.8 14.6 8.4 15.4 8.4 H19.4 Z" />
+          <path class="tx-stroke" d="M14.0 3.0 V7.0 C14.0 7.8 14.6 8.4 15.4 8.4 H19.4" />
+        </g>
       </g>
       <g class="tx-nudge-r">
         <line class="tx-accent-stroke" x1="3.4" y1="16.2" x2="12.2" y2="16.2" />

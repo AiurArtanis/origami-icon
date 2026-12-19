@@ -3602,7 +3602,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.file.open · 16 DIP)"
       ],
-      "motion": "悬停导入箭头自左上轻盈推入折纸文档再回位",
+      "motion": "悬停主色导入箭头明显向右推入折纸文档再回位，右上折角同步微展呼应",
       "toggleable": false,
       "editions": [
         "line"
@@ -3634,7 +3634,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.folder.close · 16 DIP)"
       ],
-      "motion": "悬停右下主色关闭叉号轻柔收拢呼吸，折纸目录主体稳驻清晰",
+      "motion": "悬停右下关闭叉号顺时针旋转 90° 同时渐变为警示红，折纸目录主体稳驻清晰",
       "toggleable": false,
       "editions": [
         "line"
@@ -3666,7 +3666,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.file.saveAs · 16 DIP)"
       ],
-      "motion": "悬停右下主色另存笔尖轻盈落笔再回弹，存盘外框稳驻零穿透",
+      "motion": "悬停右下主色另存笔尖明显落笔书写再回弹，存盘外框稳驻零穿透",
       "toggleable": false,
       "editions": [
         "line"
@@ -3698,7 +3698,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.file.saveAll · 16 DIP)"
       ],
-      "motion": "悬停后层折纸存盘背卡轻柔微抬呼应多文件齐存",
+      "motion": "悬停后层折纸存盘背卡清晰向右上方揭开分离，前卡主色槽同步下压落位",
       "toggleable": false,
       "editions": [
         "line"
@@ -3730,7 +3730,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.file.changeEol · 16 DIP)"
       ],
-      "motion": "悬停回车折返箭头轻盈向左推进再归位",
+      "motion": "悬停回车折返箭头沿折线一笔绘出并向左利落推进回弹",
       "toggleable": false,
       "editions": [
         "line"
@@ -3762,7 +3762,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.window.new · 16 DIP)"
       ],
-      "motion": "悬停窗内主色加号平滑旋转 90°，折纸窗框稳驻清晰",
+      "motion": "悬停窗内主色加号平滑旋转 90° 并轻盈微弹放大，折纸窗框稳驻清晰",
       "toggleable": false,
       "editions": [
         "line"
@@ -3794,7 +3794,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.edit.pastePlain · 16 DIP)"
       ],
-      "motion": "悬停剪贴板内纯文本 T 字标轻柔呼吸点亮",
+      "motion": "悬停剪贴板内纯文本 T 字标先横后竖一气呵成清晰绘出",
       "toggleable": false,
       "editions": [
         "line"
@@ -3826,7 +3826,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.edit.indent · 16 DIP)"
       ],
-      "motion": "悬停左侧主色右箭头轻推缩进段落向右移动半步",
+      "motion": "悬停左侧主色右箭头连同中段缩进段落行明显向右推进再归位",
       "toggleable": false,
       "editions": [
         "line"
@@ -3858,7 +3858,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.edit.outdent · 16 DIP)"
       ],
-      "motion": "悬停左侧主色左箭头轻拉缩进段落向左回归",
+      "motion": "悬停左侧主色左箭头连同中段缩进段落行明显向左拉回再归位",
       "toggleable": false,
       "editions": [
         "line"
@@ -3890,7 +3890,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标（行/块垂直上移共享组 · 16 DIP）"
       ],
-      "motion": "悬停左侧上移箭头与首行高亮条同步轻柔上浮",
+      "motion": "悬停上移箭头与首行高亮条明显上浮换位，邻行同步微降让位",
       "toggleable": false,
       "editions": [
         "line"
@@ -3922,7 +3922,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标（行/块垂直下移共享组 · 16 DIP）"
       ],
-      "motion": "悬停左侧下移箭头与末行高亮条同步轻柔下探",
+      "motion": "悬停下移箭头与末行高亮条明显下探换位，邻行同步微升让位",
       "toggleable": false,
       "editions": [
         "line"
@@ -3954,7 +3954,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.edit.copyLineUp · 16 DIP)"
       ],
-      "motion": "悬停上方副本行卡与向上折角同步轻抬分离",
+      "motion": "悬停上方副本行卡与向上箭头清晰向上弹出分离再落稳",
       "toggleable": false,
       "editions": [
         "line"
@@ -3986,7 +3986,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.edit.copyLineDown · 16 DIP)"
       ],
-      "motion": "悬停下方副本行卡与向下折角同步轻探落位",
+      "motion": "悬停下方副本行卡与向下箭头清晰向下弹出落位再归稳",
       "toggleable": false,
       "editions": [
         "line"
@@ -4018,7 +4018,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.edit.deleteLine · 16 DIP · 区别于表格 #60 row-delete)"
       ],
-      "motion": "悬停中段删除线与右侧叉号同步微震提醒",
+      "motion": "悬停中段目标行自左向右擦除同时右侧叉号旋转 90° 并渐变为警示红",
       "toggleable": false,
       "editions": [
         "line"
@@ -4050,7 +4050,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.edit.insertLineAbove · 16 DIP · 区别于表格 #58 row-insert-above)"
       ],
-      "motion": "悬停上方新增主色行条与加号轻盈上浮显露",
+      "motion": "悬停上方加号顺时针旋转 90° 且新行自左向右绘出，下方旧行同步微降让位",
       "toggleable": false,
       "editions": [
         "line"
@@ -4082,7 +4082,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.edit.insertLineBelow · 16 DIP · 区别于表格 #59 row-insert-below)"
       ],
-      "motion": "悬停下方新增主色行条与加号轻盈下探显露",
+      "motion": "悬停下方加号顺时针旋转 90° 且新行自左向右绘出，上方旧行同步微升让位",
       "toggleable": false,
       "editions": [
         "line"
@@ -4114,7 +4114,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.selection.line · 16 DIP)"
       ],
-      "motion": "悬停中段选中高亮带柔光呼吸，上下正文行稳驻对比",
+      "motion": "悬停中段选中高亮框自左向右扫选展开，行内主色线条同步绘出",
       "toggleable": false,
       "editions": [
         "line"
@@ -4146,7 +4146,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.view.pageZoomIn · 16 DIP)"
       ],
-      "motion": "悬停放大镜与镜内主色加号轻柔放大呼吸再回位",
+      "motion": "悬停放大镜明显放大弹起，镜内主色加号同步顺时针旋转 90°",
       "toggleable": false,
       "editions": [
         "line"
@@ -4178,7 +4178,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.view.pageZoomOut · 16 DIP)"
       ],
-      "motion": "悬停镜片轻柔微缩呼吸再回位，镜内减号清晰稳驻",
+      "motion": "悬停镜片清晰向内微缩回弹，直观呼应缩小正文",
       "toggleable": false,
       "editions": [
         "line"
@@ -4210,7 +4210,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.view.pageZoomReset · 16 DIP)"
       ],
-      "motion": "悬停镜内 100% 归位圆环平滑复位点亮",
+      "motion": "悬停镜内 100% 归位圆环由外向内清晰回弹定格，镜身同步复位",
       "toggleable": false,
       "editions": [
         "line"
@@ -4242,7 +4242,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.multicursor.above · 16 DIP)"
       ],
-      "motion": "悬停上方新增主色光标向上轻浮微亮",
+      "motion": "悬停上方新增主色 I 形光标与上折角清晰向上弹出显现再归位",
       "toggleable": false,
       "editions": [
         "line"
@@ -4274,7 +4274,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.multicursor.below · 16 DIP)"
       ],
-      "motion": "悬停下方新增主色光标向下轻探微亮",
+      "motion": "悬停下方新增主色 I 形光标与下折角清晰向下弹出显现再归位",
       "toggleable": false,
       "editions": [
         "line"
@@ -4306,7 +4306,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.multicursor.addNext · 16 DIP)"
       ],
-      "motion": "悬停下方新增匹配词囊与主色加号同步轻柔亮起",
+      "motion": "悬停下方新增匹配词囊自左向右扫选弹出，右侧加号同步旋转 90°",
       "toggleable": false,
       "editions": [
         "line"
@@ -4338,7 +4338,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标（全部相同匹配多选共享组 · 16 DIP）"
       ],
-      "motion": "悬停三枚交错匹配词囊同步柔光点亮呼应全局多选",
+      "motion": "悬停三枚交错匹配词囊自上而下依次接力弹亮选中",
       "toggleable": false,
       "editions": [
         "line"
@@ -4370,7 +4370,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.multicursor.undo · 16 DIP)"
       ],
-      "motion": "悬停右侧光标回溯弧逆时针轻摆一步",
+      "motion": "悬停右侧光标回溯弧逆时针利落摆动回撤，直观表达撤销选区",
       "toggleable": false,
       "editions": [
         "line"
@@ -4402,7 +4402,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.multicursor.clear · 16 DIP)"
       ],
-      "motion": "悬停右侧多余光标清除叉号轻柔收拢呼吸",
+      "motion": "悬停右侧清除叉号顺时针旋转 90° 同时渐变为警示红，左侧主光标稳驻",
       "toggleable": false,
       "editions": [
         "line"
@@ -4434,7 +4434,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.tab.close · 16 DIP · 区别于查找关闭 #21 close)"
       ],
-      "motion": "悬停标签内主色关闭叉号轻柔呼吸提示",
+      "motion": "悬停标签内关闭叉号绕中心顺滑旋转 90° 同时渐变为警示红（双色/纯线性同步生效）",
       "toggleable": false,
       "editions": [
         "line"
@@ -4466,7 +4466,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.find.inFolder · 16 DIP)"
       ],
-      "motion": "悬停右下主色放大镜轻盈微放探查，折纸目录稳驻零穿透",
+      "motion": "悬停右下主色放大镜明显放大并向目录内侧斜向探查再回位（动态遮罩同步随动零穿透）",
       "toggleable": false,
       "editions": [
         "line"
@@ -4498,7 +4498,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.tab.reopenClosed · 16 DIP)"
       ],
-      "motion": "悬停标签上方逆时针唤回弧轻摆一步",
+      "motion": "悬停上方逆时针唤回弧利落回甩，下方折纸标签同步上浮弹出",
       "toggleable": false,
       "editions": [
         "line"
@@ -4530,7 +4530,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.tab.next · 16 DIP)"
       ],
-      "motion": "悬停主色右切换箭头沿标签栏顺滑右推",
+      "motion": "悬停主色右切换箭头明显右推，顶部标签高亮同步向右侧标签切换",
       "toggleable": false,
       "editions": [
         "line"
@@ -4562,7 +4562,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.tab.previous · 16 DIP)"
       ],
-      "motion": "悬停主色左切换箭头沿标签栏顺滑左推",
+      "motion": "悬停主色左切换箭头明显左推，顶部标签高亮同步向左侧标签切换",
       "toggleable": false,
       "editions": [
         "line"
@@ -4594,7 +4594,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.group.focusIndex · 16 DIP)"
       ],
-      "motion": "悬停右侧编辑组内主色焦点圆环轻柔呼吸点亮",
+      "motion": "悬停右侧编辑组焦点圆环先外张再收紧锁定，中心焦点圆点同步弹出点亮",
       "toggleable": false,
       "editions": [
         "line"
@@ -4626,7 +4626,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.group.joinAll · 16 DIP)"
       ],
-      "motion": "悬停左右对向合并折角向中心轴轻柔聚拢",
+      "motion": "悬停左右两枚对向折角同步大幅向中心轴夹紧靠拢，中缝收隐再舒展归位",
       "toggleable": false,
       "editions": [
         "line"
@@ -4658,7 +4658,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.view.exitZen · 16 DIP · 与 #05 zen-focus 反向呼应)"
       ],
-      "motion": "悬停四角向内收拢折角轻柔贴近中心再回弹",
+      "motion": "悬停四角向内折角清晰沿对角线向中心收拢，中心焦点同步微缩回弹",
       "toggleable": false,
       "editions": [
         "line"
@@ -4690,7 +4690,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.view.toggleFullScreen · 16 DIP)"
       ],
-      "motion": "悬停对角双向展开箭头向画布外角舒展再回位",
+      "motion": "悬停右上与左下两枚对角展开箭头同步向外角清晰迸展再归位",
       "toggleable": false,
       "editions": [
         "line"
@@ -4722,7 +4722,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.editor.toggleWrap · 16 DIP)"
       ],
-      "motion": "悬停中行折返折行箭头向左柔滑回弯",
+      "motion": "悬停中行 U 形折返折行路径流畅一笔绘出并向左利落推进",
       "toggleable": false,
       "editions": [
         "line"
@@ -4754,7 +4754,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.markdown.spaceCjk · 16 DIP)"
       ],
-      "motion": "悬停中央主色空格托槽轻柔舒展，左右汉字块与拉丁字形对称呼吸",
+      "motion": "悬停左侧汉字块与右侧拉丁 A 清晰向两侧让开间距，底部主色空格托槽同步撑宽点亮",
       "toggleable": false,
       "editions": [
         "line"
@@ -4786,7 +4786,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.markdown.toggleSyncScroll · 16 DIP)"
       ],
-      "motion": "悬停中央双向同步滚动轴轻柔上下微动呼应联动",
+      "motion": "悬停中央双向滚轴连同双栏衬底清晰先上后下联动滚动再归位",
       "toggleable": false,
       "editions": [
         "line"
@@ -4818,7 +4818,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.markdown.pasteMarkdown · 16 DIP)"
       ],
-      "motion": "悬停剪贴板内主色 M 字标轻柔呼吸点亮",
+      "motion": "悬停剪贴板稳驻，板内主色 M 字标自左向右一气呵成清晰绘出",
       "toggleable": false,
       "editions": [
         "line"
@@ -4850,7 +4850,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.markdown.copyMarkdown · 16 DIP)"
       ],
-      "motion": "悬停后层折纸卡轻抬分离，前卡主色 M 字标同步微亮",
+      "motion": "悬停后层折纸卡清晰向右上方分离，前卡主色 M 字标同步自左向右绘出",
       "toggleable": false,
       "editions": [
         "line"
@@ -4882,7 +4882,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.markdown.exitCodeBlock · 16 DIP)"
       ],
-      "motion": "悬停底部出口主色箭头顺滑向下步出代码围栏",
+      "motion": "悬停底部出口主色箭头明显向下步出代码围栏再归位",
       "toggleable": false,
       "editions": [
         "line"
@@ -4914,7 +4914,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.markdown.openCurrentLink · 16 DIP)"
       ],
-      "motion": "悬停右上主色跳转箭头沿 45° 对角轻盈探出再归位",
+      "motion": "悬停右上主色跳转箭头沿 45° 对角明显探出再归位",
       "toggleable": false,
       "editions": [
         "line"
@@ -4946,7 +4946,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.help.guide · 16 DIP · 与 #87 info-help 关于区分)"
       ],
-      "motion": "悬停折纸对开书页轻柔舒展，主色书签丝带柔和微亮",
+      "motion": "悬停左右折纸书页绕书脊清晰翻展再合拢，右侧主色导览行依次自左向右绘出",
       "toggleable": false,
       "editions": [
         "line"
@@ -4978,7 +4978,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.view.openPagedPreview · 16 DIP)"
       ],
-      "motion": "悬停前后折纸页面微错展现分页阅览层次",
+      "motion": "悬停页内正文微抬换页，主色分页横线自左向右清晰扫过，底部页码点弹出点亮",
       "toggleable": false,
       "editions": [
         "line"
@@ -5010,7 +5010,7 @@
       "prototypeRefs": [
         "v0.7.0 #197 命令面板专用图标 (texzi.text.transform · 16 DIP)"
       ],
-      "motion": "悬停左侧主色四芒星轻旋闪亮，右侧文本变换线顺势微展",
+      "motion": "悬停左上主色四芒星顺时针旋过 90° 并放大闪亮，右侧文本行顺次绘出，底部箭头同步右推",
       "toggleable": false,
       "editions": [
         "line"

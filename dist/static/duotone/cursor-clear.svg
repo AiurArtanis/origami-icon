@@ -18,8 +18,8 @@
       <line class="tx-stroke" x1="6.6" y1="5.0" x2="6.6" y2="19.0" />
       <line class="tx-stroke" x1="4.6" y1="5.0" x2="8.6" y2="5.0" />
       <line class="tx-stroke" x1="4.6" y1="19.0" x2="8.6" y2="19.0" />
-      <g class="tx-hover-breathe">
-        <line class="tx-accent-stroke" x1="13.4" y1="9.2" x2="19.0" y2="14.8" />
-        <line class="tx-accent-stroke" x1="19.0" y1="9.2" x2="13.4" y2="14.8" />
+      <g class="tx-cclear-x">
+        <line class="tx-accent-stroke tx-danger-stroke" x1="13.4" y1="9.2" x2="19.0" y2="14.8" />
+        <line class="tx-accent-stroke tx-danger-stroke" x1="19.0" y1="9.2" x2="13.4" y2="14.8" />
       </g>
 </svg>

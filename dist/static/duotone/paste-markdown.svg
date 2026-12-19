@@ -17,7 +17,5 @@
   <rect class="tx-wash" x="4.8" y="5.4" width="14.4" height="15.2" rx="2.4" />
       <rect class="tx-stroke" x="4.8" y="5.4" width="14.4" height="15.2" rx="2.4" />
       <rect class="tx-stroke" x="8.6" y="3.2" width="6.8" height="3.8" rx="1.2" />
-      <g class="tx-hover-breathe">
-        <path class="tx-accent-stroke" d="M8.4 16.8 V11.0 L12.0 14.4 L15.6 11.0 V16.8" />
-      </g>
+      <path class="tx-accent-stroke tx-pmd-draw" pathLength="100" d="M8.4 16.8 V11.0 L12.0 14.4 L15.6 11.0 V16.8" />
 </svg>
