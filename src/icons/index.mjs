@@ -6,15 +6,7 @@ import { SEARCH_ICONS } from './search.mjs';
 import { SETTINGS_STATUS_ICONS } from './settings-status.mjs';
 import { V061_062_ICONS } from './v061-062.mjs';
 import { V063_064_ICONS } from './v063-064.mjs';
-
-export const CATEGORIES = [
-  { id: 'shell', zh: '工作台与窗控', en: 'Workbench Shell (17)' },
-  { id: 'navigation', zh: '导航与工作区', en: 'Navigation & Workspace (16)' },
-  { id: 'markdown', zh: '富文本与斜线块', en: 'Markdown & Blocks (19)' },
-  { id: 'table-toolbox', zh: '表格与文字工具箱', en: 'Tables & Toolbox (16)' },
-  { id: 'search', zh: '搜索与替换', en: 'Search & Replace (9)' },
-  { id: 'settings-status', zh: '设置、外观与状态', en: 'Settings & Status (24)' },
-];
+import { V070_COMMANDS_ICONS } from './v070-commands.mjs';
 
 export const ALL_ICONS = [
   ...SHELL_ICONS,
@@ -25,8 +17,20 @@ export const ALL_ICONS = [
   ...SETTINGS_STATUS_ICONS,
   ...V061_062_ICONS,
   ...V063_064_ICONS,
+  ...V070_COMMANDS_ICONS,
 ].map((icon, idx) => ({
   index: idx + 1,
   file: `${String(idx + 1).padStart(2, '0')}-${icon.id}.svg`,
   ...icon,
 }));
+
+const countByCat = id => ALL_ICONS.filter(ic => ic.category === id).length;
+
+export const CATEGORIES = [
+  { id: 'shell', zh: '工作台与窗控', en: `Workbench Shell (${countByCat('shell')})` },
+  { id: 'navigation', zh: '导航与工作区', en: `Navigation & Workspace (${countByCat('navigation')})` },
+  { id: 'markdown', zh: '富文本与斜线块', en: `Markdown & Blocks (${countByCat('markdown')})` },
+  { id: 'table-toolbox', zh: '表格与文字工具箱', en: `Tables & Toolbox (${countByCat('table-toolbox')})` },
+  { id: 'search', zh: '搜索与替换', en: `Search & Replace (${countByCat('search')})` },
+  { id: 'settings-status', zh: '设置、外观与状态', en: `Settings & Status (${countByCat('settings-status')})` },
+];

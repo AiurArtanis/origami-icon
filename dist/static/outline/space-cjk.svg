@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="整理中英文空格 (Space CJK &amp; Latin)">
+  <title>整理中英文空格 · Space CJK &amp; Latin</title>
+  <style>
+    .tx-stroke, .tx-accent-stroke, .tx-table-focus { fill: none; stroke: currentColor; stroke-width: var(--ic-sw, 1.85); stroke-linecap: round; stroke-linejoin: round; }
+    .tx-stroke-dot, .tx-accent-fill { fill: currentColor; stroke: none; }
+    .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+    .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  </style>
+  <g class="tx-cjk-l">
+        
+        <rect class="tx-stroke" x="3.2" y="6.8" width="5.8" height="8.4" rx="1.5" />
+        <line class="tx-stroke" x1="6.1" y1="5.0" x2="6.1" y2="17.2" />
+      </g>
+      <g class="tx-cjk-r">
+        <path class="tx-stroke" d="M14.8 15.2 L17.6 6.8 L20.4 15.2" />
+        <line class="tx-stroke" x1="15.8" y1="12.6" x2="19.4" y2="12.6" />
+      </g>
+      <path class="tx-accent-stroke tx-cjk-gap" d="M9.6 16.4 V18.6 H14.4 V16.4" />
+</svg>

@@ -6,11 +6,11 @@
     .tx-folder-sheet-body { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
     .tx-folder-sheet-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
   </style>
-  <rect class="tx-stroke" x="4.15" y="4.15" width="15.7" height="16.7" rx="2.55" />
-      <circle class="tx-accent-fill tx-slog-d1" cx="7.45" cy="8.4" r="1.2" />
-      <line class="tx-accent-stroke tx-slog-l1" pathLength="100" x1="10.5" y1="8.4" x2="16.6" y2="8.4" />
-      <circle class="tx-stroke-dot tx-slog-d2" cx="7.45" cy="12.5" r="1.15" />
-      <line class="tx-stroke tx-slog-l2" pathLength="100" x1="10.5" y1="12.5" x2="16.85" y2="12.5" />
-      <circle class="tx-stroke-dot tx-slog-d3" cx="7.45" cy="16.6" r="1.15" />
-      <line class="tx-stroke tx-slog-l3" pathLength="100" x1="10.5" y1="16.6" x2="15.2" y2="16.6" />
+  <rect class="tx-stroke" x="4.15" y="3.65" width="15.7" height="16.7" rx="2.55" />
+      <circle class="tx-accent-fill tx-slog-d1" cx="7.45" cy="7.9" r="1.2" />
+      <line class="tx-accent-stroke tx-slog-l1" pathLength="100" x1="10.5" y1="7.9" x2="16.6" y2="7.9" />
+      <circle class="tx-stroke-dot tx-slog-d2" cx="7.45" cy="12.0" r="1.15" />
+      <line class="tx-stroke tx-slog-l2" pathLength="100" x1="10.5" y1="12.0" x2="16.85" y2="12.0" />
+      <circle class="tx-stroke-dot tx-slog-d3" cx="7.45" cy="16.1" r="1.15" />
+      <line class="tx-stroke tx-slog-l3" pathLength="100" x1="10.5" y1="16.1" x2="15.2" y2="16.1" />
 </svg>

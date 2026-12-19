@@ -9,13 +9,13 @@
       "id": "line",
       "zh": "线稿版",
       "en": "Line Edition",
-      "description": "完整保留原版 #01–#99 折纸双色与纯线性资产（零覆盖），并补齐 #100 普通文件夹与 #101 应用日志。",
+      "description": "完整保留原版 #01–#101 折纸双色与纯线性资产，并新增 v0.7.0 统一命令面板专用图标 #102–#146（91 条可见命令 100% 覆盖）。",
       "styles": [
         "duotone",
         "outline"
       ],
       "defaultStrokeWidth": 1.85,
-      "totalIcons": 101,
+      "totalIcons": 146,
       "paths": {
         "animated": "dist/animated/<id>.svg",
         "staticDuotone": "dist/static/duotone/<id>.svg",
@@ -26,7 +26,7 @@
       "id": "fluid",
       "zh": "灵动版",
       "en": "Fluid Edition (v2)",
-      "description": "独立并存的 v2 琉璃折面与可逆进度动效体系（零 <mask>/零滤镜、光学线宽 1.58/1.16/0.88、5×2 派生角色色），未迁移项显式回退线稿版。",
+      "description": "独立并存的 v2 琉璃折面与可逆进度动效体系（27 枚试点，零 <mask>/零滤镜、光学线宽 1.58/1.16/0.88、5×2 派生角色色，覆盖全部 10 项设置导航与资源管理器开合目录），未迁移项显式回退线稿版。",
       "styles": [
         "glass"
       ],
@@ -35,7 +35,7 @@
         "workbench": 1.16,
         "display": 0.88
       },
-      "pilotIcons": 21,
+      "pilotIcons": 27,
       "fallbackEdition": "line",
       "paths": {
         "staticGlass": "dist/static/glass/<id>.svg",
@@ -46,6 +46,14 @@
         "frames": "dist/v2/tracks/<id>-glass.frames"
       }
     }
+  },
+  "commandPalette": {
+    "specFile": "spec/command-icon-map.json",
+    "totalVisibleCommands": 91,
+    "mappedCommands": 91,
+    "coveragePercent": 100,
+    "distinctIconsUsed": 88,
+    "sharedGroupCount": 3
   },
   "styles": [
     "glass",
@@ -59,39 +67,39 @@
     "legacy": 1.85
   },
   "defaultStrokeWidth": 1.85,
-  "totalIcons": 101,
-  "v2PilotCount": 21,
-  "fluidPilotCount": 21,
+  "totalIcons": 146,
+  "v2PilotCount": 27,
+  "fluidPilotCount": 27,
   "categories": [
     {
       "id": "shell",
       "zh": "工作台与窗控",
-      "en": "Workbench Shell (17)"
+      "en": "Workbench Shell (22)"
     },
     {
       "id": "navigation",
       "zh": "导航与工作区",
-      "en": "Navigation & Workspace (16)"
+      "en": "Navigation & Workspace (22)"
     },
     {
       "id": "markdown",
       "zh": "富文本与斜线块",
-      "en": "Markdown & Blocks (19)"
+      "en": "Markdown & Blocks (26)"
     },
     {
       "id": "table-toolbox",
       "zh": "表格与文字工具箱",
-      "en": "Tables & Toolbox (16)"
+      "en": "Tables & Toolbox (32)"
     },
     {
       "id": "search",
       "zh": "搜索与替换",
-      "en": "Search & Replace (9)"
+      "en": "Search & Replace (15)"
     },
     {
       "id": "settings-status",
       "zh": "设置、外观与状态",
-      "en": "Settings & Status (24)"
+      "en": "Settings & Status (29)"
     }
   ],
   "icons": [
@@ -215,12 +223,13 @@
       "category": "shell",
       "zh": "闪写",
       "en": "Blitz",
-      "zone": "活动栏第 4 位常驻入口 · 20 DIP · Win+B · #69 / #91",
+      "zone": "活动栏第 4 位常驻入口 · 20 DIP · Win+B · #69 / #91 / #196",
       "prototypeRefs": [
         "v0.6.0 #69 闪写（活动栏 20 DIP / 独立窗顶栏 16 DIP）",
-        "v0.6.0 #91 边框右键菜单 (16 DIP)"
+        "v0.6.0 #91 边框右键菜单 (16 DIP)",
+        "v0.7.0 #196 静止态纯净闪电轮廓（移除右下孤立圆点/笔迹）"
       ],
-      "motion": "悬停闪电左右两条等长折线同步自顶点向下疾速绘成汇合，右下主色速写笔迹顺势一笔划出",
+      "motion": "悬停闪电左右两条等长折线同步自顶点向下疾速绘成汇合（静止态仅保留居中纯净闪电轮廓）",
       "toggleable": false,
       "editions": [
         "line",
@@ -351,33 +360,38 @@
       "category": "shell",
       "zh": "展开 / 收起侧栏",
       "en": "Sidebar Toggle",
-      "zone": "工作区槽位 · 03-4 / 03-10b",
+      "zone": "工作区槽位 · 03-4 / 03-10b / #195（rest=侧栏展开态 ‹ · active=侧栏收起态 ›）",
       "prototypeRefs": [
         "FRAME: sidebar (20x20/18x18 · 20x)",
         "工作区槽位 / Default·收起",
         "03-4 · 收起侧栏",
-        "03-10b · 抽屉"
+        "v0.7.0 #195 展开/收起双态显式方向标识（灵动版+线稿版同步）"
       ],
-      "motion": "悬停整体轻息，点击左侧栏面板与分隔线顺滑收拢 / 展开切换",
+      "motion": "悬停整体轻息，点击左侧栏面板收拢并切换主色方向折角（展开态 ‹ ↔ 收起态 ›），纯线性亦一眼可辨",
       "toggleable": true,
       "editions": [
-        "line"
+        "line",
+        "fluid"
       ],
-      "fluidPilot": false,
-      "v2Pilot": false,
-      "fallbackEdition": "line",
-      "migrationBatch": "2 · 主流程",
-      "recommendedStyle": "duotone",
-      "fallbackStyle": "duotone",
-      "motionType": "css-line",
+      "fluidPilot": true,
+      "v2Pilot": true,
+      "fallbackEdition": null,
+      "migrationBatch": "1 · v0.7.0 灵动",
+      "recommendedStyle": "glass",
+      "fallbackStyle": "glass",
+      "motionType": "hold",
       "availableStyles": [
+        "glass",
         "duotone",
         "outline"
       ],
       "files": {
         "animated": "dist/animated/sidebar-toggle.svg",
         "staticDuotone": "dist/static/duotone/sidebar-toggle.svg",
-        "staticOutline": "dist/static/outline/sidebar-toggle.svg"
+        "staticOutline": "dist/static/outline/sidebar-toggle.svg",
+        "staticGlass": "dist/static/glass/sidebar-toggle.svg",
+        "reversible": "dist/v2/reversible/sidebar-toggle.json",
+        "frames": "dist/v2/tracks/sidebar-toggle-glass.frames"
       }
     },
     {
@@ -394,23 +408,28 @@
       "motion": "悬停整体微息，点击顶部标签条与左侧书架栏顺滑互换常驻形态",
       "toggleable": true,
       "editions": [
-        "line"
+        "line",
+        "fluid"
       ],
-      "fluidPilot": false,
-      "v2Pilot": false,
-      "fallbackEdition": "line",
-      "migrationBatch": "2 · 主流程",
-      "recommendedStyle": "duotone",
-      "fallbackStyle": "duotone",
-      "motionType": "css-line",
+      "fluidPilot": true,
+      "v2Pilot": true,
+      "fallbackEdition": null,
+      "migrationBatch": "1 · v0.7.0 灵动",
+      "recommendedStyle": "glass",
+      "fallbackStyle": "glass",
+      "motionType": "hold",
       "availableStyles": [
+        "glass",
         "duotone",
         "outline"
       ],
       "files": {
         "animated": "dist/animated/layout-switch.svg",
         "staticDuotone": "dist/static/duotone/layout-switch.svg",
-        "staticOutline": "dist/static/outline/layout-switch.svg"
+        "staticOutline": "dist/static/outline/layout-switch.svg",
+        "staticGlass": "dist/static/glass/layout-switch.svg",
+        "reversible": "dist/v2/reversible/layout-switch.json",
+        "frames": "dist/v2/tracks/layout-switch-glass.frames"
       }
     },
     {
@@ -901,33 +920,38 @@
       "category": "navigation",
       "zh": "打开文件夹",
       "en": "Folder Open",
-      "zone": "工作区下拉 / 展开目录 / 空状态",
+      "zone": "目录树展开目录 / 工作区下拉 / 空状态 · #192（与 #100 folder 同源成对）",
       "prototypeRefs": [
         "03-6 · 打开文件夹…",
         "03-5 · 未打开文件夹",
         "04-4 · 无文件夹",
-        "v0.6.1 #92 纯线性减密优化"
+        "v0.7.0 #192 资源管理器展开目录与 #100 folder 双版成对对齐"
       ],
-      "motion": "悬停敞开式折纸前盖向前轻倾展开再合拢，内衬柔光同步点亮",
+      "motion": "悬停敞开式折纸空夹口前盖向前轻倾展开再合拢（与 #100 folder 共用后片页签与底边基线，零样式跳变）",
       "toggleable": false,
       "editions": [
-        "line"
+        "line",
+        "fluid"
       ],
-      "fluidPilot": false,
-      "v2Pilot": false,
-      "fallbackEdition": "line",
-      "migrationBatch": "2 · 主流程",
-      "recommendedStyle": "duotone",
-      "fallbackStyle": "duotone",
-      "motionType": "css-line",
+      "fluidPilot": true,
+      "v2Pilot": true,
+      "fallbackEdition": null,
+      "migrationBatch": "1 · v0.7.0 灵动",
+      "recommendedStyle": "glass",
+      "fallbackStyle": "glass",
+      "motionType": "hold",
       "availableStyles": [
+        "glass",
         "duotone",
         "outline"
       ],
       "files": {
         "animated": "dist/animated/folder-open.svg",
         "staticDuotone": "dist/static/duotone/folder-open.svg",
-        "staticOutline": "dist/static/outline/folder-open.svg"
+        "staticOutline": "dist/static/outline/folder-open.svg",
+        "staticGlass": "dist/static/glass/folder-open.svg",
+        "reversible": "dist/v2/reversible/folder-open.json",
+        "frames": "dist/v2/tracks/folder-open-glass.frames"
       }
     },
     {
@@ -3224,23 +3248,28 @@
       "motion": "悬停主色下载箭头轻盈落入折纸托盘再平缓回升，托盘底座柔缓承接",
       "toggleable": false,
       "editions": [
-        "line"
+        "line",
+        "fluid"
       ],
-      "fluidPilot": false,
-      "v2Pilot": false,
-      "fallbackEdition": "line",
-      "migrationBatch": "3 · 其余场景",
-      "recommendedStyle": "duotone",
-      "fallbackStyle": "duotone",
-      "motionType": "css-line",
+      "fluidPilot": true,
+      "v2Pilot": true,
+      "fallbackEdition": null,
+      "migrationBatch": "1 · v0.7.0 灵动",
+      "recommendedStyle": "glass",
+      "fallbackStyle": "glass",
+      "motionType": "hold",
       "availableStyles": [
+        "glass",
         "duotone",
         "outline"
       ],
       "files": {
         "animated": "dist/animated/update-download.svg",
         "staticDuotone": "dist/static/duotone/update-download.svg",
-        "staticOutline": "dist/static/outline/update-download.svg"
+        "staticOutline": "dist/static/outline/update-download.svg",
+        "staticGlass": "dist/static/glass/update-download.svg",
+        "reversible": "dist/v2/reversible/update-download.json",
+        "frames": "dist/v2/tracks/update-download-glass.frames"
       }
     },
     {
@@ -3353,23 +3382,28 @@
       "motion": "悬停上下两枚折纸微调滑钮沿轨道相向轻滑再平滑归位（动态遮罩纯线性零穿透）",
       "toggleable": false,
       "editions": [
-        "line"
+        "line",
+        "fluid"
       ],
-      "fluidPilot": false,
-      "v2Pilot": false,
-      "fallbackEdition": "line",
-      "migrationBatch": "2 · 主流程",
+      "fluidPilot": true,
+      "v2Pilot": true,
+      "fallbackEdition": null,
+      "migrationBatch": "1 · v0.7.0 灵动",
       "recommendedStyle": "glass",
-      "fallbackStyle": "duotone",
-      "motionType": "css-line",
+      "fallbackStyle": "glass",
+      "motionType": "hold",
       "availableStyles": [
+        "glass",
         "duotone",
         "outline"
       ],
       "files": {
         "animated": "dist/animated/settings-general.svg",
         "staticDuotone": "dist/static/duotone/settings-general.svg",
-        "staticOutline": "dist/static/outline/settings-general.svg"
+        "staticOutline": "dist/static/outline/settings-general.svg",
+        "staticGlass": "dist/static/glass/settings-general.svg",
+        "reversible": "dist/v2/reversible/settings-general.json",
+        "frames": "dist/v2/tracks/settings-general-glass.frames"
       }
     },
     {
@@ -3378,10 +3412,11 @@
       "category": "settings-status",
       "zh": "编辑器设置",
       "en": "Editor Settings",
-      "zone": "设置页左侧分组 · 编辑器 · #92",
+      "zone": "设置页左侧分组 · 编辑器 · #92 / #187",
       "prototypeRefs": [
         "v0.6.1 #92 设置页「编辑器」分组导航图标 (16 DIP)",
-        "03-8 · 设置"
+        "03-8 · 设置",
+        "v0.7.0 #187 设置导航光学居中校准"
       ],
       "motion": "悬停 45° 折纸主色笔尖轻盈落笔书写再柔和抬回（动态遮罩防纸角透视）",
       "toggleable": false,
@@ -3424,23 +3459,28 @@
       "motion": "悬停右下主色恢复环逆时针轻摆回溯，折纸文档主体稳驻清晰（遮罩隔离零透视）",
       "toggleable": false,
       "editions": [
-        "line"
+        "line",
+        "fluid"
       ],
-      "fluidPilot": false,
-      "v2Pilot": false,
-      "fallbackEdition": "line",
-      "migrationBatch": "2 · 主流程",
+      "fluidPilot": true,
+      "v2Pilot": true,
+      "fallbackEdition": null,
+      "migrationBatch": "1 · v0.7.0 灵动",
       "recommendedStyle": "glass",
-      "fallbackStyle": "duotone",
-      "motionType": "css-line",
+      "fallbackStyle": "glass",
+      "motionType": "hold",
       "availableStyles": [
+        "glass",
         "duotone",
         "outline"
       ],
       "files": {
         "animated": "dist/animated/settings-files.svg",
         "staticDuotone": "dist/static/duotone/settings-files.svg",
-        "staticOutline": "dist/static/outline/settings-files.svg"
+        "staticOutline": "dist/static/outline/settings-files.svg",
+        "staticGlass": "dist/static/glass/settings-files.svg",
+        "reversible": "dist/v2/reversible/settings-files.json",
+        "frames": "dist/v2/tracks/settings-files-glass.frames"
       }
     },
     {
@@ -3481,9 +3521,11 @@
       "category": "navigation",
       "zh": "普通文件夹",
       "en": "Folder",
-      "zone": "目录树 / 书架普通文件夹（线稿版：纯净空夹口；灵动版：可逆外翻空夹口）· #157",
+      "zone": "目录树 / 书架普通文件夹 / 设置页「文件夹」分组（#157 / #192 / #198 复用去重）",
       "prototypeRefs": [
-        "v0.6.4 #157 普通目录与工作区入口分离（15 DIP 现代文件树 & 书架目录行，空夹口不带纸不带折角）"
+        "v0.6.4 #157 普通目录与工作区入口分离（15 DIP 现代文件树 & 书架目录行，空夹口不带纸不带折角）",
+        "v0.7.0 #192 与 #24 folder-open 双版成对对齐",
+        "v0.7.0 #198 设置页「文件夹」分组导航复用 (16 DIP · 严守去重规范)"
       ],
       "motion": "悬停折纸文件夹轻盈前倾微抬（空夹口无内页无折角，与 #18 工作区入口一眼区分）；灵动版提供 260/200 ms 可逆外翻",
       "toggleable": true,
@@ -3495,7 +3537,7 @@
       "v2Pilot": true,
       "fallbackEdition": null,
       "migrationBatch": "1 · 原型",
-      "recommendedStyle": "duotone",
+      "recommendedStyle": "glass",
       "fallbackStyle": "glass",
       "motionType": "hold",
       "availableStyles": [
@@ -3518,9 +3560,10 @@
       "category": "settings-status",
       "zh": "应用日志",
       "en": "App Logs",
-      "zone": "设置页左侧分组 · 应用日志（报错 / 更新 / 应用内提示）· #158",
+      "zone": "设置页左侧分组 · 应用日志（报错 / 更新 / 应用内提示）· #158 / #187",
       "prototypeRefs": [
-        "v0.6.3 #158 设置页新增「应用日志」分组导航与日志面板标题（16 DIP · 与 #96/#97/#98/#99 齐平，区别于 #91 实时通知）"
+        "v0.6.3 #158 设置页新增「应用日志」分组导航与日志面板标题（16 DIP · 与 #96/#97/#98/#99 齐平，区别于 #91 实时通知）",
+        "v0.7.0 #187 设置导航垂直光学居中校准"
       ],
       "motion": "悬停三条时间线日志节点与横线自上而下依次点亮绘出；灵动版提供 270/195 ms 归档微探与日志舒展",
       "toggleable": false,
@@ -3547,6 +3590,1446 @@
         "staticGlass": "dist/static/glass/settings-logs.svg",
         "reversible": "dist/v2/reversible/settings-logs.json",
         "frames": "dist/v2/tracks/settings-logs-glass.frames"
+      }
+    },
+    {
+      "index": 102,
+      "id": "file-open",
+      "category": "navigation",
+      "zh": "打开文件",
+      "en": "Open File",
+      "zone": "统一命令面板 · texzi.file.open · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.file.open · 16 DIP)"
+      ],
+      "motion": "悬停主色导入箭头明显向右推入折纸文档再回位，右上折角同步微展呼应",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/file-open.svg",
+        "staticDuotone": "dist/static/duotone/file-open.svg",
+        "staticOutline": "dist/static/outline/file-open.svg"
+      }
+    },
+    {
+      "index": 103,
+      "id": "folder-close",
+      "category": "navigation",
+      "zh": "关闭文件夹",
+      "en": "Close Folder",
+      "zone": "统一命令面板 · texzi.folder.close · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.folder.close · 16 DIP)"
+      ],
+      "motion": "悬停右下关闭叉号顺时针旋转 90° 同时渐变为警示红，折纸目录主体稳驻清晰",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/folder-close.svg",
+        "staticDuotone": "dist/static/duotone/folder-close.svg",
+        "staticOutline": "dist/static/outline/folder-close.svg"
+      }
+    },
+    {
+      "index": 104,
+      "id": "save-as",
+      "category": "settings-status",
+      "zh": "另存为",
+      "en": "Save As",
+      "zone": "统一命令面板 · texzi.file.saveAs · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.file.saveAs · 16 DIP)"
+      ],
+      "motion": "悬停右下主色另存笔尖明显落笔书写再回弹，存盘外框稳驻零穿透",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/save-as.svg",
+        "staticDuotone": "dist/static/duotone/save-as.svg",
+        "staticOutline": "dist/static/outline/save-as.svg"
+      }
+    },
+    {
+      "index": 105,
+      "id": "save-all",
+      "category": "settings-status",
+      "zh": "全部保存",
+      "en": "Save All",
+      "zone": "统一命令面板 · texzi.file.saveAll · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.file.saveAll · 16 DIP)"
+      ],
+      "motion": "悬停后层折纸存盘背卡清晰向右上方揭开分离，前卡主色槽同步下压落位",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/save-all.svg",
+        "staticDuotone": "dist/static/duotone/save-all.svg",
+        "staticOutline": "dist/static/outline/save-all.svg"
+      }
+    },
+    {
+      "index": 106,
+      "id": "line-ending",
+      "category": "settings-status",
+      "zh": "转换换行符",
+      "en": "Line Ending (CRLF/LF)",
+      "zone": "统一命令面板 · texzi.file.changeEol · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.file.changeEol · 16 DIP)"
+      ],
+      "motion": "悬停回车折返箭头沿折线一笔绘出并向左利落推进回弹",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/line-ending.svg",
+        "staticDuotone": "dist/static/duotone/line-ending.svg",
+        "staticOutline": "dist/static/outline/line-ending.svg"
+      }
+    },
+    {
+      "index": 107,
+      "id": "window-new",
+      "category": "shell",
+      "zh": "新建窗口",
+      "en": "New Window",
+      "zone": "统一命令面板 · texzi.window.new · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.window.new · 16 DIP)"
+      ],
+      "motion": "悬停窗内主色加号平滑旋转 90° 并轻盈微弹放大，折纸窗框稳驻清晰",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/window-new.svg",
+        "staticDuotone": "dist/static/duotone/window-new.svg",
+        "staticOutline": "dist/static/outline/window-new.svg"
+      }
+    },
+    {
+      "index": 108,
+      "id": "paste-plain",
+      "category": "table-toolbox",
+      "zh": "原样粘贴文本",
+      "en": "Paste Plain Text",
+      "zone": "统一命令面板 · texzi.edit.pastePlain · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.edit.pastePlain · 16 DIP)"
+      ],
+      "motion": "悬停剪贴板内纯文本 T 字标先横后竖一气呵成清晰绘出",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/paste-plain.svg",
+        "staticDuotone": "dist/static/duotone/paste-plain.svg",
+        "staticOutline": "dist/static/outline/paste-plain.svg"
+      }
+    },
+    {
+      "index": 109,
+      "id": "indent-increase",
+      "category": "table-toolbox",
+      "zh": "增加缩进",
+      "en": "Increase Indent",
+      "zone": "统一命令面板 · texzi.edit.indent · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.edit.indent · 16 DIP)"
+      ],
+      "motion": "悬停左侧主色右箭头连同中段缩进段落行明显向右推进再归位",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "outline",
+      "fallbackStyle": "outline",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/indent-increase.svg",
+        "staticDuotone": "dist/static/duotone/indent-increase.svg",
+        "staticOutline": "dist/static/outline/indent-increase.svg"
+      }
+    },
+    {
+      "index": 110,
+      "id": "indent-decrease",
+      "category": "table-toolbox",
+      "zh": "减少缩进",
+      "en": "Decrease Indent",
+      "zone": "统一命令面板 · texzi.edit.outdent · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.edit.outdent · 16 DIP)"
+      ],
+      "motion": "悬停左侧主色左箭头连同中段缩进段落行明显向左拉回再归位",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "outline",
+      "fallbackStyle": "outline",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/indent-decrease.svg",
+        "staticDuotone": "dist/static/duotone/indent-decrease.svg",
+        "staticOutline": "dist/static/outline/indent-decrease.svg"
+      }
+    },
+    {
+      "index": 111,
+      "id": "move-line-up",
+      "category": "table-toolbox",
+      "zh": "上移行 / 块",
+      "en": "Move Line / Block Up",
+      "zone": "统一命令面板 · texzi.edit.moveLineUp / texzi.markdown.moveBlockUp · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标（行/块垂直上移共享组 · 16 DIP）"
+      ],
+      "motion": "悬停上移箭头与首行高亮条明显上浮换位，邻行同步微降让位",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/move-line-up.svg",
+        "staticDuotone": "dist/static/duotone/move-line-up.svg",
+        "staticOutline": "dist/static/outline/move-line-up.svg"
+      }
+    },
+    {
+      "index": 112,
+      "id": "move-line-down",
+      "category": "table-toolbox",
+      "zh": "下移行 / 块",
+      "en": "Move Line / Block Down",
+      "zone": "统一命令面板 · texzi.edit.moveLineDown / texzi.markdown.moveBlockDown · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标（行/块垂直下移共享组 · 16 DIP）"
+      ],
+      "motion": "悬停下移箭头与末行高亮条明显下探换位，邻行同步微升让位",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/move-line-down.svg",
+        "staticDuotone": "dist/static/duotone/move-line-down.svg",
+        "staticOutline": "dist/static/outline/move-line-down.svg"
+      }
+    },
+    {
+      "index": 113,
+      "id": "duplicate-line-up",
+      "category": "table-toolbox",
+      "zh": "向上复制行",
+      "en": "Duplicate Line Up",
+      "zone": "统一命令面板 · texzi.edit.copyLineUp · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.edit.copyLineUp · 16 DIP)"
+      ],
+      "motion": "悬停上方副本行卡与向上箭头清晰向上弹出分离再落稳",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/duplicate-line-up.svg",
+        "staticDuotone": "dist/static/duotone/duplicate-line-up.svg",
+        "staticOutline": "dist/static/outline/duplicate-line-up.svg"
+      }
+    },
+    {
+      "index": 114,
+      "id": "duplicate-line-down",
+      "category": "table-toolbox",
+      "zh": "向下复制行",
+      "en": "Duplicate Line Down",
+      "zone": "统一命令面板 · texzi.edit.copyLineDown · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.edit.copyLineDown · 16 DIP)"
+      ],
+      "motion": "悬停下方副本行卡与向下箭头清晰向下弹出落位再归稳",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/duplicate-line-down.svg",
+        "staticDuotone": "dist/static/duotone/duplicate-line-down.svg",
+        "staticOutline": "dist/static/outline/duplicate-line-down.svg"
+      }
+    },
+    {
+      "index": 115,
+      "id": "delete-line",
+      "category": "table-toolbox",
+      "zh": "删除整行",
+      "en": "Delete Line",
+      "zone": "统一命令面板 · texzi.edit.deleteLine · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.edit.deleteLine · 16 DIP · 区别于表格 #60 row-delete)"
+      ],
+      "motion": "悬停中段目标行自左向右擦除同时右侧叉号旋转 90° 并渐变为警示红",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/delete-line.svg",
+        "staticDuotone": "dist/static/duotone/delete-line.svg",
+        "staticOutline": "dist/static/outline/delete-line.svg"
+      }
+    },
+    {
+      "index": 116,
+      "id": "insert-line-above",
+      "category": "table-toolbox",
+      "zh": "在上方插入行",
+      "en": "Insert Line Above",
+      "zone": "统一命令面板 · texzi.edit.insertLineAbove · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.edit.insertLineAbove · 16 DIP · 区别于表格 #58 row-insert-above)"
+      ],
+      "motion": "悬停上方加号顺时针旋转 90° 且新行自左向右绘出，下方旧行同步微降让位",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/insert-line-above.svg",
+        "staticDuotone": "dist/static/duotone/insert-line-above.svg",
+        "staticOutline": "dist/static/outline/insert-line-above.svg"
+      }
+    },
+    {
+      "index": 117,
+      "id": "insert-line-below",
+      "category": "table-toolbox",
+      "zh": "在下方插入行",
+      "en": "Insert Line Below",
+      "zone": "统一命令面板 · texzi.edit.insertLineBelow · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.edit.insertLineBelow · 16 DIP · 区别于表格 #59 row-insert-below)"
+      ],
+      "motion": "悬停下方加号顺时针旋转 90° 且新行自左向右绘出，上方旧行同步微升让位",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/insert-line-below.svg",
+        "staticDuotone": "dist/static/duotone/insert-line-below.svg",
+        "staticOutline": "dist/static/outline/insert-line-below.svg"
+      }
+    },
+    {
+      "index": 118,
+      "id": "select-line",
+      "category": "table-toolbox",
+      "zh": "选择当前行",
+      "en": "Select Line",
+      "zone": "统一命令面板 · texzi.selection.line · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.selection.line · 16 DIP)"
+      ],
+      "motion": "悬停中段选中高亮框自左向右扫选展开，行内主色线条同步绘出",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/select-line.svg",
+        "staticDuotone": "dist/static/duotone/select-line.svg",
+        "staticOutline": "dist/static/outline/select-line.svg"
+      }
+    },
+    {
+      "index": 119,
+      "id": "zoom-in",
+      "category": "search",
+      "zh": "放大正文",
+      "en": "Zoom In",
+      "zone": "统一命令面板 · texzi.view.pageZoomIn · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.view.pageZoomIn · 16 DIP)"
+      ],
+      "motion": "悬停放大镜明显放大弹起，镜内主色加号同步顺时针旋转 90°",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/zoom-in.svg",
+        "staticDuotone": "dist/static/duotone/zoom-in.svg",
+        "staticOutline": "dist/static/outline/zoom-in.svg"
+      }
+    },
+    {
+      "index": 120,
+      "id": "zoom-out",
+      "category": "search",
+      "zh": "缩小正文",
+      "en": "Zoom Out",
+      "zone": "统一命令面板 · texzi.view.pageZoomOut · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.view.pageZoomOut · 16 DIP)"
+      ],
+      "motion": "悬停镜片清晰向内微缩回弹，直观呼应缩小正文",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/zoom-out.svg",
+        "staticDuotone": "dist/static/duotone/zoom-out.svg",
+        "staticOutline": "dist/static/outline/zoom-out.svg"
+      }
+    },
+    {
+      "index": 121,
+      "id": "zoom-reset",
+      "category": "search",
+      "zh": "恢复正文缩放",
+      "en": "Reset Zoom",
+      "zone": "统一命令面板 · texzi.view.pageZoomReset · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.view.pageZoomReset · 16 DIP)"
+      ],
+      "motion": "悬停镜内 100% 归位圆环由外向内清晰回弹定格，镜身同步复位",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/zoom-reset.svg",
+        "staticDuotone": "dist/static/duotone/zoom-reset.svg",
+        "staticOutline": "dist/static/outline/zoom-reset.svg"
+      }
+    },
+    {
+      "index": 122,
+      "id": "cursor-add-above",
+      "category": "table-toolbox",
+      "zh": "在上方添加光标",
+      "en": "Add Cursor Above",
+      "zone": "统一命令面板 · texzi.multicursor.above · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.multicursor.above · 16 DIP)"
+      ],
+      "motion": "悬停上方新增主色 I 形光标与上折角清晰向上弹出显现再归位",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/cursor-add-above.svg",
+        "staticDuotone": "dist/static/duotone/cursor-add-above.svg",
+        "staticOutline": "dist/static/outline/cursor-add-above.svg"
+      }
+    },
+    {
+      "index": 123,
+      "id": "cursor-add-below",
+      "category": "table-toolbox",
+      "zh": "在下方添加光标",
+      "en": "Add Cursor Below",
+      "zone": "统一命令面板 · texzi.multicursor.below · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.multicursor.below · 16 DIP)"
+      ],
+      "motion": "悬停下方新增主色 I 形光标与下折角清晰向下弹出显现再归位",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/cursor-add-below.svg",
+        "staticDuotone": "dist/static/duotone/cursor-add-below.svg",
+        "staticOutline": "dist/static/outline/cursor-add-below.svg"
+      }
+    },
+    {
+      "index": 124,
+      "id": "match-add-next",
+      "category": "search",
+      "zh": "选择下一个相同内容",
+      "en": "Add Next Occurrence",
+      "zone": "统一命令面板 · texzi.multicursor.addNext · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.multicursor.addNext · 16 DIP)"
+      ],
+      "motion": "悬停下方新增匹配词囊自左向右扫选弹出，右侧加号同步旋转 90°",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/match-add-next.svg",
+        "staticDuotone": "dist/static/duotone/match-add-next.svg",
+        "staticOutline": "dist/static/outline/match-add-next.svg"
+      }
+    },
+    {
+      "index": 125,
+      "id": "match-select-all",
+      "category": "search",
+      "zh": "选中全部相同匹配",
+      "en": "Select All Matches",
+      "zone": "统一命令面板 · texzi.multicursor.selectAllOccurrences / texzi.find.selectAllMatches · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标（全部相同匹配多选共享组 · 16 DIP）"
+      ],
+      "motion": "悬停三枚交错匹配词囊自上而下依次接力弹亮选中",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/match-select-all.svg",
+        "staticDuotone": "dist/static/duotone/match-select-all.svg",
+        "staticOutline": "dist/static/outline/match-select-all.svg"
+      }
+    },
+    {
+      "index": 126,
+      "id": "cursor-undo",
+      "category": "table-toolbox",
+      "zh": "撤销光标操作",
+      "en": "Undo Cursor Operation",
+      "zone": "统一命令面板 · texzi.multicursor.undo · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.multicursor.undo · 16 DIP)"
+      ],
+      "motion": "悬停右侧光标回溯弧逆时针利落摆动回撤，直观表达撤销选区",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/cursor-undo.svg",
+        "staticDuotone": "dist/static/duotone/cursor-undo.svg",
+        "staticOutline": "dist/static/outline/cursor-undo.svg"
+      }
+    },
+    {
+      "index": 127,
+      "id": "cursor-clear",
+      "category": "table-toolbox",
+      "zh": "清除额外选区",
+      "en": "Clear Extra Cursors",
+      "zone": "统一命令面板 · texzi.multicursor.clear · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.multicursor.clear · 16 DIP)"
+      ],
+      "motion": "悬停右侧清除叉号顺时针旋转 90° 同时渐变为警示红，左侧主光标稳驻",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/cursor-clear.svg",
+        "staticDuotone": "dist/static/duotone/cursor-clear.svg",
+        "staticOutline": "dist/static/outline/cursor-clear.svg"
+      }
+    },
+    {
+      "index": 128,
+      "id": "tab-close",
+      "category": "navigation",
+      "zh": "关闭标签",
+      "en": "Close Tab",
+      "zone": "统一命令面板 · texzi.tab.close · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.tab.close · 16 DIP · 区别于查找关闭 #21 close)"
+      ],
+      "motion": "悬停标签内关闭叉号绕中心顺滑旋转 90° 同时渐变为警示红（双色/纯线性同步生效）",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/tab-close.svg",
+        "staticDuotone": "dist/static/duotone/tab-close.svg",
+        "staticOutline": "dist/static/outline/tab-close.svg"
+      }
+    },
+    {
+      "index": 129,
+      "id": "search-folder",
+      "category": "search",
+      "zh": "在文件夹中查找",
+      "en": "Find in Folder",
+      "zone": "统一命令面板 · texzi.find.inFolder · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.find.inFolder · 16 DIP)"
+      ],
+      "motion": "悬停右下主色放大镜明显放大并向目录内侧斜向探查再回位（动态遮罩同步随动零穿透）",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/search-folder.svg",
+        "staticDuotone": "dist/static/duotone/search-folder.svg",
+        "staticOutline": "dist/static/outline/search-folder.svg"
+      }
+    },
+    {
+      "index": 130,
+      "id": "tab-reopen",
+      "category": "navigation",
+      "zh": "重新打开已关闭标签",
+      "en": "Reopen Closed Tab",
+      "zone": "统一命令面板 · texzi.tab.reopenClosed · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.tab.reopenClosed · 16 DIP)"
+      ],
+      "motion": "悬停上方逆时针唤回弧利落回甩，下方折纸标签同步上浮弹出",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/tab-reopen.svg",
+        "staticDuotone": "dist/static/duotone/tab-reopen.svg",
+        "staticOutline": "dist/static/outline/tab-reopen.svg"
+      }
+    },
+    {
+      "index": 131,
+      "id": "tab-next",
+      "category": "navigation",
+      "zh": "下一个标签",
+      "en": "Next Tab",
+      "zone": "统一命令面板 · texzi.tab.next · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.tab.next · 16 DIP)"
+      ],
+      "motion": "悬停主色右切换箭头明显右推，顶部标签高亮同步向右侧标签切换",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/tab-next.svg",
+        "staticDuotone": "dist/static/duotone/tab-next.svg",
+        "staticOutline": "dist/static/outline/tab-next.svg"
+      }
+    },
+    {
+      "index": 132,
+      "id": "tab-prev",
+      "category": "navigation",
+      "zh": "上一个标签",
+      "en": "Previous Tab",
+      "zone": "统一命令面板 · texzi.tab.previous · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.tab.previous · 16 DIP)"
+      ],
+      "motion": "悬停主色左切换箭头明显左推，顶部标签高亮同步向左侧标签切换",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/tab-prev.svg",
+        "staticDuotone": "dist/static/duotone/tab-prev.svg",
+        "staticOutline": "dist/static/outline/tab-prev.svg"
+      }
+    },
+    {
+      "index": 133,
+      "id": "group-focus",
+      "category": "shell",
+      "zh": "聚焦编辑组",
+      "en": "Focus Editor Group",
+      "zone": "统一命令面板 · texzi.group.focusIndex · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.group.focusIndex · 16 DIP)"
+      ],
+      "motion": "悬停右侧编辑组焦点圆环先外张再收紧锁定，中心焦点圆点同步弹出点亮",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/group-focus.svg",
+        "staticDuotone": "dist/static/duotone/group-focus.svg",
+        "staticOutline": "dist/static/outline/group-focus.svg"
+      }
+    },
+    {
+      "index": 134,
+      "id": "group-merge",
+      "category": "shell",
+      "zh": "合并为单一编辑组",
+      "en": "Join All Groups",
+      "zone": "统一命令面板 · texzi.group.joinAll · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.group.joinAll · 16 DIP)"
+      ],
+      "motion": "悬停左右两枚对向折角同步大幅向中心轴夹紧靠拢，中缝收隐再舒展归位",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/group-merge.svg",
+        "staticDuotone": "dist/static/duotone/group-merge.svg",
+        "staticOutline": "dist/static/outline/group-merge.svg"
+      }
+    },
+    {
+      "index": 135,
+      "id": "zen-exit",
+      "category": "shell",
+      "zh": "退出禅模式",
+      "en": "Exit Zen Mode",
+      "zone": "统一命令面板 · texzi.view.exitZen · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.view.exitZen · 16 DIP · 与 #05 zen-focus 反向呼应)"
+      ],
+      "motion": "悬停四角向内折角清晰沿对角线向中心收拢，中心焦点同步微缩回弹",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/zen-exit.svg",
+        "staticDuotone": "dist/static/duotone/zen-exit.svg",
+        "staticOutline": "dist/static/outline/zen-exit.svg"
+      }
+    },
+    {
+      "index": 136,
+      "id": "fullscreen",
+      "category": "shell",
+      "zh": "切换全屏",
+      "en": "Toggle Fullscreen",
+      "zone": "统一命令面板 · texzi.view.toggleFullScreen · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.view.toggleFullScreen · 16 DIP)"
+      ],
+      "motion": "悬停右上与左下两枚对角展开箭头同步向外角清晰迸展再归位",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/fullscreen.svg",
+        "staticDuotone": "dist/static/duotone/fullscreen.svg",
+        "staticOutline": "dist/static/outline/fullscreen.svg"
+      }
+    },
+    {
+      "index": 137,
+      "id": "word-wrap",
+      "category": "markdown",
+      "zh": "自动换行",
+      "en": "Word Wrap",
+      "zone": "统一命令面板 · texzi.editor.toggleWrap · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.editor.toggleWrap · 16 DIP)"
+      ],
+      "motion": "悬停中行 U 形折返折行路径流畅一笔绘出并向左利落推进",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/word-wrap.svg",
+        "staticDuotone": "dist/static/duotone/word-wrap.svg",
+        "staticOutline": "dist/static/outline/word-wrap.svg"
+      }
+    },
+    {
+      "index": 138,
+      "id": "space-cjk",
+      "category": "markdown",
+      "zh": "整理中英文空格",
+      "en": "Space CJK & Latin",
+      "zone": "统一命令面板 · texzi.markdown.spaceCjk · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.markdown.spaceCjk · 16 DIP)"
+      ],
+      "motion": "悬停左侧汉字块与右侧拉丁 A 清晰向两侧让开间距，底部主色空格托槽同步撑宽点亮",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/space-cjk.svg",
+        "staticDuotone": "dist/static/duotone/space-cjk.svg",
+        "staticOutline": "dist/static/outline/space-cjk.svg"
+      }
+    },
+    {
+      "index": 139,
+      "id": "sync-scroll",
+      "category": "markdown",
+      "zh": "同步滚动",
+      "en": "Sync Scroll",
+      "zone": "统一命令面板 · texzi.markdown.toggleSyncScroll · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.markdown.toggleSyncScroll · 16 DIP)"
+      ],
+      "motion": "悬停中央双向滚轴连同双栏衬底清晰先上后下联动滚动再归位",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/sync-scroll.svg",
+        "staticDuotone": "dist/static/duotone/sync-scroll.svg",
+        "staticOutline": "dist/static/outline/sync-scroll.svg"
+      }
+    },
+    {
+      "index": 140,
+      "id": "paste-markdown",
+      "category": "markdown",
+      "zh": "粘贴 Markdown",
+      "en": "Paste Markdown",
+      "zone": "统一命令面板 · texzi.markdown.pasteMarkdown · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.markdown.pasteMarkdown · 16 DIP)"
+      ],
+      "motion": "悬停剪贴板稳驻，板内主色 M 字标自左向右一气呵成清晰绘出",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/paste-markdown.svg",
+        "staticDuotone": "dist/static/duotone/paste-markdown.svg",
+        "staticOutline": "dist/static/outline/paste-markdown.svg"
+      }
+    },
+    {
+      "index": 141,
+      "id": "copy-markdown",
+      "category": "markdown",
+      "zh": "复制为 Markdown",
+      "en": "Copy as Markdown",
+      "zone": "统一命令面板 · texzi.markdown.copyMarkdown · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.markdown.copyMarkdown · 16 DIP)"
+      ],
+      "motion": "悬停后层折纸卡清晰向右上方分离，前卡主色 M 字标同步自左向右绘出",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/copy-markdown.svg",
+        "staticDuotone": "dist/static/duotone/copy-markdown.svg",
+        "staticOutline": "dist/static/outline/copy-markdown.svg"
+      }
+    },
+    {
+      "index": 142,
+      "id": "exit-code-block",
+      "category": "markdown",
+      "zh": "退出代码块",
+      "en": "Exit Code Block",
+      "zone": "统一命令面板 · texzi.markdown.exitCodeBlock · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.markdown.exitCodeBlock · 16 DIP)"
+      ],
+      "motion": "悬停底部出口主色箭头明显向下步出代码围栏再归位",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/exit-code-block.svg",
+        "staticDuotone": "dist/static/duotone/exit-code-block.svg",
+        "staticOutline": "dist/static/outline/exit-code-block.svg"
+      }
+    },
+    {
+      "index": 143,
+      "id": "external-link",
+      "category": "markdown",
+      "zh": "打开当前链接",
+      "en": "Open Current Link",
+      "zone": "统一命令面板 · texzi.markdown.openCurrentLink · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.markdown.openCurrentLink · 16 DIP)"
+      ],
+      "motion": "悬停右上主色跳转箭头沿 45° 对角明显探出再归位",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/external-link.svg",
+        "staticDuotone": "dist/static/duotone/external-link.svg",
+        "staticOutline": "dist/static/outline/external-link.svg"
+      }
+    },
+    {
+      "index": 144,
+      "id": "book-guide",
+      "category": "settings-status",
+      "zh": "使用说明",
+      "en": "User Guide",
+      "zone": "统一命令面板 · texzi.help.guide · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.help.guide · 16 DIP · 与 #87 info-help 关于区分)"
+      ],
+      "motion": "悬停左右折纸书页绕书脊清晰翻展再合拢，右侧主色导览行依次自左向右绘出",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/book-guide.svg",
+        "staticDuotone": "dist/static/duotone/book-guide.svg",
+        "staticOutline": "dist/static/outline/book-guide.svg"
+      }
+    },
+    {
+      "index": 145,
+      "id": "paged-preview",
+      "category": "settings-status",
+      "zh": "只读分页查看",
+      "en": "Paged Preview",
+      "zone": "统一命令面板 · texzi.view.openPagedPreview · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.view.openPagedPreview · 16 DIP)"
+      ],
+      "motion": "悬停页内正文微抬换页，主色分页横线自左向右清晰扫过，底部页码点弹出点亮",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/paged-preview.svg",
+        "staticDuotone": "dist/static/duotone/paged-preview.svg",
+        "staticOutline": "dist/static/outline/paged-preview.svg"
+      }
+    },
+    {
+      "index": 146,
+      "id": "text-transform",
+      "category": "table-toolbox",
+      "zh": "文本批量转换",
+      "en": "Text Transform",
+      "zone": "统一命令面板 · texzi.text.transform · #197",
+      "prototypeRefs": [
+        "v0.7.0 #197 命令面板专用图标 (texzi.text.transform · 16 DIP)"
+      ],
+      "motion": "悬停左上主色四芒星顺时针旋过 90° 并放大闪亮，右侧文本行顺次绘出，底部箭头同步右推",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.0 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/text-transform.svg",
+        "staticDuotone": "dist/static/duotone/text-transform.svg",
+        "staticOutline": "dist/static/outline/text-transform.svg"
       }
     }
   ]

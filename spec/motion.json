@@ -74,6 +74,21 @@
       "sample": "dist/v2/tracks/folder-glass.frames"
     },
     {
+      "id": "folder-open",
+      "name": "打开文件夹",
+      "title": "同源空夹口展开",
+      "detail": "与普通文件夹共用后片页签、底边基线与琉璃层级；静止即为展开空夹口，无内页无折角。",
+      "enter": 240,
+      "exit": 190,
+      "type": "hold",
+      "control": "dist/v2/reversible/folder-open.json",
+      "tracks": 1,
+      "frameCounts": [
+        27
+      ],
+      "sample": "dist/v2/tracks/folder-open-glass.frames"
+    },
+    {
       "id": "explorer",
       "name": "资源管理器",
       "title": "斜抽后页",
@@ -110,6 +125,46 @@
         30
       ],
       "sample": "dist/v2/tracks/layout-bookshelf-glass.frames"
+    },
+    {
+      "id": "layout-switch",
+      "name": "现代 ↔ 书架",
+      "title": "顶栏与书架互换",
+      "detail": "窗口外框固定。悬停预示布局切面，确认后在顶部标签条与左侧书架栏间切换。",
+      "enter": 250,
+      "exit": 190,
+      "on": "书架",
+      "off": "现代",
+      "type": "hold",
+      "control": "dist/v2/reversible/layout-switch.json",
+      "tracks": 4,
+      "frameCounts": [
+        28,
+        28,
+        16,
+        13
+      ],
+      "sample": "dist/v2/tracks/layout-switch-glass.frames"
+    },
+    {
+      "id": "sidebar-toggle",
+      "name": "展开 / 收起侧栏",
+      "title": "侧栏双态与方向折角",
+      "detail": "展开态呈宽侧栏与向内收起折角 ‹；收起态贴边收拢并切为向外展开折角 ›，单色亦可辨。",
+      "enter": 240,
+      "exit": 185,
+      "on": "收起",
+      "off": "展开",
+      "type": "hold",
+      "control": "dist/v2/reversible/sidebar-toggle.json",
+      "tracks": 4,
+      "frameCounts": [
+        27,
+        27,
+        16,
+        13
+      ],
+      "sample": "dist/v2/tracks/sidebar-toggle-glass.frames"
     },
     {
       "id": "search",
@@ -153,7 +208,7 @@
       "id": "blitz-bolt",
       "name": "闪写",
       "title": "折腰落笔",
-      "detail": "闪电先收腰，右下角从一点带出短横。离开时先收笔迹。",
+      "detail": "静止态仅保留居中纯净闪电轮廓（零右下孤立点）；悬停收腰后带出短横，离开先收笔迹。",
       "enter": 250,
       "exit": 178,
       "type": "hold",
@@ -336,23 +391,19 @@
       "sample": "dist/v2/tracks/settings-glass.frames"
     },
     {
-      "id": "theme-palette",
-      "name": "主题配色",
-      "title": "逐张展开",
-      "detail": "三张色样共用一个铆钉。背片打开后中片跟随，最前片保持竖直。",
-      "enter": 300,
-      "exit": 225,
+      "id": "settings-general",
+      "name": "常用设置",
+      "title": "双轨滑钮相向微调",
+      "detail": "两条水平滑轨固定居中。悬停上下琉璃滑钮轻盈相向滑动，移开沿原轨归位。",
+      "enter": 255,
+      "exit": 190,
       "type": "hold",
-      "old": [
-        280,
-        175
-      ],
-      "control": "dist/v2/reversible/theme-palette.json",
+      "control": "dist/v2/reversible/settings-general.json",
       "tracks": 1,
       "frameCounts": [
-        33
+        28
       ],
-      "sample": "dist/v2/tracks/theme-palette-glass.frames"
+      "sample": "dist/v2/tracks/settings-general-glass.frames"
     },
     {
       "id": "settings-editor",
@@ -368,6 +419,40 @@
         30
       ],
       "sample": "dist/v2/tracks/settings-editor-glass.frames"
+    },
+    {
+      "id": "settings-files",
+      "name": "文件与恢复设置",
+      "title": "折纸文档与回溯环",
+      "detail": "折纸文档外框稳驻，右下不透明护底恢复环随悬停逆时针轻摆，零遮罩零穿透。",
+      "enter": 265,
+      "exit": 195,
+      "type": "hold",
+      "control": "dist/v2/reversible/settings-files.json",
+      "tracks": 1,
+      "frameCounts": [
+        29
+      ],
+      "sample": "dist/v2/tracks/settings-files-glass.frames"
+    },
+    {
+      "id": "theme-palette",
+      "name": "主题配色",
+      "title": "居中色扇对称展开",
+      "detail": "三张色样绕正中铆钉对称排布（cx=12.0），悬停左右色卡轻柔外展，中卡稳立。",
+      "enter": 300,
+      "exit": 225,
+      "type": "hold",
+      "old": [
+        280,
+        175
+      ],
+      "control": "dist/v2/reversible/theme-palette.json",
+      "tracks": 1,
+      "frameCounts": [
+        33
+      ],
+      "sample": "dist/v2/tracks/theme-palette-glass.frames"
     },
     {
       "id": "quote",
@@ -418,7 +503,7 @@
       "id": "settings-logs",
       "name": "应用日志",
       "title": "归档微探与日志舒展",
-      "detail": "日志本外框与时间轴固定。后页日志卡微探出，首末条日志线轻展，不冒充未读红点。",
+      "detail": "日志本外框与时间轴固定居中。后页日志卡微探出，首末条日志线轻展，不冒充未读红点。",
       "enter": 270,
       "exit": 195,
       "type": "hold",
@@ -428,6 +513,21 @@
         29
       ],
       "sample": "dist/v2/tracks/settings-logs-glass.frames"
+    },
+    {
+      "id": "update-download",
+      "name": "检查与下载更新",
+      "title": "折纸托盘承接落箭",
+      "detail": "底部折纸托盘固定，居中主色下载箭头沿纵轴轻盈落入托盘再平缓回升。",
+      "enter": 245,
+      "exit": 185,
+      "type": "hold",
+      "control": "dist/v2/reversible/update-download.json",
+      "tracks": 1,
+      "frameCounts": [
+        27
+      ],
+      "sample": "dist/v2/tracks/update-download-glass.frames"
     }
   ]
 }
