@@ -1,12 +1,12 @@
 {
-  "schema": "texzi-command-icon-map-v0.7.0",
-  "source": "D:/WORK/GitHub/texzi (native_menu::commands + spotlight_commands + supported)",
-  "totalVisibleCommands": 91,
-  "mappedCommands": 91,
+  "schema": "texzi-command-icon-map-v0.7.2",
+  "source": "D:/WORK/GitHub/texzi (native_menu::commands + spotlight_commands + supported + v0.7.2 #207/#206/#205)",
+  "totalVisibleCommands": 94,
+  "mappedCommands": 94,
   "coveragePercent": 100,
-  "distinctIconsUsed": 88,
+  "distinctIconsUsed": 91,
   "reusedExistingIcons": 43,
-  "newDedicatedIcons": 45,
+  "newDedicatedIcons": 48,
   "sharedGroups": [
     {
       "iconId": "move-line-up",
@@ -118,6 +118,9 @@
     { "commandId": "texzi.multicursor.clear", "group": "帮助与外观", "name": "清除额外选区", "iconId": "cursor-clear", "status": "new" },
     { "commandId": "texzi.view.openPagedPreview", "group": "帮助与外观", "name": "只读分页查看", "iconId": "paged-preview", "status": "new" },
     { "commandId": "texzi.text.transform", "group": "文本处理", "name": "文本处理：预览批量更改", "iconId": "text-transform", "status": "new" },
-    { "commandId": "texzi.markdown.openCurrentLink", "group": "富文本", "name": "打开当前链接", "iconId": "external-link", "status": "new" }
+    { "commandId": "texzi.markdown.openCurrentLink", "group": "富文本", "name": "打开当前链接", "iconId": "external-link", "status": "new" },
+    { "commandId": "texzi.compare.open", "group": "文档比对", "name": "主动比较文稿", "iconId": "compare-docs", "status": "new" },
+    { "commandId": "texzi.blitz.collect", "group": "闪写", "name": "整理到闪写", "iconId": "blitz-collect", "status": "new" },
+    { "commandId": "texzi.find.openResultsAsDocument", "group": "查找", "name": "将搜索结果打开为文档", "iconId": "search-to-doc", "status": "new" }
   ]
 }

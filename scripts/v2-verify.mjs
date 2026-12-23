@@ -24,11 +24,13 @@ assert.equal(manifest.totalIcons, ALL_ICONS.length, `Expected ${ALL_ICONS.length
 assert.equal(manifest.v2PilotCount, V2_ICONS.length, `Expected ${V2_ICONS.length} v2 pilot icons`);
 const expectedAnchors = [
   [1, 'explorer'], [4, 'blitz-bolt'], [8, 'sidebar-toggle'], [9, 'layout-switch'],
-  [18, 'workspace-folder'], [24, 'folder-open'], [25, 'folder-plus'],
+  [18, 'workspace-folder'], [22, 'chevron-down'], [23, 'chevron-right'],
+  [24, 'folder-open'], [25, 'folder-plus'],
   [28, 'command'], [67, 'search'], [80, 'theme-palette'], [92, 'update-download'],
   [95, 'command-spotlight'], [96, 'settings-general'], [98, 'settings-files'],
   [99, 'ui-language'], [100, 'folder'], [101, 'settings-logs'],
   [102, 'file-open'], [146, 'text-transform'],
+  [147, 'compare-docs'], [148, 'blitz-collect'], [149, 'search-to-doc'],
 ];
 for (const [idx, id] of expectedAnchors) {
   assert.equal(manifest.icons[idx - 1].id, id, `Index #${idx} drifted from ${id}`);
@@ -101,6 +103,11 @@ const sbCollapsed = render('sidebar-toggle', srLight, { progress: 0, value: 1 })
 assert.notEqual(sbOpen, sbCollapsed, 'sidebar-toggle open vs collapsed Fluid SVG must differ');
 // #192: folder-open Fluid must share exact backplate with folder
 assert(render('folder-open', srLight, { progress: 0 }).includes('M2.975 17V6.5Q2.975 4 5.475 4H9.225'), 'folder-open backplate mismatch with folder');
+// #257: chevron-down & chevron-right exact 90deg isosceles geometry centered at (12, 12) across Line & Fluid
+assert(render('chevron-down', srLight, { progress: 0, value: 0 }).includes('M6.5 9.25L12 14.75L17.5 9.25'), 'chevron-down Fluid geometry mismatch');
+assert(render('chevron-right', srLight, { progress: 0, value: 0 }).includes('M9.25 6.5L14.75 12L9.25 17.5'), 'chevron-right Fluid geometry mismatch');
+assert(fs.readFileSync(path.join(DIST, 'static/outline/chevron-down.svg'), 'utf8').includes('M6.5 9.25 L12.0 14.75 L17.5 9.25'), 'chevron-down Line geometry mismatch');
+assert(fs.readFileSync(path.join(DIST, 'static/outline/chevron-right.svg'), 'utf8').includes('M9.25 6.5 L14.75 12.0 L9.25 17.5'), 'chevron-right Line geometry mismatch');
 
 // 5. 5x2 Contrast Verification (180 icon pairs >= 3.0 + text AA >= 4.5)
 let minIconContrast = 100;

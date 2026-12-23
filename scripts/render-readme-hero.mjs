@@ -203,7 +203,7 @@ function buildHeroSvg(mode) {
 
     <rect x="924" y="376" width="284" height="102" rx="14" fill="${T.cardAlt}" stroke="${T.cardBorder}" stroke-width="1.3" />
     <text x="944" y="406" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" font-weight="700" fill="${T.muted}">CONTRAST &amp; COVERAGE</text>
-    <text x="944" y="438" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="19" font-weight="700" fill="${T.ink1}">Texzi v0.7.0 · ${ALL_ICONS.length} 枚</text>
+    <text x="944" y="438" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="19" font-weight="700" fill="${T.ink1}">Texzi v0.7.2 · ${ALL_ICONS.length} 枚</text>
     <text x="944" y="464" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" font-weight="600" fill="${T.accent}">180 pairs min ≥ 3.11:1</text>
   </g>
 </svg>\n`;

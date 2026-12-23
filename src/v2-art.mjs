@@ -1,5 +1,5 @@
-// Origami Icon v2 Parametric Engine — 27 Fluid Edition Pilots
-// (20 Design-Pack Pilots + #101 settings-logs + 6 v0.7.0 Parity Pilots: folder-open, sidebar-toggle, settings-general, settings-files, layout-switch, update-download)
+// Origami Icon v2 Parametric Engine — 29 Fluid Edition Pilots
+// (20 Design-Pack Pilots + #101 settings-logs + 6 v0.7.0 Parity Pilots + 2 v0.7.2 #257 Isosceles 90deg Chevrons: chevron-down, chevron-right)
 // h is a reversible hover track coordinate (0..1), a is committed business state (0..1).
 // Zero <mask>, zero <filter>, optical stroke tiering (1.58u compact / 1.16u workbench / 0.88u display),
 // painter's order occlusion (back -> inner sheet -> opaque front flap) for browser + native NSH parity.
@@ -8,6 +8,8 @@ export const icons = [
  ['workspace-folder','工作区','先开夹口，再见纸页','底边和页签固定。前片让开，亮纸从夹层露出。展开后，纸张进一步升起。',320,250,'展开','合拢'],
  ['folder','普通文件夹','空夹口外翻','底部固定，整个夹口向右下翻。没有内页和折角，是否展开仍由目录树决定。',260,200,'展开','合拢'],
  ['folder-open','打开文件夹','同源空夹口展开','与普通文件夹共用后片页签、底边基线与琉璃层级；静止即为展开空夹口，无内页无折角。',240,190],
+ ['chevron-down','下拉展开 / 收起','等腰直角折角居中翻转','精确 90° 等腰折线，视觉重心锁定 (12,12)，悬停利落下探，确认后绕中心翻转 180°。',190,150,'收起','展开'],
+ ['chevron-right','折叠 / 展开箭头','等腰直角 90° 精确旋展','精确 90° 等腰折线，视觉重心锁定 (12,12)，悬停利落右推，确认展开后顺转 90° 与展开态零偏移重合。',190,150,'展开','折叠'],
  ['explorer','资源管理器','斜抽后页','前页稳住，后页一边上移一边略微转出。离开沿同一路径归叠。',255,188],
  ['layout-bookshelf','书架','斜册扶正','书脚落在原处，斜册扶正后，书脊上的短签才随之抬高。',270,205],
  ['layout-switch','现代 ↔ 书架','顶栏与书架互换','窗口外框固定。悬停预示布局切面，确认后在顶部标签条与左侧书架栏间切换。',250,190,'书架','现代'],
@@ -130,6 +132,7 @@ export function render(id, c, { uid = 'oi', size = 24, progress = 0, value = 0, 
   : id === 'folder' ? 0.76
   : id === 'sidebar-toggle' ? 0.34
   : id === 'layout-switch' ? 0.42
+  : (id === 'chevron-down' || id === 'chevron-right') ? 0.35
   : 0.54;
  const p = item.on ? a + (1 - a) * h * gain : h;
  const f = late(p);
@@ -201,6 +204,31 @@ export function render(id, c, { uid = 'oi', size = 24, progress = 0, value = 0, 
   }
   if (corner && !tiny) path('M' + L + ' ' + (y + q) + 'H' + (L + q - 0.9) + 'Q' + (L + q) + ' ' + (y + q) + ' ' + (L + q) + ' ' + (y + q - 0.9) + 'V' + y + 'Z', warm, E, compact ? 1.08 : 0.82);
   path(d, N);
+  break;
+ }
+ case 'chevron-down': {
+  // #22/#257 Exact 90deg isosceles chevron locked strictly at optical center (12.0, 12.0)
+  // Rest (a=0): pointing down (6.5,9.25)-(12,14.75)-(17.5,9.25); Active (a=1): rotated 180deg up.
+  const ang = 180 * a;
+  const nudge = (1 - a) * h * 1.9 - a * h * 1.9;
+  const swc = compact ? (glass ? 1.85 : 1.95) : lux ? 1.35 : glass ? 1.65 : 1.85;
+  group('translate(0 ' + nudge + ') rotate(' + ang + ' 12 12)', () => {
+   if (glass && !compact) path('M6.5 9.25L12 14.75L17.5 9.25Z', face, N);
+   stroke('M6.5 9.25L12 14.75L17.5 9.25', a > 0.5 ? S : E, swc);
+  });
+  break;
+ }
+ case 'chevron-right': {
+  // #23/#257 Exact 90deg isosceles chevron locked strictly at optical center (12.0, 12.0)
+  // Rest (a=0): pointing right (9.25,6.5)-(14.75,12)-(9.25,17.5); Active (a=1): rotated +90deg -> pixel-identical to chevron-down!
+  const ang = 90 * a;
+  const dx = (1 - a) * h * 1.9;
+  const dy = a * h * 1.9;
+  const swc = compact ? (glass ? 1.85 : 1.95) : lux ? 1.35 : glass ? 1.65 : 1.85;
+  group('translate(' + dx + ' ' + dy + ') rotate(' + ang + ' 12 12)', () => {
+   if (glass && !compact) path('M9.25 6.5L14.75 12L9.25 17.5Z', face, N);
+   stroke('M9.25 6.5L14.75 12L9.25 17.5', a > 0.5 ? S : E, swc);
+  });
   break;
  }
  case 'explorer':

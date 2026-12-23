@@ -7,6 +7,7 @@ import { SETTINGS_STATUS_ICONS } from './settings-status.mjs';
 import { V061_062_ICONS } from './v061-062.mjs';
 import { V063_064_ICONS } from './v063-064.mjs';
 import { V070_COMMANDS_ICONS } from './v070-commands.mjs';
+import { V072_FEATURES_ICONS } from './v072-features.mjs';
 
 export const ALL_ICONS = [
   ...SHELL_ICONS,
@@ -18,6 +19,7 @@ export const ALL_ICONS = [
   ...V061_062_ICONS,
   ...V063_064_ICONS,
   ...V070_COMMANDS_ICONS,
+  ...V072_FEATURES_ICONS,
 ].map((icon, idx) => ({
   index: idx + 1,
   file: `${String(idx + 1).padStart(2, '0')}-${icon.id}.svg`,

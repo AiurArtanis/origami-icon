@@ -89,6 +89,46 @@
       "sample": "dist/v2/tracks/folder-open-glass.frames"
     },
     {
+      "id": "chevron-down",
+      "name": "下拉展开 / 收起",
+      "title": "等腰直角折角居中翻转",
+      "detail": "精确 90° 等腰折线，视觉重心锁定 (12,12)，悬停利落下探，确认后绕中心翻转 180°。",
+      "enter": 190,
+      "exit": 150,
+      "on": "收起",
+      "off": "展开",
+      "type": "hold",
+      "control": "dist/v2/reversible/chevron-down.json",
+      "tracks": 4,
+      "frameCounts": [
+        22,
+        22,
+        13,
+        10
+      ],
+      "sample": "dist/v2/tracks/chevron-down-glass.frames"
+    },
+    {
+      "id": "chevron-right",
+      "name": "折叠 / 展开箭头",
+      "title": "等腰直角 90° 精确旋展",
+      "detail": "精确 90° 等腰折线，视觉重心锁定 (12,12)，悬停利落右推，确认展开后顺转 90° 与展开态零偏移重合。",
+      "enter": 190,
+      "exit": 150,
+      "on": "展开",
+      "off": "折叠",
+      "type": "hold",
+      "control": "dist/v2/reversible/chevron-right.json",
+      "tracks": 4,
+      "frameCounts": [
+        22,
+        22,
+        13,
+        10
+      ],
+      "sample": "dist/v2/tracks/chevron-right-glass.frames"
+    },
+    {
       "id": "explorer",
       "name": "资源管理器",
       "title": "斜抽后页",
