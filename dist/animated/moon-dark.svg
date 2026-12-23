@@ -640,16 +640,18 @@
 .tx-trigger.is-playing .tx-close-spin, .tx-standalone:hover .tx-close-spin { animation: tx-rot-90 calc(520ms * var(--ic-speed)) cubic-bezier(0.34, 1.18, 0.64, 1) forwards; }
 @keyframes tx-rot-90 { 0% { transform: rotate(0deg); } 100% { transform: rotate(90deg); } }
 
-/* Chevrons with Unified Spring State Flip Transitions (180deg Expand/Collapse & 90deg Fold/Unfold) */
+/* Chevrons with Unified Spring State Flip Transitions (#257 Exact 90deg Isosceles Centered at 12,12) */
 .tx-chev-d-flip, .tx-chev-r-flip {
   transform-origin: 12px 12px;
   will-change: transform;
-  transition: transform calc(380ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1);
+  transition: transform calc(300ms * var(--ic-speed)) cubic-bezier(0.34, 1.24, 0.64, 1);
 }
 .tx-trigger.is-active .tx-chev-d-flip { transform: rotate(180deg); }
 .tx-trigger.is-active .tx-chev-r-flip { transform: rotate(90deg); }
-.tx-trigger.is-playing .tx-chev-d, .tx-standalone:hover .tx-chev-d { animation: tx-nudge-down-sm calc(480ms * var(--ic-speed)) linear forwards; }
-.tx-trigger.is-playing .tx-chev-r, .tx-standalone:hover .tx-chev-r { animation: tx-nudge-right-sm calc(480ms * var(--ic-speed)) linear forwards; }
+.tx-trigger.is-playing .tx-chev-d, .tx-standalone:hover .tx-chev-d { animation: tx-chev-bob-d calc(500ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-chev-r, .tx-standalone:hover .tx-chev-r { animation: tx-chev-bob-r calc(500ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes tx-chev-bob-d { 0%, 100% { transform: translateY(0); } 46% { transform: translateY(2.2px); } }
+@keyframes tx-chev-bob-r { 0%, 100% { transform: translateX(0); } 46% { transform: translateX(2.2px); } }
 @keyframes tx-nudge-right-sm {
   0%   { transform: translateX(0); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
   45%  { transform: translateX(2.0px); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
@@ -1687,6 +1689,32 @@
 @keyframes tx-xform-push {
   0%, 100% { transform: translateX(0); }
   48%      { transform: translateX(2.4px); }
+}
+
+/* ================= 10. TEXZI v0.7.2 FEATURE ICONS (#147-#149) ================= */
+
+/* #147 Compare Documents (#207) — Twin Docs Part Slightly + Opposing Compare Arrows Cross-Sweep */
+.tx-cmp-left, .tx-cmp-right, .tx-cmp-top, .tx-cmp-bot { will-change: transform; }
+.tx-trigger.is-playing .tx-cmp-left, .tx-standalone:hover .tx-cmp-left { animation: tx-cmp-l calc(600ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-cmp-right, .tx-standalone:hover .tx-cmp-right { animation: tx-cmp-r calc(600ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-cmp-top, .tx-standalone:hover .tx-cmp-top { animation: tx-cmp-t calc(600ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-cmp-bot, .tx-standalone:hover .tx-cmp-bot { animation: tx-cmp-b calc(600ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes tx-cmp-l { 0%, 100% { transform: translateX(0); } 48% { transform: translateX(-1.1px); } }
+@keyframes tx-cmp-r { 0%, 100% { transform: translateX(0); } 48% { transform: translateX(1.1px); } }
+@keyframes tx-cmp-t { 0%, 100% { transform: translateX(0); } 48% { transform: translateX(2.3px); } }
+@keyframes tx-cmp-b { 0%, 100% { transform: translateX(0); } 48% { transform: translateX(-2.3px); } }
+
+/* #148 Collect to Blitz (#206) — Back Snippet Gathers Inward + Accent Bolt Strikes & Pops */
+.tx-bcol-back, .tx-bcol-bolt { will-change: transform; }
+.tx-bcol-bolt { transform-origin: 16.4px 15.4px; }
+.tx-trigger.is-playing .tx-bcol-back, .tx-standalone:hover .tx-bcol-back { animation: tx-bcol-gather calc(620ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-bcol-bolt, .tx-standalone:hover .tx-bcol-bolt { animation: tx-bcol-zap calc(620ms * var(--ic-speed)) cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes tx-bcol-gather { 0%, 100% { transform: translate(0, 0); } 46% { transform: translate(-1.4px, 1.5px); } }
+@keyframes tx-bcol-zap {
+  0%   { transform: scale(1) translateY(0); }
+  40%  { transform: scale(1.22) translateY(-1.2px); }
+  70%  { transform: scale(0.95) translateY(0.4px); }
+  100% { transform: scale(1) translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

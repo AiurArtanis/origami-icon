@@ -97,16 +97,16 @@ export const NAVIGATION_ICONS = [
     category: 'navigation',
     zh: '下拉展开 / 收起',
     en: 'Chevron Down',
-    zone: '工作区菜单 / 树展开 / 对齐下拉',
-    prototypeRefs: ['FRAME: chevD (13x13/12x12/11x11/8x8 · 416x)', '06-2 展开替换 ▾', 'app_shell.rs::CHEVRON_DOWN_ICON'],
-    motion: '悬停折角轻柔下探，点击顺滑旋转 180° 切换展开 / 收起态',
+    zone: '大纲展开态 / 工作区菜单 / 树展开 / 对齐下拉 · #257（等腰 90° · 视觉重心锁定 12,12）',
+    prototypeRefs: ['FRAME: chevD (13x13/12x12/11x11/8x8 · 416x)', '06-2 展开替换 ▾', 'app_shell.rs::CHEVRON_DOWN_ICON', 'v0.7.2 #257 大纲折叠箭头等腰 90° 光学居中重绘（与 #23 chevron-right 零偏移成对）'],
+    motion: '悬停等腰 90° 折角利落向下轻探再回位，点击绕正中锚点 (12,12) 顺滑旋转 180° 切换展开 / 收起态',
     toggleable: true,
     toggleLabel: '点击切换展开 / 收起 ⇄',
-    stateLabels: ['已展开 ▾', '已收起 ▴'],
+    stateLabels: ['已展开 ⌄', '已收起 ⌃'],
     innerSvg: `
       <g class="tx-chev-d-flip">
-        <path class="tx-wash" d="M6.2 9.2 L12.0 15.2 L17.8 9.2 Z" opacity="0.7" />
-        <path class="tx-stroke tx-chev-d" d="M6.2 9.2 L12.0 15.2 L17.8 9.2" />
+        <path class="tx-wash tx-chev-d" d="M6.5 9.25 L12.0 14.75 L17.5 9.25 Z" opacity="0.65" />
+        <path class="tx-stroke tx-chev-d" d="M6.5 9.25 L12.0 14.75 L17.5 9.25" />
       </g>
     `,
   },
@@ -115,16 +115,16 @@ export const NAVIGATION_ICONS = [
     category: 'navigation',
     zh: '折叠 / 展开箭头',
     en: 'Chevron Right',
-    zone: '路径导航面包屑 / 子菜单 / 折叠树',
-    prototypeRefs: ['breadcrumbs.rs::CHEVRON_RIGHT', 'workspace_menu.rs', '03-6 切换工作区 ›', '06-1 展开替换 ▸'],
-    motion: '悬停折角向右轻推，点击顺滑旋转 90° 切换折叠 / 展开态',
+    zone: '大纲折叠态 / 路径导航面包屑 / 子菜单 / 折叠树 · #257（等腰 90° · 视觉重心锁定 12,12）',
+    prototypeRefs: ['breadcrumbs.rs::CHEVRON_RIGHT', 'workspace_menu.rs', '03-6 切换工作区 ›', 'v0.7.2 #257 大纲折叠箭头等腰 90° 光学居中重绘（+90° 旋转精确重合 #22 chevron-down）'],
+    motion: '悬停等腰 90° 折角利落向右轻推再回位，点击绕正中锚点 (12,12) 顺滑旋转 90° 与展开态精确重合',
     toggleable: true,
     toggleLabel: '点击切换折叠 / 展开 ⇄',
-    stateLabels: ['已折叠 ▸', '已展开 ▾'],
+    stateLabels: ['已折叠 ›', '已展开 ⌄'],
     innerSvg: `
       <g class="tx-chev-r-flip">
-        <path class="tx-wash" d="M9.2 6.2 L15.2 12.0 L9.2 17.8 Z" opacity="0.7" />
-        <path class="tx-stroke tx-chev-r" d="M9.2 6.2 L15.2 12.0 L9.2 17.8" />
+        <path class="tx-wash tx-chev-r" d="M9.25 6.5 L14.75 12.0 L9.25 17.5 Z" opacity="0.65" />
+        <path class="tx-stroke tx-chev-r" d="M9.25 6.5 L14.75 12.0 L9.25 17.5" />
       </g>
     `,
   },

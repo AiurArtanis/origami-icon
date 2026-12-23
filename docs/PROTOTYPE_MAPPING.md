@@ -1,12 +1,14 @@
-# Texzi-Review.free 全量原型图标映射表（146 枚 · 线稿版 & 灵动版长期并存）
+# Texzi-Review.free 全量原型图标映射表（149 枚 · 线稿版 & 灵动版长期并存）
 
-> 本表由 `scripts/build.mjs` 自动生成，逐一追踪 `Texzi-Review.free`（7 页、87 屏画板、47 组件）与 `texzi-app`（含 v0.6.0–v0.7.0）原生工作台的全部图标槽位，并同时维护**「线稿版」**与**「灵动版」**两套独立资产。
+> 本表由 `scripts/build.mjs` 自动生成，逐一追踪 `Texzi-Review.free`（7 页、87 屏画板、47 组件）与 `texzi-app`（含 v0.6.0–v0.7.2）原生工作台的全部图标槽位，并同时维护**「线稿版」**与**「灵动版」**两套独立资产。
 
 - **两套长期并存体系（互不覆盖）**：
-  - **线稿版（Line Edition · 全量 146 枚）**：保持 `#01–#101` 编号稳定并补齐 v0.7.0 统一命令面板专用线稿图标 `#102–#146`；默认线宽 `1.85`（支持 `1.5 / 1.85 / 2.2`），资产位于 `dist/static/duotone/`、`dist/static/outline/`、`dist/animated/`。
-  - **灵动版（Fluid Edition v2 · 27 枚试点 + 119 枚规划）**：独立维护的琉璃折面（`glass`）与可逆进度动效体系，采用后片→内页→遮挡前片的真实绘制次序（零 `<mask>` / 零滤镜，适配原生 NSH 实色路径）、光学尺寸分级线宽 `1.58u`（12–19 DIP 去渐变）/ `1.16u`（20–31 DIP）/ `0.88u`（≥32 DIP 展示），资产位于 `dist/static/glass/` 与 `dist/v2/{glass,display,flat,poses,reversible,tracks}/`。其余 119 枚在 `spec/migration.csv` 登记并显式回退至线稿版（绝不机械套渐变）。
+  - **线稿版（Line Edition · 全量 149 枚）**：保持 `#01–#146` 编号稳定，补齐 v0.7.2 三大新功能专用图标 `#147–#149` 并按 `#257` 重绘 `#22 chevron-down` / `#23 chevron-right`；默认线宽 `1.85`（支持 `1.5 / 1.85 / 2.2`），资产位于 `dist/static/duotone/`、`dist/static/outline/`、`dist/animated/`。
+  - **灵动版（Fluid Edition v2 · 29 枚试点 + 120 枚规划）**：独立维护的琉璃折面（`glass`）与可逆进度动效体系，采用后片→内页→遮挡前片的真实绘制次序（零 `<mask>` / 零滤镜，适配原生 NSH 实色路径）、光学尺寸分级线宽 `1.58u`（12–19 DIP 去渐变）/ `1.16u`（20–31 DIP）/ `0.88u`（≥32 DIP 展示），资产位于 `dist/static/glass/` 与 `dist/v2/{glass,display,flat,poses,reversible,tracks}/`。其余 120 枚在 `spec/migration.csv` 登记并显式回退至线稿版（绝不机械套渐变）。
 - **网格与几何**：`24×24` 网格 · `2..22` 活性区（所有中间帧与半线宽严守 `0..24`）· 外圆角 `~2.5` · 45° 折角 · 每枚 ≤ 4 语义部件
-- **关键语义区分约定（v0.6.1 – v0.7.0）**：
+- **关键语义区分约定（v0.6.1 – v0.7.2）**：
+  - **大纲折叠箭头等腰 90° 光学居中重绘（`#257`）**：`#22 chevron-down`（`M6.5 9.25 L12.0 14.75 L17.5 9.25`）与 `#23 chevron-right`（`M9.25 6.5 L14.75 12.0 L9.25 17.5`）在**线稿版与灵动版双版统一升级**，严格共享同一套等腰直角折线几何（精确 `90.0°` 夹角、臂长 `7.78u`、圆头圆角），包围盒与视觉重心严锁 `(12.0, 12.0)`，`#23` 顺转 `+90°` 与 `#22` 零偏移像素重合，确保在 12/14/16/20 DIP 下与 H1–H4 任意字号标题天然垂直居中。
+  - **v0.7.2 三大新功能专用命令图标（`#207` / `#206` / `#205`）**：查重现有 146 枚无语义重叠后，新增 `#147 compare-docs`（主动比较文稿 · 区别于 `#12 split-view` 与 `#139 sync-scroll`）、`#148 blitz-collect`（整理到闪写 · 区别于 `#04 blitz-bolt` 独立入口）、`#149 search-to-doc`（搜索结果打开为文档 · 区别于 `#129 search-folder`），维持统一命令面板 **94/94 (100%)** 零占位符契约。
   - **工作区入口 vs 普通文件夹（折叠/展开）（`#157` / `#192`）**：
     - `#18 workspace-folder`（工作区文件夹）：**线稿版**保留原版 45° 折纸微折角与探出书页；**灵动版**独占 45° 折角与亮纸内页，18 DIP 悬停前片下翻让出约 29–30% 图形宽度、显露亮纸（对齐 F119/F124/F129/F162/F163/F172 节拍）。
     - `#100 folder`（普通文件夹 · 折叠）与 `#24 folder-open`（打开文件夹 · 展开）：v0.7.0 起在**线稿版与灵动版双版同源成对**——共用完全一致的后片页签、底边基线、宽度（`cx=12.0`）与空夹口无内页/无折角特征，目录展开/收起零位移跳动、零风格切换！
@@ -15,11 +17,11 @@
   - **设置页全量 10 项导航光学居中对齐与「文件夹」分组（`#187` / `#198`）**：
     - 全部 10 项设置导航现已 **100% 升级为灵动版（Fluid v2）+ 线稿版双版齐备**（补齐 `#96 settings-general`、`#98 settings-files`、`#09 layout-switch`、`#92 update-download`，消除图 6 混用跳变），且全部完成 `cx=12.0, cy=12.0` 光学居中校准（重点修正 `#80 theme-palette` 对称居中色扇、`#97 settings-editor`、`#32 markdown-doc`、`#81 keyboard`、`#101 settings-logs`）。
     - **`#198` 设置页「文件夹」分组去重结论**：直接复用 `#100 folder`（普通文件夹，已双版齐备且 `cx=12.0` 光学居中，不重复造轮子；`#18 workspace-folder` 保持专用于单根工作区入口）。
-  - **统一命令面板 91 条可见命令全覆盖（`#197`）**：覆盖率 **91/91 (100%)**，共使用 **88** 枚独立图标（复用既有 43 枚 + 新增专用 45 枚 `#102–#146`），彻底消除大面积回退 `source-mode`（`>_`）占位问题，机器可读真源见 `spec/command-icon-map.json`。
+  - **统一命令面板 91 条可见命令全覆盖（`#197`）**：覆盖率 **94/94 (100%)**，共使用 **91** 枚独立图标（复用既有 43 枚 + 新增专用 48 枚 `#102–#149`），彻底消除大面积回退 `source-mode`（`>_`）占位问题，机器可读真源见 `spec/command-icon-map.json`。
   - **Spotlight / 统一命令面板 vs 独立搜索（`#92/#118`）**：统一命令面板与 Spotlight 为同一面板，入口与面板头统一使用 `#28 command`；`#95 command-spotlight` 保留作备选；独立搜索保持专用于 `#67 search`。
   - **界面语言 vs 文档语法语言（`#124`）**：界面语言使用 `#99 ui-language`；文档语法高亮保持 `#85 language-code`。
 
-## 一、全量 146 枚图标目录（`#01–#146`）
+## 一、全量 149 枚图标目录（`#01–#149`）
 
 | # | Icon ID | 中文名 | 分类 | 双版本覆盖状态 | 位置 / 语义 | 原型出处（Texzi-Review.free / 实码） |
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -44,8 +46,8 @@
 | 19 | `refresh` | 刷新 / 同步 | 导航与工作区 | 线稿版（灵动版回退 `outline`） | 工作区与文件树 · F5 | 03-1 · 资源管理器 · 03-6 · 切换工作区 |
 | 20 | `plus` | 新建文档 / 标签 | 导航与工作区 | 线稿版（灵动版回退 `outline`） | 标签栏 / 书架新建 · Ctrl+N | FRAME: plus (18x18 · 67x) · app_shell.rs::ADD_ICON |
 | 21 | `close` | 关闭 / 清除 | 导航与工作区 | 线稿版（灵动版回退 `outline`） | 标签关闭 / 搜索清除 / 抽屉关闭 | FRAME: close (17x17/13x13) · FRAME: 关闭当前标签 (24x24 · 56x) · 查找替换 × · app_shell.rs::CLOSE_ICON |
-| 22 | `chevron-down` | 下拉展开 / 收起 | 导航与工作区 | 线稿版（灵动版回退 `outline`） | 工作区菜单 / 树展开 / 对齐下拉 | FRAME: chevD (13x13/12x12/11x11/8x8 · 416x) · 06-2 展开替换 ▾ · app_shell.rs::CHEVRON_DOWN_ICON |
-| 23 | `chevron-right` | 折叠 / 展开箭头 | 导航与工作区 | 线稿版（灵动版回退 `outline`） | 路径导航面包屑 / 子菜单 / 折叠树 | breadcrumbs.rs::CHEVRON_RIGHT · workspace_menu.rs · 03-6 切换工作区 › · 06-1 展开替换 ▸ |
+| 22 | `chevron-down` | 下拉展开 / 收起 | 导航与工作区 | 线稿版 + **灵动版** (`glass`) | 大纲展开态 / 工作区菜单 / 树展开 / 对齐下拉 · #257（等腰 90° · 视觉重心锁定 12,12） | FRAME: chevD (13x13/12x12/11x11/8x8 · 416x) · 06-2 展开替换 ▾ · app_shell.rs::CHEVRON_DOWN_ICON · v0.7.2 #257 大纲折叠箭头等腰 90° 光学居中重绘（与 #23 chevron-right 零偏移成对） |
+| 23 | `chevron-right` | 折叠 / 展开箭头 | 导航与工作区 | 线稿版 + **灵动版** (`glass`) | 大纲折叠态 / 路径导航面包屑 / 子菜单 / 折叠树 · #257（等腰 90° · 视觉重心锁定 12,12） | breadcrumbs.rs::CHEVRON_RIGHT · workspace_menu.rs · 03-6 切换工作区 › · v0.7.2 #257 大纲折叠箭头等腰 90° 光学居中重绘（+90° 旋转精确重合 #22 chevron-down） |
 | 24 | `folder-open` | 打开文件夹 | 导航与工作区 | 线稿版 + **灵动版** (`glass`) | 目录树展开目录 / 工作区下拉 / 空状态 · #192（与 #100 folder 同源成对） | 03-6 · 打开文件夹… · 03-5 · 未打开文件夹 · 04-4 · 无文件夹 · v0.7.0 #192 资源管理器展开目录与 #100 folder 双版成对对齐 |
 | 25 | `folder-plus` | 新建文件夹 | 导航与工作区 | 线稿版（灵动版回退 `duotone`） | 书架文件夹行悬停新建 | 书架行 / 悬停新建 · 04-1 · 默认与文件夹悬停 |
 | 26 | `file-plus` | 新建文件 | 导航与工作区 | 线稿版（灵动版回退 `duotone`） | 资源管理器 / 书架悬停新建 | 书架行 / 悬停新建 · 04-1 · 默认与文件夹悬停 |
@@ -169,8 +171,11 @@
 | 144 | `book-guide` | 使用说明 | 设置、外观与状态 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.help.guide · #197 | v0.7.0 #197 命令面板专用图标 (texzi.help.guide · 16 DIP · 与 #87 info-help 关于区分) |
 | 145 | `paged-preview` | 只读分页查看 | 设置、外观与状态 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.view.openPagedPreview · #197 | v0.7.0 #197 命令面板专用图标 (texzi.view.openPagedPreview · 16 DIP) |
 | 146 | `text-transform` | 文本批量转换 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 · texzi.text.transform · #197 | v0.7.0 #197 命令面板专用图标 (texzi.text.transform · 16 DIP) |
+| 147 | `compare-docs` | 主动比较文稿 | 富文本与斜线块 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 / 标签菜单 / 文件多选 · texzi.compare.open · #207 | v0.7.2 #207 主动比较文稿（对比剪贴板 / 上次保存 / 另一标签 / 两文件 · 16 DIP · 清晰区别于 #12 split-view 普通分屏） |
+| 148 | `blitz-collect` | 整理到闪写 | 工作台与窗控 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 / 文件树多选 / 正文选区 / 搜索结果 · texzi.blitz.collect · #206 | v0.7.2 #206 整理到闪写（多源素材汇集至闪写 · 16 DIP · 清晰区别于 #04 blitz-bolt 独立闪电入口） |
+| 149 | `search-to-doc` | 搜索结果打开为文档 | 搜索与替换 | 线稿版（灵动版回退 `duotone`） | 侧栏搜索工具栏 / 统一命令面板 · texzi.find.openResultsAsDocument · #205 | v0.7.2 #205 将搜索结果固定为带来源的只读文档标签页（16 DIP · 清晰区别于 #129 search-folder 目录查找） |
 
-## 二、`#197` 统一命令面板全量 91 条可见命令 → 图标映射表（100% 覆盖）
+## 二、`#197` 统一命令面板全量 94 条可见命令 → 图标映射表（100% 覆盖）
 
 > 机器可读真源：`spec/command-icon-map.json`（追踪自 `crates/texzi-app/src/native_menu.rs` + `spotlight.rs` + `app_shell.rs::supported`）。
 
@@ -182,7 +187,7 @@
 | `#112 move-line-down` | `texzi.edit.moveLineDown` · `texzi.markdown.moveBlockDown` | 二者均为将当前编辑单元（纯文本行或 Markdown 块）向下移动一位的垂直重排动作，视觉语义完全一致。 |
 | `#125 match-select-all` | `texzi.multicursor.selectAllOccurrences` · `texzi.find.selectAllMatches` | 二者均将文档中全部相同匹配项一键转为多选区，操作目标与视觉反馈高度一致。 |
 
-### 全部 91 条可见命令逐一映射
+### 全部 94 条可见命令逐一映射
 
 | # | Command ID | 分组 | 命令名称 | 对应 Origami Icon | 状态 |
 | :-: | :--- | :--- | :--- | :--- | :--- |
@@ -277,3 +282,6 @@
 | 89 | `texzi.view.openPagedPreview` | 帮助与外观 | 只读分页查看 | `#145 paged-preview` (只读分页查看) | 新增专用 |
 | 90 | `texzi.text.transform` | 文本处理 | 文本处理：预览批量更改 | `#146 text-transform` (文本批量转换) | 新增专用 |
 | 91 | `texzi.markdown.openCurrentLink` | 富文本 | 打开当前链接 | `#143 external-link` (打开当前链接) | 新增专用 |
+| 92 | `texzi.compare.open` | 文档比对 | 主动比较文稿 | `#147 compare-docs` (主动比较文稿) | 新增专用 |
+| 93 | `texzi.blitz.collect` | 闪写 | 整理到闪写 | `#148 blitz-collect` (整理到闪写) | 新增专用 |
+| 94 | `texzi.find.openResultsAsDocument` | 查找 | 将搜索结果打开为文档 | `#149 search-to-doc` (搜索结果打开为文档) | 新增专用 |

@@ -1,18 +1,18 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg">
-  <img alt="Origami Icon — Texzi 双版本长期并存图标系统：线稿版（146 枚全量）× 灵动版（27 枚 v2 琉璃折面与可逆动效）" src="assets/readme/hero-light.svg" width="100%">
+  <img alt="Origami Icon — Texzi 双版本长期并存图标系统：线稿版（149 枚全量）× 灵动版（29 枚 v2 琉璃折面与可逆动效）" src="assets/readme/hero-light.svg" width="100%">
 </picture>
 
 **Origami Icon** 是为原生 Windows Markdown 与文本工作台 **[Texzi](https://github.com/AiurArtanis/texzi)** 打造的「**折纸琉璃（Origami Glass）**」全量图标系统。
 
-本仓库遵循**长期双版本并存规范（互不覆盖）**，同时维护两套正式图标体系，共享同一套 `#01–#146` 字符串 ID 与 6 大纯净业务分类：
+本仓库遵循**长期双版本并存规范（互不覆盖）**，同时维护两套正式图标体系，共享同一套 `#01–#149` 字符串 ID 与 6 大纯净业务分类：
 
 | 正式版本 | 定位与核心特征 | 覆盖范围 | 资产路径 |
 | :--- | :--- | :--- | :--- |
-| **线稿版（Line Edition）** | 保持 `#01–#101` 编号稳定并补齐 `v0.7.0` 统一命令面板全部 91 条可见命令专用图标 `#102–#146`（100% 覆盖、零占位回退）；支持 `1.5 / 1.85 / 2.2` 线宽调节，适合密集编辑区、命令面板、纯色工具栏与高对比度 | **全量 146 枚**（`duotone` + `outline` + `animated`，全部通过严格 XML 审计） | `dist/static/duotone/`<br>`dist/static/outline/`<br>`dist/animated/` |
-| **灵动版（Fluid Edition v2）** | 独立并存的 v2 琉璃折面（`glass`）与可逆进度动效体系：后片→内页→遮挡前片绘制次序（**零 `<mask>` / 零滤镜**，兼容原生 NSH 实色路径）、光学尺寸分级线宽（`1.58 / 1.16 / 0.88`）、`5×2` 派生角色色（180 组最小对比度 `3.113:1`）、`0 ms` 起动与快扫立即折返 | **27 枚灵动版试点**（含资源管理器开合目录 `folder`/`folder-open`、侧栏双态 `sidebar-toggle` 及**全部 10 项设置页导航**）；其余 119 枚在 `spec/migration.csv` 登记并显式回退至**线稿版**（绝不机械套渐变） | `dist/static/glass/`<br>`dist/v2/{glass,display,flat,poses}/`<br>`dist/v2/{reversible,tracks}/` |
+| **线稿版（Line Edition）** | 保持 `#01–#146` 编号稳定并补齐 `v0.7.2` 新功能专用图标 `#147–#149`（全部 94 条可见命令 100% 覆盖、零占位回退）及 `#257` 等腰 90° 大纲折叠箭头；支持 `1.5 / 1.85 / 2.2` 线宽调节，适合密集编辑区、命令面板、纯色工具栏与高对比度 | **全量 149 枚**（`duotone` + `outline` + `animated`，全部通过严格 XML 审计） | `dist/static/duotone/`<br>`dist/static/outline/`<br>`dist/animated/` |
+| **灵动版（Fluid Edition v2）** | 独立并存的 v2 琉璃折面（`glass`）与可逆进度动效体系：后片→内页→遮挡前片绘制次序（**零 `<mask>` / 零滤镜**，兼容原生 NSH 实色路径）、光学尺寸分级线宽（`1.58 / 1.16 / 0.88`）、`5×2` 派生角色色（180 组最小对比度 `3.113:1`）、`0 ms` 起动与快扫立即折返 | **29 枚灵动版试点**（含资源管理器开合目录、大纲等腰 90° 折叠箭头 `chevron-down`/`chevron-right`、侧栏双态及**全部 10 项设置页导航**）；其余 120 枚在 `spec/migration.csv` 登记并显式回退至**线稿版**（绝不机械套渐变） | `dist/static/glass/`<br>`dist/v2/{glass,display,flat,poses}/`<br>`dist/v2/{reversible,tracks}/` |
 
-[双版本设计规范](#双版本设计规范) · [灵动版图鉴（27 枚 v2 琉璃折面）](#灵动版fluid-edition-v2--27-枚琉璃折面试点) · [线稿版图鉴（全量 146 枚）](#线稿版line-edition--全量-146-枚) · [快速使用](#快速使用) · [本地构建与质检](#本地构建与质检) · [原型与命令映射表](docs/PROTOTYPE_MAPPING.md)
+[双版本设计规范](#双版本设计规范) · [灵动版图鉴（29 枚 v2 琉璃折面）](#灵动版fluid-edition-v2--29-枚琉璃折面试点) · [线稿版图鉴（全量 149 枚）](#线稿版line-edition--全量-149-枚) · [快速使用](#快速使用) · [本地构建与质检](#本地构建与质检) · [原型与命令映射表](docs/PROTOTYPE_MAPPING.md)
 
 ---
 
@@ -33,11 +33,11 @@
 
 ---
 
-## 灵动版（Fluid Edition v2 · 27 枚琉璃折面试点）
+## 灵动版（Fluid Edition v2 · 29 枚琉璃折面试点）
 
-### 全部 27 枚试点总览（浅色 & 深色）
+### 全部 29 枚试点总览（浅色 & 深色）
 
-<img alt="Origami Icon 灵动版（Fluid v2）全部 27 枚琉璃折面试点总览 — 浅色与深色" src="assets/readme/gallery-v2-glass-matrix.png" width="100%">
+<img alt="Origami Icon 灵动版（Fluid v2）全部 29 枚琉璃折面试点总览 — 浅色与深色" src="assets/readme/gallery-v2-glass-matrix.png" width="100%">
 
 ### 灵动版 · 五套官方配色对比（5×2 琉璃折面）
 
@@ -61,13 +61,13 @@
 
 ---
 
-## 线稿版（Line Edition · 全量 146 枚）
+## 线稿版（Line Edition · 全量 149 枚）
 
-### 线稿版 · 折纸双色（Duotone · 146 枚全量，右上角标「灵动」表示同步提供灵动版）
+### 线稿版 · 折纸双色（Duotone · 149 枚全量，右上角标「灵动」表示同步提供灵动版）
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/gallery-duotone-dark.png">
-  <img alt="Origami Icon 线稿版全量 146 枚图标总览 — 折纸双色（Duotone）" src="assets/readme/gallery-duotone-light.png" width="100%">
+  <img alt="Origami Icon 线稿版全量 149 枚图标总览 — 折纸双色（Duotone）" src="assets/readme/gallery-duotone-light.png" width="100%">
 </picture>
 
 ### 线稿版 · 五套官方配色对比（5×2 折纸双色）
@@ -78,10 +78,10 @@
 </picture>
 
 <details>
-<summary>展开查看线稿版纯线性（Outline）146 枚总览 &amp; 5×2 源色令牌表</summary>
+<summary>展开查看线稿版纯线性（Outline）149 枚总览 &amp; 5×2 源色令牌表</summary>
 
-#### 线稿版 · 纯线性（Outline · 146 枚）
-<img alt="Origami Icon 线稿版全量 146 枚图标总览 — 纯线性（Outline）" src="assets/readme/gallery-outline-light.png" width="100%">
+#### 线稿版 · 纯线性（Outline · 149 枚）
+<img alt="Origami Icon 线稿版全量 149 枚图标总览 — 纯线性（Outline）" src="assets/readme/gallery-outline-light.png" width="100%">
 
 #### 线稿版 · 五套配色浅色 / 深色双版
 <img alt="Origami Icon 线稿版五套官方配色对比 — 浅色（Light）" src="assets/readme/palette-compare-line-light.png" width="100%">
@@ -97,18 +97,18 @@
 
 </details>
 
-### 分类覆盖（6 大纯净业务分类 · 146 枚）
+### 分类覆盖（6 大纯净业务分类 · 149 枚）
 
 | 分类 | 数量 | 覆盖范围与典型图标 | 原型与命令对应 |
 | :--- | :-: | :--- | :--- |
-| **工作台与窗控** | 22 | `explorer` · `toolbox` · `outline` · `blitz-bolt`（`#196` 静止纯净闪电） · `zen-focus` · `zen-exit` · `fullscreen` · `spotlight-writing` · `typewriter-mode` · `sidebar-toggle`（`#195` 双态） · `layout-switch/modern/bookshelf` · `split-view/vertical` · `group-focus/merge` · `window-new/minimize/maximize/close` · `context-menu` | 活动栏、三写作模式、布局与分屏切换、折纸窗控、命令面板窗口/编辑组命令 |
-| **导航与工作区** | 22 | `workspace-folder` · `folder`（`#100` 普通文件夹 & `#198` 设置「文件夹」） · `folder-open`（`#192` 双版成对） · `folder-close` · `folder-plus` · `file-open` · `file-plus` · `tab-close/reopen/next/prev` · `refresh` · `plus` · `close` · `chevron-down/right` · `trash` · `command` · `command-spotlight`（备选） · `history` · `breadcrumb-path` · `open-docs` | `#157/#192` 工作区与普通目录分离成对、标签栏命令、面包屑、`#75` 回收站、`#76/#92/#118/#197` 统一命令面板 |
-| **富文本与斜线块** | 26 | `markdown-doc` · `rich-mode` · `source-mode` · `bold` · `italic` · `strikethrough` · `inline-code` · `link` · `external-link` · `heading` · `list-ordered/unordered` · `task-checkbox` · `quote` · `code-block` · `exit-code-block` · `divider-hr` · `image` · `formula-math` · `drag-handle` · `yaml-frontmatter` · `word-wrap` · `space-cjk` · `sync-scroll` · `paste-markdown` · `copy-markdown` | P1 折纸文档、`#137` 双图标悬浮切换、格式工具栏、斜线插入菜单、v0.7.0 Markdown 命令 |
+| **工作台与窗控** | 23 | `explorer` · `toolbox` · `outline` · `blitz-bolt`（`#196` 静止纯净闪电） · `blitz-collect`（`#206` 整理到闪写） · `zen-focus/exit` · `fullscreen` · `spotlight-writing` · `typewriter-mode` · `sidebar-toggle`（`#195` 双态） · `layout-switch/modern/bookshelf` · `split-view/vertical` · `group-focus/merge` · `window-new/minimize/maximize/close` · `context-menu` | 活动栏、三写作模式、布局与分屏切换、折纸窗控、闪写整理与窗口/编辑组命令 |
+| **导航与工作区** | 22 | `workspace-folder` · `folder`（`#100` 普通文件夹 & `#198` 设置「文件夹」） · `folder-open`（`#192` 双版成对） · `folder-close` · `folder-plus` · `file-open` · `file-plus` · `tab-close/reopen/next/prev` · `refresh` · `plus` · `close` · `chevron-down/right`（`#257` 等腰 90° 居中重绘） · `trash` · `command` · `command-spotlight`（备选） · `history` · `breadcrumb-path` · `open-docs` | `#157/#192` 工作区与普通目录分离成对、`#257` 大纲折叠箭头、标签栏命令、面包屑、`#75` 回收站、`#197` 统一命令面板 |
+| **富文本与斜线块** | 27 | `markdown-doc` · `compare-docs`（`#207` 主动比较文稿） · `rich-mode` · `source-mode` · `bold` · `italic` · `strikethrough` · `inline-code` · `link` · `external-link` · `heading` · `list-ordered/unordered` · `task-checkbox` · `quote` · `code-block` · `exit-code-block` · `divider-hr` · `image` · `formula-math` · `drag-handle` · `yaml-frontmatter` · `word-wrap` · `space-cjk` · `sync-scroll` · `paste-markdown` · `copy-markdown` | P1 折纸文档、`#137` 双图标悬浮切换、`#207` 双稿对比、格式工具栏、斜线插入菜单、Markdown 命令 |
 | **表格与文字工具箱** | 32 | `table-grid` · `undo/redo` · `cut/copy/paste/paste-plain` · `select-all/select-line` · `indent-increase/decrease` · `move-line-up/down` · `duplicate-line-up/down` · `delete-line` · `insert-line-above/below` · `cursor-add-above/below/undo/clear` · `text-transform` · 表格行列增删与对齐 | `#74` 文字工具箱、表格上下文操作、行编辑 / 多光标 / 文本批量转换命令 |
-| **搜索与替换** | 15 | `search` · `search-folder` · `replace` · `match-case` · `whole-word` · `regex` · `selection-filter` · `match-add-next` · `match-select-all` · `arrow-up/down` · `goto-line` · `zoom-in/out/reset` | `#73/#92` 独立搜索、跨文件夹搜索、匹配多选、正文缩放与转到行 |
-| **设置、外观与状态** | 29 | `settings` · `settings-general/editor/files/logs` · `ui-language` · `sun-light/moon-dark/theme-mode-toggle` · `theme-palette`（`#187` 对称居中） · `keyboard` · `save/save-as/save-all` · `line-ending` · `lock-readonly` · `restore-draft` · `language-code` · `check-confirm` · `info-help` · `book-guide` · `paged-preview` · `warning-draft` · `error-octagon` · `bell-notice` · `update-download/restart` · `mobile-device` · `file-code` | `03-8` 设置全 10 项导航（100% 灵动版对齐）、`#124` 界面语言、5×2 主题、v0.6.0–v0.7.0 文件/帮助/分页预览 |
+| **搜索与替换** | 16 | `search` · `search-folder` · `search-to-doc`（`#205` 搜索结果打开为文档） · `replace` · `match-case` · `whole-word` · `regex` · `selection-filter` · `match-add-next` · `match-select-all` · `arrow-up/down` · `goto-line` · `zoom-in/out/reset` | `#73/#92` 独立搜索、跨文件夹搜索、`#205` 搜索结果转文档、匹配多选、正文缩放与转到行 |
+| **设置、外观与状态** | 29 | `settings` · `settings-general/editor/files/logs` · `ui-language` · `sun-light/moon-dark/theme-mode-toggle` · `theme-palette`（`#187` 对称居中） · `keyboard` · `save/save-as/save-all` · `line-ending` · `lock-readonly` · `restore-draft` · `language-code` · `check-confirm` · `info-help` · `book-guide` · `paged-preview` · `warning-draft` · `error-octagon` · `bell-notice` · `update-download/restart` · `mobile-device` · `file-code` | `03-8` 设置全 10 项导航（100% 灵动版对齐）、`#124` 界面语言、5×2 主题、v0.6.0–v0.7.2 文件/帮助/分页预览 |
 
-完整 146 枚逐一原型出处、双版本状态与 `#197` 91 条命令映射见 [docs/PROTOTYPE_MAPPING.md](docs/PROTOTYPE_MAPPING.md)、[spec/migration.csv](spec/migration.csv) 与 [spec/command-icon-map.json](spec/command-icon-map.json)。
+完整 149 枚逐一原型出处、双版本状态与 94 条可见命令映射见 [docs/PROTOTYPE_MAPPING.md](docs/PROTOTYPE_MAPPING.md)、[spec/migration.csv](spec/migration.csv) 与 [spec/command-icon-map.json](spec/command-icon-map.json)。
 
 ---
 
@@ -116,14 +116,14 @@
 
 | 版本 | 资产路径 | 数量 | 说明 |
 | :--- | :--- | :---: | :--- |
-| **线稿版** | `dist/static/duotone/<id>.svg` | 146 | 静态折纸双色 SVG（支持 `--ic-stroke` / `--ic-accent` / `--ic-wash` 覆写，严格 XML 合规） |
-| **线稿版** | `dist/static/outline/<id>.svg` | 146 | 静态纯线性 SVG（`currentColor` 继承前景，零衬层残留，严格 XML 合规） |
-| **线稿版** | `dist/animated/<id>.svg` | 146 | 独立悬停动效 SVG（`<![CDATA[...]]>` 严格 XML 合规） |
-| **灵动版** | `dist/static/glass/<id>.svg` | 27 | 27 枚灵动版试点默认 24 DIP 琉璃折面 SVG（零 `<mask>` / 零滤镜） |
-| **灵动版** | `dist/v2/{glass,display,flat,poses}/*` | 790 | 27 枚试点 × 5×2 主题工作台/48 DIP 展示母版、15/18/24 DIP NSH 实色回退与关键姿态 |
-| **灵动版** | `dist/v2/reversible/<id>.json` | 27 | 33 档可逆进度采样（`schema: "reversible-2"`），供可逆进度控制器查表 |
-| **灵动版** | `dist/v2/tracks/<id>-glass.frames` | 27 | 60 Hz 烘焙实色 `.frames` 联调样本 |
-| **双版本与命令真源** | `dist/manifest.json` · `spec/command-icon-map.json` | 2 | 声明 `editions.line`（146 枚）、`editions.fluid`（27 枚）及 91 条统一命令映射 |
+| **线稿版** | `dist/static/duotone/<id>.svg` | 149 | 静态折纸双色 SVG（支持 `--ic-stroke` / `--ic-accent` / `--ic-wash` 覆写，严格 XML 合规） |
+| **线稿版** | `dist/static/outline/<id>.svg` | 149 | 静态纯线性 SVG（`currentColor` 继承前景，零衬层残留，严格 XML 合规） |
+| **线稿版** | `dist/animated/<id>.svg` | 149 | 独立悬停动效 SVG（`<![CDATA[...]]>` 严格 XML 合规） |
+| **灵动版** | `dist/static/glass/<id>.svg` | 29 | 29 枚灵动版试点默认 24 DIP 琉璃折面 SVG（零 `<mask>` / 零滤镜） |
+| **灵动版** | `dist/v2/{glass,display,flat,poses}/*` | 850 | 29 枚试点 × 5×2 主题工作台/48 DIP 展示母版、15/18/24 DIP NSH 实色回退与关键姿态 |
+| **灵动版** | `dist/v2/reversible/<id>.json` | 29 | 33 档可逆进度采样（`schema: "reversible-2"`），供可逆进度控制器查表 |
+| **灵动版** | `dist/v2/tracks/<id>-glass.frames` | 29 | 60 Hz 烘焙实色 `.frames` 联调样本 |
+| **双版本与命令真源** | `dist/manifest.json` · `spec/command-icon-map.json` | 2 | 声明 `editions.line`（149 枚）、`editions.fluid`（29 枚）及 94 条统一命令映射 |
 
 ---
 

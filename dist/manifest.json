@@ -9,13 +9,13 @@
       "id": "line",
       "zh": "线稿版",
       "en": "Line Edition",
-      "description": "完整保留原版 #01–#101 折纸双色与纯线性资产，并新增 v0.7.0 统一命令面板专用图标 #102–#146（91 条可见命令 100% 覆盖）。",
+      "description": "保持 #01–#146 编号稳定并补齐 v0.7.2 三大新功能专用线稿图标 #147–#149（94 条可见命令 100% 覆盖），同步重绘 #22/#23 大纲等腰 90° 居中折叠箭头。",
       "styles": [
         "duotone",
         "outline"
       ],
       "defaultStrokeWidth": 1.85,
-      "totalIcons": 146,
+      "totalIcons": 149,
       "paths": {
         "animated": "dist/animated/<id>.svg",
         "staticDuotone": "dist/static/duotone/<id>.svg",
@@ -26,7 +26,7 @@
       "id": "fluid",
       "zh": "灵动版",
       "en": "Fluid Edition (v2)",
-      "description": "独立并存的 v2 琉璃折面与可逆进度动效体系（27 枚试点，零 <mask>/零滤镜、光学线宽 1.58/1.16/0.88、5×2 派生角色色，覆盖全部 10 项设置导航与资源管理器开合目录），未迁移项显式回退线稿版。",
+      "description": "独立并存的 v2 琉璃折面与可逆进度动效体系（29 枚试点，零 <mask>/零滤镜、光学线宽 1.58/1.16/0.88、5×2 派生角色色，覆盖全部 10 项设置导航与资源管理器开合目录），未迁移项显式回退线稿版。",
       "styles": [
         "glass"
       ],
@@ -35,7 +35,7 @@
         "workbench": 1.16,
         "display": 0.88
       },
-      "pilotIcons": 27,
+      "pilotIcons": 29,
       "fallbackEdition": "line",
       "paths": {
         "staticGlass": "dist/static/glass/<id>.svg",
@@ -49,10 +49,10 @@
   },
   "commandPalette": {
     "specFile": "spec/command-icon-map.json",
-    "totalVisibleCommands": 91,
-    "mappedCommands": 91,
+    "totalVisibleCommands": 94,
+    "mappedCommands": 94,
     "coveragePercent": 100,
-    "distinctIconsUsed": 88,
+    "distinctIconsUsed": 91,
     "sharedGroupCount": 3
   },
   "styles": [
@@ -67,14 +67,14 @@
     "legacy": 1.85
   },
   "defaultStrokeWidth": 1.85,
-  "totalIcons": 146,
-  "v2PilotCount": 27,
-  "fluidPilotCount": 27,
+  "totalIcons": 149,
+  "v2PilotCount": 29,
+  "fluidPilotCount": 29,
   "categories": [
     {
       "id": "shell",
       "zh": "工作台与窗控",
-      "en": "Workbench Shell (22)"
+      "en": "Workbench Shell (23)"
     },
     {
       "id": "navigation",
@@ -84,7 +84,7 @@
     {
       "id": "markdown",
       "zh": "富文本与斜线块",
-      "en": "Markdown & Blocks (26)"
+      "en": "Markdown & Blocks (27)"
     },
     {
       "id": "table-toolbox",
@@ -94,7 +94,7 @@
     {
       "id": "search",
       "zh": "搜索与替换",
-      "en": "Search & Replace (15)"
+      "en": "Search & Replace (16)"
     },
     {
       "id": "settings-status",
@@ -851,32 +851,38 @@
       "category": "navigation",
       "zh": "下拉展开 / 收起",
       "en": "Chevron Down",
-      "zone": "工作区菜单 / 树展开 / 对齐下拉",
+      "zone": "大纲展开态 / 工作区菜单 / 树展开 / 对齐下拉 · #257（等腰 90° · 视觉重心锁定 12,12）",
       "prototypeRefs": [
         "FRAME: chevD (13x13/12x12/11x11/8x8 · 416x)",
         "06-2 展开替换 ▾",
-        "app_shell.rs::CHEVRON_DOWN_ICON"
+        "app_shell.rs::CHEVRON_DOWN_ICON",
+        "v0.7.2 #257 大纲折叠箭头等腰 90° 光学居中重绘（与 #23 chevron-right 零偏移成对）"
       ],
-      "motion": "悬停折角轻柔下探，点击顺滑旋转 180° 切换展开 / 收起态",
+      "motion": "悬停等腰 90° 折角利落向下轻探再回位，点击绕正中锚点 (12,12) 顺滑旋转 180° 切换展开 / 收起态",
       "toggleable": true,
       "editions": [
-        "line"
+        "line",
+        "fluid"
       ],
-      "fluidPilot": false,
-      "v2Pilot": false,
-      "fallbackEdition": "line",
-      "migrationBatch": "2 · 主流程",
-      "recommendedStyle": "outline",
-      "fallbackStyle": "outline",
-      "motionType": "css-line",
+      "fluidPilot": true,
+      "v2Pilot": true,
+      "fallbackEdition": null,
+      "migrationBatch": "1 · v0.7.2 灵动",
+      "recommendedStyle": "glass",
+      "fallbackStyle": "glass",
+      "motionType": "hold",
       "availableStyles": [
+        "glass",
         "duotone",
         "outline"
       ],
       "files": {
         "animated": "dist/animated/chevron-down.svg",
         "staticDuotone": "dist/static/duotone/chevron-down.svg",
-        "staticOutline": "dist/static/outline/chevron-down.svg"
+        "staticOutline": "dist/static/outline/chevron-down.svg",
+        "staticGlass": "dist/static/glass/chevron-down.svg",
+        "reversible": "dist/v2/reversible/chevron-down.json",
+        "frames": "dist/v2/tracks/chevron-down-glass.frames"
       }
     },
     {
@@ -885,33 +891,38 @@
       "category": "navigation",
       "zh": "折叠 / 展开箭头",
       "en": "Chevron Right",
-      "zone": "路径导航面包屑 / 子菜单 / 折叠树",
+      "zone": "大纲折叠态 / 路径导航面包屑 / 子菜单 / 折叠树 · #257（等腰 90° · 视觉重心锁定 12,12）",
       "prototypeRefs": [
         "breadcrumbs.rs::CHEVRON_RIGHT",
         "workspace_menu.rs",
         "03-6 切换工作区 ›",
-        "06-1 展开替换 ▸"
+        "v0.7.2 #257 大纲折叠箭头等腰 90° 光学居中重绘（+90° 旋转精确重合 #22 chevron-down）"
       ],
-      "motion": "悬停折角向右轻推，点击顺滑旋转 90° 切换折叠 / 展开态",
+      "motion": "悬停等腰 90° 折角利落向右轻推再回位，点击绕正中锚点 (12,12) 顺滑旋转 90° 与展开态精确重合",
       "toggleable": true,
       "editions": [
-        "line"
+        "line",
+        "fluid"
       ],
-      "fluidPilot": false,
-      "v2Pilot": false,
-      "fallbackEdition": "line",
-      "migrationBatch": "2 · 主流程",
-      "recommendedStyle": "outline",
-      "fallbackStyle": "outline",
-      "motionType": "css-line",
+      "fluidPilot": true,
+      "v2Pilot": true,
+      "fallbackEdition": null,
+      "migrationBatch": "1 · v0.7.2 灵动",
+      "recommendedStyle": "glass",
+      "fallbackStyle": "glass",
+      "motionType": "hold",
       "availableStyles": [
+        "glass",
         "duotone",
         "outline"
       ],
       "files": {
         "animated": "dist/animated/chevron-right.svg",
         "staticDuotone": "dist/static/duotone/chevron-right.svg",
-        "staticOutline": "dist/static/outline/chevron-right.svg"
+        "staticOutline": "dist/static/outline/chevron-right.svg",
+        "staticGlass": "dist/static/glass/chevron-right.svg",
+        "reversible": "dist/v2/reversible/chevron-right.json",
+        "frames": "dist/v2/tracks/chevron-right-glass.frames"
       }
     },
     {
@@ -5030,6 +5041,102 @@
         "animated": "dist/animated/text-transform.svg",
         "staticDuotone": "dist/static/duotone/text-transform.svg",
         "staticOutline": "dist/static/outline/text-transform.svg"
+      }
+    },
+    {
+      "index": 147,
+      "id": "compare-docs",
+      "category": "markdown",
+      "zh": "主动比较文稿",
+      "en": "Compare Documents",
+      "zone": "统一命令面板 / 标签菜单 / 文件多选 · texzi.compare.open · #207",
+      "prototypeRefs": [
+        "v0.7.2 #207 主动比较文稿（对比剪贴板 / 上次保存 / 另一标签 / 两文件 · 16 DIP · 清晰区别于 #12 split-view 普通分屏）"
+      ],
+      "motion": "悬停左右双文稿轻盈外展留出比对视域，中央主色双向差异箭头上下反相错位滑移呼应对照",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.2 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/compare-docs.svg",
+        "staticDuotone": "dist/static/duotone/compare-docs.svg",
+        "staticOutline": "dist/static/outline/compare-docs.svg"
+      }
+    },
+    {
+      "index": 148,
+      "id": "blitz-collect",
+      "category": "shell",
+      "zh": "整理到闪写",
+      "en": "Collect to Blitz",
+      "zone": "统一命令面板 / 文件树多选 / 正文选区 / 搜索结果 · texzi.blitz.collect · #206",
+      "prototypeRefs": [
+        "v0.7.2 #206 整理到闪写（多源素材汇集至闪写 · 16 DIP · 清晰区别于 #04 blitz-bolt 独立闪电入口）"
+      ],
+      "motion": "悬停后层折纸素材卡向主卡汇入收拢，卡内摘录行依次绘出，右下主色闪电同步弹起闪亮",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.2 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/blitz-collect.svg",
+        "staticDuotone": "dist/static/duotone/blitz-collect.svg",
+        "staticOutline": "dist/static/outline/blitz-collect.svg"
+      }
+    },
+    {
+      "index": 149,
+      "id": "search-to-doc",
+      "category": "search",
+      "zh": "搜索结果打开为文档",
+      "en": "Search Results to Document",
+      "zone": "侧栏搜索工具栏 / 统一命令面板 · texzi.find.openResultsAsDocument · #205",
+      "prototypeRefs": [
+        "v0.7.2 #205 将搜索结果固定为带来源的只读文档标签页（16 DIP · 清晰区别于 #129 search-folder 目录查找）"
+      ],
+      "motion": "悬停右下主色放大镜明显放大并向页内命中行探查，文档折角微展且页内命中结果行依次绘出",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.7.2 命令",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/search-to-doc.svg",
+        "staticDuotone": "dist/static/duotone/search-to-doc.svg",
+        "staticOutline": "dist/static/outline/search-to-doc.svg"
       }
     }
   ]
