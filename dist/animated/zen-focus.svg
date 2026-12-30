@@ -1717,6 +1717,150 @@
   100% { transform: scale(1) translateY(0); }
 }
 
+/* ================= 11. TEXZI v0.8.0 TOOLBOX CORE ICONS (#150-#161) ================= */
+
+/* #150 / #151 Sort Ascending & Descending — Arrow Thrusts + Stair Bars Cascade-Extend */
+.tx-sort-up, .tx-sort-dn, .tx-sort-bar-1, .tx-sort-bar-2, .tx-sort-bar-3 { will-change: transform; }
+.tx-sort-bar-1 { transform-origin: 12.6px 6.8px; }
+.tx-sort-bar-2 { transform-origin: 12.6px 12.0px; }
+.tx-sort-bar-3 { transform-origin: 12.6px 17.2px; }
+.tx-trigger.is-playing .tx-sort-up, .tx-standalone:hover .tx-sort-up { animation: tx-sort-push-u calc(600ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-sort-dn, .tx-standalone:hover .tx-sort-dn { animation: tx-sort-push-d calc(600ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-sort-bar-1, .tx-standalone:hover .tx-sort-bar-1 { animation: tx-sort-bar-wave calc(600ms * var(--ic-speed)) cubic-bezier(0.22, 1, 0.36, 1) 0ms forwards; }
+.tx-trigger.is-playing .tx-sort-bar-2, .tx-standalone:hover .tx-sort-bar-2 { animation: tx-sort-bar-wave calc(600ms * var(--ic-speed)) cubic-bezier(0.22, 1, 0.36, 1) 70ms forwards; }
+.tx-trigger.is-playing .tx-sort-bar-3, .tx-standalone:hover .tx-sort-bar-3 { animation: tx-sort-bar-wave calc(600ms * var(--ic-speed)) cubic-bezier(0.22, 1, 0.36, 1) 140ms forwards; }
+@keyframes tx-sort-push-u { 0%, 100% { transform: translateY(0); } 46% { transform: translateY(-2.2px); } }
+@keyframes tx-sort-push-d { 0%, 100% { transform: translateY(0); } 46% { transform: translateY(2.2px); } }
+@keyframes tx-sort-bar-wave {
+  0%   { transform: scaleX(1); }
+  28%  { transform: scaleX(0.45); }
+  68%  { transform: scaleX(1.08); }
+  100% { transform: scaleX(1); }
+}
+
+/* #152 Dedupe Lines — X Spins Danger Red, Duplicate Row Collapses & Fades, Bottom Line Glides Up */
+.tx-dedupe-dup { transform-origin: 4.2px 12.0px; will-change: transform, opacity; }
+.tx-dedupe-x { transform-origin: 18.3px 11.9px; will-change: transform; }
+.tx-dedupe-rise { will-change: transform; }
+.tx-trigger.is-playing .tx-dedupe-dup, .tx-standalone:hover .tx-dedupe-dup { animation: tx-dedupe-vanish calc(680ms * var(--ic-speed)) ease-in-out forwards; }
+.tx-trigger.is-playing .tx-dedupe-x, .tx-standalone:hover .tx-dedupe-x { animation: tx-dedupe-xpop calc(680ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-dedupe-rise, .tx-standalone:hover .tx-dedupe-rise { animation: tx-dedupe-up calc(680ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes tx-dedupe-vanish {
+  0%   { transform: translateX(0) scaleX(1); opacity: 1; }
+  45%  { transform: translateX(2.0px) scaleX(0.32); opacity: 0.12; }
+  68%  { transform: translateX(2.0px) scaleX(0.32); opacity: 0.12; }
+  100% { transform: translateX(0) scaleX(1); opacity: 1; }
+}
+@keyframes tx-dedupe-xpop {
+  0%   { transform: rotate(0deg) scale(1); }
+  45%  { transform: rotate(90deg) scale(1.18); }
+  100% { transform: rotate(90deg) scale(1); }
+}
+@keyframes tx-dedupe-up {
+  0%, 14% { transform: translateY(0); }
+  54%     { transform: translateY(-3.0px); }
+  74%     { transform: translateY(-3.0px); }
+  100%    { transform: translateY(0); }
+}
+
+/* #153 Join Lines — Top & Bottom Lines + Pinch Chevrons Converge Into Single Unified Center Line */
+.tx-jline-top, .tx-jline-bot, .tx-jline-mid { will-change: transform; }
+.tx-jline-mid { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-jline-top, .tx-standalone:hover .tx-jline-top { animation: tx-jline-in-t calc(620ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-jline-bot, .tx-standalone:hover .tx-jline-bot { animation: tx-jline-in-b calc(620ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-jline-mid, .tx-standalone:hover .tx-jline-mid { animation: tx-jline-merge calc(620ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes tx-jline-in-t { 0%, 100% { transform: translateY(0); } 48% { transform: translateY(2.8px); } }
+@keyframes tx-jline-in-b { 0%, 100% { transform: translateY(0); } 48% { transform: translateY(-2.8px); } }
+@keyframes tx-jline-merge { 0%, 100% { transform: scaleX(1); } 48% { transform: scaleX(1.06); } }
+
+/* #154 Trim Trailing Whitespace — Blade Slices Top-to-Bottom & Trailing Dots Sweep Away */
+.tx-trim-blade { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.tx-trim-dots-1 { transform-origin: 16.6px 12px; will-change: transform, opacity; }
+.tx-trim-dots-2 { transform-origin: 20.2px 9.5px; will-change: transform, opacity; }
+.tx-trigger.is-playing .tx-trim-blade, .tx-standalone:hover .tx-trim-blade { animation: tx-pmd-stroke calc(560ms * var(--ic-speed)) cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.tx-trigger.is-playing .tx-trim-dots-2, .tx-standalone:hover .tx-trim-dots-2 { animation: tx-trim-sweep calc(660ms * var(--ic-speed)) ease-in-out 0ms forwards; }
+.tx-trigger.is-playing .tx-trim-dots-1, .tx-standalone:hover .tx-trim-dots-1 { animation: tx-trim-sweep calc(660ms * var(--ic-speed)) ease-in-out 75ms forwards; }
+@keyframes tx-trim-sweep {
+  0%   { transform: translateX(0) scale(1); opacity: 1; }
+  46%  { transform: translateX(1.8px) scale(0.18); opacity: 0; }
+  70%  { transform: translateX(1.8px) scale(0.18); opacity: 0; }
+  100% { transform: translateX(0) scale(1); opacity: 1; }
+}
+
+/* #155 / #156 Case Upper & Case Lower — Glyph Leaps Up / Settles Down + Arrow Thrusts */
+.tx-cup-glyph { transform-origin: 8.8px 18.2px; will-change: transform; }
+.tx-clow-glyph { transform-origin: 8.8px 18.2px; will-change: transform; }
+.tx-cup-arr, .tx-clow-arr { will-change: transform; }
+.tx-trigger.is-playing .tx-cup-glyph, .tx-standalone:hover .tx-cup-glyph { animation: tx-cup-pop calc(600ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-cup-arr, .tx-standalone:hover .tx-cup-arr { animation: tx-sort-push-u calc(600ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-clow-glyph, .tx-standalone:hover .tx-clow-glyph { animation: tx-clow-drop calc(600ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-clow-arr, .tx-standalone:hover .tx-clow-arr { animation: tx-sort-push-d calc(600ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes tx-cup-pop { 0%, 100% { transform: translateY(0) scale(1); } 46% { transform: translateY(-1.6px) scale(1.08); } }
+@keyframes tx-clow-drop { 0%, 100% { transform: translateY(0) scale(1); } 46% { transform: translateY(1.2px) scale(0.90); } }
+
+/* #157 Match Add Previous — Exact Mirror of #124: Top Pill Sweeps Upward + Plus Spins -90deg */
+.tx-mprev-sweep { transform-origin: 3.6px 7.6px; will-change: transform, opacity; }
+.tx-mprev-plus { transform-origin: 18px 7.6px; will-change: transform; }
+.tx-trigger.is-playing .tx-mprev-sweep, .tx-standalone:hover .tx-mprev-sweep { animation: tx-mprev-sel calc(600ms * var(--ic-speed)) cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.tx-trigger.is-playing .tx-mprev-plus, .tx-standalone:hover .tx-mprev-plus { animation: tx-mprev-spin calc(600ms * var(--ic-speed)) cubic-bezier(0.34, 1.32, 0.64, 1) forwards; }
+@keyframes tx-mprev-sel {
+  0%   { transform: translateY(2.2px) scaleX(0.26); opacity: 0.35; }
+  62%  { transform: translateY(-0.4px) scaleX(1.05); opacity: 1; }
+  100% { transform: translateY(0) scaleX(1); opacity: 1; }
+}
+@keyframes tx-mprev-spin {
+  0%   { transform: rotate(0deg) scale(1); }
+  55%  { transform: rotate(-90deg) scale(1.16); }
+  100% { transform: rotate(-90deg) scale(1); }
+}
+
+/* #158 Cursor Remove — Extra Mini Cursor Retreats & Fades Out + Minus Pulses Danger Red */
+.tx-crem-extra { transform-origin: 16.4px 8.2px; will-change: transform, opacity; }
+.tx-crem-minus { transform-origin: 16.4px 16.4px; will-change: transform; }
+.tx-trigger.is-playing .tx-crem-extra, .tx-standalone:hover .tx-crem-extra { animation: tx-crem-fade calc(660ms * var(--ic-speed)) ease-in-out forwards; }
+.tx-trigger.is-playing .tx-crem-minus, .tx-standalone:hover .tx-crem-minus { animation: tx-crem-bar calc(660ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes tx-crem-fade {
+  0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+  46%  { transform: translate(2.0px, -1.6px) scale(0.68); opacity: 0.10; }
+  68%  { transform: translate(2.0px, -1.6px) scale(0.68); opacity: 0.10; }
+  100% { transform: translate(0, 0) scale(1); opacity: 1; }
+}
+@keyframes tx-crem-bar {
+  0%, 100% { transform: scaleX(1); }
+  46%      { transform: scaleX(1.20); }
+}
+
+/* #159 Affix Lines — Prefix & Suffix Columns Clamp Inward Onto Body Lines */
+.tx-affix-l, .tx-affix-r { will-change: transform; }
+.tx-trigger.is-playing .tx-affix-l, .tx-standalone:hover .tx-affix-l { animation: tx-affix-in-l calc(600ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-affix-r, .tx-standalone:hover .tx-affix-r { animation: tx-affix-in-r calc(600ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes tx-affix-in-l { 0%, 100% { transform: translateX(0); } 24% { transform: translateX(-1.0px); } 60% { transform: translateX(1.2px); } }
+@keyframes tx-affix-in-r { 0%, 100% { transform: translateX(0); } 24% { transform: translateX(1.0px); } 60% { transform: translateX(-1.2px); } }
+
+/* #160 Wrap Selection — Symmetric Brackets Clamp Inward Hugging Center Pill */
+.tx-wrap-l, .tx-wrap-r, .tx-wrap-core { will-change: transform; }
+.tx-wrap-core { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-wrap-l, .tx-standalone:hover .tx-wrap-l { animation: tx-wrap-in-l calc(600ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-wrap-r, .tx-standalone:hover .tx-wrap-r { animation: tx-wrap-in-r calc(600ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-wrap-core, .tx-standalone:hover .tx-wrap-core { animation: tx-wrap-hug calc(600ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes tx-wrap-in-l { 0%, 100% { transform: translateX(0); } 48% { transform: translateX(1.8px); } }
+@keyframes tx-wrap-in-r { 0%, 100% { transform: translateX(0); } 48% { transform: translateX(-1.8px); } }
+@keyframes tx-wrap-hug  { 0%, 100% { transform: scale(1); } 45% { transform: scale(0.90); } 76% { transform: scale(1.06); } }
+
+/* #161 Minify — Top/Bottom Chevrons Press Vertically & Braces Compress Inward */
+.tx-min-top, .tx-min-bot, .tx-min-l, .tx-min-r, .tx-min-mid { will-change: transform; }
+.tx-min-mid { transform-origin: 12px 12px; }
+.tx-trigger.is-playing .tx-min-top, .tx-standalone:hover .tx-min-top { animation: tx-min-press-t calc(620ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-min-bot, .tx-standalone:hover .tx-min-bot { animation: tx-min-press-b calc(620ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-min-l, .tx-standalone:hover .tx-min-l { animation: tx-min-sq-l calc(620ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-min-r, .tx-standalone:hover .tx-min-r { animation: tx-min-sq-r calc(620ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.tx-trigger.is-playing .tx-min-mid, .tx-standalone:hover .tx-min-mid { animation: tx-min-compact calc(620ms * var(--ic-speed)) cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes tx-min-press-t { 0%, 100% { transform: translateY(0); } 48% { transform: translateY(2.2px); } }
+@keyframes tx-min-press-b { 0%, 100% { transform: translateY(0); } 48% { transform: translateY(-2.2px); } }
+@keyframes tx-min-sq-l    { 0%, 100% { transform: translateX(0); } 48% { transform: translateX(1.6px); } }
+@keyframes tx-min-sq-r    { 0%, 100% { transform: translateX(0); } 48% { transform: translateX(-1.6px); } }
+@keyframes tx-min-compact { 0%, 100% { transform: scaleX(1) scaleY(1); } 48% { transform: scaleX(0.76) scaleY(0.86); } }
+
 @media (prefers-reduced-motion: reduce) {
   .tx-icon * { animation: none !important; transition-duration: 0.01ms !important; }
 }

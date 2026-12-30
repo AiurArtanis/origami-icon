@@ -1,12 +1,12 @@
 {
-  "schema": "texzi-command-icon-map-v0.7.2",
-  "source": "D:/WORK/GitHub/texzi (native_menu::commands + spotlight_commands + supported + v0.7.2 #207/#206/#205)",
-  "totalVisibleCommands": 94,
-  "mappedCommands": 94,
+  "schema": "texzi-command-icon-map-v0.8.0",
+  "source": "D:/WORK/GitHub/texzi (native_menu::commands + spotlight_commands + supported + v0.7.2 #207/#206/#205 + v0.8.0 #270 toolbox 12 core icons)",
+  "totalVisibleCommands": 111,
+  "mappedCommands": 111,
   "coveragePercent": 100,
-  "distinctIconsUsed": 91,
+  "distinctIconsUsed": 103,
   "reusedExistingIcons": 43,
-  "newDedicatedIcons": 48,
+  "newDedicatedIcons": 60,
   "sharedGroups": [
     {
       "iconId": "move-line-up",
@@ -25,6 +25,24 @@
       "iconIndex": 125,
       "commands": ["texzi.multicursor.selectAllOccurrences", "texzi.find.selectAllMatches"],
       "rationale": "二者均将文档中全部相同匹配项一键转为多选区，操作目标与视觉反馈高度一致。"
+    },
+    {
+      "iconId": "sort-ascending",
+      "iconIndex": 150,
+      "commands": ["texzi.text.sortAsc", "texzi.text.sortNatural", "texzi.text.sortItems"],
+      "rationale": "三者均为按升序递增规则重排行或分隔项的排序整理动作（v0.8.0 #270 精简复用约定）。"
+    },
+    {
+      "iconId": "join-lines",
+      "iconIndex": 153,
+      "commands": ["texzi.edit.joinLines", "texzi.text.collapseBlank", "texzi.text.joinWith"],
+      "rationale": "三者均为将多行或连续空行收拢合并为紧凑行/分隔连接的合并行动作（v0.8.0 #270 精简复用约定）。"
+    },
+    {
+      "iconId": "trim-trailing",
+      "iconIndex": 154,
+      "commands": ["texzi.text.trimEnd", "texzi.text.trimChars"],
+      "rationale": "二者均为裁除行尾多余空白或首尾指定字符的清洗动作（v0.8.0 #270 精简复用约定）。"
     }
   ],
   "commands": [
@@ -121,6 +139,23 @@
     { "commandId": "texzi.markdown.openCurrentLink", "group": "富文本", "name": "打开当前链接", "iconId": "external-link", "status": "new" },
     { "commandId": "texzi.compare.open", "group": "文档比对", "name": "主动比较文稿", "iconId": "compare-docs", "status": "new" },
     { "commandId": "texzi.blitz.collect", "group": "闪写", "name": "整理到闪写", "iconId": "blitz-collect", "status": "new" },
-    { "commandId": "texzi.find.openResultsAsDocument", "group": "查找", "name": "将搜索结果打开为文档", "iconId": "search-to-doc", "status": "new" }
+    { "commandId": "texzi.find.openResultsAsDocument", "group": "查找", "name": "将搜索结果打开为文档", "iconId": "search-to-doc", "status": "new" },
+    { "commandId": "texzi.text.sortAsc", "group": "文字工具箱", "name": "升序排序", "iconId": "sort-ascending", "status": "new-shared" },
+    { "commandId": "texzi.text.sortNatural", "group": "文字工具箱", "name": "自然数排序", "iconId": "sort-ascending", "status": "new-shared" },
+    { "commandId": "texzi.text.sortItems", "group": "文字工具箱", "name": "按分隔符排序去重", "iconId": "sort-ascending", "status": "new-shared" },
+    { "commandId": "texzi.text.sortDesc", "group": "文字工具箱", "name": "降序排序", "iconId": "sort-descending", "status": "new" },
+    { "commandId": "texzi.text.dedupe", "group": "文字工具箱", "name": "稳定去重", "iconId": "dedupe-lines", "status": "new" },
+    { "commandId": "texzi.edit.joinLines", "group": "文字工具箱", "name": "合并行", "iconId": "join-lines", "status": "new-shared" },
+    { "commandId": "texzi.text.collapseBlank", "group": "文字工具箱", "name": "合并连续空行", "iconId": "join-lines", "status": "new-shared" },
+    { "commandId": "texzi.text.joinWith", "group": "文字工具箱", "name": "用分隔符连接", "iconId": "join-lines", "status": "new-shared" },
+    { "commandId": "texzi.text.trimEnd", "group": "文字工具箱", "name": "去除行尾空白", "iconId": "trim-trailing", "status": "new-shared" },
+    { "commandId": "texzi.text.trimChars", "group": "文字工具箱", "name": "删除行首尾字符", "iconId": "trim-trailing", "status": "new-shared" },
+    { "commandId": "texzi.text.upper", "group": "文字工具箱", "name": "转为大写", "iconId": "case-upper", "status": "new" },
+    { "commandId": "texzi.text.lower", "group": "文字工具箱", "name": "转为小写", "iconId": "case-lower", "status": "new" },
+    { "commandId": "texzi.multicursor.addPrevious", "group": "多光标", "name": "选择上一个相同内容", "iconId": "match-add-prev", "status": "new" },
+    { "commandId": "texzi.multicursor.removeLast", "group": "多光标", "name": "移除最近添加的光标", "iconId": "cursor-remove", "status": "new" },
+    { "commandId": "texzi.text.affix", "group": "文字工具箱", "name": "添加或移除前后缀", "iconId": "affix-lines", "status": "new" },
+    { "commandId": "texzi.text.wrap", "group": "文字工具箱", "name": "用内容包裹", "iconId": "wrap-selection", "status": "new" },
+    { "commandId": "texzi.text.minifyJson", "group": "文字工具箱", "name": "压缩 JSON", "iconId": "minify", "status": "new" }
   ]
 }

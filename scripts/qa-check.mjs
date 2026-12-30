@@ -3,6 +3,7 @@
  * Automated QA Check & Headless Visual Contact Sheet Generator for Origami Icon v2 (101 icons, 21 v2 pilots)
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -79,13 +80,18 @@ const byId = Object.fromEntries(ALL_ICONS.map(ic => [ic.id, ic]));
 function snapHtml(html, name, outPng, width, height) {
   const htmlPath = path.join(QA_TMP, `${name}.html`);
   fs.writeFileSync(htmlPath, html, 'utf8');
-  execFileSync(browser, [
-    '--headless=new', '--disable-gpu', '--hide-scrollbars',
-    `--window-size=${width},${height}`, '--force-device-scale-factor=2',
-    `--user-data-dir=${path.join(QA_TMP, `prof-${name}`)}`,
-    `--screenshot=${outPng}`,
-    'file:///' + htmlPath.replace(/\\/g, '/'),
-  ], { stdio: 'pipe' });
+  const profDir = fs.mkdtempSync(path.join(os.tmpdir(), `origami-edge-${name}-`));
+  try {
+    execFileSync(browser, [
+      '--headless=new', '--disable-gpu', '--hide-scrollbars',
+      `--window-size=${width},${height}`, '--force-device-scale-factor=2',
+      `--user-data-dir=${profDir}`,
+      `--screenshot=${outPng}`,
+      'file:///' + htmlPath.replace(/\\/g, '/'),
+    ], { stdio: 'pipe' });
+  } finally {
+    fs.rmSync(profDir, { recursive: true, force: true });
+  }
   console.log('Rendered:', outPng);
 }
 
@@ -120,11 +126,11 @@ function renderSheet(mode, style, outPng) {
   </style></head><body data-style="${style}">
     <div class="wrap">
       <h1>Origami Icon · 线稿版全量 ${ALL_ICONS.length} 枚图标总览（${style === 'duotone' ? '折纸双色 Duotone' : '纯线性 Outline'} · ${mode}）</h1>
-      <p>编号稳定 #01–#101 + v0.7.0 统一命令面板 #102–#146 + v0.7.2 新功能 #147–#${ALL_ICONS.length} · 24×24 Keyline · Stroke 1.85 · Soft Ribbon (${mode}) · 角标「灵动」表示同步提供灵动版 (${V2_ICONS.length} 枚)</p>
+      <p>编号稳定 #01–#101 + v0.7.0 命令面板 #102–#146 + v0.7.2 新功能 #147–#149 + v0.8.0 工具箱 #150–#${ALL_ICONS.length} · 24×24 Keyline · Stroke 1.85 · Soft Ribbon (${mode}) · 角标「灵动」表示同步提供灵动版 (${V2_ICONS.length} 枚)</p>
       <div class="grid">${cells}</div>
     </div>
   </body></html>`;
-  snapHtml(html, `sheet-${mode}-${style}`, outPng, 1280, 1410);
+  snapHtml(html, `sheet-${mode}-${style}`, outPng, 1280, 1510);
 }
 
 renderSheet('light', 'duotone', path.join(ROOT, 'assets', 'readme', 'gallery-duotone-light.png'));

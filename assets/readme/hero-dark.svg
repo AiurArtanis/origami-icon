@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" role="img" aria-label="Origami Icon v2 — Texzi 149-icon Origami Glass keyline specimen (dark)">
-  <title>Origami Icon v2 · Texzi 折纸琉璃图标系统 (149 Icons · 29 v2 Pilots · dark)</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" role="img" aria-label="Origami Icon v2 — Texzi 161-icon Origami Glass keyline specimen (dark)">
+  <title>Origami Icon v2 · Texzi 折纸琉璃图标系统 (161 Icons · 29 v2 Pilots · dark)</title>
   <defs>
     <linearGradient id="bg-wash-dark" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#16192A" />
@@ -53,7 +53,7 @@
   <line x1="72" y1="330" x2="594" y2="330" stroke="#2E3754" stroke-width="1.5" />
 
   <g transform="translate(72, 356)">
-    <text x="0" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#F2F5FC">149</text>
+    <text x="0" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#F2F5FC">161</text>
     <text x="0" y="54" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="18" fill="#95A1BC">线稿版全量</text>
 
     <text x="148" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="32" font-weight="700" fill="#A29AFF">29</text>
@@ -174,7 +174,7 @@
 
     <rect x="924" y="376" width="284" height="102" rx="14" fill="#22293F" stroke="#333D5C" stroke-width="1.3" />
     <text x="944" y="406" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#95A1BC">CONTRAST &amp; COVERAGE</text>
-    <text x="944" y="438" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="19" font-weight="700" fill="#F2F5FC">Texzi v0.7.2 · 149 枚</text>
+    <text x="944" y="438" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="19" font-weight="700" fill="#F2F5FC">Texzi v0.8.0 · 161 枚</text>
     <text x="944" y="464" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" font-weight="600" fill="#A29AFF">180 pairs min ≥ 3.11:1</text>
   </g>
 </svg>

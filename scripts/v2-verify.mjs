@@ -31,6 +31,8 @@ const expectedAnchors = [
   [99, 'ui-language'], [100, 'folder'], [101, 'settings-logs'],
   [102, 'file-open'], [146, 'text-transform'],
   [147, 'compare-docs'], [148, 'blitz-collect'], [149, 'search-to-doc'],
+  [150, 'sort-ascending'], [151, 'sort-descending'], [157, 'match-add-prev'],
+  [158, 'cursor-remove'], [161, 'minify'],
 ];
 for (const [idx, id] of expectedAnchors) {
   assert.equal(manifest.icons[idx - 1].id, id, `Index #${idx} drifted from ${id}`);

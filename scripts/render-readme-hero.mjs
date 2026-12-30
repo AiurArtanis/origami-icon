@@ -6,6 +6,7 @@
  *   - GitHub constraints: zero <script>, zero <foreignObject>, zero remote fonts, scoped CSS, full-contrast frame 0
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -203,7 +204,7 @@ function buildHeroSvg(mode) {
 
     <rect x="924" y="376" width="284" height="102" rx="14" fill="${T.cardAlt}" stroke="${T.cardBorder}" stroke-width="1.3" />
     <text x="944" y="406" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" font-weight="700" fill="${T.muted}">CONTRAST &amp; COVERAGE</text>
-    <text x="944" y="438" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="19" font-weight="700" fill="${T.ink1}">Texzi v0.7.2 · ${ALL_ICONS.length} 枚</text>
+    <text x="944" y="438" font-family="'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif" font-size="19" font-weight="700" fill="${T.ink1}">Texzi v0.8.0 · ${ALL_ICONS.length} 枚</text>
     <text x="944" y="464" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" font-weight="600" fill="${T.accent}">180 pairs min ≥ 3.11:1</text>
   </g>
 </svg>\n`;
@@ -247,12 +248,17 @@ if (browser) {
   const h = path.join(PREVIEW_DIR, 'hero-github-check-v2.html');
   const p = path.join(PREVIEW_DIR, 'hero-github-check-v2.png');
   fs.writeFileSync(h, checkHtml, 'utf8');
-  execFileSync(browser, [
-    '--headless=new', '--disable-gpu', '--hide-scrollbars',
-    '--window-size=1320,900', '--force-device-scale-factor=2',
-    `--user-data-dir=${path.join(PREVIEW_DIR, 'edge-prof-v2')}`,
-    `--screenshot=${p}`,
-    'file:///' + h.replace(/\\/g, '/'),
-  ], { stdio: 'pipe' });
+  const profDir = fs.mkdtempSync(path.join(os.tmpdir(), 'origami-hero-edge-'));
+  try {
+    execFileSync(browser, [
+      '--headless=new', '--disable-gpu', '--hide-scrollbars',
+      '--window-size=1320,900', '--force-device-scale-factor=2',
+      `--user-data-dir=${profDir}`,
+      `--screenshot=${p}`,
+      'file:///' + h.replace(/\\/g, '/'),
+    ], { stdio: 'pipe' });
+  } finally {
+    fs.rmSync(profDir, { recursive: true, force: true });
+  }
   console.log('Rendered GitHub v2 hero check PNG:', p);
 }

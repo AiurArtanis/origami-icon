@@ -9,13 +9,13 @@
       "id": "line",
       "zh": "线稿版",
       "en": "Line Edition",
-      "description": "保持 #01–#146 编号稳定并补齐 v0.7.2 三大新功能专用线稿图标 #147–#149（94 条可见命令 100% 覆盖），同步重绘 #22/#23 大纲等腰 90° 居中折叠箭头。",
+      "description": "保持 #01–#149 编号稳定并补齐 v0.8.0 文字工具箱 12 枚核心图标 #150–#161（#270，共 111 条命令 100% 专用覆盖），含 #257 等腰 90° 大纲折叠箭头。",
       "styles": [
         "duotone",
         "outline"
       ],
       "defaultStrokeWidth": 1.85,
-      "totalIcons": 149,
+      "totalIcons": 161,
       "paths": {
         "animated": "dist/animated/<id>.svg",
         "staticDuotone": "dist/static/duotone/<id>.svg",
@@ -49,11 +49,11 @@
   },
   "commandPalette": {
     "specFile": "spec/command-icon-map.json",
-    "totalVisibleCommands": 94,
-    "mappedCommands": 94,
+    "totalVisibleCommands": 111,
+    "mappedCommands": 111,
     "coveragePercent": 100,
-    "distinctIconsUsed": 91,
-    "sharedGroupCount": 3
+    "distinctIconsUsed": 103,
+    "sharedGroupCount": 6
   },
   "styles": [
     "glass",
@@ -67,7 +67,7 @@
     "legacy": 1.85
   },
   "defaultStrokeWidth": 1.85,
-  "totalIcons": 149,
+  "totalIcons": 161,
   "v2PilotCount": 29,
   "fluidPilotCount": 29,
   "categories": [
@@ -89,12 +89,12 @@
     {
       "id": "table-toolbox",
       "zh": "表格与文字工具箱",
-      "en": "Tables & Toolbox (32)"
+      "en": "Tables & Toolbox (43)"
     },
     {
       "id": "search",
       "zh": "搜索与替换",
-      "en": "Search & Replace (16)"
+      "en": "Search & Replace (17)"
     },
     {
       "id": "settings-status",
@@ -5137,6 +5137,390 @@
         "animated": "dist/animated/search-to-doc.svg",
         "staticDuotone": "dist/static/duotone/search-to-doc.svg",
         "staticOutline": "dist/static/outline/search-to-doc.svg"
+      }
+    },
+    {
+      "index": 150,
+      "id": "sort-ascending",
+      "category": "table-toolbox",
+      "zh": "升序排序",
+      "en": "Sort Ascending",
+      "zone": "文字工具箱 · 整理与清洗 · texzi.text.sortAsc / sortNatural / sortItems · #270",
+      "prototypeRefs": [
+        "v0.8.0 #270 文字工具箱核心图标（升序排序 / 自然数排序 / 按分隔符排序去重 · 16 DIP · 与 #151 sort-descending 镜像成对）"
+      ],
+      "motion": "悬停左侧主色上箭头利落上推，右侧由短至长三阶梯行依次舒展呈现升序排列",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.8.0 工具箱",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/sort-ascending.svg",
+        "staticDuotone": "dist/static/duotone/sort-ascending.svg",
+        "staticOutline": "dist/static/outline/sort-ascending.svg"
+      }
+    },
+    {
+      "index": 151,
+      "id": "sort-descending",
+      "category": "table-toolbox",
+      "zh": "降序排序",
+      "en": "Sort Descending",
+      "zone": "文字工具箱 · 整理与清洗 · texzi.text.sortDesc · #270",
+      "prototypeRefs": [
+        "v0.8.0 #270 文字工具箱核心图标（降序排序 · 16 DIP · 与 #150 sort-ascending 严格镜像成对）"
+      ],
+      "motion": "悬停左侧主色下箭头利落下推，右侧由长至短三阶梯行依次舒展呈现降序排列",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.8.0 工具箱",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/sort-descending.svg",
+        "staticDuotone": "dist/static/duotone/sort-descending.svg",
+        "staticOutline": "dist/static/outline/sort-descending.svg"
+      }
+    },
+    {
+      "index": 152,
+      "id": "dedupe-lines",
+      "category": "table-toolbox",
+      "zh": "稳定去重",
+      "en": "Remove Duplicates",
+      "zone": "文字工具箱 · 整理与清洗 · texzi.text.dedupe · #270",
+      "prototypeRefs": [
+        "v0.8.0 #270 文字工具箱核心图标（稳定去重 · 16 DIP · 替代原 #55 copy 占位）"
+      ],
+      "motion": "悬停右侧去重叉号旋亮变红，中段重复行淡隐收拢，底部保留行同步上移合拢",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.8.0 工具箱",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/dedupe-lines.svg",
+        "staticDuotone": "dist/static/duotone/dedupe-lines.svg",
+        "staticOutline": "dist/static/outline/dedupe-lines.svg"
+      }
+    },
+    {
+      "index": 153,
+      "id": "join-lines",
+      "category": "table-toolbox",
+      "zh": "合并行",
+      "en": "Join Lines",
+      "zone": "文字工具箱 · 行与段落 / 整理与清洗 / 批量构造 · texzi.edit.joinLines / collapseBlank / joinWith · #270",
+      "prototypeRefs": [
+        "v0.8.0 #270 文字工具箱核心图标（合并行 / 合并连续空行 / 用分隔符连接 · 16 DIP · 区别于 #134 group-merge 窗格合并）"
+      ],
+      "motion": "悬停上下两行与右侧对向收拢折角同步向中央汇拢，中间主色合并行舒展成单行",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.8.0 工具箱",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/join-lines.svg",
+        "staticDuotone": "dist/static/duotone/join-lines.svg",
+        "staticOutline": "dist/static/outline/join-lines.svg"
+      }
+    },
+    {
+      "index": 154,
+      "id": "trim-trailing",
+      "category": "table-toolbox",
+      "zh": "删除行尾空白",
+      "en": "Trim Trailing Whitespace",
+      "zone": "文字工具箱 · 整理与清洗 · texzi.text.trimEnd / trimChars · #270",
+      "prototypeRefs": [
+        "v0.8.0 #270 文字工具箱核心图标（去除行尾空白 / 删除行首尾字符 · 16 DIP · 替代原 #138 space-cjk）"
+      ],
+      "motion": "悬停中央主色裁切线自上而下利落划过，右侧行尾空白噪点依次右扫擦除收尾",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.8.0 工具箱",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/trim-trailing.svg",
+        "staticDuotone": "dist/static/duotone/trim-trailing.svg",
+        "staticOutline": "dist/static/outline/trim-trailing.svg"
+      }
+    },
+    {
+      "index": 155,
+      "id": "case-upper",
+      "category": "table-toolbox",
+      "zh": "转为大写",
+      "en": "Convert to Uppercase",
+      "zone": "文字工具箱 · 字符转换 · texzi.text.upper · #270",
+      "prototypeRefs": [
+        "v0.8.0 #270 文字工具箱核心图标（转为大写 · 16 DIP · 与 #156 case-lower 成对，区分 #69 match-case）"
+      ],
+      "motion": "悬停大写 A 轻盈上跃放大，右侧主色上箭头同步抬升呼应转大写",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.8.0 工具箱",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/case-upper.svg",
+        "staticDuotone": "dist/static/duotone/case-upper.svg",
+        "staticOutline": "dist/static/outline/case-upper.svg"
+      }
+    },
+    {
+      "index": 156,
+      "id": "case-lower",
+      "category": "table-toolbox",
+      "zh": "转为小写",
+      "en": "Convert to Lowercase",
+      "zone": "文字工具箱 · 字符转换 · texzi.text.lower · #270",
+      "prototypeRefs": [
+        "v0.8.0 #270 文字工具箱核心图标（转为小写 · 16 DIP · 与 #155 case-upper 基准线齐平成对）"
+      ],
+      "motion": "悬停小写 a 轻柔下沉收紧，右侧主色下箭头同步下探呼应转小写",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.8.0 工具箱",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/case-lower.svg",
+        "staticDuotone": "dist/static/duotone/case-lower.svg",
+        "staticOutline": "dist/static/outline/case-lower.svg"
+      }
+    },
+    {
+      "index": 157,
+      "id": "match-add-prev",
+      "category": "search",
+      "zh": "选择上一个相同内容",
+      "en": "Add Previous Occurrence",
+      "zone": "文字工具箱 · 选区与多光标 · texzi.multicursor.addPrevious · #270",
+      "prototypeRefs": [
+        "v0.8.0 #270 文字工具箱核心图标（选择上一个相同内容 · 16 DIP · 与 #124 match-add-next 严格垂直镜像配对）"
+      ],
+      "motion": "悬停上方新增匹配词囊向上回溯并自左向右扫选弹出，右上主色加号同步逆时针旋转 90°",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.8.0 工具箱",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/match-add-prev.svg",
+        "staticDuotone": "dist/static/duotone/match-add-prev.svg",
+        "staticOutline": "dist/static/outline/match-add-prev.svg"
+      }
+    },
+    {
+      "index": 158,
+      "id": "cursor-remove",
+      "category": "table-toolbox",
+      "zh": "移除最近添加的光标",
+      "en": "Remove Last Cursor",
+      "zone": "文字工具箱 · 选区与多光标 · texzi.multicursor.removeLast · #270",
+      "prototypeRefs": [
+        "v0.8.0 #270 文字工具箱核心图标（移除最近添加的光标 · 16 DIP · 与 #126 cursor-undo / #127 cursor-clear 视觉同族三连）"
+      ],
+      "motion": "悬停右上最近新增的辅助光标轻退淡出，下方减号同步渐变为警示红微扩提示移除",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.8.0 工具箱",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/cursor-remove.svg",
+        "staticDuotone": "dist/static/duotone/cursor-remove.svg",
+        "staticOutline": "dist/static/outline/cursor-remove.svg"
+      }
+    },
+    {
+      "index": 159,
+      "id": "affix-lines",
+      "category": "table-toolbox",
+      "zh": "添加或移除前后缀",
+      "en": "Add or Remove Line Affixes",
+      "zone": "文字工具箱 · 批量构造 · texzi.text.affix · #270",
+      "prototypeRefs": [
+        "v0.8.0 #270 文字工具箱核心图标（添加或移除行前后缀 · 16 DIP · 替代原 #117 insert-line-below）"
+      ],
+      "motion": "悬停左右主色前缀与后缀列同步向中间三行正文夹入贴合再回位",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.8.0 工具箱",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/affix-lines.svg",
+        "staticDuotone": "dist/static/duotone/affix-lines.svg",
+        "staticOutline": "dist/static/outline/affix-lines.svg"
+      }
+    },
+    {
+      "index": 160,
+      "id": "wrap-selection",
+      "category": "table-toolbox",
+      "zh": "用内容包裹选区",
+      "en": "Wrap Selection",
+      "zone": "文字工具箱 · 批量构造 · texzi.text.wrap · #270",
+      "prototypeRefs": [
+        "v0.8.0 #270 文字工具箱核心图标（用指定内容包裹选区 · 16 DIP · 替代原 #38 inline-code）"
+      ],
+      "motion": "悬停左右主色折纸括弧向内夹紧包裹中央选区词块，选区同步弹性轻收再舒展",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.8.0 工具箱",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/wrap-selection.svg",
+        "staticDuotone": "dist/static/duotone/wrap-selection.svg",
+        "staticOutline": "dist/static/outline/wrap-selection.svg"
+      }
+    },
+    {
+      "index": 161,
+      "id": "minify",
+      "category": "table-toolbox",
+      "zh": "压缩 JSON / 结构化文本",
+      "en": "Minify Structured Text",
+      "zone": "文字工具箱 · 文本格式化 · texzi.text.minifyJson · #270",
+      "prototypeRefs": [
+        "v0.8.0 #270 文字工具箱核心图标（压缩 JSON / XML / TOML · 16 DIP · 消除与 #89 file-code 撞车）"
+      ],
+      "motion": "悬停上下主色压缩折角相向压紧，中央花括号与内容条同步向心收窄成紧凑单行",
+      "toggleable": false,
+      "editions": [
+        "line"
+      ],
+      "fluidPilot": false,
+      "v2Pilot": false,
+      "fallbackEdition": "line",
+      "migrationBatch": "3 · v0.8.0 工具箱",
+      "recommendedStyle": "duotone",
+      "fallbackStyle": "duotone",
+      "motionType": "css-line",
+      "availableStyles": [
+        "duotone",
+        "outline"
+      ],
+      "files": {
+        "animated": "dist/animated/minify.svg",
+        "staticDuotone": "dist/static/duotone/minify.svg",
+        "staticOutline": "dist/static/outline/minify.svg"
       }
     }
   ]
