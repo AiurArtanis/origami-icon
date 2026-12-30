@@ -282,7 +282,7 @@ const manifest = {
       id: 'line',
       zh: '线稿版',
       en: 'Line Edition',
-      description: `保持 #01–#146 编号稳定并补齐 v0.7.2 三大新功能专用线稿图标 #147–#${ALL_ICONS.length}（94 条可见命令 100% 覆盖），同步重绘 #22/#23 大纲等腰 90° 居中折叠箭头。`,
+      description: `保持 #01–#149 编号稳定并补齐 v0.8.0 文字工具箱 12 枚核心图标 #150–#${ALL_ICONS.length}（#270，共 ${commandMap.totalVisibleCommands} 条命令 100% 专用覆盖），含 #257 等腰 90° 大纲折叠箭头。`,
       styles: ['duotone', 'outline'],
       defaultStrokeWidth: 1.85,
       totalIcons: ALL_ICONS.length,
@@ -411,13 +411,14 @@ const sharedRows = commandMap.sharedGroups.map(g =>
 
 const mappingMd = `# Texzi-Review.free 全量原型图标映射表（${ALL_ICONS.length} 枚 · 线稿版 & 灵动版长期并存）
 
-> 本表由 \`scripts/build.mjs\` 自动生成，逐一追踪 \`Texzi-Review.free\`（7 页、87 屏画板、47 组件）与 \`texzi-app\`（含 v0.6.0–v0.7.2）原生工作台的全部图标槽位，并同时维护**「线稿版」**与**「灵动版」**两套独立资产。
+> 本表由 \`scripts/build.mjs\` 自动生成，逐一追踪 \`Texzi-Review.free\`（7 页、87 屏画板、47 组件）与 \`texzi-app\`（含 v0.6.0–v0.8.0）原生工作台的全部图标槽位，并同时维护**「线稿版」**与**「灵动版」**两套独立资产。
 
 - **两套长期并存体系（互不覆盖）**：
-  - **线稿版（Line Edition · 全量 ${ALL_ICONS.length} 枚）**：保持 \`#01–#146\` 编号稳定，补齐 v0.7.2 三大新功能专用图标 \`#147–#${ALL_ICONS.length}\` 并按 \`#257\` 重绘 \`#22 chevron-down\` / \`#23 chevron-right\`；默认线宽 \`1.85\`（支持 \`1.5 / 1.85 / 2.2\`），资产位于 \`dist/static/duotone/\`、\`dist/static/outline/\`、\`dist/animated/\`。
+  - **线稿版（Line Edition · 全量 ${ALL_ICONS.length} 枚）**：保持 \`#01–#149\` 编号稳定，补齐 v0.8.0 文字工具箱 12 枚核心图标 \`#150–#${ALL_ICONS.length}\`（\`#270\`）；默认线宽 \`1.85\`（支持 \`1.5 / 1.85 / 2.2\`），资产位于 \`dist/static/duotone/\`、\`dist/static/outline/\`、\`dist/animated/\`。
   - **灵动版（Fluid Edition v2 · ${V2_ICONS.length} 枚试点 + ${ALL_ICONS.length - V2_ICONS.length} 枚规划）**：独立维护的琉璃折面（\`glass\`）与可逆进度动效体系，采用后片→内页→遮挡前片的真实绘制次序（零 \`<mask>\` / 零滤镜，适配原生 NSH 实色路径）、光学尺寸分级线宽 \`1.58u\`（12–19 DIP 去渐变）/ \`1.16u\`（20–31 DIP）/ \`0.88u\`（≥32 DIP 展示），资产位于 \`dist/static/glass/\` 与 \`dist/v2/{glass,display,flat,poses,reversible,tracks}/\`。其余 ${ALL_ICONS.length - V2_ICONS.length} 枚在 \`spec/migration.csv\` 登记并显式回退至线稿版（绝不机械套渐变）。
 - **网格与几何**：\`24×24\` 网格 · \`2..22\` 活性区（所有中间帧与半线宽严守 \`0..24\`）· 外圆角 \`~2.5\` · 45° 折角 · 每枚 ≤ 4 语义部件
-- **关键语义区分约定（v0.6.1 – v0.7.2）**：
+- **关键语义区分约定（v0.6.1 – v0.8.0）**：
+  - **v0.8.0 文字工具箱 12 枚核心图标（\`#270\` · \`#150–#161\`）**：查重现有 149 枚零重复后顺延补齐：\`#150 sort-ascending\` / \`#151 sort-descending\`（成对升降序）、\`#152 dedupe-lines\`（稳定去重）、\`#153 join-lines\`（合并行，区别于 \`#134 group-merge\`）、\`#154 trim-trailing\`（删除行尾空白，区别于 \`#138 space-cjk\`）、\`#155 case-upper\` / \`#156 case-lower\`（大小写转换，区别于 \`#69 match-case\`）、\`#157 match-add-prev\`（与 \`#124 match-add-next\` 严格垂直镜像配对）、\`#158 cursor-remove\`（与 \`#126 cursor-undo\` / \`#127 cursor-clear\` 同族三连）、\`#159 affix-lines\`（行前后缀）、\`#160 wrap-selection\`（包裹选区，区别于 \`#38 inline-code\`）、\`#161 minify\`（压缩 JSON/结构化文本，区别于 \`#89 file-code\`）；H1–H6 标题统一复用 \`#40 heading\` + 色阶，不另增图标。
   - **大纲折叠箭头等腰 90° 光学居中重绘（\`#257\`）**：\`#22 chevron-down\`（\`M6.5 9.25 L12.0 14.75 L17.5 9.25\`）与 \`#23 chevron-right\`（\`M9.25 6.5 L14.75 12.0 L9.25 17.5\`）在**线稿版与灵动版双版统一升级**，严格共享同一套等腰直角折线几何（精确 \`90.0°\` 夹角、臂长 \`7.78u\`、圆头圆角），包围盒与视觉重心严锁 \`(12.0, 12.0)\`，\`#23\` 顺转 \`+90°\` 与 \`#22\` 零偏移像素重合，确保在 12/14/16/20 DIP 下与 H1–H4 任意字号标题天然垂直居中。
   - **v0.7.2 三大新功能专用命令图标（\`#207\` / \`#206\` / \`#205\`）**：查重现有 146 枚无语义重叠后，新增 \`#147 compare-docs\`（主动比较文稿 · 区别于 \`#12 split-view\` 与 \`#139 sync-scroll\`）、\`#148 blitz-collect\`（整理到闪写 · 区别于 \`#04 blitz-bolt\` 独立入口）、\`#149 search-to-doc\`（搜索结果打开为文档 · 区别于 \`#129 search-folder\`），维持统一命令面板 **${commandMap.mappedCommands}/${commandMap.totalVisibleCommands} (${commandMap.coveragePercent}%)** 零占位符契约。
   - **工作区入口 vs 普通文件夹（折叠/展开）（\`#157\` / \`#192\`）**：

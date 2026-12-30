@@ -148,3 +148,15 @@
 147,compare-docs,主动比较文稿,否,3 · v0.7.2 命令,duotone,统一命令面板 / 标签菜单 / 文件多选 (texzi.compare.open · #207),左右双文稿轻展且中央双向差异箭头反相错位滑移,左右文稿外框基线,悬停提示双稿差异比对，首版只读快照不改原文,与 #12 split-view 普通分屏或 #139 同步滚动混淆
 148,blitz-collect,整理到闪写,否,3 · v0.7.2 命令,duotone,统一命令面板 / 文件树 / 选区 / 搜索结果 (texzi.blitz.collect · #206),后层折纸素材卡汇入收拢且右下闪电弹亮,主卡外框与左下锚点,悬停提示多源素材整理汇入闪写草稿,与 #04 blitz-bolt 独立闪电入口混淆
 149,search-to-doc,搜索结果打开为文档,否,3 · v0.7.2 命令,duotone,侧栏搜索工具栏 / 统一命令面板 (texzi.find.openResultsAsDocument · #205),右下放大镜放大斜探且页内命中结果行依次绘出,折纸文档外框与折角,悬停提示将检索结果固定为带来源只读文档页,与 #129 search-folder 目录查找混淆
+150,sort-ascending,升序排序,否,3 · v0.8.0 工具箱,duotone,文字工具箱 · 整理与清洗 (texzi.text.sortAsc / sortNatural / sortItems · #270),左侧上箭头利落上推且右侧由短至长三阶梯依次舒展,左侧箭杆与三行起点,悬停直观呈现由小到大升序排列,与 #73 arrow-up 上一匹配撞车
+151,sort-descending,降序排序,否,3 · v0.8.0 工具箱,duotone,文字工具箱 · 整理与清洗 (texzi.text.sortDesc · #270),左侧下箭头利落下推且右侧由长至短三阶梯依次舒展,左侧箭杆与三行起点,悬停直观呈现由大到小降序排列,与 #74 arrow-down 下一匹配撞车
+152,dedupe-lines,稳定去重,否,3 · v0.8.0 工具箱,duotone,文字工具箱 · 整理与清洗 (texzi.text.dedupe · #270),右侧去重叉号变红旋转且中段重复行淡隐收拢、底行上移合拢,顶部保留行与左基线,悬停直观呈现剔除重复行并保持原有顺序,与 #55 copy 复制语义反直觉
+153,join-lines,合并行,否,3 · v0.8.0 工具箱,duotone,文字工具箱 · 行与段落 / 整理与清洗 / 批量构造 (joinLines / collapseBlank / joinWith · #270),上下行与右侧收拢折角向中心汇拢且主色合并行舒展,中央合并行基线,悬停直观呈现多行合拢为单行,与 #134 group-merge 窗格合并错位
+154,trim-trailing,删除行尾空白,否,3 · v0.8.0 工具箱,duotone,文字工具箱 · 整理与清洗 (texzi.text.trimEnd / trimChars · #270),主色裁切线自上而下划过且右侧行尾空白噪点依次右扫擦除,左侧正文行与裁切轴,悬停直观呈现裁去行尾多余空白,与 #138 space-cjk 语义偏差
+155,case-upper,转为大写,否,3 · v0.8.0 工具箱,duotone,文字工具箱 · 字符转换 (texzi.text.upper · #270),大写 A 轻跃放大且右侧主色上箭头同步抬升,字母底基线 y=18.2,悬停直观提示转为全大写,与 #69 match-case 区分大小写撞车
+156,case-lower,转为小写,否,3 · v0.8.0 工具箱,duotone,文字工具箱 · 字符转换 (texzi.text.lower · #270),小写 a 轻柔下沉收紧且右侧主色下箭头同步下探,字母底基线 y=18.2,悬停直观提示转为全小写,与 #69 match-case 区分大小写撞车
+157,match-add-prev,选择上一个相同内容,否,3 · v0.8.0 工具箱,duotone,文字工具箱 · 选区与多光标 (texzi.multicursor.addPrevious · #270),上方新增匹配词囊向上回溯扫选且右上加号逆时针旋转 90°,下方既有匹配词囊,与 #124 match-add-next 精准垂直镜像配对,与向下选择下一匹配混淆
+158,cursor-remove,移除最近添加的光标,否,3 · v0.8.0 工具箱,duotone,文字工具箱 · 选区与多光标 (texzi.multicursor.removeLast · #270),右上辅助光标轻退淡出且下方减号渐红微扩,左侧主 I 形光标,与 #126 cursor-undo / #127 cursor-clear 同族三连,与撤销选区或清空全部光标混淆
+159,affix-lines,添加或移除前后缀,否,3 · v0.8.0 工具箱,duotone,文字工具箱 · 批量构造 (texzi.text.affix · #270),左右主色前后缀列向中间三行正文夹入贴合,中央三行正文基线,悬停直观提示逐行批量添加或移除前后缀,与 #117 insert-line-below 隐喻错位
+160,wrap-selection,用内容包裹选区,否,3 · v0.8.0 工具箱,duotone,文字工具箱 · 批量构造 (texzi.text.wrap · #270),左右主色折纸括弧向内夹紧包裹中央选区词块,中央选区词块中心,悬停直观提示用指定符号包裹当前选区,与 #38 inline-code 语义撞车
+161,minify,压缩 JSON / 结构化文本,否,3 · v0.8.0 工具箱,duotone,文字工具箱 · 文本格式化 (texzi.text.minifyJson · #270),上下主色压缩折角压紧且中央花括号与内容条向心压缩,中央单行压缩轴,悬停直观提示压缩结构化文本为紧凑单行,与 #89 file-code 或格式化文档撞车

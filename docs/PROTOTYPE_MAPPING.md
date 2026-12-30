@@ -1,14 +1,15 @@
-# Texzi-Review.free 全量原型图标映射表（149 枚 · 线稿版 & 灵动版长期并存）
+# Texzi-Review.free 全量原型图标映射表（161 枚 · 线稿版 & 灵动版长期并存）
 
-> 本表由 `scripts/build.mjs` 自动生成，逐一追踪 `Texzi-Review.free`（7 页、87 屏画板、47 组件）与 `texzi-app`（含 v0.6.0–v0.7.2）原生工作台的全部图标槽位，并同时维护**「线稿版」**与**「灵动版」**两套独立资产。
+> 本表由 `scripts/build.mjs` 自动生成，逐一追踪 `Texzi-Review.free`（7 页、87 屏画板、47 组件）与 `texzi-app`（含 v0.6.0–v0.8.0）原生工作台的全部图标槽位，并同时维护**「线稿版」**与**「灵动版」**两套独立资产。
 
 - **两套长期并存体系（互不覆盖）**：
-  - **线稿版（Line Edition · 全量 149 枚）**：保持 `#01–#146` 编号稳定，补齐 v0.7.2 三大新功能专用图标 `#147–#149` 并按 `#257` 重绘 `#22 chevron-down` / `#23 chevron-right`；默认线宽 `1.85`（支持 `1.5 / 1.85 / 2.2`），资产位于 `dist/static/duotone/`、`dist/static/outline/`、`dist/animated/`。
-  - **灵动版（Fluid Edition v2 · 29 枚试点 + 120 枚规划）**：独立维护的琉璃折面（`glass`）与可逆进度动效体系，采用后片→内页→遮挡前片的真实绘制次序（零 `<mask>` / 零滤镜，适配原生 NSH 实色路径）、光学尺寸分级线宽 `1.58u`（12–19 DIP 去渐变）/ `1.16u`（20–31 DIP）/ `0.88u`（≥32 DIP 展示），资产位于 `dist/static/glass/` 与 `dist/v2/{glass,display,flat,poses,reversible,tracks}/`。其余 120 枚在 `spec/migration.csv` 登记并显式回退至线稿版（绝不机械套渐变）。
+  - **线稿版（Line Edition · 全量 161 枚）**：保持 `#01–#149` 编号稳定，补齐 v0.8.0 文字工具箱 12 枚核心图标 `#150–#161`（`#270`）；默认线宽 `1.85`（支持 `1.5 / 1.85 / 2.2`），资产位于 `dist/static/duotone/`、`dist/static/outline/`、`dist/animated/`。
+  - **灵动版（Fluid Edition v2 · 29 枚试点 + 132 枚规划）**：独立维护的琉璃折面（`glass`）与可逆进度动效体系，采用后片→内页→遮挡前片的真实绘制次序（零 `<mask>` / 零滤镜，适配原生 NSH 实色路径）、光学尺寸分级线宽 `1.58u`（12–19 DIP 去渐变）/ `1.16u`（20–31 DIP）/ `0.88u`（≥32 DIP 展示），资产位于 `dist/static/glass/` 与 `dist/v2/{glass,display,flat,poses,reversible,tracks}/`。其余 132 枚在 `spec/migration.csv` 登记并显式回退至线稿版（绝不机械套渐变）。
 - **网格与几何**：`24×24` 网格 · `2..22` 活性区（所有中间帧与半线宽严守 `0..24`）· 外圆角 `~2.5` · 45° 折角 · 每枚 ≤ 4 语义部件
-- **关键语义区分约定（v0.6.1 – v0.7.2）**：
+- **关键语义区分约定（v0.6.1 – v0.8.0）**：
+  - **v0.8.0 文字工具箱 12 枚核心图标（`#270` · `#150–#161`）**：查重现有 149 枚零重复后顺延补齐：`#150 sort-ascending` / `#151 sort-descending`（成对升降序）、`#152 dedupe-lines`（稳定去重）、`#153 join-lines`（合并行，区别于 `#134 group-merge`）、`#154 trim-trailing`（删除行尾空白，区别于 `#138 space-cjk`）、`#155 case-upper` / `#156 case-lower`（大小写转换，区别于 `#69 match-case`）、`#157 match-add-prev`（与 `#124 match-add-next` 严格垂直镜像配对）、`#158 cursor-remove`（与 `#126 cursor-undo` / `#127 cursor-clear` 同族三连）、`#159 affix-lines`（行前后缀）、`#160 wrap-selection`（包裹选区，区别于 `#38 inline-code`）、`#161 minify`（压缩 JSON/结构化文本，区别于 `#89 file-code`）；H1–H6 标题统一复用 `#40 heading` + 色阶，不另增图标。
   - **大纲折叠箭头等腰 90° 光学居中重绘（`#257`）**：`#22 chevron-down`（`M6.5 9.25 L12.0 14.75 L17.5 9.25`）与 `#23 chevron-right`（`M9.25 6.5 L14.75 12.0 L9.25 17.5`）在**线稿版与灵动版双版统一升级**，严格共享同一套等腰直角折线几何（精确 `90.0°` 夹角、臂长 `7.78u`、圆头圆角），包围盒与视觉重心严锁 `(12.0, 12.0)`，`#23` 顺转 `+90°` 与 `#22` 零偏移像素重合，确保在 12/14/16/20 DIP 下与 H1–H4 任意字号标题天然垂直居中。
-  - **v0.7.2 三大新功能专用命令图标（`#207` / `#206` / `#205`）**：查重现有 146 枚无语义重叠后，新增 `#147 compare-docs`（主动比较文稿 · 区别于 `#12 split-view` 与 `#139 sync-scroll`）、`#148 blitz-collect`（整理到闪写 · 区别于 `#04 blitz-bolt` 独立入口）、`#149 search-to-doc`（搜索结果打开为文档 · 区别于 `#129 search-folder`），维持统一命令面板 **94/94 (100%)** 零占位符契约。
+  - **v0.7.2 三大新功能专用命令图标（`#207` / `#206` / `#205`）**：查重现有 146 枚无语义重叠后，新增 `#147 compare-docs`（主动比较文稿 · 区别于 `#12 split-view` 与 `#139 sync-scroll`）、`#148 blitz-collect`（整理到闪写 · 区别于 `#04 blitz-bolt` 独立入口）、`#149 search-to-doc`（搜索结果打开为文档 · 区别于 `#129 search-folder`），维持统一命令面板 **111/111 (100%)** 零占位符契约。
   - **工作区入口 vs 普通文件夹（折叠/展开）（`#157` / `#192`）**：
     - `#18 workspace-folder`（工作区文件夹）：**线稿版**保留原版 45° 折纸微折角与探出书页；**灵动版**独占 45° 折角与亮纸内页，18 DIP 悬停前片下翻让出约 29–30% 图形宽度、显露亮纸（对齐 F119/F124/F129/F162/F163/F172 节拍）。
     - `#100 folder`（普通文件夹 · 折叠）与 `#24 folder-open`（打开文件夹 · 展开）：v0.7.0 起在**线稿版与灵动版双版同源成对**——共用完全一致的后片页签、底边基线、宽度（`cx=12.0`）与空夹口无内页/无折角特征，目录展开/收起零位移跳动、零风格切换！
@@ -17,11 +18,11 @@
   - **设置页全量 10 项导航光学居中对齐与「文件夹」分组（`#187` / `#198`）**：
     - 全部 10 项设置导航现已 **100% 升级为灵动版（Fluid v2）+ 线稿版双版齐备**（补齐 `#96 settings-general`、`#98 settings-files`、`#09 layout-switch`、`#92 update-download`，消除图 6 混用跳变），且全部完成 `cx=12.0, cy=12.0` 光学居中校准（重点修正 `#80 theme-palette` 对称居中色扇、`#97 settings-editor`、`#32 markdown-doc`、`#81 keyboard`、`#101 settings-logs`）。
     - **`#198` 设置页「文件夹」分组去重结论**：直接复用 `#100 folder`（普通文件夹，已双版齐备且 `cx=12.0` 光学居中，不重复造轮子；`#18 workspace-folder` 保持专用于单根工作区入口）。
-  - **统一命令面板 91 条可见命令全覆盖（`#197`）**：覆盖率 **94/94 (100%)**，共使用 **91** 枚独立图标（复用既有 43 枚 + 新增专用 48 枚 `#102–#149`），彻底消除大面积回退 `source-mode`（`>_`）占位问题，机器可读真源见 `spec/command-icon-map.json`。
+  - **统一命令面板 91 条可见命令全覆盖（`#197`）**：覆盖率 **111/111 (100%)**，共使用 **103** 枚独立图标（复用既有 43 枚 + 新增专用 60 枚 `#102–#161`），彻底消除大面积回退 `source-mode`（`>_`）占位问题，机器可读真源见 `spec/command-icon-map.json`。
   - **Spotlight / 统一命令面板 vs 独立搜索（`#92/#118`）**：统一命令面板与 Spotlight 为同一面板，入口与面板头统一使用 `#28 command`；`#95 command-spotlight` 保留作备选；独立搜索保持专用于 `#67 search`。
   - **界面语言 vs 文档语法语言（`#124`）**：界面语言使用 `#99 ui-language`；文档语法高亮保持 `#85 language-code`。
 
-## 一、全量 149 枚图标目录（`#01–#149`）
+## 一、全量 161 枚图标目录（`#01–#161`）
 
 | # | Icon ID | 中文名 | 分类 | 双版本覆盖状态 | 位置 / 语义 | 原型出处（Texzi-Review.free / 实码） |
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -174,20 +175,35 @@
 | 147 | `compare-docs` | 主动比较文稿 | 富文本与斜线块 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 / 标签菜单 / 文件多选 · texzi.compare.open · #207 | v0.7.2 #207 主动比较文稿（对比剪贴板 / 上次保存 / 另一标签 / 两文件 · 16 DIP · 清晰区别于 #12 split-view 普通分屏） |
 | 148 | `blitz-collect` | 整理到闪写 | 工作台与窗控 | 线稿版（灵动版回退 `duotone`） | 统一命令面板 / 文件树多选 / 正文选区 / 搜索结果 · texzi.blitz.collect · #206 | v0.7.2 #206 整理到闪写（多源素材汇集至闪写 · 16 DIP · 清晰区别于 #04 blitz-bolt 独立闪电入口） |
 | 149 | `search-to-doc` | 搜索结果打开为文档 | 搜索与替换 | 线稿版（灵动版回退 `duotone`） | 侧栏搜索工具栏 / 统一命令面板 · texzi.find.openResultsAsDocument · #205 | v0.7.2 #205 将搜索结果固定为带来源的只读文档标签页（16 DIP · 清晰区别于 #129 search-folder 目录查找） |
+| 150 | `sort-ascending` | 升序排序 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 文字工具箱 · 整理与清洗 · texzi.text.sortAsc / sortNatural / sortItems · #270 | v0.8.0 #270 文字工具箱核心图标（升序排序 / 自然数排序 / 按分隔符排序去重 · 16 DIP · 与 #151 sort-descending 镜像成对） |
+| 151 | `sort-descending` | 降序排序 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 文字工具箱 · 整理与清洗 · texzi.text.sortDesc · #270 | v0.8.0 #270 文字工具箱核心图标（降序排序 · 16 DIP · 与 #150 sort-ascending 严格镜像成对） |
+| 152 | `dedupe-lines` | 稳定去重 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 文字工具箱 · 整理与清洗 · texzi.text.dedupe · #270 | v0.8.0 #270 文字工具箱核心图标（稳定去重 · 16 DIP · 替代原 #55 copy 占位） |
+| 153 | `join-lines` | 合并行 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 文字工具箱 · 行与段落 / 整理与清洗 / 批量构造 · texzi.edit.joinLines / collapseBlank / joinWith · #270 | v0.8.0 #270 文字工具箱核心图标（合并行 / 合并连续空行 / 用分隔符连接 · 16 DIP · 区别于 #134 group-merge 窗格合并） |
+| 154 | `trim-trailing` | 删除行尾空白 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 文字工具箱 · 整理与清洗 · texzi.text.trimEnd / trimChars · #270 | v0.8.0 #270 文字工具箱核心图标（去除行尾空白 / 删除行首尾字符 · 16 DIP · 替代原 #138 space-cjk） |
+| 155 | `case-upper` | 转为大写 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 文字工具箱 · 字符转换 · texzi.text.upper · #270 | v0.8.0 #270 文字工具箱核心图标（转为大写 · 16 DIP · 与 #156 case-lower 成对，区分 #69 match-case） |
+| 156 | `case-lower` | 转为小写 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 文字工具箱 · 字符转换 · texzi.text.lower · #270 | v0.8.0 #270 文字工具箱核心图标（转为小写 · 16 DIP · 与 #155 case-upper 基准线齐平成对） |
+| 157 | `match-add-prev` | 选择上一个相同内容 | 搜索与替换 | 线稿版（灵动版回退 `duotone`） | 文字工具箱 · 选区与多光标 · texzi.multicursor.addPrevious · #270 | v0.8.0 #270 文字工具箱核心图标（选择上一个相同内容 · 16 DIP · 与 #124 match-add-next 严格垂直镜像配对） |
+| 158 | `cursor-remove` | 移除最近添加的光标 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 文字工具箱 · 选区与多光标 · texzi.multicursor.removeLast · #270 | v0.8.0 #270 文字工具箱核心图标（移除最近添加的光标 · 16 DIP · 与 #126 cursor-undo / #127 cursor-clear 视觉同族三连） |
+| 159 | `affix-lines` | 添加或移除前后缀 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 文字工具箱 · 批量构造 · texzi.text.affix · #270 | v0.8.0 #270 文字工具箱核心图标（添加或移除行前后缀 · 16 DIP · 替代原 #117 insert-line-below） |
+| 160 | `wrap-selection` | 用内容包裹选区 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 文字工具箱 · 批量构造 · texzi.text.wrap · #270 | v0.8.0 #270 文字工具箱核心图标（用指定内容包裹选区 · 16 DIP · 替代原 #38 inline-code） |
+| 161 | `minify` | 压缩 JSON / 结构化文本 | 表格与文字工具箱 | 线稿版（灵动版回退 `duotone`） | 文字工具箱 · 文本格式化 · texzi.text.minifyJson · #270 | v0.8.0 #270 文字工具箱核心图标（压缩 JSON / XML / TOML · 16 DIP · 消除与 #89 file-code 撞车） |
 
-## 二、`#197` 统一命令面板全量 94 条可见命令 → 图标映射表（100% 覆盖）
+## 二、`#197` 统一命令面板全量 111 条可见命令 → 图标映射表（100% 覆盖）
 
 > 机器可读真源：`spec/command-icon-map.json`（追踪自 `crates/texzi-app/src/native_menu.rs` + `spotlight.rs` + `app_shell.rs::supported`）。
 
-### 语义共享说明（仅 3 组近义命令共享图标）
+### 语义共享说明（仅 6 组近义命令共享图标）
 
 | 共享图标 | 共享命令 ID | 共享合理性说明 |
 | :--- | :--- | :--- |
 | `#111 move-line-up` | `texzi.edit.moveLineUp` · `texzi.markdown.moveBlockUp` | 二者均为将当前编辑单元（纯文本行或 Markdown 块）向上移动一位的垂直重排动作，视觉语义完全一致。 |
 | `#112 move-line-down` | `texzi.edit.moveLineDown` · `texzi.markdown.moveBlockDown` | 二者均为将当前编辑单元（纯文本行或 Markdown 块）向下移动一位的垂直重排动作，视觉语义完全一致。 |
 | `#125 match-select-all` | `texzi.multicursor.selectAllOccurrences` · `texzi.find.selectAllMatches` | 二者均将文档中全部相同匹配项一键转为多选区，操作目标与视觉反馈高度一致。 |
+| `#150 sort-ascending` | `texzi.text.sortAsc` · `texzi.text.sortNatural` · `texzi.text.sortItems` | 三者均为按升序递增规则重排行或分隔项的排序整理动作（v0.8.0 #270 精简复用约定）。 |
+| `#153 join-lines` | `texzi.edit.joinLines` · `texzi.text.collapseBlank` · `texzi.text.joinWith` | 三者均为将多行或连续空行收拢合并为紧凑行/分隔连接的合并行动作（v0.8.0 #270 精简复用约定）。 |
+| `#154 trim-trailing` | `texzi.text.trimEnd` · `texzi.text.trimChars` | 二者均为裁除行尾多余空白或首尾指定字符的清洗动作（v0.8.0 #270 精简复用约定）。 |
 
-### 全部 94 条可见命令逐一映射
+### 全部 111 条可见命令逐一映射
 
 | # | Command ID | 分组 | 命令名称 | 对应 Origami Icon | 状态 |
 | :-: | :--- | :--- | :--- | :--- | :--- |
@@ -285,3 +301,20 @@
 | 92 | `texzi.compare.open` | 文档比对 | 主动比较文稿 | `#147 compare-docs` (主动比较文稿) | 新增专用 |
 | 93 | `texzi.blitz.collect` | 闪写 | 整理到闪写 | `#148 blitz-collect` (整理到闪写) | 新增专用 |
 | 94 | `texzi.find.openResultsAsDocument` | 查找 | 将搜索结果打开为文档 | `#149 search-to-doc` (搜索结果打开为文档) | 新增专用 |
+| 95 | `texzi.text.sortAsc` | 文字工具箱 | 升序排序 | `#150 sort-ascending` (升序排序) | 新增（语义共享组） |
+| 96 | `texzi.text.sortNatural` | 文字工具箱 | 自然数排序 | `#150 sort-ascending` (升序排序) | 新增（语义共享组） |
+| 97 | `texzi.text.sortItems` | 文字工具箱 | 按分隔符排序去重 | `#150 sort-ascending` (升序排序) | 新增（语义共享组） |
+| 98 | `texzi.text.sortDesc` | 文字工具箱 | 降序排序 | `#151 sort-descending` (降序排序) | 新增专用 |
+| 99 | `texzi.text.dedupe` | 文字工具箱 | 稳定去重 | `#152 dedupe-lines` (稳定去重) | 新增专用 |
+| 100 | `texzi.edit.joinLines` | 文字工具箱 | 合并行 | `#153 join-lines` (合并行) | 新增（语义共享组） |
+| 101 | `texzi.text.collapseBlank` | 文字工具箱 | 合并连续空行 | `#153 join-lines` (合并行) | 新增（语义共享组） |
+| 102 | `texzi.text.joinWith` | 文字工具箱 | 用分隔符连接 | `#153 join-lines` (合并行) | 新增（语义共享组） |
+| 103 | `texzi.text.trimEnd` | 文字工具箱 | 去除行尾空白 | `#154 trim-trailing` (删除行尾空白) | 新增（语义共享组） |
+| 104 | `texzi.text.trimChars` | 文字工具箱 | 删除行首尾字符 | `#154 trim-trailing` (删除行尾空白) | 新增（语义共享组） |
+| 105 | `texzi.text.upper` | 文字工具箱 | 转为大写 | `#155 case-upper` (转为大写) | 新增专用 |
+| 106 | `texzi.text.lower` | 文字工具箱 | 转为小写 | `#156 case-lower` (转为小写) | 新增专用 |
+| 107 | `texzi.multicursor.addPrevious` | 多光标 | 选择上一个相同内容 | `#157 match-add-prev` (选择上一个相同内容) | 新增专用 |
+| 108 | `texzi.multicursor.removeLast` | 多光标 | 移除最近添加的光标 | `#158 cursor-remove` (移除最近添加的光标) | 新增专用 |
+| 109 | `texzi.text.affix` | 文字工具箱 | 添加或移除前后缀 | `#159 affix-lines` (添加或移除前后缀) | 新增专用 |
+| 110 | `texzi.text.wrap` | 文字工具箱 | 用内容包裹 | `#160 wrap-selection` (用内容包裹选区) | 新增专用 |
+| 111 | `texzi.text.minifyJson` | 文字工具箱 | 压缩 JSON | `#161 minify` (压缩 JSON / 结构化文本) | 新增专用 |
